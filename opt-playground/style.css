@@ -172,7 +172,7 @@ body.wide { max-width: 1360px; }
    at the left and the right, as lanes are added: main.js sets --arena-w to the
    room a few boards need side by side, capped near the viewport; the lede is
    capped at 72ch, so the prose does not stretch */
-body[data-game] { max-width: var(--arena-w, 1080px); }
+body[data-game] { max-width: var(--arena-w, 1080px); transition: max-width .3s ease; }
 .nnlayout { grid-template-columns: 220px minmax(0, 1fr) 260px; grid-template-areas: "data net out"; align-items: start; margin-top: 18px; }
 .nndata { grid-area: data; } .nnmid { grid-area: net; } .nnout { grid-area: out; }
 @media (max-width: 1100px) { .nnlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "net net" "data out"; } }

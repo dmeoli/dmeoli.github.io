@@ -355,7 +355,12 @@ def flatzinc(inst):
                % (inst['id'], k)]
         out += ['var 1..%d: v%d;' % (k, i) for i in range(len(inst['vertices']))]
         out += ['constraint int_ne(v%d,v%d);' % (pos[a], pos[b]) for a, b in inst['edges']]
-        return '\n'.join(out) + '\nsolve satisfy;\n'
+        # branch on the value, the variables in order and the colours from the
+        # first, so the search is legible and the same for every backend (the
+        # labels of the nodes are then v<i> = c, not the bounds Chuffed defaults to)
+        search = '[%s]' % ','.join('v%d' % i for i in range(len(inst['vertices'])))
+        return '\n'.join(out) + ('\nsolve :: int_search(%s, input_order, '
+                                 'indomain_min, complete) satisfy;\n' % search)
     raise NotImplementedError('FlatZinc for %r is not written yet' % inst['kind'])
 
 

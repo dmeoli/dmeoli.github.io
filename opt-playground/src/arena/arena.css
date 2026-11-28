@@ -16,6 +16,12 @@ h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-
   #lanes { grid-auto-columns: 84%; }
   #lanes[data-n="1"] { grid-auto-columns: 100%; }
 }
+/* a lane fades in when added and out when removed (main.js), so the row of
+   lanes changes smoothly and the kept lanes do not flash */
+@keyframes lane-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lane-out { from { opacity: 1; } to { opacity: 0; transform: translateY(8px); } }
+.lane.lane-in { animation: lane-in .28s ease; }
+.lane.lane-out { animation: lane-out .2s ease forwards; pointer-events: none; }
 .lane {
   grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid; row-gap: 6px;
   min-width: 0; scroll-snap-align: start;

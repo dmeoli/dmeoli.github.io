@@ -42,6 +42,34 @@
    "sample": false
   },
   {
+   "file": "australia-chuffed.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "australia-gecode.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "france-aima-bt-mac.jsonl",
    "instance": "france",
    "solver": {
@@ -78,6 +106,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "france-chuffed.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "france-gecode.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   },
@@ -122,6 +178,34 @@
    "sample": false
   },
   {
+   "file": "planar-easy-1-chuffed.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-1-gecode.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-easy-2-aima-bt-mac.jsonl",
    "instance": "planar-easy-2",
    "solver": {
@@ -158,6 +242,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-2-chuffed.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-2-gecode.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   },
@@ -202,6 +314,34 @@
    "sample": false
   },
   {
+   "file": "planar-easy-3-chuffed.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-3-gecode.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-hard-1-aima-bt-mac.jsonl",
    "instance": "planar-hard-1",
    "solver": {
@@ -238,6 +378,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-1-chuffed.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-1-gecode.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   },
@@ -282,6 +450,34 @@
    "sample": false
   },
   {
+   "file": "planar-hard-2-chuffed.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-2-gecode.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-hard-3-aima-bt-mac.jsonl",
    "instance": "planar-hard-3",
    "solver": {
@@ -318,6 +514,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-3-chuffed.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-3-gecode.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   },
@@ -362,6 +586,34 @@
    "sample": false
   },
   {
+   "file": "planar-medium-1-chuffed.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-1-gecode.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-medium-2-aima-bt-mac.jsonl",
    "instance": "planar-medium-2",
    "solver": {
@@ -398,6 +650,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-2-chuffed.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-2-gecode.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   },
@@ -442,6 +722,34 @@
    "sample": false
   },
   {
+   "file": "planar-medium-3-chuffed.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-3-gecode.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
+   },
+   "sample": false
+  },
+  {
    "file": "usa-aima-bt-mac.jsonl",
    "instance": "usa",
    "solver": {
@@ -478,6 +786,34 @@
     "code": "smspp feature/trace-hooks (tools 3059066, SATBlock 7011d42, BranchAndXSolver bc62365, MILPSolver cb90207)",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "usa-chuffed.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "chuffed",
+    "name": "Chuffed",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "FlatZincCfg.txt#chuffed"
+   },
+   "sample": false
+  },
+  {
+   "file": "usa-gecode.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "gecode",
+    "name": "Gecode",
+    "block": "MiniZinc",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "FlatZincCfg.txt#gecode"
    },
    "sample": false
   }

@@ -102,7 +102,7 @@ const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, g
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));
 
-let INDEX = [], MAPS = {}, lanes = [], you = null, loadReq = 0, PRED = null;
+let INDEX = [], MAPS = {}, lanes = [], you = null, loadReq = 0, PRED = null, loadedInst = null, youArt = null;
 
 // ---------------------------------------------------------------- the address
 function readHash() {
@@ -140,6 +140,10 @@ function showInstControls() {
   if (planar) { const [, l, s] = STATE.inst.split('-'); $('level').value = l; $('seed').value = s; }
 }
 const tracesFor = id => INDEX.filter(x => x.instance === id);
+// the solver a chosen file belongs to, and the file of that solver on another
+// instance, so that changing the instance keeps the lanes on the new problem
+const laneSolver = file => (INDEX.find(x => x.file === file) || {}).solver;
+const fileForSolver = (id, sid) => (tracesFor(id).find(x => x.solver.id === sid) || {}).file;
 
 // ---------------------------------------------------------------- the model
 let worker = null, modelReq = 0;
@@ -576,7 +580,10 @@ function updateLane(L, k) {
 
 let boardOnly = null;
 function emptyBoard(inst) {   // the board of an instance with no trace yet
-  if (lanes.length || inst.id !== STATE.inst || OWN.isCustom(inst.id)) return;
+  // the lane "You" already shows a playable board, so it stands in for this one;
+  // draw the bare board only when there is neither a lane chosen (STATE.lanes,
+  // not the transient `lanes` that is empty mid-load) nor "You"
+  if (lanes.length || you || STATE.lanes.some(Boolean) || inst.id !== STATE.inst || OWN.isCustom(inst.id)) return;
   dispose(boardOnly);
   $('lanes').innerHTML = '';
   const art = laneShell(t('The instance', 'L\'istanza'), '');
@@ -606,7 +613,10 @@ function dispose(v) {
 }
 // the lane "You", on the instance of the lanes (or, with no lane chosen, of
 // the first trace of the instance), before them
-async function buildPlay(trs, req) {
+async function buildPlay(trs, req, instChanged) {
+  // the lane "You" depends only on the instance: keep it across a change of the
+  // chosen solvers, and only make sure it stays first in the row
+  if (you && !instChanged) { if (youArt) $('lanes').prepend(youArt); return; }
   const m = PLAY[GAME];
   const Game = m && await import(m[0]).then(x => x[m[1]], err => { info.errors.push(m[0] + ': ' + err.message); return null; });
   if (!Game || req !== loadReq) return;
@@ -618,6 +628,7 @@ async function buildPlay(trs, req) {
     trs = [tr];
   }
   const art = laneShell('', '');
+  youArt = art;
   $('lanes').prepend(art);
   $('lanes').scrollLeft = 0;    // the row of lanes opens on the lane "You"
   const results = () => (lanes.length ? lanes.map(L => L.tr) : trs.filter(Boolean)).filter(r => !r.header.sample && r.result)
@@ -627,30 +638,46 @@ async function buildPlay(trs, req) {
 async function loadLanes() {
   stop();
   const req = ++loadReq;
-  lanes.forEach(L => dispose(L.view)); dispose(boardOnly); if (you) dispose(you.game.view);
-  lanes = []; boardOnly = null; you = null;
-  $('lanes').innerHTML = '';
-  const files = STATE.lanes.filter(Boolean);
-  const trs = await Promise.all(files.map(f => openTrace({ url: BASE + f }).catch(err => { info.errors.push(f + ': ' + err.message); return null; })));
-  if (req !== loadReq) return;
-  files.forEach((f, i) => {
-    if (!trs[i]) return;
-    const L = buildLane(f, trs[i]);
-    // the color of the lane, by the select it comes from (charts.js)
-    L.slot = Math.max(0, STATE.lanes.indexOf(f));
-    L.art.classList.add('lc'); L.art.style.setProperty('--lane', `var(--lane-${L.slot + 1})`);
-    lanes.push(L);
-  });
-  // the run of the reader, after the lanes of the traces (ownrun.js)
-  for (const o of OWN.lanes(STATE.inst)) {
-    const L = buildLane(o.file, o.tr);
-    L.slot = 4; L.art.classList.add('lc'); L.art.style.setProperty('--lane', 'var(--lane-5)');
-    lanes.push(L); OWN.decorate(L);
+  // a change of instance redraws the whole problem; adding or removing a solver
+  // lane keeps the others, so their boards never flash (the reader's complaint)
+  const instChanged = loadedInst !== STATE.inst;
+  loadedInst = STATE.inst;
+  if (instChanged) {
+    lanes.forEach(L => dispose(L.view)); dispose(boardOnly); if (you) dispose(you.game.view);
+    lanes = []; boardOnly = null; you = null;
+    $('lanes').innerHTML = '';
   }
-  // the pseudocode under each lane and the box of its questions (pseudocode.js, predict.js)
-  if (PRED) PRED.pend.clear();
-  for (const L of lanes) { const pn = L.art.querySelector('.panel'); L.code = attachCode(pn, L.tr.header); if (PRED) PRED.attach(L, pn, arenaNote(L.tr)); }
-  await buildPlay(trs, req);
+  const files = STATE.lanes.filter(Boolean);
+  const cur = new Map(lanes.map(L => [L.file, L]));  // the lanes already built, by file
+  const trs = await Promise.all(files.map(f => cur.has(f) ? cur.get(f).tr
+    : openTrace({ url: BASE + f }).catch(err => { info.errors.push(f + ': ' + err.message); return null; })));
+  if (req !== loadReq) return;
+  // the lanes wanted now, in order: the solver lanes, then the reader's own runs
+  const want = [];
+  files.forEach((f, i) => { if (trs[i]) want.push({ file: f, tr: trs[i], own: false, slot: i }); });
+  for (const o of OWN.lanes(STATE.inst)) want.push({ file: o.file, tr: o.tr, own: true, slot: 4 });
+  const wanted = new Set(want.map(w => w.file));
+  // the lanes no longer wanted fade out, then are disposed; the kept ones stay
+  lanes.filter(L => !wanted.has(L.file)).forEach(L => {
+    const a = L.art, v = L.view;
+    a.classList.add('lane-out');
+    setTimeout(() => { dispose(v); a.remove(); }, 220);
+  });
+  const host = $('lanes');
+  lanes = [];
+  for (const w of want) {
+    let L = cur.get(w.file);
+    if (!L) {  // a newly added lane, built once and faded in; the kept ones are untouched
+      L = buildLane(w.file, w.tr); if (w.own) OWN.decorate(L);
+      const pn = L.art.querySelector('.panel'); L.code = attachCode(pn, L.tr.header);
+      if (PRED) PRED.attach(L, pn, arenaNote(L.tr));
+      L.art.classList.add('lane-in');
+    }
+    L.slot = w.slot; L.art.classList.add('lc'); L.art.style.setProperty('--lane', `var(--lane-${w.slot + 1})`);
+    host.append(L.art);  // append in order; moving an already-built node keeps its canvas
+    lanes.push(L);
+  }
+  await buildPlay(trs, req, instChanged);
   $('lanes').dataset.n = lanes.length + (you ? 1 : 0);
   fitWidth();
   if (!lanes.length && GAME === 'coloring' && lastModel && lastModel.instance.id === STATE.inst) emptyBoard(lastModel.instance);
@@ -779,9 +806,12 @@ function charts(real) {
 
 // ---------------------------------------------------------------- wiring
 function chooseInstance(id = instId()) {
+  // keep the chosen solvers across a change of instance: map each lane to the
+  // same solver's trace on the new problem (dropped if it has none there)
+  const sids = STATE.lanes.map(f => (laneSolver(f) || {}).id).filter(Boolean);
   STATE.inst = id;
   showInstControls();
-  STATE.lanes = [];  // only the lane "You" when the instance changes
+  STATE.lanes = sids.map(sid => fileForSolver(id, sid)).filter(Boolean);
   lanePicker(); writeHash(); model(STATE.inst); loadLanes();
 }
 function texts() {
