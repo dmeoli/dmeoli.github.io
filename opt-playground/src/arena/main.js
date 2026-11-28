@@ -32,8 +32,8 @@ import * as OWN from './ownrun.js';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game;
-const MAXLANES = 4;      // most lanes one can choose at once
-const DEFLANES = 2;      // lanes shown by default (besides "You"), so the trees stay readable
+// no lane is shown by default (only the lane "You"): one is added at a time
+// with the "+" of the picker, up to one per trace of the instance
 const STATE = { inst: '', lanes: [], align: 'event', speed: 1, pos: 0, playing: false };
 const BASE = `traces/games/${GAME}/`;
 // the games whose traces come from SMS++ on a CNF, whose model the page
@@ -47,8 +47,8 @@ const LISTED = GAME !== 'coloring';
 const SETBOARD = new Set(['grid', 'romania']);
 // the games with no strip of the frontier under the board
 const NOSTRIP = new Set(['grid', 'romania', 'planning']);
-// one lane per search family, in its best version and in this order, the first
-// DEFLANES shown by default: CaDiCaL (CDCL), the systematic CP search (GAC with
+// one lane per search family, in its best version, in the order the picker and
+// the scoreboard list them: CaDiCaL (CDCL), the systematic CP search (GAC with
 // domain splitting where the constraints are n-ary, backtracking with MAC
 // otherwise) and min-conflicts (local search). The weaker variants of each
 // family (forward checking, DPLL, WalkSAT, AC-3 alone) are not offered
@@ -108,7 +108,7 @@ let INDEX = [], MAPS = {}, lanes = [], you = null, loadReq = 0, PRED = null;
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('inst')) STATE.inst = h.get('inst');
-  if (h.has('lanes')) STATE.lanes = h.get('lanes').split(',').filter(Boolean).slice(0, MAXLANES);
+  if (h.has('lanes')) STATE.lanes = h.get('lanes').split(',').filter(Boolean);
   if (h.get('align')) STATE.align = h.get('align');
 }
 function writeHash() {
@@ -331,16 +331,53 @@ function describe(rep, e) {
 const fmt = v => (v === null || v === undefined ? '–' : +(+v).toPrecision(6));
 
 // ---------------------------------------------------------------- lanes
-function laneOptions(sel, id, chosen) {
-  const opts = tracesFor(id);
-  sel.innerHTML = `<option value="">${t('none', 'nessuna')}</option>` + opts.map(x =>
-    `<option value="${x.file}">${esc(laneName(x.file, x.solver.name))}${x.sample ? t(' (sample, not a run)', ' (esempio, non un\'esecuzione)') : ''}</option>`).join('');
-  sel.value = opts.some(x => x.file === chosen) ? chosen : '';
+// the width of the scene follows the number of boards (the lane "You" and the
+// lanes chosen): the room a few boards need side by side, capped near the
+// viewport, so the page keeps the width of the rest of the site with "You"
+// alone and widens, taking room left and right, as lanes are added
+function fitWidth() {
+  const b = (you ? 1 : 0) + lanes.length;
+  if (b <= 1) document.body.style.removeProperty('--arena-w');
+  else document.body.style.setProperty('--arena-w',
+    `min(2000px, 100vw - 48px, ${b * 520 + (b - 1) * 14 + 48}px)`);
 }
-function laneSelects() {
-  const id = STATE.inst, n = tracesFor(id).length;
-  $('laneselects').querySelectorAll('select').forEach((s, i) => { laneOptions(s, id, STATE.lanes[i]); s.disabled = !n; });
-  if ($('nolanes')) $('nolanes').hidden = n > 0 || OWN.isCustom(id);
+
+// the picker of the lanes: a row per lane chosen, its select (the options
+// already chosen in another lane disabled, so none is set twice) and a button
+// to remove it, then a "+" to add a lane with the first solver not yet chosen,
+// up to one lane per trace of the instance
+function lanePicker() {
+  const host = $('laneselects');
+  if (!host) return;
+  const id = STATE.inst, all = tracesFor(id), max = all.length;
+  STATE.lanes = STATE.lanes.filter(f => all.some(x => x.file === f)).slice(0, max);
+  if ($('nolanes')) $('nolanes').hidden = max > 0 || OWN.isCustom(id);
+  if (!max) { host.innerHTML = ''; return; }
+  const taken = new Set(STATE.lanes);
+  const opts = cur => `<option value="">${t('none', 'nessuna')}</option>` + all.map(x =>
+    `<option value="${x.file}"${taken.has(x.file) && x.file !== cur ? ' disabled' : ''}${x.file === cur ? ' selected' : ''}>` +
+    `${esc(laneName(x.file, x.solver.name))}${x.sample ? t(' (sample, not a run)', ' (esempio, non un\'esecuzione)') : ''}</option>`).join('');
+  let html = STATE.lanes.map((f, i) =>
+    `<label class="lanepick"><span>${bi('lane', 'corsia')} ${i + 1}</span>` +
+    `<select data-lane="${i}">${opts(f)}</select>` +
+    `<button type="button" class="rmlane" data-lane="${i}" aria-label="${t('remove this lane', 'togli questa corsia')}" title="${t('remove this lane', 'togli questa corsia')}">×</button></label>`).join('');
+  if (STATE.lanes.length < max)
+    html += `<button type="button" id="addlane" class="addlane">+ <span data-l="en">add a lane</span><span data-l="it" lang="it">aggiungi una corsia</span></button>`;
+  host.innerHTML = html;
+  const refresh = () => { STATE.lanes = STATE.lanes.filter(Boolean); writeHash(); lanePicker(); loadLanes(); };
+  host.querySelectorAll('select[data-lane]').forEach(s => s.onchange = () => {
+    const i = +s.dataset.lane;
+    if (s.value) STATE.lanes[i] = s.value; else STATE.lanes.splice(i, 1);
+    refresh();
+  });
+  host.querySelectorAll('.rmlane').forEach(b => b.onclick = () => {
+    STATE.lanes.splice(+b.dataset.lane, 1); refresh();
+  });
+  const add = $('addlane');
+  if (add) add.onclick = () => {
+    const free = all.find(x => !taken.has(x.file));
+    if (free) { STATE.lanes.push(free.file); refresh(); }
+  };
 }
 
 // the five rows of a lane, the same in every game
@@ -615,6 +652,7 @@ async function loadLanes() {
   for (const L of lanes) { const pn = L.art.querySelector('.panel'); L.code = attachCode(pn, L.tr.header); if (PRED) PRED.attach(L, pn, arenaNote(L.tr)); }
   await buildPlay(trs, req);
   $('lanes').dataset.n = lanes.length + (you ? 1 : 0);
+  fitWidth();
   if (!lanes.length && GAME === 'coloring' && lastModel && lastModel.instance.id === STATE.inst) emptyBoard(lastModel.instance);
   // the seconds of runs on shared machines are not compared: no alignment by time
   const canTime = false;
@@ -743,12 +781,12 @@ function charts(real) {
 function chooseInstance(id = instId()) {
   STATE.inst = id;
   showInstControls();
-  STATE.lanes = tracesFor(STATE.inst).map(x => x.file).slice(0, DEFLANES);
-  laneSelects(); writeHash(); model(STATE.inst); loadLanes();
+  STATE.lanes = [];  // only the lane "You" when the instance changes
+  lanePicker(); writeHash(); model(STATE.inst); loadLanes();
 }
 function texts() {
   if (LISTED) showInstControls();
-  laneSelects();
+  lanePicker();
   stop();
   for (const L of lanes) { L.k = -1; heurTexts(L); }
   setPos(STATE.pos, 'keep');
@@ -769,16 +807,8 @@ async function main() {
   const minsum = x => (MINSUM(x.file) ? 1 : 0);
   INDEX = idx.traces.map((x, i) => [x, i]).sort((a, b) => minsum(a[0]) - minsum(b[0]) || rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(a => a[0]);
   if (maps) { MAPS = maps.maps; for (const [id, m] of Object.entries(MAPS)) m.id = id; }
-  const sel = $('laneselects');
-  sel.innerHTML = Array.from({ length: MAXLANES }, (_, i) => `<label><span>${bi('lane', 'corsia')} ${i + 1}</span><select data-lane="${i}"></select></label>`).join('');
-  sel.querySelectorAll('select').forEach((s, i) => s.onchange = () => {
-    STATE.lanes[i] = s.value;
-    STATE.lanes = STATE.lanes.slice(0, MAXLANES);
-    writeHash(); loadLanes();
-  });
   showInstControls();
-  if (!STATE.lanes.length) STATE.lanes = tracesFor(STATE.inst).map(x => x.file).slice(0, DEFLANES);
-  laneSelects();
+  lanePicker();
   $('inst').onchange = () => { if (!LISTED) $('planarbox').hidden = $('inst').value !== 'planar'; chooseInstance(); };
   if (!LISTED) $('level').onchange = $('seed').onchange = () => chooseInstance();
   $('align').onchange = () => { STATE.align = $('align').value; STATE.alignAuto = false; writeHash(); stop(); for (const L of lanes) L.k = -1; setPos(0); };

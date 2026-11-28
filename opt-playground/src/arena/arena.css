@@ -94,6 +94,17 @@ svg.tview, svg.pg { display: block; max-width: none; }
 #score th { color: var(--ink-soft); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 #score th:first-child, #score td:first-child { text-align: left; }
 #laneselects { display: contents; }
+/* the picker of the lanes: the label of each chosen lane holds its select and
+   an "x" to remove it, and a dashed "+" adds one (main.js) */
+.lanepick { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 6px; }
+.lanepick > span { grid-column: 1 / -1; }
+.rmlane { align-self: end; width: 1.9em; height: 1.9em; line-height: 1; padding: 0;
+  border: 1px solid var(--rule); border-radius: 6px; background: none; color: var(--ink-soft);
+  font-size: 15px; cursor: pointer; }
+.rmlane:hover { color: var(--accent); border-color: var(--accent); }
+.addlane { align-self: end; padding: 7px 12px; border: 1px dashed var(--rule); border-radius: 6px;
+  background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.addlane:hover { border-color: var(--accent); background: var(--panel); }
 option:disabled { color: var(--ink-soft); }
 /* the model of map colouring: CSP, CNF and the rows of SATBlock */
 .model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; margin-bottom: 18px; }

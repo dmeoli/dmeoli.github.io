@@ -340,6 +340,25 @@ def translate(inst):
     return {'symbols': symbols, 'clauses': clauses, 'distinct': distinct}
 
 
+def flatzinc(inst):
+    """The instance as a FlatZinc model that CSPBlock.load reads (format 'F')
+    and FlatZincCSPSolver hands to a CP backend (Gecode, Chuffed, CP-SAT): one
+    variable v<i> per variable of the instance, numbered as the symbols of the
+    CNF are (variable i and value t, from 1, is the literal i * k + t with k
+    values, so that the lane of the CP solver replays in the same v_c space as
+    the SAT and the aima lanes). Only the games whose constraints the backend
+    propagates natively are written; the others raise."""
+    k = len(inst['colours'])
+    if 'edges' in inst:  # map and planar colouring
+        pos = {v: i for i, v in enumerate(inst['vertices'])}
+        out = ['%% %s: colour each vertex in 1..%d, adjacent vertices apart'
+               % (inst['id'], k)]
+        out += ['var 1..%d: v%d;' % (k, i) for i in range(len(inst['vertices']))]
+        out += ['constraint int_ne(v%d,v%d);' % (pos[a], pos[b]) for a, b in inst['edges']]
+        return '\n'.join(out) + '\nsolve satisfy;\n'
+    raise NotImplementedError('FlatZinc for %r is not written yet' % inst['kind'])
+
+
 def kind(c, k):
     """at least one colour, at most one colour, the two ends of an edge (or
     two neighbours of a CSP), a value outside a domain, or a prefix of the
@@ -420,7 +439,9 @@ if __name__ == '__main__':
     name = args[0]
     if '--dimacs' in args:
         open(args[args.index('--dimacs') + 1], 'w').write(dimacs(translate(instance(name))))
+    if '--flatzinc' in args:
+        open(args[args.index('--flatzinc') + 1], 'w').write(flatzinc(instance(name)))
     if '--header' in args:
         json.dump(header(name), open(args[args.index('--header') + 1], 'w'))
-    if '--dimacs' not in args and '--header' not in args:
+    if not ({'--dimacs', '--header', '--flatzinc'} & set(args)):
         print(summary(name))
