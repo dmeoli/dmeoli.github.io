@@ -102,7 +102,7 @@ const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, g
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));
 
-let INDEX = [], MAPS = {}, lanes = [], you = null, loadReq = 0, PRED = null, loadedInst = null, youArt = null;
+let INDEX = [], MAPS = {}, lanes = [], you = null, loadReq = 0, PRED = null;
 
 // ---------------------------------------------------------------- the address
 function readHash() {
@@ -339,8 +339,7 @@ const fmt = v => (v === null || v === undefined ? '–' : +(+v).toPrecision(6));
 // lanes chosen): the room a few boards need side by side, capped near the
 // viewport, so the page keeps the width of the rest of the site with "You"
 // alone and widens, taking room left and right, as lanes are added
-function fitWidth() {
-  const b = (you ? 1 : 0) + lanes.length;
+function fitWidth(b = (you ? 1 : 0) + lanes.length) {
   if (b <= 1) document.body.style.removeProperty('--arena-w');
   else document.body.style.setProperty('--arena-w',
     `min(2000px, 100vw - 48px, ${b * 520 + (b - 1) * 14 + 48}px)`);
@@ -613,10 +612,7 @@ function dispose(v) {
 }
 // the lane "You", on the instance of the lanes (or, with no lane chosen, of
 // the first trace of the instance), before them
-async function buildPlay(trs, req, instChanged) {
-  // the lane "You" depends only on the instance: keep it across a change of the
-  // chosen solvers, and only make sure it stays first in the row
-  if (you && !instChanged) { if (youArt) $('lanes').prepend(youArt); return; }
+async function buildPlay(trs, req) {
   const m = PLAY[GAME];
   const Game = m && await import(m[0]).then(x => x[m[1]], err => { info.errors.push(m[0] + ': ' + err.message); return null; });
   if (!Game || req !== loadReq) return;
@@ -628,7 +624,6 @@ async function buildPlay(trs, req, instChanged) {
     trs = [tr];
   }
   const art = laneShell('', '');
-  youArt = art;
   $('lanes').prepend(art);
   $('lanes').scrollLeft = 0;    // the row of lanes opens on the lane "You"
   const results = () => (lanes.length ? lanes.map(L => L.tr) : trs.filter(Boolean)).filter(r => !r.header.sample && r.result)
@@ -638,46 +633,37 @@ async function buildPlay(trs, req, instChanged) {
 async function loadLanes() {
   stop();
   const req = ++loadReq;
-  // a change of instance redraws the whole problem; adding or removing a solver
-  // lane keeps the others, so their boards never flash (the reader's complaint)
-  const instChanged = loadedInst !== STATE.inst;
-  loadedInst = STATE.inst;
-  if (instChanged) {
-    lanes.forEach(L => dispose(L.view)); dispose(boardOnly); if (you) dispose(you.game.view);
-    lanes = []; boardOnly = null; you = null;
-    $('lanes').innerHTML = '';
-  }
+  // every change rebuilds the lanes from scratch: simple and race-free when the
+  // reader clicks quickly or changes the instance, since a superseded call bails
+  // after its await, before it has touched the DOM
+  lanes.forEach(L => dispose(L.view)); dispose(boardOnly); if (you) dispose(you.game.view);
+  lanes = []; boardOnly = null; you = null;
+  $('lanes').innerHTML = '';
   const files = STATE.lanes.filter(Boolean);
-  const cur = new Map(lanes.map(L => [L.file, L]));  // the lanes already built, by file
-  const trs = await Promise.all(files.map(f => cur.has(f) ? cur.get(f).tr
-    : openTrace({ url: BASE + f }).catch(err => { info.errors.push(f + ': ' + err.message); return null; })));
+  const trs = await Promise.all(files.map(f => openTrace({ url: BASE + f }).catch(err => { info.errors.push(f + ': ' + err.message); return null; })));
   if (req !== loadReq) return;
-  // the lanes wanted now, in order: the solver lanes, then the reader's own runs
-  const want = [];
-  files.forEach((f, i) => { if (trs[i]) want.push({ file: f, tr: trs[i], own: false, slot: i }); });
-  for (const o of OWN.lanes(STATE.inst)) want.push({ file: o.file, tr: o.tr, own: true, slot: 4 });
-  const wanted = new Set(want.map(w => w.file));
-  // the lanes no longer wanted fade out, then are disposed; the kept ones stay
-  lanes.filter(L => !wanted.has(L.file)).forEach(L => {
-    const a = L.art, v = L.view;
-    a.classList.add('lane-out');
-    setTimeout(() => { dispose(v); a.remove(); }, 220);
-  });
   const host = $('lanes');
-  lanes = [];
-  for (const w of want) {
-    let L = cur.get(w.file);
-    if (!L) {  // a newly added lane, built once and faded in; the kept ones are untouched
-      L = buildLane(w.file, w.tr); if (w.own) OWN.decorate(L);
-      const pn = L.art.querySelector('.panel'); L.code = attachCode(pn, L.tr.header);
-      if (PRED) PRED.attach(L, pn, arenaNote(L.tr));
-      L.art.classList.add('lane-in');
-    }
-    L.slot = w.slot; L.art.classList.add('lc'); L.art.style.setProperty('--lane', `var(--lane-${w.slot + 1})`);
-    host.append(L.art);  // append in order; moving an already-built node keeps its canvas
+  // set the row's width and column count BEFORE building the boards, so each 3D
+  // canvas measures its final (constrained) width at creation and never flashes
+  // full-width while the layout settles
+  const nBoards = files.filter((f, i) => trs[i]).length + OWN.lanes(STATE.inst).length + (PLAY[GAME] ? 1 : 0);
+  host.dataset.n = nBoards;
+  fitWidth(nBoards);
+  files.forEach((f, i) => {
+    if (!trs[i]) return;
+    const L = buildLane(f, trs[i]);
+    L.slot = Math.max(0, STATE.lanes.indexOf(f));
+    L.art.classList.add('lc'); L.art.style.setProperty('--lane', `var(--lane-${L.slot + 1})`);
     lanes.push(L);
+  });
+  for (const o of OWN.lanes(STATE.inst)) {
+    const L = buildLane(o.file, o.tr);
+    L.slot = 4; L.art.classList.add('lc'); L.art.style.setProperty('--lane', 'var(--lane-5)');
+    lanes.push(L); OWN.decorate(L);
   }
-  await buildPlay(trs, req, instChanged);
+  if (PRED) PRED.pend.clear();
+  for (const L of lanes) { const pn = L.art.querySelector('.panel'); L.code = attachCode(pn, L.tr.header); if (PRED) PRED.attach(L, pn, arenaNote(L.tr)); }
+  await buildPlay(trs, req);
   $('lanes').dataset.n = lanes.length + (you ? 1 : 0);
   fitWidth();
   if (!lanes.length && GAME === 'coloring' && lastModel && lastModel.instance.id === STATE.inst) emptyBoard(lastModel.instance);
