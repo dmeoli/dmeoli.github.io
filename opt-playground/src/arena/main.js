@@ -632,6 +632,7 @@ async function buildPlay(trs, req) {
 }
 async function loadLanes() {
   stop();
+  $('lanes').classList.add('swapping');  // fade the row out while it is rebuilt
   const req = ++loadReq;
   // every change rebuilds the lanes from scratch: simple and race-free when the
   // reader clicks quickly or changes the instance, since a superseded call bails
@@ -678,6 +679,7 @@ async function loadLanes() {
   $('align').value = STATE.align;
   scoreboard();
   setPos(0);
+  requestAnimationFrame(() => $('lanes').classList.remove('swapping'));  // fade back in
 }
 
 // ---------------------------------------------------------------- timeline

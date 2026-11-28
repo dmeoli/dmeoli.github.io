@@ -10,6 +10,8 @@ h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
   padding-bottom: 4px; margin-bottom: 10px;
 }
+#lanes { transition: opacity .2s ease; }
+#lanes.swapping { opacity: 0; }   /* a smooth fade while the lanes are rebuilt */
 #lanes[data-n="1"] { max-width: 520px; }
 #lanes[data-n="2"] { max-width: 1040px; }
 @media (max-width: 700px) {
