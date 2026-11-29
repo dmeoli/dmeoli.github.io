@@ -361,7 +361,76 @@ def flatzinc(inst):
         search = '[%s]' % ','.join('v%d' % i for i in range(len(inst['vertices'])))
         return '\n'.join(out) + ('\nsolve :: int_search(%s, input_order, '
                                  'indomain_min, complete) satisfy;\n' % search)
-    raise NotImplementedError('FlatZinc for %r is not written yet' % inst['kind'])
+    # the other games go through their aima CSP; the FlatZinc is the restricted
+    # dialect CSPBlock::load reads (int_ne/int_eq, int_lin_ne, all_different_int,
+    # csp_table_int_neg -- not the globals.mzn of MiniZinc), with one var v<i>
+    # per variable in the order of csp_of, numbered as the CNF symbols are
+    csp, order = csp_of(inst)
+    pos = {v: i for i, v in enumerate(order)}
+    m = len(order)
+    value = lambda j: value_of(inst, j)
+    decl = ['var 1..%d: v%d;' % (k, i) for i in range(m)]
+    # the n-queens explode under input_order at n = 20 (the naive labeling that
+    # is legible for the small games is pathological here), so they branch on the
+    # first-fail variable, the heuristic constraint programming is known for
+    strat = 'first_fail' if inst['kind'] == 'queens' else 'input_order'
+    search = ('\nsolve :: int_search([%s], %s, indomain_min, complete) '
+              'satisfy;\n' % (','.join('v%d' % i for i in range(m)), strat))
+
+    def restrict():
+        """Each variable to its domain; a singleton (e.g. a Sudoku given) fixed
+        with int_eq, a hole forbidden with int_ne -- the domains translate_csp
+        uses for the CNF."""
+        out = []
+        for i, v in enumerate(order):
+            dom = [j for j in range(k) if value(j) in set(csp.domains[v])]
+            if len(dom) == 1:
+                out.append('constraint int_eq(v%d,%d);' % (i, dom[0] + 1))
+            else:
+                out += ['constraint int_ne(v%d,%d);' % (i, j + 1)
+                        for j in range(k) if j not in dom]
+        return out
+
+    if inst['kind'] == 'queens':  # distinct columns (a global) and diagonals
+        out = ['%% %s: place %d queens, none sharing a column or a diagonal' % (inst['id'], m)]
+        out += decl
+        out.append('constraint all_different_int([%s]);'
+                   % ','.join('v%d' % i for i in range(m)))
+        for i in range(m):
+            for j in range(i + 1, m):  # |col_i - col_j| != |i - j|
+                out.append('constraint int_lin_ne([1,-1],[v%d,v%d],%d);' % (i, j, j - i))
+                out.append('constraint int_lin_ne([1,-1],[v%d,v%d],%d);' % (i, j, i - j))
+        return '\n'.join(out) + search
+
+    if inst['kind'] == 'sudoku':  # a distinct-digit global per row, column, box
+        out = ['%% %s: a distinct digit 1..9 in each row, column and box' % inst['id']]
+        out += decl + restrict()
+        for unit in list(C.Sudoku.rows) + list(C.Sudoku.cols) + list(C.Sudoku.boxes):
+            out.append('constraint all_different_int([%s]);'
+                       % ','.join('v%d' % pos[c] for c in unit))
+        return '\n'.join(out) + search
+
+    # any other CSP (the zebra puzzle): each pair of neighbours as a disequality
+    # or an equality when it is one, otherwise the tuples it rejects, forbidden
+    # with csp_table_int_neg (a native table, so the backend still propagates it)
+    out = ['%% %s' % inst['id']] + decl + restrict()
+    for v in order:
+        for w in csp.neighbors[v]:
+            i, h = pos[v], pos[w]
+            if i >= h:
+                continue
+            da = [a for a in range(k) if value(a) in set(csp.domains[v])]
+            db = [b for b in range(k) if value(b) in set(csp.domains[w])]
+            ok = lambda a, b: csp.constraints(v, value(a), w, value(b))
+            if all(ok(a, b) == (value(a) != value(b)) for a in da for b in db):
+                out.append('constraint int_ne(v%d,v%d);' % (i, h))
+            elif all(ok(a, b) == (value(a) == value(b)) for a in da for b in db):
+                out.append('constraint int_eq(v%d,v%d);' % (i, h))
+            else:
+                bad = ','.join('%d,%d' % (a + 1, b + 1)
+                               for a in da for b in db if not ok(a, b))
+                out.append('constraint csp_table_int_neg([v%d,v%d],[%s]);' % (i, h, bad))
+    return '\n'.join(out) + search
 
 
 def kind(c, k):

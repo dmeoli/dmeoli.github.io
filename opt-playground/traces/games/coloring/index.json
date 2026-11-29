@@ -46,7 +46,7 @@
    "instance": "australia",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -60,7 +60,7 @@
    "instance": "australia",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -114,7 +114,7 @@
    "instance": "france",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -128,7 +128,7 @@
    "instance": "france",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -182,7 +182,7 @@
    "instance": "planar-easy-1",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -196,7 +196,7 @@
    "instance": "planar-easy-1",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -250,7 +250,7 @@
    "instance": "planar-easy-2",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -264,7 +264,7 @@
    "instance": "planar-easy-2",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -318,7 +318,7 @@
    "instance": "planar-easy-3",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -332,7 +332,7 @@
    "instance": "planar-easy-3",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -386,7 +386,7 @@
    "instance": "planar-hard-1",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -400,7 +400,7 @@
    "instance": "planar-hard-1",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -454,7 +454,7 @@
    "instance": "planar-hard-2",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -468,7 +468,7 @@
    "instance": "planar-hard-2",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -522,7 +522,7 @@
    "instance": "planar-hard-3",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -536,7 +536,7 @@
    "instance": "planar-hard-3",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -590,7 +590,7 @@
    "instance": "planar-medium-1",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -604,7 +604,7 @@
    "instance": "planar-medium-1",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -658,7 +658,7 @@
    "instance": "planar-medium-2",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -672,7 +672,7 @@
    "instance": "planar-medium-2",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -726,7 +726,7 @@
    "instance": "planar-medium-3",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -740,7 +740,7 @@
    "instance": "planar-medium-3",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -794,7 +794,7 @@
    "instance": "usa",
    "solver": {
     "id": "chuffed",
-    "name": "Chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
@@ -808,7 +808,7 @@
    "instance": "usa",
    "solver": {
     "id": "gecode",
-    "name": "Gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
     "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",

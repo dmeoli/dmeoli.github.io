@@ -27,6 +27,34 @@
     "config": "ColBSCfg.txt#1"
    },
    "sample": false
+  },
+  {
+   "file": "zebra-chuffed.jsonl",
+   "instance": "zebra",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "zebra-gecode.jsonl",
+   "instance": "zebra",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
   }
  ]
 }

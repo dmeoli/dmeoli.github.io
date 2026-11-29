@@ -42,6 +42,34 @@
    "sample": false
   },
   {
+   "file": "queens-12-chuffed.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-12-gecode.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
    "file": "queens-20-aima-bt-mac.jsonl",
    "instance": "queens-20",
    "solver": {
@@ -82,6 +110,34 @@
    "sample": false
   },
   {
+   "file": "queens-20-chuffed.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-20-gecode.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
    "file": "queens-8-aima-bt-mac.jsonl",
    "instance": "queens-8",
    "solver": {
@@ -118,6 +174,34 @@
     "code": "smspp tools 0.0.0",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-8-chuffed.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-8-gecode.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   }
