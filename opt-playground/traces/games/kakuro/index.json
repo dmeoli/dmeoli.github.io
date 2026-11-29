@@ -29,6 +29,34 @@
    "sample": false
   },
   {
+   "file": "kakuro-2-chuffed.jsonl",
+   "instance": "kakuro-2",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-2-gecode.jsonl",
+   "instance": "kakuro-2",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
    "file": "kakuro-3-aima-gac.jsonl",
    "instance": "kakuro-3",
    "solver": {
@@ -56,6 +84,34 @@
    "sample": false
   },
   {
+   "file": "kakuro-3-chuffed.jsonl",
+   "instance": "kakuro-3",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-3-gecode.jsonl",
+   "instance": "kakuro-3",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
    "file": "kakuro-4-aima-gac.jsonl",
    "instance": "kakuro-4",
    "solver": {
@@ -79,6 +135,34 @@
     "code": "smspp tools 0.0.0",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-4-chuffed.jsonl",
+   "instance": "kakuro-4",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-4-gecode.jsonl",
+   "instance": "kakuro-4",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   }

@@ -410,6 +410,54 @@ def flatzinc(inst):
                        % ','.join('v%d' % pos[c] for c in unit))
         return '\n'.join(out) + search
 
+    if isinstance(csp, C.NaryCSP):  # kakuro, cryptarithmetic, the crossword
+        # an all_diff_constraint is a native all_different_int over its scope; any
+        # other constraint is the table of the tuples it accepts, enumerated over
+        # the domains (pruned by the all_diff pairs of the scope) or taken from the
+        # word list of an is_word_constraint, exactly as translate_nary does for
+        # the CNF; a table_int is a native constraint the backend propagates
+        out = ['%% %s' % inst['id']] + decl + restrict()
+        dom = {v: [j for j in range(k) if value(j) in set(csp.domains[v])]
+               for v in csp.variables}
+        diff = [set(c.scope) for c in csp.constraints
+                if c.condition is C.all_diff_constraint]
+        for con in csp.constraints:
+            sc = list(con.scope)
+            if con.condition is C.all_diff_constraint:
+                out.append('constraint all_different_int([%s]);'
+                           % ','.join('v%d' % pos[u] for u in sc))
+                continue
+            apart = {(a, b) for a in range(len(sc)) for b in range(a)
+                     if any(sc[a] in d and sc[b] in d for d in diff)}
+            clash = lambda t, j, a: any((a, b) in apart and t[b] == j for b in range(a))
+            words = next((c.cell_contents
+                          for c in getattr(con.condition, '__closure__', None) or ()
+                          if isinstance(c.cell_contents, (set, list, tuple))), None)
+            accepted = []
+            if words is None:
+                def walk(t):
+                    a = len(t)
+                    if a == len(sc):
+                        if con.condition(*(value(j) for j in t)):
+                            accepted.append(tuple(t))
+                        return
+                    for j in dom[sc[a]]:
+                        if not clash(t, j, a):
+                            walk(t + [j])
+                walk([])
+            else:
+                index = {value(j): j for j in range(k)}
+                for w in words:
+                    if len(w) == len(sc) and all(ch in index for ch in w):
+                        t = tuple(index[ch] for ch in w)
+                        if all(t[a] in dom[sc[a]] for a in range(len(sc))) \
+                                and con.condition(*(value(j) for j in t)):
+                            accepted.append(t)
+            flat = ','.join(str(j + 1) for tup in accepted for j in tup)
+            out.append('constraint table_int([%s],[%s]);'
+                       % (','.join('v%d' % pos[sc[a]] for a in range(len(sc))), flat))
+        return '\n'.join(out) + search
+
     # any other CSP (the zebra puzzle): each pair of neighbours as a disequality
     # or an equality when it is one, otherwise the tuples it rejects, forbidden
     # with csp_table_int_neg (a native table, so the backend still propagates it)

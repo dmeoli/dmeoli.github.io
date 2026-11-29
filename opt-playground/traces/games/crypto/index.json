@@ -29,6 +29,34 @@
    "sample": false
   },
   {
+   "file": "crypto-send-chuffed.jsonl",
+   "instance": "crypto-send",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "crypto-send-gecode.jsonl",
+   "instance": "crypto-send",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
    "file": "crypto-two-aima-gac.jsonl",
    "instance": "crypto-two",
    "solver": {
@@ -52,6 +80,34 @@
     "code": "smspp tools 0.0.0",
     "backend": "cadical-1.7.3",
     "config": "ColBSCfg.txt#1"
+   },
+   "sample": false
+  },
+  {
+   "file": "crypto-two-chuffed.jsonl",
+   "instance": "crypto-two",
+   "solver": {
+    "id": "chuffed",
+    "name": "FlatZincCSPSolver (Chuffed)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.chuffed.chuffed",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
+   },
+   "sample": false
+  },
+  {
+   "file": "crypto-two-gecode.jsonl",
+   "instance": "crypto-two",
+   "solver": {
+    "id": "gecode",
+    "name": "FlatZincCSPSolver (Gecode)",
+    "block": "CSPBlock",
+    "paradigm": "csp",
+    "code": "minizinc 2.8.5",
+    "backend": "org.gecode.gecode",
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   }
