@@ -47,11 +47,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -61,11 +61,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -115,11 +115,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -129,11 +129,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -183,11 +183,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -197,11 +197,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -251,11 +251,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -265,11 +265,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -319,11 +319,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -333,11 +333,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -387,11 +387,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -401,11 +401,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -455,11 +455,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -469,11 +469,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -523,11 +523,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -537,11 +537,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -591,11 +591,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -605,11 +605,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -659,11 +659,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -673,11 +673,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -727,11 +727,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -741,11 +741,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -795,11 +795,11 @@
    "solver": {
     "id": "chuffed",
     "name": "Chuffed",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.chuffed.chuffed",
-    "config": "FlatZincCfg.txt#chuffed"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   },
@@ -809,11 +809,11 @@
    "solver": {
     "id": "gecode",
     "name": "Gecode",
-    "block": "MiniZinc",
+    "block": "CSPBlock",
     "paradigm": "csp",
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
-    "config": "FlatZincCfg.txt#gecode"
+    "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
    "sample": false
   }
