@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prisma MD · vetrina</title>
+<meta name="description" content="Prisma MD, piattaforma per la valutazione dell'ADHD e dell'autismo nell'adulto: un caso didattico con dati inventati, dalle pagine del clinico al referto.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one column of reading width, the prism beside its reading on wide screens, the steps of the case as a grid of linked cards. */
+:root {
+  --ground: #e8e2f3; --ink: #2e2040; --ink-soft: #5f4b76; --rule: #d4c9e6; --accent: #7338a8; --accent-2: #9363be; --panel: #f2edf8;
+  --c-adhd: #7A52C0; --c-autism: #C08A3E; --c-ocd: #3466C8; --c-anx: #8A9A1E; --c-mood: #C2479A; --c-pers: #5B9A2E; --c-other: #8A8F99; --c-un: #cdb6e6;
+  --serif: "Spectral", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #262235; --ink: #f6effc; --ink-soft: #c9bdd7; --rule: #4a4463; --accent: #d4b9eb; --accent-2: #b98ee6; --panel: #302c44;
+  --c-adhd: #9472D6; --c-autism: #C2934C; --c-ocd: #5584E0; --c-anx: #97A834; --c-mood: #D262AC; --c-pers: #6CAB42; --c-other: #8E93A0; --c-un: #5b4a78;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #262235; --ink: #f6effc; --ink-soft: #c9bdd7; --rule: #4a4463; --accent: #d4b9eb; --accent-2: #b98ee6; --panel: #302c44;
+  --c-adhd: #9472D6; --c-autism: #C2934C; --c-ocd: #5584E0; --c-anx: #97A834; --c-mood: #D262AC; --c-pers: #6CAB42; --c-other: #8E93A0; --c-un: #5b4a78;
+  color-scheme: dark }
+html[lang="it"] [data-l="en"], html[lang="en"] [data-l="it"] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--serif); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 13px var(--mono); color: var(--ink-soft); }
+.top a { color: var(--ink-soft); }
+.lang button { font: 500 12px var(--mono); background: none; border: 1px solid var(--rule); color: var(--ink-soft); padding: 3px 9px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+h1 { font: 600 clamp(32px, 5vw, 46px)/1.1 var(--serif); color: var(--accent); margin: 28px 0 8px; }
+h2 { font: 600 26px/1.2 var(--serif); color: var(--accent); margin: 48px 0 10px; }
+h3 { font: 600 20px/1.25 var(--serif); color: var(--accent); margin: 0; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.motto { font-style: italic; color: var(--accent); border-left: 2px solid var(--accent); padding-left: 12px; }
+.note { font-size: 14px; color: var(--ink-soft); }
+.stamp { display: inline-block; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #b3261e; border: 1px solid #b3261e; padding: 2px 8px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+@media (max-width: 880px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.pz-stage { position: relative; }
+.pz-stage canvas { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 100%; touch-action: none; }
+.pz-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pz-tag { position: absolute; transform: translate(-50%, -50%); font: 500 11px/1.2 var(--mono); color: var(--ink-soft); text-align: center;
+  white-space: nowrap; pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 2px 3px; }
+.pz-tag b { display: block; font-weight: 500; color: var(--ink); font-size: 12px; }
+.pz-tag.sel b { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pz-cap { font: 12px var(--mono); color: var(--ink-soft); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 4px 0 10px; }
+.pz-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.pz-seg button { font: 500 12px var(--mono); color: var(--ink-soft); background: transparent; border: 0; padding: 4px 10px; cursor: pointer; }
+.pz-seg button[aria-pressed="true"] { background: var(--accent); color: var(--ground); }
+.pz-stats { display: flex; gap: 22px; flex-wrap: wrap; font: 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 8px 0 12px; }
+.pz-stats b { display: block; font: 500 15px var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pz-face { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 10px; }
+.pz-label { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.pz-bar { display: flex; height: 14px; gap: 2px; } .pz-bar span { border-radius: 2px; }
+.pz-rows { display: grid; gap: 5px; font-size: 15px; }
+.pz-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.pz-row i { width: 10px; height: 10px; border-radius: 2px; display: block; }
+.pz-n { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
+.pz-note { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+ul.flags { margin: 0; padding-left: 18px; font-size: 15px; } ul.flags li { margin-bottom: 4px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.step { background: var(--panel); border: 1px solid var(--rule); padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.step .n { font: 500 12px var(--mono); color: var(--accent-2); }
+.step a { color: var(--accent); }
+.step .links { font: 13px var(--mono); display: flex; gap: 12px; flex-wrap: wrap; }
+.news { border-top: 1px solid var(--rule); }
+.news div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.news time { font: 13px var(--mono); color: var(--ink-soft); }
+footer { margin-top: 48px; font-size: 13.5px; color: var(--ink-soft); max-width: 80ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/">dmeoli.github.io</a>
+    <span class="lang" role="group" aria-label="Lingua / Language"><button data-set="it" aria-pressed="true">IT</button><button data-set="en" aria-pressed="false">EN</button></span>
+  </div>
+
+  <h1>Prisma MD</h1>
+  <p data-l="it">Prisma MD è una piattaforma per la valutazione dell'ADHD e dell'autismo nell'adulto, che sviluppo con il dott. Stefano Bramante, psichiatra: raccoglie i questionari, le interviste e i test, valuta i criteri del DSM-5-TR con un sistema esperto in Prolog (PESAD), distingue le comorbidità dai disturbi che le imitano, e scrive la bozza del referto che il clinico rivede e firma. La piattaforma è riservata ai clinici; qui se ne vedono le pagine vere su un caso didattico. Il servizio è su <a href="https://prismamd.it">prismamd.it</a>.</p>
+  <p data-l="en">Prisma MD is a platform for the assessment of ADHD and autism in adults, which I develop with Dr Stefano Bramante, a psychiatrist: it collects the questionnaires, the interviews and the tests, evaluates the DSM-5-TR criteria with an expert system in Prolog (PESAD), tells comorbidities from the disorders that mimic them, and drafts the report that the clinician revises and signs. The platform is for clinicians only; here its real pages are shown on a teaching case. The service is at <a href="https://prismamd.it">prismamd.it</a>.</p>
+  <p><span class="stamp" data-l="it">Caso didattico · paziente fittizio</span><span class="stamp" data-l="en">Teaching case · fictitious patient</span></p>
+  <p class="note" data-l="it">ES-01 non esiste: è un'adulta di 32 anni inventata, con ADHD dall'infanzia e autismo, un'ansia generalizzata attuale, un episodio depressivo passato e uno screening per il borderline positivo che il sistema riconosce come effetto dell'ADHD. Ogni dato è inventato; la piattaforma suggerisce, la diagnosi resta del clinico.</p>
+  <p class="note" data-l="en">ES-01 does not exist: an invented 32-year-old woman with ADHD from childhood and autism, a current generalized anxiety, a past depressive episode and a positive borderline screen that the system reads as an effect of the ADHD. Every datum is invented; the platform suggests, the diagnosis remains the clinician's.</p>
+
+  <h2 data-l="it">Il prisma</h2><h2 data-l="en">The prism</h2>
+  <div class="split">
+    <div id="prism"></div>
+    <div>
+      <p class="motto" data-l="it">Un prisma brilla solo se ogni sua faccia è limpida: ne basta una trascurata perché la luce si spenga.</p>
+      <p class="motto" data-l="en">A prism shines only when every face is clear: one neglected face is enough to dim the light.</p>
+      <p data-l="it">Ogni faccia del prisma è un lato della persona, riempita dal basso fino al livello che i test misurano e divisa in strati, uno per ogni disturbo che ne rende conto secondo il sistema esperto; lo strato lilla è la parte che nessuno spiega. Dentro sta il duale dello stesso prisma: ogni sua punta tocca la faccia quando quel lato è limpido e si ritrae quando è in difficoltà. Quando tutte toccano allo stesso modo il prisma brilla; si può confrontare con un profilo in equilibrio.</p>
+      <p data-l="en">Each face of the prism is a side of the person, filled from the base up to the level the tests measure and divided in bands, one for each disorder that accounts for it according to the expert system; the lilac band is the part none explains. Inside sits the dual of the same prism: each of its tips touches its face when that side is clear and draws back when it is in difficulty. When all touch alike the prism shines; it can be compared with a balanced profile.</p>
+      <h3 data-l="it">Cosa ne ricava il sistema esperto</h3><h3 data-l="en">What the expert system concludes</h3>
+      <div id="reading" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <h2 data-l="it">Il percorso del caso</h2><h2 data-l="en">The path of the case</h2>
+  <p data-l="it">Le pagine sono quelle che la piattaforma mostra al clinico e alla paziente, salvate così come sono e in sola lettura.</p>
+  <p data-l="en">The pages are those the platform shows to the clinician and to the patient, saved as they are and read-only.</p>
+  <div class="steps" id="steps"></div>
+
+  <h2 data-l="it">Novità</h2><h2 data-l="en">What's new</h2>
+  <div class="news">
+    <div><time datetime="2026-11-30">30/11/2026</time><span data-l="it">Comorbidità e mimetismo: il sistema esperto divide i sintomi condivisi fra i disturbi e riconosce gli screening che un altro disturbo fa salire; il prisma e il suo duale; il PID-5-BF per i tratti di personalità.</span><span data-l="en">Comorbidity and mimicry: the expert system apportions the shared symptoms among the disorders and recognizes the screens raised by another disorder; the prism and its dual; the PID-5-BF for the personality traits.</span></div>
+    <div><time datetime="2026-11-28">28/11/2026</time><span data-l="it">La nuova veste del referto: intestazione, numeri di pagina, riservatezza, firma del clinico con qualifica e specialità.</span><span data-l="en">The new look of the report: letterhead, page numbers, confidentiality, the clinician's signature with qualification and specialty.</span></div>
+    <div><time datetime="2026-11-27">27/11/2026</time><span data-l="it">I criteri dell'autismo nell'adulto: l'osservazione diretta del clinico pesa più dell'intervista quando il quadro adulto resta sotto le soglie.</span><span data-l="en">The autism criteria in adults: the clinician's direct observation weighs more than the interview when the adult picture stays below its cutoffs.</span></div>
+  </div>
+
+  <footer data-l="it">Prisma MD è uno strumento di supporto alla decisione clinica: non pone diagnosi, che restano del clinico. Il caso è inventato; non contiene dati di persone reali né il testo di strumenti protetti da licenza, dei quali compaiono solo i punteggi.</footer>
+  <footer data-l="en">Prisma MD is a clinical decision support tool: it makes no diagnosis, which remains the clinician's. The case is invented; it holds no data of real people nor the text of licensed instruments, of which only the scores appear.</footer>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import { mount } from "./prisma.js";
+const STEPS = {
+  it: [
+    ["1", "La dashboard del clinico", "L'elenco dei pazienti e la scheda di ES-01: dati, sedute, avvisi, documenti.", [["dashboard", "it/clinico.html"], ["scheda", "it/paziente-overview.html"]]],
+    ["2", "Test e grafici", "Ogni questionario, intervista e compito con i suoi punteggi, le soglie e i grafici generati dalla piattaforma.", [["risultati", "it/paziente-results.html"], ["batteria", "it/paziente-battery.html"]]],
+    ["3", "Criteri e comorbidità", "Il sistema esperto valuta i criteri del DSM-5-TR, mostra l'albero delle prove e i dati che mancano, e legge comorbidità e mimetismo.", [["criteri", "it/paziente-report.html"]]],
+    ["4", "Il referto", "La bozza che la piattaforma scrive e il clinico rivede e firma, e il PDF che ne esce.", [["editor", "it/referto-clinical-it.html"], ["PDF", "pdf/ES-01-clinical-it.pdf"], ["PDF (EN)", "pdf/ES-01-clinical-en.pdf"]]],
+    ["5", "La sintesi per la paziente", "Lo stesso caso in una lettera breve, scritta per chi la riceve.", [["testo", "it/referto-patient-it.html"], ["PDF", "pdf/ES-01-patient-it.pdf"]]],
+    ["6", "Cosa vede la paziente", "La sua area personale: i referti e i risultati che il clinico ha scelto di condividere.", [["area", "it/area-paziente.html"]]],
+  ],
+  en: [
+    ["1", "The clinician's dashboard", "The list of patients and the record of ES-01: data, sessions, alerts, documents.", [["dashboard", "en/clinico.html"], ["record", "en/paziente-overview.html"]]],
+    ["2", "Tests and charts", "Every questionnaire, interview and task with its scores, cutoffs and the charts the platform draws.", [["results", "en/paziente-results.html"], ["battery", "en/paziente-battery.html"]]],
+    ["3", "Criteria and comorbidity", "The expert system evaluates the DSM-5-TR criteria, shows the proof tree and the missing data, and reads comorbidity and mimicry.", [["criteria", "en/paziente-report.html"]]],
+    ["4", "The report", "The draft the platform writes and the clinician revises and signs, and the PDF it becomes.", [["editor", "en/referto-clinical-en.html"], ["PDF", "pdf/ES-01-clinical-en.pdf"], ["PDF (IT)", "pdf/ES-01-clinical-it.pdf"]]],
+    ["5", "The summary for the patient", "The same case in a short letter, written for the person who receives it.", [["text", "en/referto-patient-en.html"], ["PDF", "pdf/ES-01-patient-en.pdf"]]],
+    ["6", "What the patient sees", "Her personal area: the reports and the results the clinician chose to share.", [["area", "en/area-paziente.html"]]],
+  ],
+};
+let lang = "it";
+let saved = null;
+try { saved = localStorage.getItem("prisma-md-lang"); } catch (e) {}
+if (saved === "en" || saved === "it") lang = saved;
+else if (navigator.language && !navigator.language.toLowerCase().startsWith("it")) lang = "en";
+async function show() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === lang));
+  document.getElementById("steps").innerHTML = STEPS[lang].map(([n, h, p, links]) =>
+    `<div class="step"><span class="n">${n}</span><h3>${h}</h3><p class="note" style="margin:0">${p}</p><div class="links">${links.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}</div></div>`).join("");
+  const data = await fetch(`prisma-${lang}.json`).then(r => r.json());
+  const box = document.getElementById("prism"); box.replaceChildren();
+  const out = mount(box, data, lang);
+  const L = lang === "it" ? { c: "Condizioni", p: "Coppie", f: "Avvisi" } : { c: "Conditions", p: "Pairs", f: "Flags" };
+  document.getElementById("reading").innerHTML =
+    `<p class="pz-label">${L.c}</p><ul class="flags">${out.conditions.map(c => `<li>${c.name}: ${c.kindName} (${c.certainty.toFixed(2)})</li>`).join("")}</ul>` +
+    `<p class="pz-label" style="margin-top:10px">${L.p}</p><ul class="flags">${out.pairs.filter(p => ["comorbidity", "mimicry", "possible_mimicry"].includes(p.verdict.kind)).map(p => `<li>${p.a} + ${p.b}: ${p.kind}</li>`).join("")}</ul>` +
+    `<p class="pz-label" style="margin-top:10px">${L.f}</p><ul class="flags">${out.flags.map(f => `<li>${f}</li>`).join("")}</ul>`;
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.set; try { localStorage.setItem("prisma-md-lang", lang); } catch (e) {} show();
+}));
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+// The prism of a profile (Prisma MD showcase): the outer prism has a face per
+// side, filled from the base to its level in bands, one per condition by its
+// share (pesad/comorbidity.pl); inside, the dual of the same prism has a vertex
+// on the axis of each face at the distance of the light of the side (1 - level),
+// so that it touches the face when the side is clear: when every vertex touches,
+// the dual is the regular inscribed one and the prism shines.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const T = {
+  it: {
+    faces: { attention: "Attenzione", hyperactivity_impulsivity: "Iperattività", social_communication: "Comunicazione sociale",
+      restricted_repetitive: "Ripetitività", obsessiveness: "Ossessività", emotion_regulation: "Regolazione emotiva",
+      anxiety: "Ansia", mood: "Umore", sleep: "Sonno", negative_affect: "Affettività negativa", detachment: "Distacco",
+      antagonism: "Antagonismo", disinhibition: "Disinibizione", psychoticism: "Psicoticismo" },
+    cond: { adhd: "ADHD", autism: "Autismo", tic: "Tic", ocd: "DOC", ocpd: "Personalità ossessiva", gad: "Ansia generalizzata",
+      social_anxiety: "Ansia sociale", depression: "Depressione", bipolar: "Bipolare", ptsd: "PTSD", learning: "Apprendimento",
+      intellectual: "Disabilità intellettiva", borderline: "Borderline", substance: "Sostanze", sleep: "Sonno",
+      psychosis: "Psicosi", alexithymia: "Alessitimia" },
+    kind: { confirmed: "confermato", probable: "probabile", excluded: "escluso", low: "basso" },
+    verdict: { comorbidity: "comorbidità", mimicry: "mimetismo", possible_mimicry: "possibile mimetismo", cooccurrence: "co-occorrenza", undetermined: "da determinare" },
+    flags: { treat_anxiety_first: "ADHD con ansia generalizzata: trattare prima l'ansia, o le due insieme (Oliva, …, Bramante et al. 2018).",
+      reassess_in_euthymia: "Sintomi ADHD registrati durante un episodio dell'umore: rivalutarli in eutimia.",
+      rule_out_sleep_apnoea: "Sonnolenza o apnee: escludere le apnee notturne prima di attribuire la disattenzione.",
+      autism_screen_not_specific: "Screening per l'autismo sopra soglia senza l'ancora: valutare esordio e comportamenti ripetitivi.",
+      suicide_risk_adhd_personality: "ADHD con disturbo di personalità: valutare il rischio suicidario (Perotti et al. 2025).",
+      suicide_risk_ocd_anxiety: "DOC con ansia elevata: valutare il rischio suicidario (Bramante et al. 2023).",
+      bipolar_in_episodic_ocd: "DOC episodico: cercare lo spettro bipolare (Bramante et al. 2023).",
+      tic_related_ocd: "Tic con sintomi ossessivi: DOC correlato ai tic.", validity: "Validità delle risposte in dubbio: autovalutazioni pesate a metà.",
+      reassess_after_abstinence: "Sintomi solo con le sostanze: rivalutare dopo circa un mese di astinenza.",
+      psychosis_before_autism: "Sintomi psicotici: le misure dell'autismo non separano autismo e psicosi." },
+    level: "livello", light: "luce", unmeasured: "non misurato", unexplained: "non spiegato", explained: "spiegato",
+    mean: "luce media", even: "equilibrio", sides: "lati misurati", prism: "il prisma", shines: "brilla",
+    shade: "in parte in ombra", dark: "non brilla ancora", of: "di", spectrum: "spettro", personality: "personalità",
+    spin: "ruota", compare: "confronta con un profilo in equilibrio", compareNote: "profilo di confronto, non un paziente",
+    face: "faccia e vertice", measured: "misurato con",
+  },
+  en: {
+    faces: { attention: "Attention", hyperactivity_impulsivity: "Hyperactivity", social_communication: "Social communication",
+      restricted_repetitive: "Repetitiveness", obsessiveness: "Obsessiveness", emotion_regulation: "Emotion regulation",
+      anxiety: "Anxiety", mood: "Mood", sleep: "Sleep", negative_affect: "Negative affect", detachment: "Detachment",
+      antagonism: "Antagonism", disinhibition: "Disinhibition", psychoticism: "Psychoticism" },
+    cond: { adhd: "ADHD", autism: "Autism", tic: "Tics", ocd: "OCD", ocpd: "Obsessive-compulsive personality", gad: "Generalized anxiety",
+      social_anxiety: "Social anxiety", depression: "Depression", bipolar: "Bipolar", ptsd: "PTSD", learning: "Learning",
+      intellectual: "Intellectual disability", borderline: "Borderline", substance: "Substances", sleep: "Sleep",
+      psychosis: "Psychosis", alexithymia: "Alexithymia" },
+    kind: { confirmed: "confirmed", probable: "probable", excluded: "excluded", low: "low" },
+    verdict: { comorbidity: "comorbidity", mimicry: "mimicry", possible_mimicry: "possible mimicry", cooccurrence: "co-occurrence", undetermined: "undetermined" },
+    flags: { treat_anxiety_first: "ADHD with generalized anxiety: treat the anxiety first, or both together (Oliva, …, Bramante et al. 2018).",
+      reassess_in_euthymia: "ADHD symptoms recorded during a mood episode: reassess them in euthymia.",
+      rule_out_sleep_apnoea: "Sleepiness or apnoeas: rule out sleep apnoea before attributing the inattention.",
+      autism_screen_not_specific: "Autism screens above cutoff without the anchor: assess the onset and the repetitive behaviour.",
+      suicide_risk_adhd_personality: "ADHD with a personality disorder: assess suicide risk (Perotti et al. 2025).",
+      suicide_risk_ocd_anxiety: "OCD with high anxiety: assess suicide risk (Bramante et al. 2023).",
+      bipolar_in_episodic_ocd: "Episodic OCD: screen the bipolar spectrum (Bramante et al. 2023).",
+      tic_related_ocd: "Tics with obsessive symptoms: tic-related OCD.", validity: "Validity of the responses in doubt: self-report weighed at half.",
+      reassess_after_abstinence: "Symptoms only with substances: reassess after about one month of abstinence.",
+      psychosis_before_autism: "Psychotic symptoms: the autism measures do not separate autism from psychosis." },
+    level: "level", light: "light", unmeasured: "not measured", unexplained: "unexplained", explained: "explained",
+    mean: "mean light", even: "balance", sides: "sides measured", prism: "the prism", shines: "shines",
+    shade: "partly in shade", dark: "does not shine yet", of: "of", spectrum: "spectrum", personality: "personality",
+    spin: "rotate", compare: "compare with a balanced profile", compareNote: "comparison profile, not a patient",
+    face: "face and vertex", measured: "measured with",
+  },
+};
+const SP = ["attention", "hyperactivity_impulsivity", "social_communication", "restricted_repetitive", "obsessiveness",
+  "emotion_regulation", "anxiety", "mood", "sleep"];
+const PE = ["negative_affect", "detachment", "antagonism", "disinhibition", "psychoticism"];
+const COLOR = { adhd: "--c-adhd", autism: "--c-autism", tic: "--c-ocd", ocd: "--c-ocd", ocpd: "--c-ocd", gad: "--c-anx",
+  social_anxiety: "--c-anx", depression: "--c-mood", bipolar: "--c-mood", borderline: "--c-pers", ptsd: "--c-pers" };
+const ORDER = ["adhd", "autism", "tic", "ocd", "ocpd", "gad", "social_anxiety", "depression", "bipolar", "borderline", "ptsd",
+  "learning", "intellectual", "substance", "sleep", "psychosis", "alexithymia"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = c => css(COLOR[c] || "--c-other");
+const dec = (x, lang) => lang === "it" ? x.toFixed(2).replace(".", ",") : x.toFixed(2);
+const pct = x => Math.round(x * 100) + "%";
+// the instrument of a finding, by the prefix of its identifier
+const INSTR = [["diva5", "DIVA-5"], ["asrs", "ASRS"], ["aq_", "AQ"], ["raads_r", "RAADS-R"], ["adir", "ADI-R"], ["ocir", "OCI-R"],
+  ["gad7", "GAD-7"], ["phq9", "PHQ-9"], ["pcl5", "PCL-5"], ["isi", "ISI"], ["ess", "ESS"], ["msi_bpd", "MSI-BPD"], ["ders16", "DERS-16"],
+  ["mcmi", "MCMI"], ["pid5", "PID-5-BF"], ["tas20", "TAS-20"]];
+const instr = (m, lang) => (INSTR.find(([p]) => m.startsWith(p)) || [0, lang === "it" ? "osservazione clinica" : "clinical observation"])[1];
+
+export function mount(box, data, lang) {
+  const t = T[lang];
+  const CASE = Object.fromEntries((data.faces || []).map(f => [f.id, f]));
+  const EVEN = Object.fromEntries([...SP, ...PE].map((id, i) => [id, { id, level: 0.03 + 0.01 * (i % 3), measures: [], shares: [], unexplained: 1 }]));
+  let F = CASE, side = "spectrum", sel = SP.find(id => CASE[id]) || SP[0];
+  const AX = () => side === "spectrum" ? SP : PE;
+  const light = f => f ? 1 - f.level : null;
+  const top = f => f && f.shares.length ? [...f.shares].sort((a, b) => b.share - a.share)[0].condition : null;
+
+  box.innerHTML = `
+    <div class="pz-stage"><canvas aria-label="${t.prism}"></canvas><div class="pz-tags"></div></div>
+    <div class="pz-cap">
+      <span class="pz-seg" role="group"><button data-side="spectrum" aria-pressed="true">${t.spectrum}</button><button data-side="personality" aria-pressed="false">${t.personality}</button></span>
+      <label><input type="checkbox" class="pz-spin" checked> ${t.spin}</label>
+      <label><input type="checkbox" class="pz-even"> ${t.compare}</label>
+    </div>
+    <div class="pz-stats"></div>
+    <div class="pz-face" aria-live="polite"></div>`;
+  const canvas = box.querySelector("canvas"), tagBox = box.querySelector(".pz-tags");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2.5, 6, 3.5); scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 4.6, 6.6);
+  const controls = new OrbitControls(camera, canvas);
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.2, maxPolarAngle: 1.6 });
+  controls.target.set(0, 0.1, 0);
+  const spin = box.querySelector(".pz-spin");
+  let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches; spin.checked = auto;
+  spin.addEventListener("change", () => auto = spin.checked);
+  canvas.addEventListener("pointerdown", () => { auto = false; spin.checked = false; }, { capture: true });
+
+  const R = 1.3, H = 2.1, DEPTH = 0.035, Y = new THREE.Vector3(0, 1, 0);
+  const ang = (n, i) => 2 * Math.PI * i / n, halfW = n => R * Math.sin(Math.PI / n), apo = n => R * Math.cos(Math.PI / n);
+  let root = new THREE.Group(), pick = [], tags = [], turnTo = null;
+  scene.add(root);
+  const dispose = g => g.traverse(o => { o.geometry?.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); });
+
+  function balance() {
+    const ls = AX().map(id => light(F[id])).filter(x => x !== null);
+    if (!ls.length) return { mean: 0, even: 0, n: 0 };
+    return { mean: ls.reduce((a, b) => a + b, 0) / ls.length, even: 1 - (Math.max(...ls) - Math.min(...ls)), n: ls.length };
+  }
+  function addTag(id, html, local) {
+    const el = document.createElement("button");
+    el.className = "pz-tag" + (id === sel ? " sel" : ""); el.innerHTML = html;
+    el.addEventListener("click", () => select(id)); tagBox.append(el); tags.push({ el, local, id });
+  }
+  function build() {
+    const keep = root.rotation.y, ids = AX(), n = ids.length;
+    scene.remove(root); dispose(root); root = new THREE.Group(); pick = []; tagBox.replaceChildren(); tags = [];
+    const ink = new THREE.Color(css("--ink")), rule = new THREE.Color(css("--rule")), acc = new THREE.Color(css("--accent"));
+    const bal = balance(), glow = Math.max(0, bal.mean * bal.even);
+    const body = new THREE.CylinderGeometry(R, R, H, n, 1, false, Math.PI / n);
+    root.add(new THREE.Mesh(body, new THREE.MeshStandardMaterial({ color: new THREE.Color(css("--c-un")), emissive: new THREE.Color("#fff4d6"),
+      emissiveIntensity: 0.9 * glow * glow, roughness: 0.2, transparent: true, opacity: 0.14 + 0.2 * glow, depthWrite: false })));
+    root.add(new THREE.LineSegments(new THREE.EdgesGeometry(body), new THREE.LineBasicMaterial({ color: acc, transparent: true, opacity: 0.9 })));
+    ids.forEach((id, i) => {
+      const f = F[id], a = ang(n, i), w = 2 * halfW(n) * 0.88, g = new THREE.Group();
+      g.rotation.y = a; g.userData = { id, a, kind: "face" };
+      if (f) {
+        const layers = [...f.shares].sort((x, y) => ORDER.indexOf(x.condition) - ORDER.indexOf(y.condition)).map(s => [s.share, col(s.condition)]);
+        layers.push([f.unexplained, css("--c-un")]);
+        let y = -H / 2;
+        for (const [share, color] of layers) {
+          const h = share * f.level * H;
+          if (h > 0.008) {
+            const m = new THREE.Mesh(new THREE.BoxGeometry(w, h - 0.012, DEPTH), new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.45 }));
+            m.position.set(0, y + h / 2, apo(n) + DEPTH / 2 + 0.004); m.userData.id = id; pick.push(m); g.add(m);
+          }
+          y += h;
+        }
+        const lv = new THREE.Mesh(new THREE.BoxGeometry(w, 0.01, DEPTH + 0.006), new THREE.MeshBasicMaterial({ color: acc }));
+        lv.position.set(0, -H / 2 + f.level * H, apo(n) + DEPTH / 2 + 0.005); g.add(lv);
+      } else {
+        const d = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-w / 2, -H / 2 + 0.05, apo(n) + 0.01), new THREE.Vector3(w / 2, H / 2 - 0.05, apo(n) + 0.01)]),
+          new THREE.LineDashedMaterial({ color: new THREE.Color(css("--ink-soft")), dashSize: 0.07, gapSize: 0.06 }));
+        d.computeLineDistances(); g.add(d);
+      }
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(2 * halfW(n), H), new THREE.MeshBasicMaterial({ visible: false }));
+      plate.position.z = apo(n) + 0.003; plate.userData.id = id; pick.push(plate); g.add(plate);
+      root.add(g);
+      addTag(id, `<b>${t.faces[id]}</b>${f ? `${t.light} ${dec(1 - f.level, lang)}` : t.unmeasured}`,
+        new THREE.Vector3(Math.sin(a) * (apo(n) + 0.05), H / 2 + 0.26, Math.cos(a) * (apo(n) + 0.05)));
+    });
+    const sec = ids.map((id, i) => { const r = Math.max(0.02, F[id] ? F[id].level : 0) * apo(n), a = ang(n, i); return new THREE.Vector3(r * Math.sin(a), H / 2 + 0.004, r * Math.cos(a)); });
+    const topm = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(sec.map(p => new THREE.Vector2(p.x, -p.z)))),
+      new THREE.MeshBasicMaterial({ color: acc, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }));
+    topm.rotation.x = -Math.PI / 2; topm.position.y = H / 2 + 0.004; root.add(topm);
+    root.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(sec), new THREE.LineBasicMaterial({ color: acc })));
+    for (const q of [0.5, 1]) {
+      const ring = ids.map((_, i) => { const a = ang(n, i); return new THREE.Vector3(q * apo(n) * Math.sin(a), H / 2 + 0.002, q * apo(n) * Math.cos(a)); });
+      root.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ring), new THREE.LineBasicMaterial({ color: rule })));
+    }
+    const pos = [], cols = [], shine = new THREE.Color("#ffe7a8");
+    const eq = ids.map((id, i) => { const l = light(F[id]), r = apo(n) * (l === null ? 0.5 : Math.max(0.06, l)), a = ang(n, i); return new THREE.Vector3(r * Math.sin(a), 0, r * Math.cos(a)); });
+    const vc = ids.map(id => { const f = F[id]; if (!f) return new THREE.Color(css("--ink-soft")); if (light(f) >= 0.95) return shine.clone(); return new THREE.Color(top(f) ? col(top(f)) : css("--c-un")); });
+    const apexC = acc.clone().lerp(shine, glow);
+    for (let i = 0; i < n; i++) {
+      const k = (i + 1) % n;
+      for (const [apex, flip] of [[new THREE.Vector3(0, H / 2 - 0.01, 0), false], [new THREE.Vector3(0, -H / 2 + 0.01, 0), true]]) {
+        const tri = flip ? [apex, eq[k], eq[i]] : [apex, eq[i], eq[k]], tc = flip ? [apexC, vc[k], vc[i]] : [apexC, vc[i], vc[k]];
+        tri.forEach((p, q) => { pos.push(p.x, p.y, p.z); cols.push(tc[q].r, tc[q].g, tc[q].b); });
+      }
+    }
+    const dual = new THREE.BufferGeometry();
+    dual.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); dual.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
+    dual.computeVertexNormals();
+    root.add(new THREE.Mesh(dual, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.05, flatShading: true, transparent: true, opacity: 0.92 })));
+    root.add(new THREE.LineSegments(new THREE.EdgesGeometry(dual), new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity: 0.35 })));
+    ids.forEach((id, i) => {
+      const f = F[id], touch = f && light(f) >= 0.95;
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 14), new THREE.MeshStandardMaterial({ color: vc[i], roughness: 0.3,
+        emissive: touch ? shine : new THREE.Color(0), emissiveIntensity: touch ? 1.2 : 0, wireframe: !f }));
+      ball.position.copy(eq[i]); ball.userData = { id, kind: "vertex" }; pick.push(ball); root.add(ball);
+    });
+    root.rotation.y = keep; scene.add(root);
+    lift(); stats();
+  }
+  function lift() {
+    root.children.forEach(o => { if (o.userData.kind === "face") o.userData.goal = o.userData.id === sel ? 0.1 : 0; });
+    tags.forEach(x => x.el.classList.toggle("sel", x.id === sel));
+  }
+  function turn(id) {
+    const n = AX().length, i = AX().indexOf(id), cam = Math.atan2(camera.position.x, camera.position.z);
+    let a = cam - ang(n, i); while (a - root.rotation.y > Math.PI) a -= 2 * Math.PI; while (root.rotation.y - a > Math.PI) a += 2 * Math.PI;
+    turnTo = a; auto = false; spin.checked = false;
+  }
+  function stats() {
+    const b = balance(), all = b.n === AX().length, shines = all && b.mean >= 0.85 && b.even >= 0.85;
+    box.querySelector(".pz-stats").innerHTML = `<div>${t.mean}<b>${dec(b.mean, lang)}</b></div><div>${t.even}<b>${dec(b.even, lang)}</b></div>` +
+      `<div>${t.sides}<b>${b.n} ${t.of} ${AX().length}</b></div><div>${t.prism}<b>${shines ? t.shines : all ? t.dark : t.shade}</b></div>`;
+  }
+  function panel() {
+    const f = F[sel], el = box.querySelector(".pz-face");
+    if (!f) { el.innerHTML = `<p class="pz-label">${t.face}</p><h3>${t.faces[sel]}</h3><p class="pz-note">${t.unmeasured}</p>`; return; }
+    const shares = [...f.shares].sort((a, b) => b.share - a.share);
+    el.innerHTML = `<p class="pz-label">${t.face} · ${PE.includes(sel) ? t.personality : t.spectrum}</p><h3>${t.faces[sel]}</h3>
+      <div class="pz-stats"><div>${t.level}<b>${dec(f.level, lang)}</b></div><div>${t.light}<b>${dec(1 - f.level, lang)}</b></div><div>${t.explained}<b>${pct(1 - f.unexplained)}</b></div></div>
+      <div class="pz-bar">${shares.map(s => `<span style="flex:${s.share};background:${col(s.condition)}" title="${t.cond[s.condition] || s.condition} ${pct(s.share)}"></span>`).join("")}<span style="flex:${f.unexplained};background:${css("--c-un")}"></span></div>
+      <div class="pz-rows">${shares.map(s => `<div class="pz-row"><i style="background:${col(s.condition)}"></i><span>${t.cond[s.condition] || s.condition}</span><span class="pz-n">${pct(s.share)}</span></div>`).join("")}
+      <div class="pz-row"><i style="background:${css("--c-un")}"></i><span>${t.unexplained}</span><span class="pz-n">${pct(f.unexplained)}</span></div></div>
+      <p class="pz-note">${f.measures.length ? `${t.measured} ${[...new Set(f.measures.map(m => instr(m, lang)))].join(", ")}` : t.compareNote}</p>`;
+  }
+  function select(id) { sel = id; lift(); turn(id); panel(); }
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let down = null;
+  canvas.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(pick)[0]; if (hit) select(hit.object.userData.id);
+  });
+  box.querySelectorAll(".pz-seg button").forEach(b => b.addEventListener("click", () => {
+    side = b.dataset.side; sel = AX().find(id => F[id]) || AX()[0];
+    box.querySelectorAll(".pz-seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    build(); panel();
+  }));
+  box.querySelector(".pz-even").addEventListener("change", e => { F = e.target.checked ? EVEN : CASE; sel = AX().find(id => F[id]) || sel; build(); panel(); });
+  const resize = () => { const w = canvas.clientWidth; renderer.setSize(w, w, false); camera.aspect = 1; camera.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(canvas);
+  const v = new THREE.Vector3(), cd = new THREE.Vector3();
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    if (auto) root.rotation.y += 0.003;
+    else if (turnTo !== null) { root.rotation.y += (turnTo - root.rotation.y) * 0.1; if (Math.abs(turnTo - root.rotation.y) < 1e-3) turnTo = null; }
+    root.children.forEach(o => { if (o.userData.kind === "face") { const d = o.userData.goal; o.position.x += (Math.sin(o.userData.a) * d - o.position.x) * 0.15; o.position.z += (Math.cos(o.userData.a) * d - o.position.z) * 0.15; } });
+    renderer.render(scene, camera);
+    const w = canvas.clientWidth; camera.getWorldDirection(cd); cd.y = 0; cd.normalize();
+    for (const x of tags) {
+      const p = x.local.clone().applyAxisAngle(Y, root.rotation.y);
+      v.copy(p).project(camera);
+      x.el.style.left = ((v.x + 1) / 2 * w) + "px"; x.el.style.top = ((1 - v.y) / 2 * w) + "px";
+      const back = p.setY(0).normalize().dot(cd) > 0.05;
+      x.el.style.opacity = back ? 0 : 1; x.el.style.pointerEvents = back ? "none" : "auto";
+    }
+  });
+  const redraw = () => { build(); panel(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  resize(); redraw();
+  return { flags: (data.flags || []).map(f => t.flags[f.id] || f.text), pairs: (data.pairs || []).map(p => ({ ...p, a: t.cond[p.a] || p.a, b: t.cond[p.b] || p.b, kind: t.verdict[p.verdict.kind] || p.verdict.kind })),
+    conditions: (data.conditions || []).filter(c => c.kind !== "low").map(c => ({ ...c, name: t.cond[c.id] || c.id, kindName: t.kind[c.kind] })) };
+}

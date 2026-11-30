@@ -1,0 +1,1502 @@
+<!doctype html><html lang="en" data-prefs-scope="user" data-prefs='{}'>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="csrf" content="yi7qVBh1TO5IbI6h6AjY2Au3O5sLftIa5VOdkheASAw">
+<title>ES-01 | Prisma MD</title>
+<link rel="preload" href="../assets/static/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/static/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" id="palette" href="../assets/palette.css">
+<link rel="stylesheet" href="../assets/static/css/app.css">
+<script src="../assets/static/js/theme.js"></script>
+
+<style>.vetrina-banner{position:sticky;top:0;z-index:50;background:#7338a8;color:#fff;font:500 13px/1.4 system-ui,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}.vetrina-banner a{color:#fff;text-decoration:underline}form button,form input[type=submit],[data-off]{cursor:not-allowed}</style><script>document.addEventListener('submit',e=>e.preventDefault(),true);document.addEventListener('click',e=>{if(e.target.closest('[data-off]'))e.preventDefault()},true);</script></head>
+<body class=""><div class="vetrina-banner" role="note"><span>Teaching example · fictitious patient, invented data. These are the real pages of Prisma MD, read-only: the buttons send nothing.</span><a href="../index.html">Back to the showcase</a></div>
+<a class="skip-link" href="#main">Skip to the content</a>
+
+
+
+
+
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="logo " href="clinico.html" aria-label="Prisma MD: home page"><svg class="mark" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-12.03 -11.21 24.84 24.84">
+<polygon points="2.51,-9.01 8.69,2.85 -3.52,1.56" fill="#B9A3DB" fill-opacity="0.36"/>
+<polygon points="-4.21,3.41 0.00,11.42 1.66,2.73" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="1.66,2.73 0.00,11.42 4.36,4.38" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="4.36,4.38 0.00,11.42 -1.81,5.14" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-1.81,5.14 0.00,11.42 -4.21,3.41" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="-9.38,5.00 -3.52,1.56 8.69,2.85 4.21,6.66" fill="#8E6CC0" fill-opacity="0.36"/>
+<polygon points="-9.51,-6.67 -5.27,1.39 -1.42,-3.16" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-1.09,-6.05 -9.51,-6.67 -1.42,-3.16" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="-9.51,-6.67 -1.09,-6.05 -5.17,-1.28" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="-5.27,1.39 -9.51,-6.67 -5.17,-1.28" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="-2.86,-6.85 2.51,-9.01 -3.52,1.56 -9.38,5.00" fill="#F3EEF9" fill-opacity="0.36"/>
+<polygon points="-5.27,1.39 -4.21,3.41 1.66,2.73 2.46,-1.48 -1.42,-3.16" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="2.46,-1.48 1.66,2.73 4.36,4.38 5.50,2.53 4.87,-2.62" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="2.46,-1.48 4.87,-2.62 1.10,-5.89 -1.09,-6.05 -1.42,-3.16" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="-1.09,-6.05 1.10,-5.89 1.59,-0.64 -2.80,1.68 -5.17,-1.28" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="5.50,2.53 4.36,4.38 -1.81,5.14 -2.80,1.68 1.59,-0.64" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-2.80,1.68 -1.81,5.14 -4.21,3.41 -5.27,1.39 -5.17,-1.28" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="4.21,6.66 8.69,2.85 2.51,-9.01 -2.86,-6.85" fill="#9363BE" fill-opacity="0.36"/>
+<polygon points="5.50,2.53 10.29,-5.21 4.87,-2.62" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="4.87,-2.62 10.29,-5.21 1.10,-5.89" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="1.10,-5.89 10.29,-5.21 1.59,-0.64" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="10.29,-5.21 5.50,2.53 1.59,-0.64" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-9.38,5.00 4.21,6.66 -2.86,-6.85" fill="#B9A3DB" fill-opacity="0.36"/>
+<line x1="-9.38" y1="5.00" x2="4.21" y2="6.66" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.21" y1="6.66" x2="-2.86" y2="-6.85" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-9.38" y1="5.00" x2="-2.86" y2="-6.85" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.26" y1="-5.66" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="2.51" y1="-9.01" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-9.38" y1="5.00" x2="-9.38" y2="5.00" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.21" y1="6.66" x2="7.38" y2="3.96" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-2.86" y1="-6.85" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-1.57" y1="5.95" x2="0.00" y2="11.42" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1.59" y1="-0.64" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-5.62" y1="-1.83" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="10.29" y1="-5.21" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="0.00" y2="11.42" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-9.51" y1="-6.67" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="-2.96" y2="5.78" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-6.31" y1="-0.58" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="3.03" y2="6.52" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="5.50" y1="2.53" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="10.29" y1="-5.21" x2="1.10" y2="-5.89" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-3.22" y1="-6.21" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="-3.22,-2.26 2.90,-2.46 3.12,-2.04" fill="#E8574F" stroke="#E8574F" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.12,-2.04 3.30,-1.67" fill="#F5C842" stroke="#F5C842" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.30,-1.67 3.47,-1.36" fill="#3F8FD8" stroke="#3F8FD8" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.47,-1.36 3.62,-1.08" fill="#7A4CC2" stroke="#7A4CC2" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="2.90,-2.46 9.76,-1.84 9.88,-0.33 3.12,-2.04" fill="#E8574F" stroke="#E8574F" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.12,-2.04 9.88,-0.33 9.76,1.17 3.30,-1.67" fill="#F5C842" stroke="#F5C842" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.30,-1.67 9.76,1.17 9.31,2.73 3.47,-1.36" fill="#3F8FD8" stroke="#3F8FD8" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.47,-1.36 9.31,2.73 7.89,4.65 3.62,-1.08" fill="#7A4CC2" stroke="#7A4CC2" stroke-width="0.3" stroke-linejoin="round"/>
+</svg>
+<span class="wordmark">Prisma<span class="wm-tag"><span class="sr-only"> </span>MD</span></span></a>
+    <nav class="mainnav" aria-label="Main menu">
+      
+      
+      <a href="clinico.html" aria-current="page">Patients</a>
+      <a href="#" data-off="1" >Instruments</a>
+      
+      <a href="#" data-off="1" >Organisation</a>
+      
+      
+    </nav>
+    <div class="appbar-tools">
+      
+<span class="toggles" role="group" aria-label="Language">
+  
+  <a href="#" data-off="1" >IT</a><a href="#" data-off="1" aria-current="true">EN</a>
+</span>
+
+
+
+
+<details class="menu aura-menu">
+  <summary class="aura-summary" aria-label="What&#39;s your aura today?"><span class="aura-dot" aria-hidden="true"></span><span class="aura-text aura-text-full" aria-hidden="true">What&#39;s your aura today?</span><span class="aura-text aura-text-short" aria-hidden="true">Your aura</span></summary>
+  <div class="menu-pop aura-pop" role="group" aria-label="What&#39;s your aura today?">
+    <p class="pop-title">What&#39;s your aura today?</p>
+    <p class="meta">Pick a hue on the ring and its intensity with the slider; the other colours of the interface adapt to it and the text stays readable.</p>
+    <div class="why-row">
+      <button type="button" class="linkbtn why-btn" aria-expanded="false" aria-controls="aura-why">Why an aura?</button>
+      <span class="aura-nd">neurodevelopment-focused</span>
+    </div>
+    
+    
+    <div class="why-panel" id="aura-why" hidden>
+      
+
+<p>The name comes from the colored <em>auras</em> that some people say they see around others; research has compared these reports with synesthesia (where a stimulus also evokes a color): <a href="https://doi.org/10.1080/02643290342000393" target="_blank" rel="noopener">Ward (2004) <span class="newtab">(opens in a new tab)</span></a> described a woman in whom the names of people she knows, and words with an emotional charge, evoke colors, while <a href="https://doi.org/10.1016/j.concog.2011.11.010" target="_blank" rel="noopener">Milán et al. (2012) <span class="newtab">(opens in a new tab)</span></a>, comparing synesthetes who see colors on familiar faces with the descriptions of <em>auras</em>, found the two experiences rather different.</p>
+
+<p>Synesthesia is almost three times more frequent in autistic adults (18.9% against 7.2%, <a href="https://doi.org/10.1186/2040-2392-4-40" target="_blank" rel="noopener">Baron-Cohen et al. 2013 <span class="newtab">(opens in a new tab)</span></a>); of course, this does not mean that autistic people see <em>auras</em>, and the <em>aura</em> of Prisma MD is only a palette.</p>
+
+<p>Sensitivity to sensory input is common in autism (it is among the DSM-5 criteria for autism, <a href="https://doi.org/10.1176/appi.books.9780890425596" target="_blank" rel="noopener">APA 2013 <span class="newtab">(opens in a new tab)</span></a>) and is associated with ADHD traits as well (<a href="https://doi.org/10.1016/j.comppsych.2017.10.008" target="_blank" rel="noopener">Panagiotidi et al. 2018 <span class="newtab">(opens in a new tab)</span></a>); hence, colors that suit one person may tire another. Here you choose the hue and its intensity, down to Quiet, which has almost no color, and for every <em>aura</em> the colors of the text are computed so that their contrast with the background reaches at least 4.5:1, the AA level of WCAG.</p>
+
+<p>If you sign in as a clinician the choice is saved with your account; if you open a link as a patient or informant it stays in this browser, and on the public pages in a cookie.</p>
+    </div>
+    <div class="aura-wheel" data-names='["Pomegranate", "Vermilion", "Amber", "Ochre", "Honey", "Olive", "Linden", "Moss", "Fern", "Sage", "Jade", "Mint", "Lagoon", "Glacier", "Ocean", "Cornflower", "Night", "Indigo", "Wisteria", "Lavender", "Orchid", "Mallow", "Peony", "Coral"]'>
+      <div class="aura-ring" aria-hidden="true"></div>
+      <div class="aura-thumb" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="345"
+           aria-valuenow="270"><span></span></div>
+      <div class="aura-center"><span class="aura-sample" aria-hidden="true"></span><span class="aura-hue-name" aria-live="polite"></span></div>
+    </div>
+    <p class="hint">With the keyboard: left and right arrows for the hue, up and down for the intensity.</p>
+    <label for="aura-chroma" class="aura-range-label">Intensity</label>
+    <input type="range" id="aura-chroma" min="0" max="100" step="10" value="70" data-quiet="Quiet">
+    <div class="range-ends" aria-hidden="true"><span>Quiet</span><span>Intense</span></div>
+    <p class="aura-presets-title">Ready-made auras</p>
+    <div class="aura-presets" role="group" aria-label="Ready-made auras">
+      <button type="button" class="aura-chipbtn" data-aura="glicine" data-h="270" data-c="70"
+        aria-pressed="true"><span class="aura-chip" style="background: linear-gradient(135deg, #8E6CC0 0 55%, #9f8b5a 55% 100%)"></span>Wisteria</button><button type="button" class="aura-chipbtn" data-aura="oceano" data-h="210" data-c="80"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #3F7CB4 0 55%, #b46a3f 55% 100%)"></span>Ocean</button><button type="button" class="aura-chipbtn" data-aura="salvia" data-h="135" data-c="30"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #6A9A78 0 55%, #9a6e6a 55% 100%)"></span>Sage</button><button type="button" class="aura-chipbtn" data-aura="ambra" data-h="30" data-c="90"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #C08A3E 0 55%, #543ec0 55% 100%)"></span>Amber</button><button type="button" class="aura-chipbtn" data-aura="corallo" data-h="345" data-c="80"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #C96C7E 0 55%, #619b53 55% 100%)"></span>Coral</button><button type="button" class="aura-chipbtn" data-aura="notte" data-h="240" data-c="50"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #5A63A8 0 55%, #a87f5a 55% 100%)"></span>Night</button><button type="button" class="aura-chipbtn" data-aura="quiete" data-h="255" data-c="0"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #8B8794 0 55%, #918d84 55% 100%)"></span>Quiet</button>
+    </div>
+    <p class="hint">Quiet also reduces the movement of the interface. Questionnaires and tasks keep their own colours.</p>
+    <div class="pop-foot"><button type="button" class="linkbtn" data-aura-reset>Back to wisteria</button>
+      <span class="meta pref-saved" role="status" aria-live="polite" data-saved-text="Saved"></span></div>
+  </div>
+</details>
+
+
+<details class="menu comfort-menu">
+  <summary class="tool-btn" aria-label="Display preferences" title="Display preferences">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M2 4h7M13 4h1M2 12h2M8 12h6"/><circle cx="11" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/></svg>
+  </summary>
+  <div class="menu-pop comfort-pop" role="group" aria-label="Display preferences">
+    <p class="pop-title">How do you like Prisma MD?</p>
+    <p class="meta">Movement, transparency, text and sounds of the interface. You can change them at any time from this same button.</p>
+    
+<fieldset class="pref-row">
+  <legend>Movement</legend>
+  <div class="seg" role="radiogroup" aria-label="Movement">
+    <label><input type="radio" name="pref-motion" value="quiet" data-pref="motion"><span>Quiet</span></label><label><input type="radio" name="pref-motion" value="balanced" data-pref="motion"><span>Balanced</span></label><label><input type="radio" name="pref-motion" value="vivid" data-pref="motion"><span>Lively</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Transparency</legend>
+  <div class="seg" role="radiogroup" aria-label="Transparency">
+    <label><input type="radio" name="pref-glass" value="on" data-pref="glass"><span>On</span></label><label><input type="radio" name="pref-glass" value="off" data-pref="glass"><span>Off</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Text size</legend>
+  <div class="seg" role="radiogroup" aria-label="Text size">
+    <label><input type="radio" name="pref-text" value="s" data-pref="text"><span>Small</span></label><label><input type="radio" name="pref-text" value="m" data-pref="text" checked><span>Normal</span></label><label><input type="radio" name="pref-text" value="l" data-pref="text"><span>Large</span></label><label><input type="radio" name="pref-text" value="xl" data-pref="text"><span>Larger</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Spacing</legend>
+  <div class="seg" role="radiogroup" aria-label="Spacing">
+    <label><input type="radio" name="pref-spacing" value="normal" data-pref="spacing" checked><span>Normal</span></label><label><input type="radio" name="pref-spacing" value="wide" data-pref="spacing"><span>Wide</span></label>
+  </div>
+</fieldset>
+
+    <fieldset class="pref-row">
+      <legend><label for="pref-font">Typeface</label></legend>
+      <select id="pref-font" data-pref="font">
+        <option value="public" class="font-public" selected>Public Sans (default)</option><option value="atkinson" class="font-atkinson">Atkinson Hyperlegible</option><option value="lexend" class="font-lexend">Lexend</option><option value="opendyslexic" class="font-opendyslexic">OpenDyslexic</option>
+      </select>
+      <p class="hint">A matter of taste: no study has shown that any of these typefaces improves reading.</p>
+    </fieldset>
+    
+<fieldset class="pref-row">
+  <legend>Density</legend>
+  <div class="seg" role="radiogroup" aria-label="Density">
+    <label><input type="radio" name="pref-density" value="compact" data-pref="density"><span>Compact</span></label><label><input type="radio" name="pref-density" value="normal" data-pref="density" checked><span>Normal</span></label><label><input type="radio" name="pref-density" value="airy" data-pref="density"><span>Airy</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Sounds</legend>
+  <div class="seg" role="radiogroup" aria-label="Sounds">
+    <label><input type="radio" name="pref-sound" value="off" data-pref="sound" checked><span>Off</span></label><label><input type="radio" name="pref-sound" value="on" data-pref="sound"><span>Soft</span></label>
+  </div>
+</fieldset>
+
+    <p class="hint">During the questionnaires and the tasks the look is the same for everyone, so that the results can be compared.</p>
+    <div class="pop-foot"><button type="button" class="linkbtn" data-pref-reset>Back to the defaults</button>
+      <span class="meta pref-saved" role="status" aria-live="polite" data-saved-text="Saved"></span></div>
+  </div>
+</details>
+
+
+<span class="toggles"><button type="button" id="theme-toggle" aria-label="Light or dark theme" title="Light or dark theme">
+  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button></span>
+
+      <details class="menu">
+        <summary aria-label="Profile"><span class="avatar">C</span></summary>
+        <div class="menu-pop">
+          <div class="who"><strong>Clinico di esempio</strong><span class="meta">Medico chirurgo</span></div>
+          <span class="meta">Studio di Clinico di esempio &middot; owner</span>
+          <a href="#" data-off="1">Profile</a>
+          <a href="#" data-off="1">Directory of affiliated specialists</a><a href="#" data-off="1">Requests of assessment</a>
+          <a href="#" data-off="1">Security</a>
+          <form method="post" action="#" data-off="1"><button class="menu-item" type="submit">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="content" id="main"><p class="notice ui"><a href="#" data-off="1">You have 2 new account notices: read them in the Security page.</a></p>
+<header class="patient-head">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+      <p class="meta" style="margin:0 0 var(--sp-1)"><a href="clinico.html">Patients</a></p>
+      <div class="title"><h1>ES-01</h1><span class="name">Paziente di esempio</span></div>
+    </div>
+    <div class="row">
+      <form method="post" action="#" data-off="1">
+        <input type="hidden" name="language" value="en"><button type="submit">Generate draft</button></form>
+      <a class="btn ghost" href="?tab=battery">Create link</a>
+      <details class="menu"><summary class="btn ghost" aria-label="More actions">&#8943;</summary>
+        <div class="menu-pop">
+          <a href="#" data-off="1">Edit</a>
+          <a href="#" data-off="1">Export data</a>
+          <a href="#" data-off="1">Access log</a>
+          <a href="#" data-off="1">findings JSON</a>
+          <a class="danger-item" href="?tab=report#gdpr">Delete patient</a>
+        </div></details>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip">32 years</span>
+    <span class="chip">Female</span>
+    <span class="chip">18 years of education</span>
+    <span class="chip">Ricercatrice (dati sintetici)</span>
+    <span class="chip quiet">Referred by: Medico di medicina generale (esempio)</span>
+    
+    
+    <span class="chip primary">1 link open</span>
+    
+  </div>
+</header>
+
+
+
+
+<div class="strip">
+  <a class="tile low" href="risultato-7.html">
+    <span class="tl">PHQ-9</span><span class="tv">9</span>
+    <span class="ts">≥ 10</span></a><a class="tile high" href="risultato-4.html">
+    <span class="tl">ASRS v1.1 Part A</span><span class="tv">5</span>
+    <span class="ts"><span class="tag">above</span> ≥ 4</span></a><a class="tile high" href="#" data-off="1">
+    <span class="tl">WURS-25</span><span class="tv">50</span>
+    <span class="ts"><span class="tag">above</span> ≥ 46</span></a><a class="tile high" href="risultato-8.html">
+    <span class="tl">GAD-7</span><span class="tv">12</span>
+    <span class="ts"><span class="tag">above</span> ≥ 10</span></a><a class="tile low" href="risultato-9.html">
+    <span class="tl">AUDIT</span><span class="tv">2</span>
+    <span class="ts">≥ 8</span></a><a class="tile low" href="risultato-10.html">
+    <span class="tl">ASQ</span><span class="tv">0</span>
+    <span class="ts">≥ 1</span></a><a class="tile high" href="risultato-11.html">
+    <span class="tl">RAADS-14 Screen</span><span class="tv">16</span>
+    <span class="ts"><span class="tag">above</span> ≥ 14</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">AQ</span><span class="tv">24</span>
+    <span class="ts">≥ 32</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">EQ</span><span class="tv">42</span>
+    <span class="ts">≤ 30</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">OCI-R</span><span class="tv">16</span>
+    <span class="ts">≥ 21</span></a>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  
+  <a href="?tab=overview" >Overview</a>
+  <a href="?tab=battery" >Battery</a>
+  <a href="?tab=results" >Results</a>
+  <a href="?tab=report" aria-current="page">Report</a>
+</nav>
+
+
+<div id="alerts">
+
+</div>
+
+
+<section class="block" id="reports">
+<h2>Reports</h2>
+<form method="post" action="#" data-off="1" class="row">
+  
+  <select name="kind" aria-label="Document" style="width:auto"><option value="clinical">Clinical report</option><option value="patient">Summary for the person</option><option value="letter">Letter for the family doctor</option></select>
+  <select name="language" aria-label="Language" style="width:auto"><option value="it">Italiano</option><option value="en">English</option></select>
+  <button type="submit">Generate draft</button>
+</form>
+<div class="replist">
+<div class="repitem">
+  <a class="repname" href="referto-patient-en.html">Summary for the person</a>
+  <span class="chip quiet">EN</span>
+  <span class="meta">updated 30/11/2026 18:20</span>
+  <span class="chip quiet">signed on 30/11/2026</span>
+  
+  <span class="repacts"><a class="btn ghost small" href="referto-patient-en.html">Edit</a><a class="btn ghost small" href="#" data-off="1">Print view</a></span>
+</div><div class="repitem">
+  <a class="repname" href="referto-patient-it.html">Summary for the person</a>
+  <span class="chip quiet">IT</span>
+  <span class="meta">updated 30/11/2026 18:20</span>
+  <span class="chip quiet">signed on 30/11/2026</span>
+  <span class="chip primary">shared</span>
+  <span class="repacts"><a class="btn ghost small" href="referto-patient-it.html">Edit</a><a class="btn ghost small" href="#" data-off="1">Print view</a></span>
+</div><div class="repitem">
+  <a class="repname" href="referto-clinical-en.html">Clinical report</a>
+  <span class="chip quiet">EN</span>
+  <span class="meta">updated 30/11/2026 18:20</span>
+  <span class="chip quiet">signed on 30/11/2026</span>
+  
+  <span class="repacts"><a class="btn ghost small" href="referto-clinical-en.html">Edit</a><a class="btn ghost small" href="#" data-off="1">Print view</a></span>
+</div><div class="repitem">
+  <a class="repname" href="referto-clinical-it.html">Clinical report</a>
+  <span class="chip quiet">IT</span>
+  <span class="meta">updated 30/11/2026 18:20</span>
+  <span class="chip quiet">signed on 30/11/2026</span>
+  <span class="chip primary">shared</span>
+  <span class="repacts"><a class="btn ghost small" href="referto-clinical-it.html">Edit</a><a class="btn ghost small" href="#" data-off="1">Print view</a></span>
+</div>
+</div>
+</section>
+
+<section class="block" id="diagnoses">
+<h2>Diagnoses recorded by the clinician</h2>
+<div class="panel">
+  <h3>Diagnoses <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">The platform never proposes a diagnosis. Record here your decision in DSM-5-TR and/or ICD-11 terms; for ADHD the DIVA count is a DSM datum, the ICD-11 decision is a separate judgement.</div></details></h3>
+  <div class="tablewrap"><table class="stack"><thead><tr><th>System</th><th>Code</th><th>Diagnosis</th><th>Status</th><th></th></tr></thead><tbody>
+  <tr><td data-label="System" style="white-space:nowrap">DSM-5-TR</td><td data-label="Code"><strong>F90.2</strong></td><td data-label="Diagnosis">Attention-deficit/hyperactivity disorder<div class="meta">Esempio dimostrativo: ipotesi di lavoro registrata dal clinico.</div></td>
+  <td data-label="Status"><span class="chip quiet">working hypothesis</span></td>
+  <td><form method="post" action="#" data-off="1"><button class="linkbtn">Delete</button></form></td></tr><tr><td data-label="System" style="white-space:nowrap">ICD-11</td><td data-label="Code"><strong>6A05.2</strong></td><td data-label="Diagnosis">Attention-deficit/hyperactivity disorder<div class="meta">Esempio dimostrativo.</div></td>
+  <td data-label="Status"><span class="chip quiet">working hypothesis</span></td>
+  <td><form method="post" action="#" data-off="1"><button class="linkbtn">Delete</button></form></td></tr><tr><td data-label="System" style="white-space:nowrap">DSM-5-TR</td><td data-label="Code"><strong>F84.0</strong></td><td data-label="Diagnosis">Autism spectrum disorder<div class="meta">Esempio didattico: ipotesi di lavoro.</div></td>
+  <td data-label="Status"><span class="chip quiet">working hypothesis</span></td>
+  <td><form method="post" action="#" data-off="1"><button class="linkbtn">Delete</button></form></td></tr><tr><td data-label="System" style="white-space:nowrap">DSM-5-TR</td><td data-label="Code"><strong>F41.1</strong></td><td data-label="Diagnosis">Other diagnosis (free code)<div class="meta">Disturbo d&#39;ansia generalizzata. Esempio didattico: ipotesi di lavoro.</div></td>
+  <td data-label="Status"><span class="chip quiet">working hypothesis</span></td>
+  <td><form method="post" action="#" data-off="1"><button class="linkbtn">Delete</button></form></td></tr>
+  </tbody></table></div>
+  <form method="post" action="#" data-off="1" class="grid">
+    
+    <div><label for="dx-entry">Diagnosis</label><select name="entry" id="dx-entry"><option value="adhd">Attention-deficit/hyperactivity disorder</option><option value="autism">Autism spectrum disorder</option><option value="learning">Specific / developmental learning disorder</option><option value="dcd">Developmental coordination disorder</option><option value="tic">Tic disorders</option><option value="pragmatic">Social (pragmatic) communication disorder</option><option value="other">Other diagnosis (free code)</option></select></div>
+    <div><label for="dx-sys">System</label><select id="dx-sys" name="system"><option value="dsm5tr">DSM-5-TR</option><option value="icd11">ICD-11</option></select></div>
+    <div><label for="dx-code">Code</label><input id="dx-code" name="code" list="dx-codes" placeholder="F90.2 / 6A05.2">
+      <datalist id="dx-codes"><option value="F90.0">Predominantly inattentive presentation</option><option value="F90.1">Predominantly hyperactive/impulsive presentation</option><option value="F90.2">Combined presentation</option><option value="F90.8">Other specified</option><option value="F90.9">Unspecified</option><option value="6A05.0">Predominantly inattentive presentation</option><option value="6A05.1">Predominantly hyperactive-impulsive presentation</option><option value="6A05.2">Combined presentation</option><option value="6A05.Y">Other specified presentation</option><option value="6A05.Z">Presentation unspecified</option><option value="F84.0">Autism spectrum disorder</option><option value="6A02.0">Without disorder of intellectual development, with mild or no impairment of functional language</option><option value="6A02.1">With disorder of intellectual development, with mild or no impairment of functional language</option><option value="6A02.2">Without disorder of intellectual development, with impaired functional language</option><option value="6A02.3">With disorder of intellectual development, with impaired functional language</option><option value="6A02.5">With disorder of intellectual development, with complete or almost complete absence of functional language</option><option value="6A02.Y">Other specified</option><option value="6A02.Z">Unspecified</option><option value="F81.0">With impairment in reading</option><option value="F81.81">With impairment in written expression</option><option value="F81.2">With impairment in mathematics</option><option value="6A03.0">With impairment in reading</option><option value="6A03.1">With impairment in written expression</option><option value="6A03.2">With impairment in mathematics</option><option value="F82">Developmental coordination disorder</option><option value="6A04">Developmental motor coordination disorder</option><option value="F95.2">Tourette&#39;s disorder</option><option value="F95.1">Persistent motor or vocal tic disorder</option><option value="8A05.0">Primary tics or tic disorders (chapter 8, verify)</option><option value="F80.82">Social (pragmatic) communication disorder</option><option value="6A01.22">Developmental language disorder with impairment of mainly pragmatic language (verify)</option></datalist></div>
+    <div><label for="dx-st">Status</label><select id="dx-st" name="status"><option value="working">working hypothesis</option><option value="confirmed">confirmed</option><option value="comorbid">comorbid</option><option value="excluded">excluded</option></select></div>
+    <div><label for="dx-spec">Specifiers</label><input id="dx-spec" name="spec_specifier" placeholder="e.g. support level 1, severity mild"></div>
+    <div><label for="dx-note">Note</label><input id="dx-note" name="note"></div>
+    <div class="actions"><button type="submit" class="small">Record</button></div>
+  </form>
+  <details><summary class="meta" style="cursor:pointer;margin-top:var(--sp-4)">DSM-5-TR and ICD-11 differences</summary>
+  <div class="tablewrap"><table><thead><tr><th></th><th>DSM-5-TR</th><th>ICD-11</th></tr></thead><tbody>
+  <tr><td>Attention-deficit/hyperactivity disorder</td><td class="meta">9 + 9 symptoms, threshold 6 (5 from age 17), several symptoms before age 12, two or more settings.</td><td class="meta">No numerical symptom threshold; onset in the developmental period (formulation to verify on the CDDR). The DIVA count is a DSM datum; the ICD-11 decision is a separate clinical judgement.</td></tr><tr><td>Autism spectrum disorder</td><td class="meta">A: all 3 social-communication deficits; B: at least 2 of 4; support levels 1-3 per domain.</td><td class="meta">No count of criteria; subtypes by intellectual development and functional language; full manifestation may appear later (formulation to verify).</td></tr><tr><td>Specific / developmental learning disorder</td><td class="meta">Criterion A for 6 months despite targeted interventions; threshold around -1.5 SD to verify on the DSM-5-TR text.</td><td class="meta">Performance markedly below expectation, no numerical threshold.</td></tr><tr><td>Developmental coordination disorder</td><td class="meta"></td><td class="meta">Content analogous (verify).</td></tr>
+  </tbody></table></div></details>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="panel criteria" id="criteria" style="margin-top:var(--sp-4)">
+  <h3>Criteria and differential <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">How to read the panel. PESAD is a program that checks the DSM-5-TR criteria one by one on the data you recorded; it runs on this computer and receives only the age and the scores listed at the bottom, never the name, the code or the birth date. For each disorder it says which criteria the data support (met), contradict (not met) or do not cover (unknown). The bar shows how strongly the data support the diagnosis now (dark part) and how far it could go if the missing data turned out in favour (light part); the line marks the point above which the criteria count as met.</div></details></h3>
+  <p class="crit-disclaimer">Decision support: the engine checks the criteria on the data recorded and does not make a diagnosis, which remains the clinician&#39;s.</p>
+  <form method="post" action="#" data-off="1" class="row crit-form">
+    
+    <label for="crit-method" class="meta">How to combine the data</label>
+    <select id="crit-method" name="backend" style="width:auto;max-width:100%">
+      <option value="cf" selected>Certainty factors (minimum)</option><option value="fuzzy" >Fuzzy logic, product t-norm</option><option value="fuzzy_membership" >Fuzzy membership functions</option><option value="lukasiewicz" >Łukasiewicz t-norm</option><option value="hamacher" >Hamacher product</option><option value="einstein" >Einstein product</option>
+    </select>
+    <button type="submit">Check criteria</button>
+  </form>
+  <details class="meta crit-methods"><summary>The methods differ only in how they combine the strength of several data into one; if unsure, keep the first.</summary>
+    <ul><li><strong>Certainty factors (minimum)</strong>: a criterion is as strong as its weakest datum (cautious, the default)</li><li><strong>Fuzzy logic, product t-norm</strong>: the strengths are multiplied, so several uncertain data weaken one another</li><li><strong>Fuzzy membership functions</strong>: each score is turned into a degree from 0 to 1 by a gradual curve instead of a sharp threshold</li><li><strong>Łukasiewicz t-norm</strong>: the strictest: the uncertainties add up, and a few doubtful data are enough to bring the result to 0</li><li><strong>Hamacher product</strong>: between the cautious and the product method, a little more lenient than the product</li><li><strong>Einstein product</strong>: a little stricter than the product method</li></ul></details>
+  
+
+  
+  <p class="meta crit-stamp">Checked on 30/11/2026 18:20, method: Certainty factors (minimum) (data version 61ac878e78b7).
+    <span class="chip quiet">up to date</span></p>
+  
+  
+  <p class="meta">First the disorders of the area the assessment was asked for (ADHD, autism), then the others by how much the data support them.</p>
+  
+  <div class="crit-next">
+    <h4 class="crit-sub">Most useful test to add next <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">The tests not yet done that would fill the most missing data in the criteria above; those advancing a requested area come first, and the badge counts the missing data each would supply.</div></details></h4>
+    <div class="chips"><a class="chip primary" href="#" data-off="1" title="Persistent (Chronic) Motor or Vocal Tic Disorder, Tourette&#39;s Disorder, Provisional Tic Disorder">SCID-5 <small>+15</small></a><a class="chip primary" href="#" data-off="1" title="Language Disorder, Developmental Coordination Disorder">Other test <small>+10</small></a><a class="chip primary" href="#" data-off="1" title="Specific Learning Disorder">BDA 16-30 <small>+3</small></a></div>
+  </div>
+  
+  
+  <div class="crit-grid">
+<article class="crit-card st-present">
+  <header>
+  <div class="crit-head">
+    <div>
+      <h4 class="crit-name">Attention-Deficit/Hyperactivity Disorder</h4>
+      <div class="codes meta">DSM-5-TR F90.2 · ICD-11 6A05.2</div>
+    </div>
+    <span class="chip st st-present">criteria met</span>
+  </div>
+  <span class="chip primary">area of the request</span>
+  <div class="cbar" role="img" aria-label="support from the data 82% now, up to 82% if the missing data were favourable">
+    <span class="hi" style="width:82%"></span><span class="lo" style="width:82%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 82% now, up to 82% if the missing data were favourable · criteria met: 8 of 8</p>
+</header>
+  
+  <ul class="checklist">
+    <li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Inattention and/or Hyperactivity-Impulsivity (Criterion A)</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Duration of at Least 6 Months</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Several inattentive or hyperactive-impulsive symptoms were present before age 12</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Several symptoms are present in two or more settings (home, school or work, with friends, other activities)</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Do the symptoms occur only during a psychotic disorder, or are they better explained by another mental disorder (mood, anxiety, dissociative, personality) or by substance intoxication or withdrawal <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Inattention (Criterion A1)</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Hyperactivity and Impulsivity (Criterion A2)</span>
+      <span class="cs-label">met</span></li>
+  </ul>
+  
+  
+  <details class="crit-more"><summary>Presentations and specifiers (6)</summary>
+    <ul class="variants"><li><span>Mild <span class="meta">F90.x · 6A05</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Moderate <span class="meta">F90.x · 6A05</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Severe <span class="meta">F90.x · 6A05</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Predominantly Inattentive Presentation <span class="meta">F90.0 · 6A05.0</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">5%–5%</span></li><li><span>Predominantly Hyperactive/Impulsive Presentation <span class="meta">F90.1 · 6A05.1</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">5%–5%</span></li><li><span>In Partial Remission <span class="meta">F90.x · 6A05</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">5%–5%</span></li></ul>
+  </details>
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Attention-Deficit/Hyperactivity Disorder, Combined Presentation</span> <span class="meta">82%</span>
+<ul>
+<li><span class="tn">Attention-Deficit/Hyperactivity Disorder (Criteria A-E)</span> <span class="meta">85%</span>
+<ul>
+<li><span class="tn">Inattention and/or Hyperactivity-Impulsivity (Criterion A)</span> <span class="meta">95%</span>
+<ul>
+<li><span class="tn">Number of inattention symptoms (structured interview or rating scale)</span> <span class="meta">95%</span>
+</li>
+
+<li><span class="tn">Number of hyperactivity-impulsivity symptoms (structured interview or rating scale)</span> <span class="meta">95%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Duration of at Least 6 Months</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">&gt;= 6 months</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Several inattentive or hyperactive-impulsive symptoms were present before age 12</span> <span class="meta">95%</span>
+<ul>
+<li><span class="tn">Several inattentive or hyperactive-impulsive symptoms were present before age 12</span> <span class="meta">95%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Several symptoms are present in two or more settings (home, school or work, with friends, other activities)</span> <span class="meta">95%</span>
+<ul>
+<li><span class="tn">Several symptoms are present in two or more settings (home, school or work, with friends, other activities)</span> <span class="meta">95%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Clinically Significant Distress or Impairment</span> <span class="meta">87%</span>
+<ul>
+<li><span class="tn">Experiences distress or impairment in occupational functioning</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Do the symptoms occur only during a psychotic disorder, or are they better explained by another mental disorder (mood, anxiety, dissociative, personality) or by substance intoxication or withdrawal</span> <span class="meta">90%, must be absent</span>
+<ul>
+<li><span class="tn">Do the symptoms occur only during a psychotic disorder, or are they better explained by another mental disorder (mood, anxiety, dissociative, personality) or by substance intoxication or withdrawal</span> <span class="meta">10%</span>
+</li>
+</ul></li>
+</ul></li>
+
+<li><span class="tn">Inattention (Criterion A1)</span> <span class="meta">95%</span>
+<ul>
+<li><span class="tn">Number of inattention symptoms (structured interview or rating scale)</span> <span class="meta">95%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Hyperactivity and Impulsivity (Criterion A2)</span> <span class="meta">95%</span>
+<ul>
+<li><span class="tn">Number of hyperactivity-impulsivity symptoms (structured interview or rating scale)</span> <span class="meta">95%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</article>
+
+<article class="crit-card st-present">
+  <header>
+  <div class="crit-head">
+    <div>
+      <h4 class="crit-name">Autism Spectrum Disorder</h4>
+      <div class="codes meta">DSM-5-TR F84.0 · ICD-11 6A02</div>
+    </div>
+    <span class="chip st st-present">criteria met</span>
+  </div>
+  <span class="chip primary">area of the request</span>
+  <div class="cbar" role="img" aria-label="support from the data 82% now, up to 82% if the missing data were favourable">
+    <span class="hi" style="width:82%"></span><span class="lo" style="width:82%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 82% now, up to 82% if the missing data were favourable · criteria met: 5 of 5</p>
+</header>
+  
+  <ul class="checklist">
+    <li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Deficits in Social Communication and Interaction</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Restricted, Repetitive Patterns of Behaviour, Interests or Activities</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>The difficulties began in the early developmental period (they may become fully manifest only later)</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Are the social and behavioural features better explained by intellectual developmental disorder or global developmental delay (social communication not below the general developmental level) <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">met</span></li>
+  </ul>
+  
+  
+  <details class="crit-more"><summary>Presentations and specifiers (10)</summary>
+    <ul class="variants"><li><span>Without Accompanying Intellectual or Language Impairment <span class="meta">F84.0 · 6A02.0</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>With Accompanying Language Impairment, Without Intellectual Impairment <span class="meta">F84.0 · 6A02.2</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Social Communication: Requiring Support (Level 1) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Social Communication: Requiring Substantial Support (Level 2) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Social Communication: Requiring Very Substantial Support (Level 3) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Restricted, Repetitive Behaviours: Requiring Support (Level 1) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Restricted, Repetitive Behaviours: Requiring Substantial Support (Level 2) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>Restricted, Repetitive Behaviours: Requiring Very Substantial Support (Level 3) <span class="meta">F84.0 · 6A02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–82%</span></li><li><span>With Accompanying Intellectual Impairment, Without Language Impairment <span class="meta">F84.0 · 6A02.1</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">0%–0%</span></li><li><span>With Accompanying Intellectual and Language Impairment <span class="meta">F84.0 · 6A02.3 (6A02.5 without functional language)</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">0%–0%</span></li></ul>
+  </details>
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Autism Spectrum Disorder</span> <span class="meta">82%</span>
+<ul>
+<li><span class="tn">Autism Spectrum Disorder</span> <span class="meta">85%</span>
+<ul>
+<li><span class="tn">Deficits in Social Communication and Interaction</span> <span class="meta">88%</span>
+<ul>
+<li><span class="tn">Has deficits in social-emotional reciprocity (abnormal approach, little back-and-forth conversation, reduced sharing of interests or emotions), now or in the past</span> <span class="meta">90%</span>
+</li>
+
+<li><span class="tn">Has deficits in nonverbal communication (eye contact, gestures, facial expressions, integration of verbal and nonverbal), now or in the past</span> <span class="meta">90%</span>
+</li>
+
+<li><span class="tn">Has deficits in developing, maintaining and understanding relationships, now or in the past</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Restricted, Repetitive Patterns of Behaviour, Interests or Activities</span> <span class="meta">88%</span>
+<ul>
+<li><span class="tn">Has stereotyped or repetitive movements, use of objects or speech (e.g., echolalia, lining up toys)</span> <span class="meta">100%</span>
+</li>
+
+<li><span class="tn">Insists on sameness, with inflexible routines or ritualized behaviour</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Clinically Significant Distress or Impairment</span> <span class="meta">87%</span>
+<ul>
+<li><span class="tn">Experiences distress or impairment in occupational functioning</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Are the social and behavioural features better explained by intellectual developmental disorder or global developmental delay (social communication not below the general developmental level)</span> <span class="meta">100%, must be absent</span>
+<ul>
+<li><span class="tn">Are the social and behavioural features better explained by intellectual developmental disorder or global developmental delay (social communication not below the general developmental level)</span> <span class="meta">0%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</article>
+
+<article class="crit-card st-absent">
+  <header>
+  <div class="crit-head">
+    <div>
+      <h4 class="crit-name">Social (Pragmatic) Communication Disorder</h4>
+      <div class="codes meta">DSM-5-TR F80.82 · ICD-11 6A01.22</div>
+    </div>
+    <span class="chip st st-absent">criteria not met</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 11% if the missing data were favourable">
+    <span class="hi" style="width:11%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 11% if the missing data were favourable · criteria met: 2 of 5</p>
+</header>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Deficits in the Social Use of Communication</span>
+      <span class="cs-label">unknown</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>The difficulties began in the early developmental period (they may become fully manifest only later)</span>
+      <span class="cs-label">met</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Restricted, Repetitive Patterns of Behaviour, Interests or Activities <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the communication deficits attributable to a medical or neurological condition or to low structural language abilities, or better explained by intellectual disability, global developmental delay or another mental disorder <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(5)</small></h5>
+    <ul><li>Has deficits in using communication for social purposes (greeting, sharing information) appropriately to the context? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has difficulty changing communication to match the context or the listener? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has difficulty following the rules of conversation and storytelling (taking turns, rephrasing, regulating the interaction)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has difficulty understanding what is not explicitly stated and nonliteral or ambiguous language (inferences, idioms, humour)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Are the communication deficits attributable to a medical or neurological condition or to low structural language abilities, or better explained by intellectual disability, global developmental delay or another mental disorder? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li></ul>
+  </div>
+  
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Social (Pragmatic) Communication Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Social (Pragmatic) Communication Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Deficits in the Social Use of Communication</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Has deficits in using communication for social purposes (greeting, sharing information) appropriately to the context</span> <span class="meta">0%, missing datum</span>
+</li>
+
+<li><span class="tn">Has difficulty changing communication to match the context or the listener</span> <span class="meta">0%, missing datum</span>
+</li>
+
+<li><span class="tn">Has difficulty following the rules of conversation and storytelling (taking turns, rephrasing, regulating the interaction)</span> <span class="meta">0%, missing datum</span>
+</li>
+
+<li><span class="tn">Has difficulty understanding what is not explicitly stated and nonliteral or ambiguous language (inferences, idioms, humour)</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Clinically Significant Distress or Impairment</span> <span class="meta">87%</span>
+<ul>
+<li><span class="tn">Experiences distress or impairment in occupational functioning</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</article>
+</div>
+  
+  <h4 class="crit-sub">Other disorders of the chapter (7) <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">The data recorded say little on these disorders: open a row to see the criteria and the data that would be needed.</div></details></h4>
+  <div class="crit-rows">
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Language Disorder</span>
+      <div class="codes meta">DSM-5-TR F80.2 · ICD-11 6A01.2</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 80% if the missing data were favourable">
+    <span class="hi" style="width:80%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 80% if the missing data were favourable · criteria met: 2 of 6</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Difficulties in the Acquisition and Use of Language</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Language abilities are substantially and quantifiably below those expected for age</span>
+      <span class="cs-label">unknown</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">met</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>The difficulties began in the early developmental period (they may become fully manifest only later)</span>
+      <span class="cs-label">met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the language difficulties attributable to a hearing or other sensory impairment, a motor dysfunction or another medical or neurological condition <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the language difficulties better explained by intellectual developmental disorder or global developmental delay <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(5)</small></h5>
+    <ul><li>Has a reduced vocabulary (word knowledge and use)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has a limited sentence structure (grammar and word endings)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has impairments in discourse (connecting sentences to explain, describe or converse)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Language abilities are substantially and quantifiably below those expected for age? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a></span></li><li>Are the language difficulties attributable to a hearing or other sensory impairment, a motor dysfunction or another medical or neurological condition? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li></ul>
+  </div>
+  
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Language Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Language Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Difficulties in the Acquisition and Use of Language</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Has a reduced vocabulary (word knowledge and use)</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Language abilities are substantially and quantifiably below those expected for age</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Language abilities are substantially and quantifiably below those expected for age</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Clinically Significant Distress or Impairment</span> <span class="meta">87%</span>
+<ul>
+<li><span class="tn">Experiences distress or impairment in occupational functioning</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Specific Learning Disorder</span>
+      <div class="codes meta">DSM-5-TR F81.0 · ICD-11 6A03.0</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 80% if the missing data were favourable">
+    <span class="hi" style="width:80%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 80% if the missing data were favourable · criteria met: 2 of 7</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Duration of at Least 6 Months</span>
+      <span class="cs-label">met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The difficulties have persisted despite interventions targeting them</span>
+      <span class="cs-label">unknown</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The learning difficulties began during the school-age years</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the learning difficulties accounted for by intellectual disability (and not in excess of it) <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the learning difficulties better accounted for by uncorrected vision or hearing, another mental or neurological disorder, psychosocial adversity, lack of proficiency in the language of instruction or inadequate instruction <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Impairment in Reading</span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(7)</small></h5>
+    <ul><li>The difficulties have persisted despite interventions targeting them?</li><li>The learning difficulties began during the school-age years? <span class="srcs"><a class="chip quiet" href="#" data-off="1">School material</a></span></li><li>Are the learning difficulties better accounted for by uncorrected vision or hearing, another mental or neurological disorder, psychosocial adversity, lack of proficiency in the language of instruction or inadequate instruction?</li><li>Reads words inaccurately or slowly and with effort? <span class="srcs"><a class="chip quiet" href="#" data-off="1">BDA 16-30</a><a class="chip quiet" href="#" data-off="1">School material</a></span></li><li>Has difficulty understanding the meaning of what is read? <span class="srcs"><a class="chip quiet" href="#" data-off="1">BDA 16-30</a><a class="chip quiet" href="#" data-off="1">School material</a></span></li><li>Standardized achievement tests place reading substantially below age (standard score about 78 or less)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">BDA 16-30</a></span></li><li>There is a documented history of impairing learning difficulties? <span class="srcs"><a class="chip quiet" href="#" data-off="1">School material</a></span></li></ul>
+  </div>
+  
+  
+  <details class="crit-more"><summary>Presentations and specifiers (5)</summary>
+    <ul class="variants"><li><span>With Impairment in Written Expression <span class="meta">F81.81 · 6A03.1</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–80%</span></li><li><span>With Impairment in Mathematics <span class="meta">F81.2 · 6A03.2</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–80%</span></li><li><span>Mild <span class="meta">F81.x · 6A03</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–80%</span></li><li><span>Moderate <span class="meta">F81.x · 6A03</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–80%</span></li><li><span>Severe <span class="meta">F81.x · 6A03</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–80%</span></li></ul>
+  </details>
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Specific Learning Disorder, With Impairment in Reading</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Specific Learning Disorder (Criteria A-D)</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Duration of at Least 6 Months</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">&gt;= 6 months</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties have persisted despite interventions targeting them</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The difficulties have persisted despite interventions targeting them</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Clinically Significant Distress or Impairment</span> <span class="meta">87%</span>
+<ul>
+<li><span class="tn">Experiences distress or impairment in occupational functioning</span> <span class="meta">90%</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The learning difficulties began during the school-age years</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The learning difficulties began during the school-age years</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Developmental Coordination Disorder</span>
+      <div class="codes meta">DSM-5-TR F82 · ICD-11 6A04</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 90% if the missing data were favourable">
+    <span class="hi" style="width:90%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 90% if the missing data were favourable · criteria met: 1 of 5</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Motor Coordination Substantially Below Age</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The motor deficit significantly and persistently interferes with daily activities, school productivity, leisure and play</span>
+      <span class="cs-label">unknown</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>The difficulties began in the early developmental period (they may become fully manifest only later)</span>
+      <span class="cs-label">met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the motor deficits better explained by intellectual disability or visual impairment <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Are the motor deficits attributable to a neurological condition affecting movement (e.g., cerebral palsy, muscular dystrophy) <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(5)</small></h5>
+    <ul><li>The acquisition and execution of coordinated motor skills are substantially below age and opportunity (e.g., Movement ABC-2 at or below the 5th percentile)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a></span></li><li>Is clumsy, slow or inaccurate in motor skills (catching, using scissors or cutlery, handwriting, cycling, sports)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>The motor deficit significantly and persistently interferes with daily activities, school productivity, leisure and play? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Are the motor deficits better explained by intellectual disability or visual impairment? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Are the motor deficits attributable to a neurological condition affecting movement (e.g., cerebral palsy, muscular dystrophy)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li></ul>
+  </div>
+  
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Developmental Coordination Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Developmental Coordination Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Motor Coordination Substantially Below Age</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The acquisition and execution of coordinated motor skills are substantially below age and opportunity (e.g., Movement ABC-2 at or below the 5th percentile)</span> <span class="meta">0%, missing datum</span>
+</li>
+
+<li><span class="tn">Is clumsy, slow or inaccurate in motor skills (catching, using scissors or cutlery, handwriting, cycling, sports)</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The motor deficit significantly and persistently interferes with daily activities, school productivity, leisure and play</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The motor deficit significantly and persistently interferes with daily activities, school productivity, leisure and play</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Persistent (Chronic) Motor or Vocal Tic Disorder</span>
+      <div class="codes meta">DSM-5-TR F95.1 · ICD-11 8A05.01</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 94% if the missing data were favourable">
+    <span class="hi" style="width:94%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 94% if the missing data were favourable · criteria met: 0 of 11</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated Substance/Medication-Induced Alteration <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated General Medical Condition <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics have persisted for more than 1 year since the first tic</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics began before age 18</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Have the criteria for Tourette&#39;s disorder ever been met <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Substance/Medication Aetiology</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Aetiology Due to Another Medical Condition</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Has had one or more motor tics</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Has had one or more vocal tics (sudden, rapid, recurrent vocalizations) <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(10)</small></h5>
+    <ul><li>The tics have persisted for more than 1 year since the first tic? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The tics began before age 18? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Have the criteria for Tourette&#39;s disorder ever been met?</li><li>Was intoxicated by or in withdrawal from a substance, or had taken a medication, around the time the symptoms appeared? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The symptoms developed during or soon after substance intoxication or withdrawal, or after exposure to a medication? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The involved substance or medication is capable of producing the reported symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has another medical condition that could account for the symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>There is evidence that the disturbance is the direct physiological consequence of another medical condition? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has had one or more motor tics? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has had one or more vocal tics (sudden, rapid, recurrent vocalizations)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li></ul>
+  </div>
+  
+  
+  <details class="crit-more"><summary>Presentations and specifiers (1)</summary>
+    <ul class="variants"><li><span>With Vocal Tics Only <span class="meta">F95.1 · 8A05.02</span></span>
+      <span class="chip st st-undetermined">undetermined</span> <span class="meta">0%–94%</span></li></ul>
+  </details>
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Persistent (Chronic) Motor or Vocal Tic Disorder, With Motor Tics Only</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Persistent Tic Disorder (Criteria B, C, E)</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Tourette&#39;s Disorder</span>
+      <div class="codes meta">DSM-5-TR F95.2 · ICD-11 8A05.00</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 93% if the missing data were favourable">
+    <span class="hi" style="width:93%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 93% if the missing data were favourable · criteria met: 0 of 9</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated Substance/Medication-Induced Alteration <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated General Medical Condition <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Multiple Motor and One or More Vocal Tics</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics have persisted for more than 1 year since the first tic</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics began before age 18</span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Substance/Medication Aetiology</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Aetiology Due to Another Medical Condition</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(9)</small></h5>
+    <ul><li>Has had multiple motor tics (sudden, rapid, recurrent, nonrhythmic movements)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has had one or more vocal tics (sudden, rapid, recurrent vocalizations)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The tics have persisted for more than 1 year since the first tic? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The tics began before age 18? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Was intoxicated by or in withdrawal from a substance, or had taken a medication, around the time the symptoms appeared? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The symptoms developed during or soon after substance intoxication or withdrawal, or after exposure to a medication? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The involved substance or medication is capable of producing the reported symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has another medical condition that could account for the symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>There is evidence that the disturbance is the direct physiological consequence of another medical condition? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li></ul>
+  </div>
+  
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Tourette&#39;s Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Tourette&#39;s Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Multiple Motor and One or More Vocal Tics</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Has had multiple motor tics (sudden, rapid, recurrent, nonrhythmic movements)</span> <span class="meta">0%, missing datum</span>
+</li>
+
+<li><span class="tn">Has had one or more vocal tics (sudden, rapid, recurrent vocalizations)</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-undetermined">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Provisional Tic Disorder</span>
+      <div class="codes meta">DSM-5-TR F95.0 · ICD-11 8A05.03 (transient motor tics)</div>
+    </div>
+    <span class="chip st st-undetermined">undetermined</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 91% if the missing data were favourable">
+    <span class="hi" style="width:91%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 91% if the missing data were favourable · criteria met: 0 of 11</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated Substance/Medication-Induced Alteration <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl2"><span class="mark" aria-hidden="true">?</span>
+      <span>Associated General Medical Condition <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Motor and/or Vocal Tics</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics have persisted for more than 1 year since the first tic <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>The tics began before age 18</span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Have the criteria for Tourette&#39;s disorder ever been met <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Have the criteria for persistent (chronic) motor or vocal tic disorder ever been met <span class="meta">(must be absent)</span></span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Substance/Medication Aetiology</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li><li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Aetiology Due to Another Medical Condition</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Clinically Significant Distress or Impairment</span>
+      <span class="cs-label">unknown</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(11)</small></h5>
+    <ul><li>Has had one or more motor tics? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has had one or more vocal tics (sudden, rapid, recurrent vocalizations)? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The tics have persisted for more than 1 year since the first tic? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The tics began before age 18? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Have the criteria for Tourette&#39;s disorder ever been met?</li><li>Have the criteria for persistent (chronic) motor or vocal tic disorder ever been met? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Observation</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Was intoxicated by or in withdrawal from a substance, or had taken a medication, around the time the symptoms appeared? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The symptoms developed during or soon after substance intoxication or withdrawal, or after exposure to a medication? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>The involved substance or medication is capable of producing the reported symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>Has another medical condition that could account for the symptoms? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li><li>There is evidence that the disturbance is the direct physiological consequence of another medical condition? <span class="srcs"><a class="chip quiet" href="#" data-off="1">SCID-5</a><a class="chip quiet" href="paziente-battery.html#assign">History</a></span></li></ul>
+  </div>
+  
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Provisional Tic Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Provisional Tic Disorder</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Motor and/or Vocal Tics</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Has had one or more motor tics</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">0%, must be absent</span>
+<ul>
+<li><span class="tn">The tics have persisted for more than 1 year since the first tic</span> <span class="meta">100%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">The tics began before age 18</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+
+<details class="crit-card crit-row st-absent">
+  <summary>
+  <div class="crit-head">
+    <div>
+      <span class="crit-name">Intellectual Developmental Disorder</span>
+      <div class="codes meta">DSM-5-TR F70 · ICD-11 6A00.0</div>
+    </div>
+    <span class="chip st st-absent">criteria not met</span>
+  </div>
+  
+  <div class="cbar" role="img" aria-label="support from the data 0% now, up to 0% if the missing data were favourable">
+    <span class="hi" style="width:0%"></span><span class="lo" style="width:0%"></span>
+    <span class="thr" style="left:50%"></span>
+  </div>
+  <p class="meta cbar-legend">support from the data 0% now, up to 0% if the missing data were favourable · criteria met: 1 of 3</p>
+</summary>
+  
+  <ul class="checklist">
+    <li class="cs-not_met lvl3"><span class="mark" aria-hidden="true">✗</span>
+      <span>Deficits in Intellectual Functions</span>
+      <span class="cs-label">not met</span></li><li class="cs-unknown lvl3"><span class="mark" aria-hidden="true">?</span>
+      <span>Has deficits in adaptive functioning that, without ongoing support, limit daily activities (communication, social participation, independent living) across several environments</span>
+      <span class="cs-label">unknown</span></li><li class="cs-met lvl3"><span class="mark" aria-hidden="true">✓</span>
+      <span>The difficulties began in the early developmental period (they may become fully manifest only later)</span>
+      <span class="cs-label">met</span></li>
+  </ul>
+  
+  <div class="crit-missing">
+    <h5>Missing data <small class="meta">(2)</small></h5>
+    <ul><li>The clinical assessment confirms deficits in reasoning, problem solving, planning, abstract thinking, judgement or learning? <span class="srcs"><a class="chip quiet" href="#" data-off="1">WAIS-IV</a><a class="chip quiet" href="#" data-off="1">Observation</a></span></li><li>Has deficits in adaptive functioning that, without ongoing support, limit daily activities (communication, social participation, independent living) across several environments? <span class="srcs"><a class="chip quiet" href="#" data-off="1">Other test</a></span></li></ul>
+  </div>
+  
+  
+  <details class="crit-more"><summary>Presentations and specifiers (3)</summary>
+    <ul class="variants"><li><span>Moderate <span class="meta">F71 · 6A00.1</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">0%–0%</span></li><li><span>Severe <span class="meta">F72 · 6A00.2</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">0%–0%</span></li><li><span>Profound <span class="meta">F73 · 6A00.3</span></span>
+      <span class="chip st st-absent">criteria not met</span> <span class="meta">0%–0%</span></li></ul>
+  </details>
+  
+  
+  <details class="crit-more"><summary>Explanation (proof tree)</summary><ul class="ptree">
+<li><span class="tn">Intellectual Developmental Disorder, Mild</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Intellectual Developmental Disorder (Criteria A-C)</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Deficits in Intellectual Functions</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">An individually administered standardized intelligence test shows deficits in intellectual functions (about 2 SD below the mean, IQ 65-75 or less)</span> <span class="meta">0%</span>
+</li>
+
+<li><span class="tn">The clinical assessment confirms deficits in reasoning, problem solving, planning, abstract thinking, judgement or learning</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">Has deficits in adaptive functioning that, without ongoing support, limit daily activities (communication, social participation, independent living) across several environments</span> <span class="meta">0%</span>
+<ul>
+<li><span class="tn">Has deficits in adaptive functioning that, without ongoing support, limit daily activities (communication, social participation, independent living) across several environments</span> <span class="meta">0%, missing datum</span>
+</li>
+</ul></li>
+
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+<ul>
+<li><span class="tn">The difficulties began in the early developmental period (they may become fully manifest only later)</span> <span class="meta">100%</span>
+</li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></details>
+  
+
+</details>
+</div>
+  
+  <details class="crit-section"><summary><h4>Data used for the check (73)</h4></summary>
+    <p class="meta">The program received only the age (32 years) and these values, never the name, the code or the birth date. The number in brackets is how sure each datum is, from 0 to 1.</p>
+    <div class="tablewrap"><table class="stack"><thead><tr><th>Datum</th><th class="num">Value</th><th>From</th></tr></thead><tbody>
+    <tr><td>diva5 inattention count</td>
+      <td class="num" data-label="Value">8</td>
+      <td data-label="From" class="meta">diva5.adult_ia</td></tr><tr><td>diva5 hyperactivity count</td>
+      <td class="num" data-label="Value">5</td>
+      <td data-label="From" class="meta">diva5.adult_hi</td></tr><tr><td>diva5 childhood inattention count</td>
+      <td class="num" data-label="Value">7</td>
+      <td data-label="From" class="meta">diva5.child_ia</td></tr><tr><td>diva5 childhood hyperactivity count</td>
+      <td class="num" data-label="Value">8</td>
+      <td data-label="From" class="meta">diva5.child_hi</td></tr><tr><td>diva5 impairment work</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">diva5.impair_adult_work</td></tr><tr><td>diva5 impairment relations</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">diva5.impair_adult_relations</td></tr><tr><td>diva5 impairment social</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">diva5.impair_adult_social</td></tr><tr><td>diva5 impairment leisure</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">diva5.impair_adult_leisure</td></tr><tr><td>diva5 impairment selfconf</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">diva5.impair_adult_selfconf</td></tr><tr><td>diva5 duration six months</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">diva5.duration_6_months</td></tr><tr><td>diva5 better explained</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">diva5.better_explained</td></tr><tr><td>diva5 onset before twelve</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">diva5.onset_before_12</td></tr><tr><td>nd informant childhood mean</td>
+      <td class="num" data-label="Value">1.67</td>
+      <td data-label="From" class="meta">nd_checklist_informant.child_attention</td></tr><tr><td>nd informant childhood mean</td>
+      <td class="num" data-label="Value">2.33</td>
+      <td data-label="From" class="meta">nd_checklist_informant.child_hyperactivity</td></tr><tr><td>asrs inattention count</td>
+      <td class="num" data-label="Value">8</td>
+      <td data-label="From" class="meta">asrs_v11.inattention_shaded</td></tr><tr><td>asrs hyperactivity count</td>
+      <td class="num" data-label="Value">3</td>
+      <td data-label="From" class="meta">asrs_v11.hyperactivity_shaded</td></tr><tr><td>aq total</td>
+      <td class="num" data-label="Value">24</td>
+      <td data-label="From" class="meta">aq.total</td></tr><tr><td>raads r total</td>
+      <td class="num" data-label="Value">128</td>
+      <td data-label="From" class="meta">raads_r.total</td></tr><tr><td>raads r social relatedness</td>
+      <td class="num" data-label="Value">58</td>
+      <td data-label="From" class="meta">raads_r.social_relatedness</td></tr><tr><td>raads r language</td>
+      <td class="num" data-label="Value">9</td>
+      <td data-label="From" class="meta">raads_r.language</td></tr><tr><td>raads r circumscribed interests</td>
+      <td class="num" data-label="Value">27</td>
+      <td data-label="From" class="meta">raads_r.circumscribed_interests</td></tr><tr><td>raads r sensory motor</td>
+      <td class="num" data-label="Value">34</td>
+      <td data-label="From" class="meta">raads_r.sensory_motor</td></tr><tr><td>adir social</td>
+      <td class="num" data-label="Value">13</td>
+      <td data-label="From" class="meta">adir.a</td></tr><tr><td>adir communication</td>
+      <td class="num" data-label="Value">9</td>
+      <td data-label="From" class="meta">adir.b</td></tr><tr><td>adir restricted</td>
+      <td class="num" data-label="Value">4</td>
+      <td data-label="From" class="meta">adir.c</td></tr><tr><td>adir onset</td>
+      <td class="num" data-label="Value">2</td>
+      <td data-label="From" class="meta">adir.d</td></tr><tr><td>observed asd social reciprocity</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.social_reciprocity</td></tr><tr><td>observed asd nonverbal</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.nonverbal</td></tr><tr><td>observed asd relationships</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.relationships</td></tr><tr><td>observed asd sameness</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.sameness</td></tr><tr><td>observed asd interests</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.interests</td></tr><tr><td>observed asd sensory</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.asd_criteria.sensory</td></tr><tr><td>iq full scale</td>
+      <td class="num" data-label="Value">105.0</td>
+      <td data-label="From" class="meta">wais4.fsiq</td></tr><tr><td>ocir total</td>
+      <td class="num" data-label="Value">16</td>
+      <td data-label="From" class="meta">ocir.total</td></tr><tr><td>gad7 total</td>
+      <td class="num" data-label="Value">12</td>
+      <td data-label="From" class="meta">gad7.total</td></tr><tr><td>msi bpd total</td>
+      <td class="num" data-label="Value">7</td>
+      <td data-label="From" class="meta">msi_bpd.total</td></tr><tr><td>pcl5 total</td>
+      <td class="num" data-label="Value">12</td>
+      <td data-label="From" class="meta">pcl5.total</td></tr><tr><td>audit total</td>
+      <td class="num" data-label="Value">2</td>
+      <td data-label="From" class="meta">audit.total</td></tr><tr><td>isi total</td>
+      <td class="num" data-label="Value">15</td>
+      <td data-label="From" class="meta">isi.total</td></tr><tr><td>ders16 total</td>
+      <td class="num" data-label="Value">56</td>
+      <td data-label="From" class="meta">ders16.total</td></tr><tr><td>sapas total</td>
+      <td class="num" data-label="Value">2</td>
+      <td data-label="From" class="meta">sapas.total</td></tr><tr><td>pid5 negative affect</td>
+      <td class="num" data-label="Value">1.8</td>
+      <td data-label="From" class="meta">pid5bf.negative_affect</td></tr><tr><td>pid5 detachment</td>
+      <td class="num" data-label="Value">0.0</td>
+      <td data-label="From" class="meta">pid5bf.detachment</td></tr><tr><td>pid5 antagonism</td>
+      <td class="num" data-label="Value">0.0</td>
+      <td data-label="From" class="meta">pid5bf.antagonism</td></tr><tr><td>pid5 disinhibition</td>
+      <td class="num" data-label="Value">0.0</td>
+      <td data-label="From" class="meta">pid5bf.disinhibition</td></tr><tr><td>pid5 psychoticism</td>
+      <td class="num" data-label="Value">0.0</td>
+      <td data-label="From" class="meta">pid5bf.psychoticism</td></tr><tr><td>mcmi schizoid</td>
+      <td class="num" data-label="Value">35</td>
+      <td data-label="From" class="meta">mcmi.schizoid</td></tr><tr><td>mcmi avoidant</td>
+      <td class="num" data-label="Value">48</td>
+      <td data-label="From" class="meta">mcmi.avoidant</td></tr><tr><td>mcmi narcissistic</td>
+      <td class="num" data-label="Value">58</td>
+      <td data-label="From" class="meta">mcmi.narcissistic</td></tr><tr><td>mcmi antisocial</td>
+      <td class="num" data-label="Value">30</td>
+      <td data-label="From" class="meta">mcmi.antisocial</td></tr><tr><td>mcmi compulsive</td>
+      <td class="num" data-label="Value">34</td>
+      <td data-label="From" class="meta">mcmi.compulsive</td></tr><tr><td>mcmi schizotypal</td>
+      <td class="num" data-label="Value">20</td>
+      <td data-label="From" class="meta">mcmi.schizotypal</td></tr><tr><td>mcmi borderline</td>
+      <td class="num" data-label="Value">55</td>
+      <td data-label="From" class="meta">mcmi.borderline</td></tr><tr><td>mcmi anxiety</td>
+      <td class="num" data-label="Value">78</td>
+      <td data-label="From" class="meta">mcmi.anxiety</td></tr><tr><td>mcmi bipolar</td>
+      <td class="num" data-label="Value">60</td>
+      <td data-label="From" class="meta">mcmi.bipolar</td></tr><tr><td>mcmi dysthymia</td>
+      <td class="num" data-label="Value">64</td>
+      <td data-label="From" class="meta">mcmi.dysthymia</td></tr><tr><td>mcmi alcohol</td>
+      <td class="num" data-label="Value">40</td>
+      <td data-label="From" class="meta">mcmi.alcohol</td></tr><tr><td>mcmi drug</td>
+      <td class="num" data-label="Value">20</td>
+      <td data-label="From" class="meta">mcmi.drug</td></tr><tr><td>mcmi ptsd</td>
+      <td class="num" data-label="Value">35</td>
+      <td data-label="From" class="meta">mcmi.ptsd</td></tr><tr><td>mcmi thought</td>
+      <td class="num" data-label="Value">30</td>
+      <td data-label="From" class="meta">mcmi.thought</td></tr><tr><td>mcmi major dep</td>
+      <td class="num" data-label="Value">44</td>
+      <td data-label="From" class="meta">mcmi.major_dep</td></tr><tr><td>mcmi delusional</td>
+      <td class="num" data-label="Value">10</td>
+      <td data-label="From" class="meta">mcmi.delusional</td></tr><tr><td>mdq screen code</td>
+      <td class="num" data-label="Value">3</td>
+      <td data-label="From" class="meta">mdq.positive_screen</td></tr><tr><td>observed inattention only in mood episodes</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.inattention_only_in_mood_episodes</td></tr><tr><td>observed repetition ego dystonic</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.repetition_ego_dystonic</td></tr><tr><td>observed repetition ego syntonic</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">clinical_observation.differential.repetition_ego_syntonic</td></tr><tr><td>observed social fear eases with familiar</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.social_fear_eases_with_familiar</td></tr><tr><td>observed self core disturbance</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.self_core_disturbance</td></tr><tr><td>observed tics present</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.tics_present</td></tr><tr><td>observed psychotic symptoms</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.psychotic_symptoms</td></tr><tr><td>observed validity concern</td>
+      <td class="num" data-label="Value">False</td>
+      <td data-label="From" class="meta">clinical_observation.differential.validity_concern</td></tr><tr><td>recorded episode depressive</td>
+      <td class="num" data-label="Value">True</td>
+      <td data-label="From" class="meta">episodes.depressive</td></tr><tr><td>phq9 total</td>
+      <td class="num" data-label="Value">9</td>
+      <td data-label="From" class="meta">phq9.total</td></tr>
+    </tbody></table></div>
+  </details>
+  <p class="meta crit-engine">PESAD: PESAD is an academic rule-based expert system over the DSM-5-TR criteria. It is not a medical device, it does not provide a diagnosis and it does not replace a qualified mental-health professional. Use it for educational purposes only.</p>
+  
+</div>
+
+</section>
+
+<section class="block" id="account">
+<div class="panel">
+  <h3 style="margin-top:0">Patient&#39;s personal area <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">With an account the patient finds the completed assessments (locked) and only what you release: results one by one, and the report once signed. Informants keep their links and their answers are not shown to the patient unless you share them.</div></details></h3>
+  
+  
+  
+  <p>Account linked since 30/11/2026 (by invitation).</p>
+  
+  
+  <form method="post" action="#" data-off="1" class="inline" data-confirm="Close the link?"><button type="submit" class="small ghost">Close the link</button></form>
+  
+  
+  <h4>Shared with the patient</h4>
+  
+  <ul>
+  <li><a href="risultato-6.html">PHQ-9</a> <span class="meta">27/08/2026</span></li><li><a href="risultato-7.html">PHQ-9</a> <span class="meta">24/11/2026</span></li><li><a href="risultato-8.html">GAD-7</a> <span class="meta">24/11/2026</span></li><li><a href="risultato-26.html">CPT go/no-go</a> <span class="meta">24/11/2026</span></li><li><a href="risultato-27.html">Colour-word</a> <span class="meta">24/11/2026</span></li><li><a href="risultato-28.html">n-back</a> <span class="meta">24/11/2026</span></li>
+  <li><a href="referto-patient-it.html">Summary for the person</a></li><li><a href="referto-clinical-it.html">Clinical report</a></li>
+  </ul>
+</div>
+</section>
+
+<section class="block" id="consents">
+<div class="panel">
+  <h3 style="margin-top:0">Consents <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">The clinical consent covers the processing of the data for the assessment; the research consent, separate and optional, allows the anonymised export of the data. The webcam consent is given by the person on the link, for each link.</div></details></h3>
+  <div class="consent-grid">
+  
+  <div class="consent-item">
+    <div><strong>Clinical consent</strong>
+      <div class="meta">given, 30/11/2026, written, text of 17/11/2026</div>
+      </div>
+    <form method="post" action="#" data-off="1" class="row">
+      <input type="hidden" name="kind" value="clinical">
+      <input type="hidden" name="granted" value="0"><button type="submit" class="small ghost">Record withdrawal</button>
+      
+    </form>
+  </div>
+  
+  <div class="consent-item">
+    <div><strong>Research consent</strong>
+      <div class="meta">not recorded</div>
+      </div>
+    <form method="post" action="#" data-off="1" class="row">
+      <input type="hidden" name="kind" value="research">
+      <input type="hidden" name="granted" value="1">
+      <select name="method" aria-label="How it was given" style="width:auto"><option value="written">written</option><option value="oral">oral</option><option value="online">online</option></select>
+      <button type="submit" class="small">Record as given</button>
+    </form>
+  </div>
+  
+  <div class="consent-item">
+    <div><strong>Webcam module</strong>
+      <div class="meta">0 webcam records kept. The person gives or withdraws this consent from the link or the personal area; if they withdraw it with you, record it here.</div></div>
+    
+  </div>
+  </div>
+  <p class="meta">Anonymised export of the patients with research consent (no names, codes or dates, age in bands): <a href="#" data-off="1">CSV</a> · <a href="#" data-off="1">JSON</a></p>
+</div>
+</section>
+
+<section class="block" id="gdpr">
+
+<div class="panel">
+  <h3 style="margin-top:0">Data protection <details class="info"><summary aria-label="More information">i</summary><div class="info-pop">Export all data of this patient (decrypted JSON) or delete them permanently. The audit log keeps only the internal identifier.</div></details></h3>
+  <div class="row">
+    <a class="btn ghost" href="#" data-off="1">Export data</a>
+    <a class="btn ghost" href="#" data-off="1">Access log</a>
+    <a class="btn ghost" href="#" data-off="1">Export with documents (ZIP)</a>
+  </div>
+  <form method="post" action="#" data-off="1" class="row">
+    <input type="hidden" name="hold" value="1">
+    <span class="meta">Last activity 30/11/2026: the retention period runs from this date.</span>
+    <button class="linkbtn" type="submit">Suspend retention</button>
+  </form>
+  
+  <form method="post" action="#" data-off="1" class="row" style="margin-top:var(--sp-4)">
+    
+    <input name="confirm" placeholder="Type ES-01 to confirm" style="max-width:20rem" aria-label="Type ES-01 to confirm">
+    <button class="danger" type="submit">Delete patient</button>
+  </form>
+</div>
+</section>
+
+</main>
+<p class="proto-banner" role="note">Prototype: use only test data or anonymised cases, never identifiable real patients.</p>
+
+
+
+
+<script src="../assets/static/js/ui.js" defer></script>
+<script src="../assets/static/js/aura.js" defer></script>
+
+</body>
+</html>

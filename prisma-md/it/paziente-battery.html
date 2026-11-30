@@ -1,0 +1,1135 @@
+<!doctype html><html lang="it" data-prefs-scope="user" data-prefs='{}'>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="csrf" content="qC06PaYifED9ZiM_Q6TDokLl3v9dCSXnD5uAseXJlLA">
+<title>ES-01 | Prisma MD</title>
+<link rel="preload" href="../assets/static/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/static/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" id="palette" href="../assets/palette.css">
+<link rel="stylesheet" href="../assets/static/css/app.css">
+<script src="../assets/static/js/theme.js"></script>
+
+<style>.vetrina-banner{position:sticky;top:0;z-index:50;background:#7338a8;color:#fff;font:500 13px/1.4 system-ui,sans-serif;padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}.vetrina-banner a{color:#fff;text-decoration:underline}form button,form input[type=submit],[data-off]{cursor:not-allowed}</style><script>document.addEventListener('submit',e=>e.preventDefault(),true);document.addEventListener('click',e=>{if(e.target.closest('[data-off]'))e.preventDefault()},true);</script></head>
+<body class=""><div class="vetrina-banner" role="note"><span>Esempio didattico · paziente fittizio, dati inventati. Sono le pagine vere di Prisma MD, in sola lettura: i pulsanti non inviano nulla.</span><a href="../index.html">Torna alla vetrina</a></div>
+<a class="skip-link" href="#main">Vai al contenuto</a>
+
+
+
+
+
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="logo " href="clinico.html" aria-label="Prisma MD: pagina iniziale"><svg class="mark" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-12.03 -11.21 24.84 24.84">
+<polygon points="2.51,-9.01 8.69,2.85 -3.52,1.56" fill="#B9A3DB" fill-opacity="0.36"/>
+<polygon points="-4.21,3.41 0.00,11.42 1.66,2.73" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="1.66,2.73 0.00,11.42 4.36,4.38" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="4.36,4.38 0.00,11.42 -1.81,5.14" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-1.81,5.14 0.00,11.42 -4.21,3.41" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="-9.38,5.00 -3.52,1.56 8.69,2.85 4.21,6.66" fill="#8E6CC0" fill-opacity="0.36"/>
+<polygon points="-9.51,-6.67 -5.27,1.39 -1.42,-3.16" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-1.09,-6.05 -9.51,-6.67 -1.42,-3.16" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="-9.51,-6.67 -1.09,-6.05 -5.17,-1.28" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="-5.27,1.39 -9.51,-6.67 -5.17,-1.28" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="-2.86,-6.85 2.51,-9.01 -3.52,1.56 -9.38,5.00" fill="#F3EEF9" fill-opacity="0.36"/>
+<polygon points="-5.27,1.39 -4.21,3.41 1.66,2.73 2.46,-1.48 -1.42,-3.16" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="2.46,-1.48 1.66,2.73 4.36,4.38 5.50,2.53 4.87,-2.62" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="2.46,-1.48 4.87,-2.62 1.10,-5.89 -1.09,-6.05 -1.42,-3.16" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="-1.09,-6.05 1.10,-5.89 1.59,-0.64 -2.80,1.68 -5.17,-1.28" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="5.50,2.53 4.36,4.38 -1.81,5.14 -2.80,1.68 1.59,-0.64" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-2.80,1.68 -1.81,5.14 -4.21,3.41 -5.27,1.39 -5.17,-1.28" fill="#CDA661" fill-opacity="0.42"/>
+<polygon points="4.21,6.66 8.69,2.85 2.51,-9.01 -2.86,-6.85" fill="#9363BE" fill-opacity="0.36"/>
+<polygon points="5.50,2.53 10.29,-5.21 4.87,-2.62" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="4.87,-2.62 10.29,-5.21 1.10,-5.89" fill="#BF9248" fill-opacity="0.42"/>
+<polygon points="1.10,-5.89 10.29,-5.21 1.59,-0.64" fill="#E1C184" fill-opacity="0.42"/>
+<polygon points="10.29,-5.21 5.50,2.53 1.59,-0.64" fill="#B98A3E" fill-opacity="0.42"/>
+<polygon points="-9.38,5.00 4.21,6.66 -2.86,-6.85" fill="#B9A3DB" fill-opacity="0.36"/>
+<line x1="-9.38" y1="5.00" x2="4.21" y2="6.66" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.21" y1="6.66" x2="-2.86" y2="-6.85" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-9.38" y1="5.00" x2="-2.86" y2="-6.85" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.26" y1="-5.66" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="2.51" y1="-9.01" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-9.38" y1="5.00" x2="-9.38" y2="5.00" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="4.21" y1="6.66" x2="7.38" y2="3.96" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-2.86" y1="-6.85" x2="2.51" y2="-9.01" stroke="#9363BE" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-1.57" y1="5.95" x2="0.00" y2="11.42" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="1.59" y1="-0.64" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-2.80" y1="1.68" x2="-2.80" y2="1.68" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-5.62" y1="-1.83" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="10.29" y1="-5.21" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="0.00" y2="11.42" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-9.51" y1="-6.67" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="-2.96" y2="5.78" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-6.31" y1="-0.58" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="0.00" y1="11.42" x2="3.03" y2="6.52" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="5.50" y1="2.53" x2="10.29" y2="-5.21" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="10.29" y1="-5.21" x2="1.10" y2="-5.89" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="-3.22" y1="-6.21" x2="-9.51" y2="-6.67" stroke="#A87A30" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="-3.22,-2.26 2.90,-2.46 3.12,-2.04" fill="#E8574F" stroke="#E8574F" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.12,-2.04 3.30,-1.67" fill="#F5C842" stroke="#F5C842" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.30,-1.67 3.47,-1.36" fill="#3F8FD8" stroke="#3F8FD8" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="-3.22,-2.26 3.47,-1.36 3.62,-1.08" fill="#7A4CC2" stroke="#7A4CC2" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="2.90,-2.46 9.76,-1.84 9.88,-0.33 3.12,-2.04" fill="#E8574F" stroke="#E8574F" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.12,-2.04 9.88,-0.33 9.76,1.17 3.30,-1.67" fill="#F5C842" stroke="#F5C842" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.30,-1.67 9.76,1.17 9.31,2.73 3.47,-1.36" fill="#3F8FD8" stroke="#3F8FD8" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="3.47,-1.36 9.31,2.73 7.89,4.65 3.62,-1.08" fill="#7A4CC2" stroke="#7A4CC2" stroke-width="0.3" stroke-linejoin="round"/>
+</svg>
+<span class="wordmark">Prisma<span class="wm-tag"><span class="sr-only"> </span>MD</span></span></a>
+    <nav class="mainnav" aria-label="Menu principale">
+      
+      
+      <a href="clinico.html" aria-current="page">Pazienti</a>
+      <a href="#" data-off="1" >Strumenti</a>
+      
+      <a href="#" data-off="1" >Organizzazione</a>
+      
+      
+    </nav>
+    <div class="appbar-tools">
+      
+<span class="toggles" role="group" aria-label="Lingua">
+  
+  <a href="#" data-off="1" aria-current="true">IT</a><a href="#" data-off="1" >EN</a>
+</span>
+
+
+
+
+<details class="menu aura-menu">
+  <summary class="aura-summary" aria-label="Qual è la tua aura oggi?"><span class="aura-dot" aria-hidden="true"></span><span class="aura-text aura-text-full" aria-hidden="true">Qual è la tua aura oggi?</span><span class="aura-text aura-text-short" aria-hidden="true">La tua aura</span></summary>
+  <div class="menu-pop aura-pop" role="group" aria-label="Qual è la tua aura oggi?">
+    <p class="pop-title">Qual è la tua aura oggi?</p>
+    <p class="meta">Scegli una tinta sulla ruota e la sua intensità con il cursore; gli altri colori dell&#39;interfaccia si adattano e il testo resta leggibile.</p>
+    <div class="why-row">
+      <button type="button" class="linkbtn why-btn" aria-expanded="false" aria-controls="aura-why">Perché un&#39;aura?</button>
+      <span class="aura-nd">pensata per i disturbi del neurosviluppo</span>
+    </div>
+    
+    
+    <div class="why-panel" id="aura-why" hidden>
+      
+
+<p>Il nome viene dalle <em>aure</em> colorate che alcune persone dicono di vedere intorno agli altri; la ricerca ha confrontato questi racconti con la sinestesia (in cui uno stimolo evoca anche un colore): <a href="https://doi.org/10.1080/02643290342000393" target="_blank" rel="noopener">Ward (2004) <span class="newtab">(si apre in una nuova scheda)</span></a> ha descritto una donna in cui i nomi delle persone che conosce, e le parole cariche di emozione, evocano colori, mentre <a href="https://doi.org/10.1016/j.concog.2011.11.010" target="_blank" rel="noopener">Milán et al. (2012) <span class="newtab">(si apre in una nuova scheda)</span></a>, confrontando sinesteti che vedono colori sui volti familiari con le descrizioni delle <em>aure</em>, hanno trovato le due esperienze piuttosto diverse.</p>
+
+<p>La sinestesia è quasi tre volte più frequente negli adulti autistici (18,9% contro 7,2%, <a href="https://doi.org/10.1186/2040-2392-4-40" target="_blank" rel="noopener">Baron-Cohen et al. 2013 <span class="newtab">(si apre in una nuova scheda)</span></a>); questo non vuol dire che le persone autistiche vedano le <em>aure</em>, e l&#39;<em>aura</em> di Prisma MD è soltanto una tavolozza.</p>
+
+<p>La sensibilità agli stimoli sensoriali è frequente nell&#39;autismo (è fra i criteri del DSM-5 per l&#39;autismo, <a href="https://doi.org/10.1176/appi.books.9780890425596" target="_blank" rel="noopener">APA 2013 <span class="newtab">(si apre in una nuova scheda)</span></a>) ed è associata anche ai tratti ADHD (<a href="https://doi.org/10.1016/j.comppsych.2017.10.008" target="_blank" rel="noopener">Panagiotidi et al. 2018 <span class="newtab">(si apre in una nuova scheda)</span></a>); per questo, colori adatti a una persona possono stancarne un&#39;altra. Qui scegli tu la tinta e l&#39;intensità, fino a Quiete, quasi senza colore, e per ogni <em>aura</em> i colori del testo sono calcolati in modo che il contrasto con lo sfondo arrivi almeno a 4,5:1, il livello AA delle WCAG.</p>
+
+<p>Se accedi come clinico la scelta viene salvata con il tuo account; se apri un link come paziente o informatore resta in questo browser, e sulle pagine pubbliche in un cookie.</p>
+    </div>
+    <div class="aura-wheel" data-names='["Melograno", "Vermiglio", "Ambra", "Ocra", "Miele", "Oliva", "Tiglio", "Muschio", "Felce", "Salvia", "Giada", "Menta", "Laguna", "Ghiaccio", "Oceano", "Fiordaliso", "Notte", "Indaco", "Glicine", "Lavanda", "Orchidea", "Malva", "Peonia", "Corallo"]'>
+      <div class="aura-ring" aria-hidden="true"></div>
+      <div class="aura-thumb" role="slider" tabindex="0" aria-label="Tinta" aria-valuemin="0" aria-valuemax="345"
+           aria-valuenow="270"><span></span></div>
+      <div class="aura-center"><span class="aura-sample" aria-hidden="true"></span><span class="aura-hue-name" aria-live="polite"></span></div>
+    </div>
+    <p class="hint">Da tastiera: frecce destra e sinistra per la tinta, su e giù per l&#39;intensità.</p>
+    <label for="aura-chroma" class="aura-range-label">Intensità</label>
+    <input type="range" id="aura-chroma" min="0" max="100" step="10" value="70" data-quiet="Quiete">
+    <div class="range-ends" aria-hidden="true"><span>Quiete</span><span>Intensa</span></div>
+    <p class="aura-presets-title">Aure pronte</p>
+    <div class="aura-presets" role="group" aria-label="Aure pronte">
+      <button type="button" class="aura-chipbtn" data-aura="glicine" data-h="270" data-c="70"
+        aria-pressed="true"><span class="aura-chip" style="background: linear-gradient(135deg, #8E6CC0 0 55%, #9f8b5a 55% 100%)"></span>Glicine</button><button type="button" class="aura-chipbtn" data-aura="oceano" data-h="210" data-c="80"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #3F7CB4 0 55%, #b46a3f 55% 100%)"></span>Oceano</button><button type="button" class="aura-chipbtn" data-aura="salvia" data-h="135" data-c="30"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #6A9A78 0 55%, #9a6e6a 55% 100%)"></span>Salvia</button><button type="button" class="aura-chipbtn" data-aura="ambra" data-h="30" data-c="90"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #C08A3E 0 55%, #543ec0 55% 100%)"></span>Ambra</button><button type="button" class="aura-chipbtn" data-aura="corallo" data-h="345" data-c="80"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #C96C7E 0 55%, #619b53 55% 100%)"></span>Corallo</button><button type="button" class="aura-chipbtn" data-aura="notte" data-h="240" data-c="50"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #5A63A8 0 55%, #a87f5a 55% 100%)"></span>Notte</button><button type="button" class="aura-chipbtn" data-aura="quiete" data-h="255" data-c="0"
+        aria-pressed="false"><span class="aura-chip" style="background: linear-gradient(135deg, #8B8794 0 55%, #918d84 55% 100%)"></span>Quiete</button>
+    </div>
+    <p class="hint">Con Quiete si riduce anche il movimento dell&#39;interfaccia. Questionari e compiti mantengono i loro colori.</p>
+    <div class="pop-foot"><button type="button" class="linkbtn" data-aura-reset>Torna al glicine</button>
+      <span class="meta pref-saved" role="status" aria-live="polite" data-saved-text="Salvato"></span></div>
+  </div>
+</details>
+
+
+<details class="menu comfort-menu">
+  <summary class="tool-btn" aria-label="Preferenze di visualizzazione" title="Preferenze di visualizzazione">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M2 4h7M13 4h1M2 12h2M8 12h6"/><circle cx="11" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/></svg>
+  </summary>
+  <div class="menu-pop comfort-pop" role="group" aria-label="Preferenze di visualizzazione">
+    <p class="pop-title">Come preferisci Prisma MD?</p>
+    <p class="meta">Movimento, trasparenze, testo e suoni dell&#39;interfaccia. Puoi cambiarli in ogni momento da questo stesso pulsante.</p>
+    
+<fieldset class="pref-row">
+  <legend>Movimento</legend>
+  <div class="seg" role="radiogroup" aria-label="Movimento">
+    <label><input type="radio" name="pref-motion" value="quiet" data-pref="motion"><span>Quiete</span></label><label><input type="radio" name="pref-motion" value="balanced" data-pref="motion"><span>Equilibrato</span></label><label><input type="radio" name="pref-motion" value="vivid" data-pref="motion"><span>Vivace</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Trasparenze</legend>
+  <div class="seg" role="radiogroup" aria-label="Trasparenze">
+    <label><input type="radio" name="pref-glass" value="on" data-pref="glass"><span>Sì</span></label><label><input type="radio" name="pref-glass" value="off" data-pref="glass"><span>No</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Dimensione del testo</legend>
+  <div class="seg" role="radiogroup" aria-label="Dimensione del testo">
+    <label><input type="radio" name="pref-text" value="s" data-pref="text"><span>Piccolo</span></label><label><input type="radio" name="pref-text" value="m" data-pref="text" checked><span>Normale</span></label><label><input type="radio" name="pref-text" value="l" data-pref="text"><span>Grande</span></label><label><input type="radio" name="pref-text" value="xl" data-pref="text"><span>Più grande</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Spaziatura</legend>
+  <div class="seg" role="radiogroup" aria-label="Spaziatura">
+    <label><input type="radio" name="pref-spacing" value="normal" data-pref="spacing" checked><span>Normale</span></label><label><input type="radio" name="pref-spacing" value="wide" data-pref="spacing"><span>Ampia</span></label>
+  </div>
+</fieldset>
+
+    <fieldset class="pref-row">
+      <legend><label for="pref-font">Carattere</label></legend>
+      <select id="pref-font" data-pref="font">
+        <option value="public" class="font-public" selected>Public Sans (predefinito)</option><option value="atkinson" class="font-atkinson">Atkinson Hyperlegible</option><option value="lexend" class="font-lexend">Lexend</option><option value="opendyslexic" class="font-opendyslexic">OpenDyslexic</option>
+      </select>
+      <p class="hint">La scelta è di gusto: nessuno studio ha mostrato che uno di questi caratteri migliori la lettura.</p>
+    </fieldset>
+    
+<fieldset class="pref-row">
+  <legend>Densità</legend>
+  <div class="seg" role="radiogroup" aria-label="Densità">
+    <label><input type="radio" name="pref-density" value="compact" data-pref="density"><span>Compatta</span></label><label><input type="radio" name="pref-density" value="normal" data-pref="density" checked><span>Normale</span></label><label><input type="radio" name="pref-density" value="airy" data-pref="density"><span>Ariosa</span></label>
+  </div>
+</fieldset>
+
+    
+<fieldset class="pref-row">
+  <legend>Suoni</legend>
+  <div class="seg" role="radiogroup" aria-label="Suoni">
+    <label><input type="radio" name="pref-sound" value="off" data-pref="sound" checked><span>Spenti</span></label><label><input type="radio" name="pref-sound" value="on" data-pref="sound"><span>Tenui</span></label>
+  </div>
+</fieldset>
+
+    <p class="hint">Durante i questionari e i compiti l&#39;aspetto è lo stesso per tutti, perché i risultati siano confrontabili.</p>
+    <div class="pop-foot"><button type="button" class="linkbtn" data-pref-reset>Torna alle impostazioni predefinite</button>
+      <span class="meta pref-saved" role="status" aria-live="polite" data-saved-text="Salvato"></span></div>
+  </div>
+</details>
+
+
+<span class="toggles"><button type="button" id="theme-toggle" aria-label="Tema chiaro o scuro" title="Tema chiaro o scuro">
+  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+</button></span>
+
+      <details class="menu">
+        <summary aria-label="Profilo"><span class="avatar">C</span></summary>
+        <div class="menu-pop">
+          <div class="who"><strong>Clinico di esempio</strong><span class="meta">Medico chirurgo</span></div>
+          <span class="meta">Studio di Clinico di esempio &middot; titolare</span>
+          <a href="#" data-off="1">Profilo</a>
+          <a href="#" data-off="1">Elenco degli specialisti affiliati</a><a href="#" data-off="1">Richieste di valutazione</a>
+          <a href="#" data-off="1">Sicurezza</a>
+          <form method="post" action="#" data-off="1"><button class="menu-item" type="submit">Esci</button></form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="content" id="main"><p class="notice ui"><a href="#" data-off="1">Hai 1 nuovo avviso dell&#39;account: leggilo nella pagina Sicurezza.</a></p>
+<header class="patient-head">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+      <p class="meta" style="margin:0 0 var(--sp-1)"><a href="clinico.html">Pazienti</a></p>
+      <div class="title"><h1>ES-01</h1><span class="name">Paziente di esempio</span></div>
+    </div>
+    <div class="row">
+      <form method="post" action="#" data-off="1">
+        <input type="hidden" name="language" value="it"><button type="submit">Genera bozza</button></form>
+      <a class="btn ghost" href="?tab=battery">Crea link</a>
+      <details class="menu"><summary class="btn ghost" aria-label="Altre azioni">&#8943;</summary>
+        <div class="menu-pop">
+          <a href="#" data-off="1">Modifica</a>
+          <a href="#" data-off="1">Esporta dati</a>
+          <a href="#" data-off="1">Registro degli accessi</a>
+          <a href="#" data-off="1">findings JSON</a>
+          <a class="danger-item" href="?tab=report#gdpr">Cancella paziente</a>
+        </div></details>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip">32 anni</span>
+    <span class="chip">Femmina</span>
+    <span class="chip">18 anni di scolarità</span>
+    <span class="chip">Ricercatrice (dati sintetici)</span>
+    <span class="chip quiet">Inviante: Medico di medicina generale (esempio)</span>
+    
+    
+    <span class="chip primary">1 link aperto</span>
+    
+  </div>
+</header>
+
+
+
+
+<div class="strip">
+  <a class="tile low" href="risultato-7.html">
+    <span class="tl">PHQ-9</span><span class="tv">9</span>
+    <span class="ts">≥ 10</span></a><a class="tile high" href="risultato-4.html">
+    <span class="tl">ASRS v1.1 Parte A</span><span class="tv">5</span>
+    <span class="ts"><span class="tag">sopra</span> ≥ 4</span></a><a class="tile high" href="#" data-off="1">
+    <span class="tl">WURS-25</span><span class="tv">50</span>
+    <span class="ts"><span class="tag">sopra</span> ≥ 46</span></a><a class="tile high" href="risultato-8.html">
+    <span class="tl">GAD-7</span><span class="tv">12</span>
+    <span class="ts"><span class="tag">sopra</span> ≥ 10</span></a><a class="tile low" href="risultato-9.html">
+    <span class="tl">AUDIT</span><span class="tv">2</span>
+    <span class="ts">≥ 8</span></a><a class="tile low" href="risultato-10.html">
+    <span class="tl">ASQ</span><span class="tv">0</span>
+    <span class="ts">≥ 1</span></a><a class="tile high" href="risultato-11.html">
+    <span class="tl">RAADS-14 Screen</span><span class="tv">16</span>
+    <span class="ts"><span class="tag">sopra</span> ≥ 14</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">AQ</span><span class="tv">24</span>
+    <span class="ts">≥ 32</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">EQ</span><span class="tv">42</span>
+    <span class="ts">≤ 30</span></a><a class="tile low" href="#" data-off="1">
+    <span class="tl">OCI-R</span><span class="tv">16</span>
+    <span class="ts">≥ 21</span></a>
+</div>
+
+<nav class="tabs" aria-label="Sezioni">
+  
+  <a href="?tab=overview" >Panoramica</a>
+  <a href="?tab=battery" aria-current="page">Batteria</a>
+  <a href="?tab=results" >Risultati</a>
+  <a href="?tab=report" >Referto</a>
+</nav>
+
+
+<div id="alerts">
+
+</div>
+
+
+<section class="block" id="assign">
+<h2>Batterie e link</h2>
+
+
+
+
+<div class="panel ui consent-now" id="consent-clinical">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><strong>Consenso clinico</strong>
+      <div class="meta">dato, 30/11/2026, scritto, testo del 17/11/2026</div>
+      
+      
+      <p class="meta"><a href="#" data-off="1" target="_blank" rel="noopener">Testo stampabile dell&#39;informativa A e del consenso B</a> (in vigore: testo del 17/11/2026, si apre in una nuova scheda)</p>
+    </div>
+    
+  </div>
+</div>
+
+<div class="panel" id="assign-1" style="margin-top:var(--sp-4)">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">Percorso ADHD adulto - standard</h3><span class="meta">30/11/2026</span></div>
+  <div class="tablewrap"><table class="stack"><thead><tr><th>Strumento</th><th>Chi risponde</th><th>Stato</th><th></th></tr></thead><tbody>
+  
+  <tr><td>Anamnesi <span class="meta">Anamnesi strutturata (autocompilata)</span></td>
+  <td data-label="Chi risponde">Autovalutazione</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap">
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Anamnesi">Togli</button></form></div></td></tr>
+  
+  <tr><td>Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti)</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Materiale scolastico">Togli</button></form></div></td></tr>
+  
+  <tr><td>Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi)</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Documentazione sanitaria">Togli</button></form></div></td></tr>
+  
+  <tr><td>ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande)</span></td>
+  <td data-label="Chi risponde">Autovalutazione</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap">
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: ASRS v1.1 Parte A">Togli</button></form></div></td></tr>
+  
+  <tr><td>MCMI <span class="meta">Millon Clinical Multiaxial Inventory (punteggi)</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: MCMI">Togli</button></form></div></td></tr>
+  
+  <tr><td>Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione)</span></td>
+  <td data-label="Chi risponde">Autovalutazione</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap">
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Checklist ND">Togli</button></form></div></td></tr>
+  
+  <tr><td>Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore)</span></td>
+  <td data-label="Chi risponde">Informatore</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap">
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Checklist ND (informatore)">Togli</button></form></div></td></tr>
+  
+  <tr><td>Osservazione <span class="meta">Osservazione clinica</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Osservazione">Togli</button></form></div></td></tr>
+  
+  <tr><td>DIVA-5 <span class="meta">Scheda di registrazione DIVA-5 (intervista condotta dal clinico)</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: DIVA-5">Togli</button></form></div></td></tr>
+  
+  <tr><td>WURS-25 <span class="meta">Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia)</span></td>
+  <td data-label="Chi risponde">Autovalutazione</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap">
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: WURS-25">Togli</button></form></div></td></tr>
+  
+  <tr><td>Test NP <span class="meta">Test neuropsicologici (punteggi)</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Test NP">Togli</button></form></div></td></tr>
+  
+  <tr><td>Restituzione <span class="meta">Seduta di restituzione</span></td>
+  <td data-label="Chi risponde">Clinico</td>
+  <td data-label="Stato"><span class="chip quiet">in attesa</span></td>
+  <td><div class="row" style="gap:.4rem;flex-wrap:nowrap"><a class="btn ghost small" href="#" data-off="1">Compila</a>
+  <form method="post" action="#" data-off="1"><button class="linkbtn" type="submit" title="Togli" aria-label="Togli: Restituzione">Togli</button></form></div></td></tr>
+  
+  </tbody></table></div>
+  <form method="post" action="#" data-off="1" class="row addinstr">
+    
+    <select name="instrument" aria-label="Aggiungi alla batteria" style="width:auto;max-width:100%">
+    <optgroup label="Livello 0: anamnesi"><option value="clinical_observation">Osservazione: Osservazione clinica</option><option value="feedback_session">Restituzione: Seduta di restituzione</option><option value="anamnesis">Anamnesi: Anamnesi strutturata (autocompilata)</option><option value="health_records">Documentazione sanitaria: Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi)</option><option value="nd_checklist_informant">Checklist ND (informatore): Checklist della storia del neurosviluppo (informatore)</option><option value="nd_checklist_self">Checklist ND: Checklist della storia del neurosviluppo (autovalutazione)</option><option value="nd_status_self">Il suo percorso: Il suo percorso: diagnosi ricevute o sospettate, e il suo racconto (autovalutazione)</option><option value="school_records">Materiale scolastico: Materiale scolastico (pagelle e giudizi degli insegnanti)</option></optgroup><optgroup label="Livello 1: screening"><option value="gad7">GAD-7: Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item)</option><option value="asrs5">ASRS-5: Adult ADHD Self-Report Screening Scale for DSM-5 (scala di screening autosomministrata per l&#39;ADHD dell&#39;adulto)</option><option value="asrs_v11_parta">ASRS v1.1 Parte A: Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande)</option><option value="aq10">AQ-10: Quoziente di Spettro Autistico, 10 item (AQ-10, adulti)</option><option value="raads14">RAADS-14 Screen: RAADS-14 Screen (versione breve di screening della RAADS-R)</option><option value="catq">CAT-Q: Camouflaging Autistic Traits Questionnaire (Questionario sul camuffamento dei tratti autistici)</option><option value="arhq">ARHQ: Adult Reading History Questionnaire (questionario sulla storia di lettura dell&#39;adulto)</option><option value="phq9">PHQ-9: Questionario sulla salute del/della paziente-9 (PHQ-9)</option><option value="asq">ASQ: Domande di screening per il rischio di suicidio (ASQ)</option><option value="audit">AUDIT: Alcohol Use Disorders Identification Test (test di identificazione dei disturbi da uso di alcol)</option></optgroup><optgroup label="Livello 2: approfondimento per dominio"><option value="asrs_v11">ASRS v1.1: Adult ADHD Self-Report Scale v1.1, Symptom Checklist (punteggi)</option><option value="baars4">BAARS-IV: Barkley Adult ADHD Rating Scale-IV (punteggi)</option><option value="caars">CAARS: Conners&#39; Adult ADHD Rating Scales (punteggi)</option><option value="conners_cpt3">Conners CPT 3: Conners Continuous Performance Test 3 (punteggi)</option><option value="cpt">CPT go/no-go: Compito di prestazione continua (go/no-go)</option><option value="diva5">DIVA-5: Scheda di registrazione DIVA-5 (intervista condotta dal clinico)</option><option value="moxo">MOXO d-CPT: MOXO d-CPT (punteggi)</option><option value="wurs25">WURS-25: Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia)</option><option value="adir">ADI-R: Autism Diagnostic Interview-Revised (punteggi)</option><option value="ados2">ADOS-2: ADOS-2 Modulo 4 (punteggi)</option><option value="aq">AQ: Quoziente di Spettro Autistico (AQ, adulti)</option><option value="bapq">BAPQ: Broad Autism Phenotype Questionnaire (questionario sul fenotipo autistico allargato, autovalutazione)</option><option value="eq">EQ: Quoziente di Empatia (EQ, adulti)</option><option value="raads_r">RAADS-R: Ritvo Autism Asperger Diagnostic Scale-Revised (punteggi)</option><option value="sqr">SQ-R: Quoziente di Sistemizzazione rivisto (SQ-R, adulti)</option><option value="srs2">SRS-2: Social Responsiveness Scale, II ed. (punteggi)</option><option value="ders16">DERS-16: Difficulties in Emotion Regulation Scale, versione a 16 item (difficoltà di regolazione emotiva)</option><option value="paq">PAQ: Perth Alexithymia Questionnaire (questionario sull&#39;alessitimia)</option><option value="tas20">TAS-20: Toronto Alexithymia Scale-20 (punteggi)</option><option value="adexi">ADEXI: Adult Executive Functioning Inventory (ADEXI, autovalutazione)</option><option value="brief_a">BRIEF-A: Behavior Rating Inventory of Executive Function - Adult (punteggi)</option><option value="stroop">Colore-parola: Compito di interferenza colore-parola</option><option value="trails">Percorsi: Trail making (versione digitale propria)</option><option value="np_battery">Test NP: Test neuropsicologici (punteggi)</option><option value="other_scores">Altro test: Altro test con licenza (punteggi)</option><option value="bda1630">BDA 16-30: BDA 16-30, lettura e scrittura (punteggi)</option><option value="corsi">Cubi di Corsi: Corsi block-tapping (3D)</option><option value="digit_span">Span di cifre: Span di cifre, in avanti e all&#39;indietro</option><option value="nback">n-back: Compito n-back di memoria di lavoro</option><option value="adc">ADC: Adult Developmental Co-ordination Disorders/Dyspraxia Checklist (checklist per il disturbo della coordinazione motoria nell&#39;adulto)</option><option value="pid5bf">PID-5-BF: Personality Inventory for DSM-5 - Brief Form (inventario di personalità per il DSM-5, forma breve, adulti)</option><option value="choice_rt">TR di scelta: Tempo di reazione di scelta</option><option value="simple_rt">TR semplice: Tempo di reazione semplice</option><option value="wais4">WAIS-IV: Wechsler Adult Intelligence Scale, IV ed. (punteggi)</option><option value="gsq">GSQ: Glasgow Sensory Questionnaire (questionario sulla sensibilità sensoriale)</option></optgroup><optgroup label="Livello 3: differenziale e comorbidità"><option value="ocir">OCI-R: Obsessive-Compulsive Inventory-Revised (inventario ossessivo-compulsivo, versione rivista)</option><option value="mcmi">MCMI: Millon Clinical Multiaxial Inventory (punteggi)</option><option value="scid5">SCID-5: SCID-5 (esito registrato dal clinico)</option><option value="mdq">MDQ: Mood Disorder Questionnaire (questionario sui disturbi dell&#39;umore)</option><option value="msi_bpd">MSI-BPD: McLean Screening Instrument for Borderline Personality Disorder (screening del disturbo borderline di personalità)</option><option value="sapas">SAPAS: Standardised Assessment of Personality - Abbreviated Scale (screening dei disturbi di personalità)</option><option value="isi">ISI: Insomnia Severity Index (indice di gravità dell&#39;insonnia)</option><option value="itq">ITQ: International Trauma Questionnaire (questionario internazionale sul trauma)</option><option value="pcl5">PCL-5: PTSD Checklist for DSM-5 (lista di controllo per il disturbo post-traumatico da stress)</option></optgroup><optgroup label="Livello 4: validità"><option value="validity_tests">PVT/SVT: Test di validità dei sintomi e della prestazione (punteggi)</option></optgroup>
+    </select>
+    <select name="respondent" aria-label="Chi risponde" style="width:auto"><option value="">Compilatore previsto</option><option value="self">Autovalutazione</option><option value="informant">Informatore</option></select>
+    <button type="submit" class="small ghost">Aggiungi alla batteria</button>
+  </form>
+  
+  <h4>Link</h4>
+  
+  <div class="row meta" style="padding:.3rem 0">
+    <span class="chip primary">attivo</span>
+    <span>Autovalutazione</span>
+    <span>0 su 4 completati</span>
+    <span>scade il 14/12/2026</span>
+    
+    
+    <form method="post" action="#" data-off="1">
+    <button class="linkbtn" type="submit">revoca</button></form>
+  </div>
+  
+  
+  <form method="post" action="#" data-off="1" class="row" style="margin-top:var(--sp-3)">
+    
+    <select name="respondent" aria-label="Chi risponde" style="width:auto"><option value="self">Autovalutazione</option><option value="informant">Informatore</option></select>
+    <input name="relation" placeholder="Relazione (per esempio madre, partner)" style="width:14rem" aria-label="Relazione (per esempio madre, partner)">
+    <select name="mode" aria-label="Modalità" style="width:auto"><option value="remote">da remoto</option><option value="clinic">in studio (apri ora)</option></select>
+    <select name="language" aria-label="Lingua" style="width:auto"><option value="it" selected>IT</option><option value="en" >EN</option></select>
+    <input name="days" type="number" min="1" max="60" value="14" style="width:5rem" aria-label="Giorni di validità">
+    <button type="submit" class="small">Crea link</button>
+  </form>
+</div>
+
+
+<details class="newbattery" ><summary class="btn">Assegna una batteria</summary>
+<div class="split">
+<form method="post" action="#" data-off="1" class="panel checks">
+  
+  <h3>Batteria predefinita</h3>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="adhd_adult" checked>
+    <span><strong>ADHD adulto - valutazione completa</strong><br><span class="meta">Anamnesi con informatore e documenti, screening dell&#39;ADHD e delle comorbidità più frequenti, DIVA-5, funzioni esecutive e regolazione emotiva, profilo cognitivo, modulo differenziale e misure di validità.</span><br>
+    <span class="meta">23 strumenti; circa 92 min per la persona, 8 per l&#39;informatore, 195 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore); informatore; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Osservazione <span class="meta">Osservazione clinica; clinico; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASQ <span class="meta">Domande di screening per il rischio di suicidio (ASQ); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AUDIT <span class="meta">Alcohol Use Disorders Identification Test (test di identificazione dei disturbi da uso di alcol); autovalutazione; 3 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">1</span> ASRS-5 <span class="meta">Adult ADHD Self-Report Screening Scale for DSM-5 (scala di screening autosomministrata per l&#39;ADHD dell&#39;adulto); autovalutazione; 2 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> DIVA-5 <span class="meta">Scheda di registrazione DIVA-5 (intervista condotta dal clinico); clinico; 90 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> WURS-25 <span class="meta">Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> ADEXI <span class="meta">Adult Executive Functioning Inventory (ADEXI, autovalutazione); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> DERS-16 <span class="meta">Difficulties in Emotion Regulation Scale, versione a 16 item (difficoltà di regolazione emotiva); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> CPT go/no-go <span class="meta">Compito di prestazione continua (go/no-go); autovalutazione; 6 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> TR semplice <span class="meta">Tempo di reazione semplice; autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> n-back <span class="meta">Compito n-back di memoria di lavoro; autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> Span di cifre <span class="meta">Span di cifre, in avanti e all&#39;indietro; autovalutazione; 6 min</span><br><span class="meta">dà anche il Reliable Digit Span (validità)</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> Test NP <span class="meta">Test neuropsicologici (punteggi); clinico; 60 min</span><br><span class="meta">TMT, Stroop, span, fluenze, 15 parole di Rey con norme italiane</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> WAIS-IV <span class="meta">Wechsler Adult Intelligence Scale, IV ed. (punteggi); clinico; 80 min; facoltativo</span><br><span class="meta">quando sono in dubbio il livello intellettivo o un DSA</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> CAARS <span class="meta">Conners&#39; Adult ADHD Rating Scales (punteggi); clinico; 30 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> BAARS-IV <span class="meta">Barkley Adult ADHD Rating Scale-IV (punteggi); clinico; 10 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> BRIEF-A <span class="meta">Behavior Rating Inventory of Executive Function - Adult (punteggi); clinico; 15 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ISI <span class="meta">Insomnia Severity Index (indice di gravità dell&#39;insonnia); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> MDQ <span class="meta">Mood Disorder Questionnaire (questionario sui disturbi dell&#39;umore); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> MSI-BPD <span class="meta">McLean Screening Instrument for Borderline Personality Disorder (screening del disturbo borderline di personalità); autovalutazione; 5 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> PCL-5 <span class="meta">PTSD Checklist for DSM-5 (lista di controllo per il disturbo post-traumatico da stress); autovalutazione; 7 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> MCMI <span class="meta">Millon Clinical Multiaxial Inventory (punteggi); clinico; 30 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> SCID-5 <span class="meta">SCID-5 (esito registrato dal clinico); clinico; 60 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">4</span> PVT/SVT <span class="meta">Test di validità dei sintomi e della prestazione (punteggi); clinico; 30 min; facoltativo</span><br><span class="meta">quando ci sono incentivi esterni (farmaci, misure dispensative)</span></li>
+  </ol>
+  <p class="meta">NICE NG87 e consensus europeo (Kooij 2019): diagnosi clinica per criteri con intervista, informatori e documenti, comorbidità sempre indagate. Le scale autovalutative escludono (VPN &gt; 96%) ma confermano poco (VPP per lo più &lt; 20% nei servizi; Harrison ed Edwards 2023). I test descrivono il profilo, non fanno diagnosi. Validità: il 9-28% degli adulti inviati dà risultati non credibili (Dong et al. 2023).</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=adhd_adult#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="adhd_autism" >
+    <span><strong>ADHD e autismo - differenziale e co-occorrenza</strong><br><span class="meta">Un&#39;unica anamnesi e un unico informatore per le due ipotesi, screening e approfondimento di ADHD e autismo, funzioni esecutive, regolazione emotiva, alessitimia ed elaborazione sensoriale, profilo cognitivo, comorbidità.</span><br>
+    <span class="meta">29 strumenti; circa 114 min per la persona, 8 per l&#39;informatore, 382 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore); informatore; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Osservazione <span class="meta">Osservazione clinica; clinico; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AQ-10 <span class="meta">Quoziente di Spettro Autistico, 10 item (AQ-10, adulti); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> RAADS-14 Screen <span class="meta">RAADS-14 Screen (versione breve di screening della RAADS-R); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> CAT-Q <span class="meta">Camouflaging Autistic Traits Questionnaire (Questionario sul camuffamento dei tratti autistici); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASQ <span class="meta">Domande di screening per il rischio di suicidio (ASQ); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> DIVA-5 <span class="meta">Scheda di registrazione DIVA-5 (intervista condotta dal clinico); clinico; 90 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> WURS-25 <span class="meta">Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> RAADS-R <span class="meta">Ritvo Autism Asperger Diagnostic Scale-Revised (punteggi); clinico; 45 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> ADEXI <span class="meta">Adult Executive Functioning Inventory (ADEXI, autovalutazione); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> DERS-16 <span class="meta">Difficulties in Emotion Regulation Scale, versione a 16 item (difficoltà di regolazione emotiva); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> PAQ <span class="meta">Perth Alexithymia Questionnaire (questionario sull&#39;alessitimia); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> GSQ <span class="meta">Glasgow Sensory Questionnaire (questionario sulla sensibilità sensoriale); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> CPT go/no-go <span class="meta">Compito di prestazione continua (go/no-go); autovalutazione; 6 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> n-back <span class="meta">Compito n-back di memoria di lavoro; autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> Test NP <span class="meta">Test neuropsicologici (punteggi); clinico; 60 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> WAIS-IV <span class="meta">Wechsler Adult Intelligence Scale, IV ed. (punteggi); clinico; 80 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> ADOS-2 <span class="meta">ADOS-2 Modulo 4 (punteggi); clinico; 60 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> SRS-2 <span class="meta">Social Responsiveness Scale, II ed. (punteggi); clinico; 20 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ISI <span class="meta">Insomnia Severity Index (indice di gravità dell&#39;insonnia); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ITQ <span class="meta">International Trauma Questionnaire (questionario internazionale sul trauma); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> OCI-R <span class="meta">Obsessive-Compulsive Inventory-Revised (inventario ossessivo-compulsivo, versione rivista); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> SAPAS <span class="meta">Standardised Assessment of Personality - Abbreviated Scale (screening dei disturbi di personalità); clinico; 2 min</span><br><span class="meta">intervista di 8 domande, letta dal clinico</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> PID-5-BF <span class="meta">Personality Inventory for DSM-5 - Brief Form (inventario di personalità per il DSM-5, forma breve, adulti); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> MDQ <span class="meta">Mood Disorder Questionnaire (questionario sui disturbi dell&#39;umore); autovalutazione; 5 min; facoltativo</span></li>
+  </ol>
+  <p class="meta">Lai et al. 2019: ADHD in circa il 28% delle persone autistiche; nell&#39;autismo la variabilità dei tempi aumenta solo con ADHD in comorbidità (Karalunas 2014). Ciò che discrimina è la storia evolutiva (criterio B dell&#39;ADHD, criterio C dell&#39;autismo), l&#39;informatore e l&#39;osservazione.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=adhd_autism#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="adhd_standard" >
+    <span><strong>Percorso ADHD adulto - standard (Orbassano)</strong><br><span class="meta">1. Colloquio, anamnesi, documenti portati, screening ASRS, MCMI-III (punteggi inseriti dal clinico). 2. DIVA-5 con i familiari e le pagelle, checklist dell&#39;informatore, altre scale se servono. 3. Restituzione, psicoeducazione e controllo a una settimana.</span><br>
+    <span class="meta">10 strumenti; circa 30 min per la persona, 8 per l&#39;informatore, 225 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span><br><span class="meta">documenti portati alla prima visita; caricarli in Documenti</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span><br><span class="meta">esami, valutazioni e certificati precedenti portati alla prima visita</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> MCMI <span class="meta">Millon Clinical Multiaxial Inventory (punteggi); clinico; 30 min</span><br><span class="meta">personalità e differenziale, scorato con il kit</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore); informatore; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Osservazione <span class="meta">Osservazione clinica; clinico; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> DIVA-5 <span class="meta">Scheda di registrazione DIVA-5 (intervista condotta dal clinico); clinico; 90 min</span><br><span class="meta">con un familiare quando possibile</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> WURS-25 <span class="meta">Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia); autovalutazione; 10 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> Test NP <span class="meta">Test neuropsicologici (punteggi); clinico; 60 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Restituzione <span class="meta">Seduta di restituzione; clinico; 60 min</span></li>
+  </ol>
+  <p class="meta">Maina G, Oliva F, centro di riferimento ADHD adulti del Piemonte (AIFA 2017): screening con ASRS, esami ematochimici e MCMI-III, poi DIVA 2.0 con i familiari e le pagelle. La DIVA-5 sostituisce la DIVA 2.0 (versione italiana, Di Lorenzo et al. 2025).</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=adhd_standard#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="autism_adult" >
+    <span><strong>Autismo adulto - valutazione completa</strong><br><span class="meta">Storia evolutiva con informatore, screening, tratti autistici e camouflaging, alessitimia ed elaborazione sensoriale, punteggi di osservazione e intervista, livello cognitivo, e i differenziali che alzano i punteggi di tratto (ansia sociale, trauma, DOC, personalità).</span><br>
+    <span class="meta">21 strumenti; circa 93 min per la persona, 8 per l&#39;informatore, 232 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore); informatore; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Osservazione <span class="meta">Osservazione clinica; clinico; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AQ-10 <span class="meta">Quoziente di Spettro Autistico, 10 item (AQ-10, adulti); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> RAADS-14 Screen <span class="meta">RAADS-14 Screen (versione breve di screening della RAADS-R); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> CAT-Q <span class="meta">Camouflaging Autistic Traits Questionnaire (Questionario sul camuffamento dei tratti autistici); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASQ <span class="meta">Domande di screening per il rischio di suicidio (ASQ); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> RAADS-R <span class="meta">Ritvo Autism Asperger Diagnostic Scale-Revised (punteggi); clinico; 45 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> AQ <span class="meta">Quoziente di Spettro Autistico (AQ, adulti); autovalutazione; 15 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> EQ <span class="meta">Quoziente di Empatia (EQ, adulti); autovalutazione; 10 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> SQ-R <span class="meta">Quoziente di Sistemizzazione rivisto (SQ-R, adulti); autovalutazione; 15 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> BAPQ <span class="meta">Broad Autism Phenotype Questionnaire (questionario sul fenotipo autistico allargato, autovalutazione); autovalutazione; 10 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> PAQ <span class="meta">Perth Alexithymia Questionnaire (questionario sull&#39;alessitimia); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> GSQ <span class="meta">Glasgow Sensory Questionnaire (questionario sulla sensibilità sensoriale); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> ADOS-2 <span class="meta">ADOS-2 Modulo 4 (punteggi); clinico; 60 min</span><br><span class="meta">modulo 4, scorato con il kit</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> ADI-R <span class="meta">Autism Diagnostic Interview-Revised (punteggi); clinico; 120 min; facoltativo</span><br><span class="meta">se un genitore può riferire i 4-5 anni</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> SRS-2 <span class="meta">Social Responsiveness Scale, II ed. (punteggi); clinico; 20 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> WAIS-IV <span class="meta">Wechsler Adult Intelligence Scale, IV ed. (punteggi); clinico; 80 min</span><br><span class="meta">livello intellettivo (specificatore DSM, sottotipo ICD-11)</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> OCI-R <span class="meta">Obsessive-Compulsive Inventory-Revised (inventario ossessivo-compulsivo, versione rivista); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ITQ <span class="meta">International Trauma Questionnaire (questionario internazionale sul trauma); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> SAPAS <span class="meta">Standardised Assessment of Personality - Abbreviated Scale (screening dei disturbi di personalità); clinico; 2 min</span><br><span class="meta">intervista di 8 domande, letta dal clinico</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> PID-5-BF <span class="meta">Personality Inventory for DSM-5 - Brief Form (inventario di personalità per il DSM-5, forma breve, adulti); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> MSI-BPD <span class="meta">McLean Screening Instrument for Borderline Personality Disorder (screening del disturbo borderline di personalità); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> SCID-5 <span class="meta">SCID-5 (esito registrato dal clinico); clinico; 60 min; facoltativo</span></li>
+  </ol>
+  <p class="meta">NICE CG142 (AQ-10 per l&#39;invio; valutazione in équipe), LG ISS 2025 (ADOS-2 modulo 4 in aggiunta a osservazione e colloquio, condizionata). I questionari di tratto hanno bassa specificità nei servizi (AQ 0.29-0.52, RAADS-R AUC 0.45-0.79): il peso sta su storia evolutiva, informatore e giudizio clinico. L&#39;alessitimia si misura a parte (PAQ) perché spiega una parte delle difficoltà di riconoscimento emotivo.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=autism_adult#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="comorbidity" >
+    <span><strong>Modulo comorbidità e diagnosi differenziale</strong><br><span class="meta">Umore, ansia, rischio suicidario, sostanze, sonno, spettro bipolare, personalità, trauma e sintomi ossessivo-compulsivi; punteggi di intervista strutturata e inventario di personalità quando il quadro li richiede.</span><br>
+    <span class="meta">10 strumenti; circa 37 min per la persona, 0 per l&#39;informatore, 2 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASQ <span class="meta">Domande di screening per il rischio di suicidio (ASQ); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AUDIT <span class="meta">Alcohol Use Disorders Identification Test (test di identificazione dei disturbi da uso di alcol); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ISI <span class="meta">Insomnia Severity Index (indice di gravità dell&#39;insonnia); autovalutazione; 5 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> ESS <span class="meta">Epworth Sleepiness Scale (scala della sonnolenza di Epworth); autovalutazione; 3 min; facoltativo; file con licenza assente</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> MDQ <span class="meta">Mood Disorder Questionnaire (questionario sui disturbi dell&#39;umore); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> MSI-BPD <span class="meta">McLean Screening Instrument for Borderline Personality Disorder (screening del disturbo borderline di personalità); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> SAPAS <span class="meta">Standardised Assessment of Personality - Abbreviated Scale (screening dei disturbi di personalità); clinico; 2 min</span><br><span class="meta">intervista di 8 domande, letta dal clinico</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> PID-5-BF <span class="meta">Personality Inventory for DSM-5 - Brief Form (inventario di personalità per il DSM-5, forma breve, adulti); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> PCL-5 <span class="meta">PTSD Checklist for DSM-5 (lista di controllo per il disturbo post-traumatico da stress); autovalutazione; 7 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> ITQ <span class="meta">International Trauma Questionnaire (questionario internazionale sul trauma); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> OCI-R <span class="meta">Obsessive-Compulsive Inventory-Revised (inventario ossessivo-compulsivo, versione rivista); autovalutazione; 5 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> MCMI <span class="meta">Millon Clinical Multiaxial Inventory (punteggi); clinico; 30 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">3</span> SCID-5 <span class="meta">SCID-5 (esito registrato dal clinico); clinico; 60 min; facoltativo</span></li>
+  </ol>
+  <p class="meta">NICE NG87 e il consensus europeo chiedono la ricerca delle comorbidità; negli adulti autistici ansia attuale 27% e depressione 23% (Hollocks 2019). Ogni condizione con la domanda che la distingue è nella tabella 3.4 di diagnostica.md.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=comorbidity#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="comorbidity_screen" >
+    <span><strong>Screening di comorbidità (depressione, ansia, trauma)</strong><br><span class="meta">PHQ-9 (con il PHQ-2 dai primi 2 item), GAD-7, PCL-5 e ITQ, circa 20 minuti da casa. Punteggi e soglie sono per il clinico; uno screening positivo chiede un colloquio, non è una diagnosi.</span><br>
+    <span class="meta">4 strumenti; circa 17 min per la persona, 0 per l&#39;informatore, 0 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> PCL-5 <span class="meta">PTSD Checklist for DSM-5 (lista di controllo per il disturbo post-traumatico da stress); autovalutazione; 7 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ITQ <span class="meta">International Trauma Questionnaire (questionario internazionale sul trauma); autovalutazione; 5 min</span></li>
+  </ol>
+  <p class="meta">Strumenti liberi o di pubblico dominio per depressione, ansia generalizzata, PTSD e PTSD complesso (altre_condizioni.md, sezioni 3, 4 e 6). Negli adulti autistici il totale del PHQ-9 regge ma l&#39;item 9 non è risultato invariante (Mackenzie et al. 2024), quindi quell&#39;item si legge nel colloquio; PCL-5 e ITQ sono in inglese finché non si trova una forma italiana libera.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=comorbidity_screen#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="dcd_adult" >
+    <span><strong>Disturbo della coordinazione motoria (disprassia) - adulto</strong><br><span class="meta">Storia motoria nell&#39;infanzia e oggi (ADC), documenti scolastici, screening di ADHD e difficoltà di lettura che spesso coesistono, prove visuocostruttive ed esecutive, umore e ansia.</span><br>
+    <span class="meta">10 strumenti; circa 50 min per la persona, 0 per l&#39;informatore, 95 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">0</span> Checklist ND (informatore) <span class="meta">Checklist della storia del neurosviluppo (informatore); informatore; 8 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ARHQ <span class="meta">Adult Reading History Questionnaire (questionario sulla storia di lettura dell&#39;adulto); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> ADC <span class="meta">Adult Developmental Co-ordination Disorders/Dyspraxia Checklist (checklist per il disturbo della coordinazione motoria nell&#39;adulto); autovalutazione; 10 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> Test NP <span class="meta">Test neuropsicologici (punteggi); clinico; 60 min</span><br><span class="meta">copia della figura di Rey, TMT, span di Corsi</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> WAIS-IV <span class="meta">Wechsler Adult Intelligence Scale, IV ed. (punteggi); clinico; 80 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> Altro test <span class="meta">Altro test con licenza (punteggi); clinico; 30 min; facoltativo</span><br><span class="meta">misure motorie o di grafia di cui il clinico dispone</span></li>
+  </ol>
+  <p class="meta">L&#39;ADC (Kirby et al. 2010; validazione italiana Zappullo et al. 2023) è l&#39;autovalutazione per il DCD dell&#39;adulto; da sola non è diagnostica ed è alta anche in altri disturbi del neurosviluppo. Mancano test motori normati per l&#39;adulto (la MABC-2 è per bambini), quindi la diagnosi si fonda su storia, interferenza funzionale ed esclusione di cause neurologiche.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=dcd_adult#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="dsa_adult" >
+    <span><strong>Disturbi specifici dell&#39;apprendimento (DSA) - adulto</strong><br><span class="meta">Storia scolastica e documenti, questionario sulla storia di lettura, lettura, scrittura e calcolo con la BDA 16-30 (punteggi inseriti dal clinico), denominazione rapida, memoria di lavoro fonologica e velocità di elaborazione, livello intellettivo, e la comorbidità frequente con ADHD, ansia e umore.</span><br>
+    <span class="meta">11 strumenti; circa 40 min per la persona, 0 per l&#39;informatore, 235 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">0</span> Anamnesi <span class="meta">Anamnesi strutturata (autocompilata); autovalutazione; 20 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Checklist ND <span class="meta">Checklist della storia del neurosviluppo (autovalutazione); autovalutazione; 8 min</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Materiale scolastico <span class="meta">Materiale scolastico (pagelle e giudizi degli insegnanti); clinico; 20 min</span><br><span class="meta">pagelle e giudizi degli insegnanti</span></li>
+  
+    <li class=""><span class="chip quiet">0</span> Documentazione sanitaria <span class="meta">Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi); clinico; 15 min</span><br><span class="meta">certificazioni precedenti (legge 170/2010) e valutazioni</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ARHQ <span class="meta">Adult Reading History Questionnaire (questionario sulla storia di lettura dell&#39;adulto); autovalutazione; 5 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> BDA 16-30 <span class="meta">BDA 16-30, lettura e scrittura (punteggi); clinico; 60 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> WAIS-IV <span class="meta">Wechsler Adult Intelligence Scale, IV ed. (punteggi); clinico; 80 min</span><br><span class="meta">IML e IVE qualificano il profilo; IAG a confronto con gli apprendimenti</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> Test NP <span class="meta">Test neuropsicologici (punteggi); clinico; 60 min</span><br><span class="meta">fluenza fonemica, span di cifre, 15 parole di Rey con norme italiane</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> Span di cifre <span class="meta">Span di cifre, in avanti e all&#39;indietro; autovalutazione; 6 min; facoltativo</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> Altro test <span class="meta">Altro test con licenza (punteggi); clinico; 30 min; facoltativo</span><br><span class="meta">LSC-SUA, denominazione rapida, altre prove normate</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> ADC <span class="meta">Adult Developmental Co-ordination Disorders/Dyspraxia Checklist (checklist per il disturbo della coordinazione motoria nell&#39;adulto); autovalutazione; 10 min; facoltativo</span></li>
+  </ol>
+  <p class="meta">LG ISS 2022: nell&#39;adulto qualificare la diagnosi con denominazione rapida automatizzata, memoria di lavoro fonologica e velocità di elaborazione; escludere la disabilità intellettiva. Il questionario sulla storia di lettura è un pre-screening, non un test diagnostico; la diagnosi si fonda su prove normate (BDA 16-30, LSC-SUA).</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=dsa_adult#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="quick_screen" >
+    <span><strong>Screening rapido</strong><br><span class="meta">Circa 20 minuti da casa: screening di ADHD e autismo, umore, ansia, rischio suicidario, alcol, sonno. Gli screening servono a escludere; un risultato positivo chiede una valutazione, non è una diagnosi.</span><br>
+    <span class="meta">7 strumenti; circa 20 min per la persona, 0 per l&#39;informatore, 0 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">1</span> ASRS v1.1 Parte A <span class="meta">Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AQ-10 <span class="meta">Quoziente di Spettro Autistico, 10 item (AQ-10, adulti); autovalutazione; 3 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">1</span> RAADS-14 Screen <span class="meta">RAADS-14 Screen (versione breve di screening della RAADS-R); autovalutazione; 5 min; facoltativo</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> PHQ-9 <span class="meta">Questionario sulla salute del/della paziente-9 (PHQ-9); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> GAD-7 <span class="meta">Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> ASQ <span class="meta">Domande di screening per il rischio di suicidio (ASQ); autovalutazione; 2 min</span></li>
+  
+    <li class=""><span class="chip quiet">1</span> AUDIT <span class="meta">Alcohol Use Disorders Identification Test (test di identificazione dei disturbi da uso di alcol); autovalutazione; 3 min</span></li>
+  
+    <li class=""><span class="chip quiet">3</span> ISI <span class="meta">Insomnia Severity Index (indice di gravità dell&#39;insonnia); autovalutazione; 5 min</span></li>
+  </ol>
+  <p class="meta">docs/ricerca/diagnostica.md, sezione 5, livello 1. ASRS v1.1 Parte A e AQ-10 (NICE CG142) come screening d&#39;ingresso; PHQ-9, GAD-7, ASQ e AUDIT per comorbidità e rischio.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=quick_screen#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="battery">
+  <label><input type="radio" name="template" value="validity" >
+    <span><strong>Modulo di validità</strong><br><span class="meta">Indicatori incorporati nei compiti della piattaforma (Reliable Digit Span, omissioni e tempi implausibili) e test di validità autonomi scorati con i loro kit; servono almeno 2 fallimenti indipendenti prima di parlare di risultati non credibili.</span><br>
+    <span class="meta">4 strumenti; circa 14 min per la persona, 0 per l&#39;informatore, 30 per il clinico</span></span></label>
+  <details class="plan"><summary class="meta">Passi per livello</summary>
+  <ol class="planlist">
+    <li class=""><span class="chip quiet">2</span> Span di cifre <span class="meta">Span di cifre, in avanti e all&#39;indietro; autovalutazione; 6 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> CPT go/no-go <span class="meta">Compito di prestazione continua (go/no-go); autovalutazione; 6 min</span></li>
+  
+    <li class=""><span class="chip quiet">2</span> TR di scelta <span class="meta">Tempo di reazione di scelta; autovalutazione; 2 min</span></li>
+  
+    <li class="optional"><span class="chip quiet">2</span> CAARS <span class="meta">Conners&#39; Adult ADHD Rating Scales (punteggi); clinico; 30 min; facoltativo</span><br><span class="meta">indici Negative Impression e Inconsistency della CAARS-2</span></li>
+  
+    <li class=""><span class="chip quiet">4</span> PVT/SVT <span class="meta">Test di validità dei sintomi e della prestazione (punteggi); clinico; 30 min</span></li>
+  </ol>
+  <p class="meta">Negli adulti inviati per ADHD il 9-28% fallisce le misure di validità (Dong et al. 2023); la regola condivisa è di 2 o più fallimenti indipendenti. Gli indicatori incorporati dei nostri compiti non sono tarati su gruppi noti e sono mostrati come dati descrittivi.</p>
+  </details>
+  <a class="linkbtn small" href="?tab=battery&template=validity#custom">Personalizza questa batteria</a>
+  </div>
+  
+  <div class="actions"><button type="submit">Assegna</button></div>
+</form>
+<form method="post" action="#" data-off="1" class="panel checks" id="custom">
+  
+  <h3>Batteria personalizzata</h3>
+  
+  <label for="b-title" style="color:var(--muted)">Nome</label><input id="b-title" name="title" value="">
+  
+  <h4>Livello 0: anamnesi</h4>
+  <div class="checkcols">
+  
+  <label><input type="checkbox" name="instrument" value="clinical_observation" > <span>Osservazione clinica <span class="meta">Osservazione, clinico, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="feedback_session" > <span>Seduta di restituzione <span class="meta">Restituzione, clinico, 60 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="anamnesis" > <span>Anamnesi strutturata (autocompilata) <span class="meta">Anamnesi, 20 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="health_records" > <span>Documentazione medico-sanitaria (esami, valutazioni e certificati pregressi) <span class="meta">Documentazione sanitaria, clinico, 15 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="nd_checklist_informant" > <span>Checklist della storia del neurosviluppo (informatore) <span class="meta">Checklist ND (informatore), 8 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="nd_checklist_self" > <span>Checklist della storia del neurosviluppo (autovalutazione) <span class="meta">Checklist ND, 8 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="nd_status_self" > <span>Il suo percorso: diagnosi ricevute o sospettate, e il suo racconto (autovalutazione) <span class="meta">Il suo percorso, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="school_records" > <span>Materiale scolastico (pagelle e giudizi degli insegnanti) <span class="meta">Materiale scolastico, clinico, 20 min</span></span></label>
+  
+  </div>
+  <h4>Livello 1: screening</h4>
+  <div class="checkcols">
+  
+  <label><input type="checkbox" name="instrument" value="gad7" > <span>Generalized Anxiety Disorder-7 (Disturbo d&#39;ansia generalizzato, 7 item) <span class="meta">GAD-7, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="asrs5" > <span>Adult ADHD Self-Report Screening Scale for DSM-5 (scala di screening autosomministrata per l&#39;ADHD dell&#39;adulto) <span class="meta">ASRS-5, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="asrs_v11_parta" > <span>Scala Autosomministrata per il DDAI dell&#39;Adulto v1.1, Parte A (Screener a 6 domande) <span class="meta">ASRS v1.1 Parte A, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="aq10" > <span>Quoziente di Spettro Autistico, 10 item (AQ-10, adulti) <span class="meta">AQ-10, 3 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="raads14" > <span>RAADS-14 Screen (versione breve di screening della RAADS-R) <span class="meta">RAADS-14 Screen, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="catq" > <span>Camouflaging Autistic Traits Questionnaire (Questionario sul camuffamento dei tratti autistici) <span class="meta">CAT-Q, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="arhq" > <span>Adult Reading History Questionnaire (questionario sulla storia di lettura dell&#39;adulto) <span class="meta">ARHQ, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="phq9" > <span>Questionario sulla salute del/della paziente-9 (PHQ-9) <span class="meta">PHQ-9, 3 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="asq" > <span>Domande di screening per il rischio di suicidio (ASQ) <span class="meta">ASQ, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="audit" > <span>Alcohol Use Disorders Identification Test (test di identificazione dei disturbi da uso di alcol) <span class="meta">AUDIT, 3 min</span></span></label>
+  
+  </div>
+  <h4>Livello 2: approfondimento per dominio</h4>
+  <div class="checkcols">
+  
+  <label><input type="checkbox" name="instrument" value="asrs_v11" > <span>Adult ADHD Self-Report Scale v1.1, Symptom Checklist (punteggi) <span class="meta">ASRS v1.1, clinico, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="baars4" > <span>Barkley Adult ADHD Rating Scale-IV (punteggi) <span class="meta">BAARS-IV, clinico, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="caars" > <span>Conners&#39; Adult ADHD Rating Scales (punteggi) <span class="meta">CAARS, clinico, 30 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="conners_cpt3" > <span>Conners Continuous Performance Test 3 (punteggi) <span class="meta">Conners CPT 3, clinico, 14 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="cpt" > <span>Compito di prestazione continua (go/no-go) <span class="meta">CPT go/no-go, 6 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="diva5" > <span>Scheda di registrazione DIVA-5 (intervista condotta dal clinico) <span class="meta">DIVA-5, clinico, 90 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="moxo" > <span>MOXO d-CPT (punteggi) <span class="meta">MOXO d-CPT, clinico, 18 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="wurs25" > <span>Wender Utah Rating Scale, versione a 25 item (valutazione retrospettiva dell&#39;infanzia) <span class="meta">WURS-25, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="adir" > <span>Autism Diagnostic Interview-Revised (punteggi) <span class="meta">ADI-R, clinico, 120 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="ados2" > <span>ADOS-2 Modulo 4 (punteggi) <span class="meta">ADOS-2, clinico, 60 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="aq" > <span>Quoziente di Spettro Autistico (AQ, adulti) <span class="meta">AQ, 15 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="bapq" > <span>Broad Autism Phenotype Questionnaire (questionario sul fenotipo autistico allargato, autovalutazione) <span class="meta">BAPQ, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="eq" > <span>Quoziente di Empatia (EQ, adulti) <span class="meta">EQ, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="raads_r" > <span>Ritvo Autism Asperger Diagnostic Scale-Revised (punteggi) <span class="meta">RAADS-R, clinico, 45 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="sqr" > <span>Quoziente di Sistemizzazione rivisto (SQ-R, adulti) <span class="meta">SQ-R, 15 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="srs2" > <span>Social Responsiveness Scale, II ed. (punteggi) <span class="meta">SRS-2, clinico, 20 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="ders16" > <span>Difficulties in Emotion Regulation Scale, versione a 16 item (difficoltà di regolazione emotiva) <span class="meta">DERS-16, 3 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="paq" > <span>Perth Alexithymia Questionnaire (questionario sull&#39;alessitimia) <span class="meta">PAQ, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="tas20" > <span>Toronto Alexithymia Scale-20 (punteggi) <span class="meta">TAS-20, clinico, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="adexi" > <span>Adult Executive Functioning Inventory (ADEXI, autovalutazione) <span class="meta">ADEXI, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="brief_a" > <span>Behavior Rating Inventory of Executive Function - Adult (punteggi) <span class="meta">BRIEF-A, clinico, 15 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="stroop" > <span>Compito di interferenza colore-parola <span class="meta">Colore-parola, 4 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="trails" > <span>Trail making (versione digitale propria) <span class="meta">Percorsi, 6 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="np_battery" > <span>Test neuropsicologici (punteggi) <span class="meta">Test NP, clinico, 60 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="other_scores" > <span>Altro test con licenza (punteggi) <span class="meta">Altro test, clinico, 30 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="bda1630" > <span>BDA 16-30, lettura e scrittura (punteggi) <span class="meta">BDA 16-30, clinico, 60 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="corsi" > <span>Corsi block-tapping (3D) <span class="meta">Cubi di Corsi, 6 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="digit_span" > <span>Span di cifre, in avanti e all&#39;indietro <span class="meta">Span di cifre, 6 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="nback" > <span>Compito n-back di memoria di lavoro <span class="meta">n-back, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="adc" > <span>Adult Developmental Co-ordination Disorders/Dyspraxia Checklist (checklist per il disturbo della coordinazione motoria nell&#39;adulto) <span class="meta">ADC, 10 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="pid5bf" > <span>Personality Inventory for DSM-5 - Brief Form (inventario di personalità per il DSM-5, forma breve, adulti) <span class="meta">PID-5-BF, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="choice_rt" > <span>Tempo di reazione di scelta <span class="meta">TR di scelta, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="simple_rt" > <span>Tempo di reazione semplice <span class="meta">TR semplice, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="wais4" > <span>Wechsler Adult Intelligence Scale, IV ed. (punteggi) <span class="meta">WAIS-IV, clinico, 80 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="gsq" > <span>Glasgow Sensory Questionnaire (questionario sulla sensibilità sensoriale) <span class="meta">GSQ, 10 min</span></span></label>
+  
+  </div>
+  <h4>Livello 3: differenziale e comorbidità</h4>
+  <div class="checkcols">
+  
+  <label><input type="checkbox" name="instrument" value="ocir" > <span>Obsessive-Compulsive Inventory-Revised (inventario ossessivo-compulsivo, versione rivista) <span class="meta">OCI-R, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="mcmi" > <span>Millon Clinical Multiaxial Inventory (punteggi) <span class="meta">MCMI, clinico, 30 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="scid5" > <span>SCID-5 (esito registrato dal clinico) <span class="meta">SCID-5, clinico, 60 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="mdq" > <span>Mood Disorder Questionnaire (questionario sui disturbi dell&#39;umore) <span class="meta">MDQ, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="msi_bpd" > <span>McLean Screening Instrument for Borderline Personality Disorder (screening del disturbo borderline di personalità) <span class="meta">MSI-BPD, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="sapas" > <span>Standardised Assessment of Personality - Abbreviated Scale (screening dei disturbi di personalità) <span class="meta">SAPAS, clinico, 2 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="isi" > <span>Insomnia Severity Index (indice di gravità dell&#39;insonnia) <span class="meta">ISI, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="itq" > <span>International Trauma Questionnaire (questionario internazionale sul trauma) <span class="meta">ITQ, 5 min</span></span></label>
+  
+  
+  <label><input type="checkbox" name="instrument" value="pcl5" > <span>PTSD Checklist for DSM-5 (lista di controllo per il disturbo post-traumatico da stress) <span class="meta">PCL-5, 7 min</span></span></label>
+  
+  </div>
+  <h4>Livello 4: validità</h4>
+  <div class="checkcols">
+  
+  <label><input type="checkbox" name="instrument" value="validity_tests" > <span>Test di validità dei sintomi e della prestazione (punteggi) <span class="meta">PVT/SVT, clinico, 30 min</span></span></label>
+  
+  </div>
+  <div class="actions"><button type="submit">Assegna</button></div>
+</form>
+</div>
+</details>
+</section>
+
+<section class="block" id="charts">
+<h2>Grafici</h2>
+<div class="figgrid">
+<figure><svg class="chart" viewBox="0 0 640 546" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="492" x2="620" y2="492" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="492" stroke="var(--primary-t6)"/><text x="150.0" y="508" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="306.7" y1="16" x2="306.7" y2="492" stroke="var(--primary-t6)"/><text x="306.7" y="508" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1</text><line x1="463.3" y1="16" x2="463.3" y2="492" stroke="var(--primary-t6)"/><text x="463.3" y="508" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">2</text><line x1="620.0" y1="16" x2="620.0" y2="492" stroke="var(--primary-t6)"/><text x="620.0" y="508" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">3</text><text x="142" y="36.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Attenzione (infanzia)</text><rect x="150" y="20" width="365.0" height="11" fill="var(--deep)" rx="2"/><text x="519.0" y="30" fill="var(--ink)" font-size="10">2.33</text><rect x="150" y="33" width="261.6" height="11" fill="var(--primary-t3)" rx="2"/><text x="415.6" y="43" fill="var(--ink)" font-size="10">1.67</text><text x="142" y="70.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Iperattività-impulsività (in</text><rect x="150" y="54" width="365.0" height="11" fill="var(--deep)" rx="2"/><text x="519.0" y="64" fill="var(--ink)" font-size="10">2.33</text><rect x="150" y="67" width="365.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="519.0" y="77" fill="var(--ink)" font-size="10">2.33</text><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Comunicazione sociale (infan</text><rect x="150" y="88" width="208.4" height="11" fill="var(--deep)" rx="2"/><text x="362.4" y="98" fill="var(--ink)" font-size="10">1.33</text><rect x="150" y="101" width="105.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="259.0" y="111" fill="var(--ink)" font-size="10">0.67</text><text x="142" y="138.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ristretti e ripetitivi (infa</text><rect x="150" y="122" width="105.0" height="11" fill="var(--deep)" rx="2"/><text x="259.0" y="132" fill="var(--ink)" font-size="10">0.67</text><rect x="150" y="135" width="261.6" height="11" fill="var(--primary-t3)" rx="2"/><text x="415.6" y="145" fill="var(--ink)" font-size="10">1.67</text><text x="142" y="172.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Sensoriale (infanzia)</text><rect x="150" y="156" width="1.0" height="11" fill="var(--deep)" rx="2"/><text x="154.0" y="166" fill="var(--ink)" font-size="10">0</text><rect x="150" y="169" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="179" fill="var(--ink)" font-size="10">1</text><text x="620" y="172" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">&#9650;</text><text x="142" y="206.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Apprendimento (infanzia)</text><rect x="150" y="190" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="200" fill="var(--ink)" font-size="10">1</text><rect x="150" y="203" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="213" fill="var(--ink)" font-size="10">1</text><text x="142" y="240.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Motricità (infanzia)</text><rect x="150" y="224" width="313.3" height="11" fill="var(--deep)" rx="2"/><text x="467.3" y="234" fill="var(--ink)" font-size="10">2</text><rect x="150" y="237" width="470.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="624.0" y="247" fill="var(--ink)" font-size="10">3</text><text x="620" y="240" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">&#9650;</text><text x="142" y="274.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Attenzione (ultimi 6 mesi)</text><rect x="150" y="258" width="418.3" height="11" fill="var(--deep)" rx="2"/><text x="572.3" y="268" fill="var(--ink)" font-size="10">2.67</text><rect x="150" y="271" width="208.4" height="11" fill="var(--primary-t3)" rx="2"/><text x="362.4" y="281" fill="var(--ink)" font-size="10">1.33</text><text x="620" y="274" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">&#9650;</text><text x="142" y="308.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Iperattività-impulsività (ul</text><rect x="150" y="292" width="261.6" height="11" fill="var(--deep)" rx="2"/><text x="415.6" y="302" fill="var(--ink)" font-size="10">1.67</text><rect x="150" y="305" width="105.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="259.0" y="315" fill="var(--ink)" font-size="10">0.67</text><text x="142" y="342.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Comunicazione sociale (ultim</text><rect x="150" y="326" width="208.4" height="11" fill="var(--deep)" rx="2"/><text x="362.4" y="336" fill="var(--ink)" font-size="10">1.33</text><rect x="150" y="339" width="105.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="259.0" y="349" fill="var(--ink)" font-size="10">0.67</text><text x="142" y="376.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ristretti e ripetitivi (ulti</text><rect x="150" y="360" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="370" fill="var(--ink)" font-size="10">1</text><rect x="150" y="373" width="105.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="259.0" y="383" fill="var(--ink)" font-size="10">0.67</text><text x="142" y="410.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Sensoriale (ultimi 6 mesi)</text><rect x="150" y="394" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="404" fill="var(--ink)" font-size="10">1</text><rect x="150" y="407" width="313.3" height="11" fill="var(--primary-t3)" rx="2"/><text x="467.3" y="417" fill="var(--ink)" font-size="10">2</text><text x="620" y="410" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">&#9650;</text><text x="142" y="444.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Apprendimento (ultimi 6 mesi</text><rect x="150" y="428" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="438" fill="var(--ink)" font-size="10">1</text><rect x="150" y="441" width="1.0" height="11" fill="var(--primary-t3)" rx="2"/><text x="154.0" y="451" fill="var(--ink)" font-size="10">0</text><text x="620" y="444" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">&#9650;</text><text x="142" y="478.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Motricità (ultimi 6 mesi)</text><rect x="150" y="462" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="472" fill="var(--ink)" font-size="10">1</text><rect x="150" y="475" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="485" fill="var(--ink)" font-size="10">1</text><rect x="150" y="527" width="12" height="10" fill="var(--deep)"/><text x="166" y="536" fill="var(--ink)" font-family="inherit" font-size="12">Autovalutazione</text><rect x="320" y="527" width="12" height="10" fill="var(--primary-t3)"/><text x="336" y="536" fill="var(--ink)" font-family="inherit" font-size="12">Informatore</text></svg><figcaption>Autovalutazione e informatore (checklist parallela, medie 0-3)</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 308" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="254" x2="620" y2="254" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="254" stroke="var(--primary-t6)"/><text x="150.0" y="270" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="306.7" y1="16" x2="306.7" y2="254" stroke="var(--primary-t6)"/><text x="306.7" y="270" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1</text><line x1="463.3" y1="16" x2="463.3" y2="254" stroke="var(--primary-t6)"/><text x="463.3" y="270" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">2</text><line x1="620.0" y1="16" x2="620.0" y2="254" stroke="var(--primary-t6)"/><text x="620.0" y="270" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">3</text><text x="142" y="36.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Attenzione</text><rect x="150" y="20" width="365.0" height="11" fill="var(--deep)" rx="2"/><text x="519.0" y="30" fill="var(--ink)" font-size="10">2.33</text><rect x="150" y="33" width="418.3" height="11" fill="var(--primary-t3)" rx="2"/><text x="572.3" y="43" fill="var(--ink)" font-size="10">2.67</text><text x="142" y="70.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Iperattività-impulsività</text><rect x="150" y="54" width="365.0" height="11" fill="var(--deep)" rx="2"/><text x="519.0" y="64" fill="var(--ink)" font-size="10">2.33</text><rect x="150" y="67" width="261.6" height="11" fill="var(--primary-t3)" rx="2"/><text x="415.6" y="77" fill="var(--ink)" font-size="10">1.67</text><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Comunicazione sociale</text><rect x="150" y="88" width="208.4" height="11" fill="var(--deep)" rx="2"/><text x="362.4" y="98" fill="var(--ink)" font-size="10">1.33</text><rect x="150" y="101" width="208.4" height="11" fill="var(--primary-t3)" rx="2"/><text x="362.4" y="111" fill="var(--ink)" font-size="10">1.33</text><text x="142" y="138.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ristretti e ripetitivi</text><rect x="150" y="122" width="105.0" height="11" fill="var(--deep)" rx="2"/><text x="259.0" y="132" fill="var(--ink)" font-size="10">0.67</text><rect x="150" y="135" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="145" fill="var(--ink)" font-size="10">1</text><text x="142" y="172.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Sensoriale</text><rect x="150" y="156" width="1.0" height="11" fill="var(--deep)" rx="2"/><text x="154.0" y="166" fill="var(--ink)" font-size="10">0</text><rect x="150" y="169" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="179" fill="var(--ink)" font-size="10">1</text><text x="142" y="206.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Apprendimento</text><rect x="150" y="190" width="156.7" height="11" fill="var(--deep)" rx="2"/><text x="310.7" y="200" fill="var(--ink)" font-size="10">1</text><rect x="150" y="203" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="213" fill="var(--ink)" font-size="10">1</text><text x="142" y="240.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Motricità</text><rect x="150" y="224" width="313.3" height="11" fill="var(--deep)" rx="2"/><text x="467.3" y="234" fill="var(--ink)" font-size="10">2</text><rect x="150" y="237" width="156.7" height="11" fill="var(--primary-t3)" rx="2"/><text x="310.7" y="247" fill="var(--ink)" font-size="10">1</text><rect x="150" y="289" width="12" height="10" fill="var(--deep)"/><text x="166" y="298" fill="var(--ink)" font-family="inherit" font-size="12">infanzia</text><rect x="320" y="289" width="12" height="10" fill="var(--primary-t3)"/><text x="336" y="298" fill="var(--ink)" font-family="inherit" font-size="12">ultimi 6 mesi</text></svg><figcaption>Infanzia e ultimi 6 mesi (autovalutazione)</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 138" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="84" x2="620" y2="84" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="84" stroke="var(--primary-t6)"/><text x="150.0" y="100" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="306.7" y1="16" x2="306.7" y2="84" stroke="var(--primary-t6)"/><text x="306.7" y="100" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">3</text><line x1="463.3" y1="16" x2="463.3" y2="84" stroke="var(--primary-t6)"/><text x="463.3" y="100" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">6</text><line x1="620.0" y1="16" x2="620.0" y2="84" stroke="var(--primary-t6)"/><text x="620.0" y="100" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">9</text><text x="142" y="36.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Attenzione</text><rect x="150" y="20" width="365.6" height="11" fill="var(--deep)" rx="2"/><text x="519.6" y="30" fill="var(--ink)" font-size="10">7</text><rect x="150" y="33" width="417.8" height="11" fill="var(--primary-t3)" rx="2"/><text x="571.8" y="43" fill="var(--ink)" font-size="10">8</text><text x="142" y="70.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Iperattività-impulsività</text><rect x="150" y="54" width="417.8" height="11" fill="var(--deep)" rx="2"/><text x="571.8" y="64" fill="var(--ink)" font-size="10">8</text><rect x="150" y="67" width="261.1" height="11" fill="var(--primary-t3)" rx="2"/><text x="415.1" y="77" fill="var(--ink)" font-size="10">5</text><rect x="150" y="119" width="12" height="10" fill="var(--deep)"/><text x="166" y="128" fill="var(--ink)" font-family="inherit" font-size="12">infanzia</text><rect x="320" y="119" width="12" height="10" fill="var(--primary-t3)"/><text x="336" y="128" fill="var(--ink)" font-family="inherit" font-size="12">età adulta</text></svg><figcaption>DIVA-5: criteri presenti, infanzia ed età adulta</figcaption></figure>
+
+<figure><svg class="chart" viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><rect x="326.2" y="16" width="117.5" height="210" fill="var(--primary-t6)"/><line x1="150" y1="226" x2="620" y2="226" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="226" stroke="var(--primary-t6)"/><text x="150.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">40</text><line x1="208.8" y1="16" x2="208.8" y2="226" stroke="var(--primary-t6)"/><text x="208.8" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">55</text><line x1="267.5" y1="16" x2="267.5" y2="226" stroke="var(--primary-t6)"/><text x="267.5" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">70</text><line x1="326.2" y1="16" x2="326.2" y2="226" stroke="var(--primary-t6)"/><text x="326.2" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">85</text><line x1="385.0" y1="16" x2="385.0" y2="226" stroke="var(--primary-t6)"/><text x="385.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">100</text><line x1="443.8" y1="16" x2="443.8" y2="226" stroke="var(--primary-t6)"/><text x="443.8" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">115</text><line x1="502.5" y1="16" x2="502.5" y2="226" stroke="var(--primary-t6)"/><text x="502.5" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">130</text><line x1="561.2" y1="16" x2="561.2" y2="226" stroke="var(--primary-t6)"/><text x="561.2" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">145</text><line x1="620.0" y1="16" x2="620.0" y2="226" stroke="var(--primary-t6)"/><text x="620.0" y="242" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">160</text><line x1="385.0" y1="16" x2="385.0" y2="226" stroke="var(--primary-t3)" stroke-dasharray="4 3"/><g style="cursor:help"><text x="142" y="35.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">ICV</text><title>Comprensione verbale: capire e usare le parole e i concetti.</title></g><line x1="428.1" y1="31.0" x2="475.1" y2="31.0" stroke="var(--primary)" stroke-width="2"/><line x1="428.1" y1="25.0" x2="428.1" y2="37.0" stroke="var(--primary)" stroke-width="2"/><line x1="475.1" y1="25.0" x2="475.1" y2="37.0" stroke="var(--primary)" stroke-width="2"/><circle cx="455.5" cy="31.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="455.5" y="21.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">118</text><g style="cursor:help"><text x="142" y="65.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IRP</text><title>Ragionamento visuo-percettivo: ragionare con figure e immagini, senza parole.</title></g><line x1="400.7" y1="61.0" x2="455.5" y2="61.0" stroke="var(--primary)" stroke-width="2"/><line x1="400.7" y1="55.0" x2="400.7" y2="67.0" stroke="var(--primary)" stroke-width="2"/><line x1="455.5" y1="55.0" x2="455.5" y2="67.0" stroke="var(--primary)" stroke-width="2"/><circle cx="432.0" cy="61.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="432.0" y="51.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">112</text><g style="cursor:help"><text x="142" y="95.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IML</text><title>Memoria di lavoro: tenere a mente e manipolare informazioni per un momento.</title></g><line x1="330.2" y1="91.0" x2="381.1" y2="91.0" stroke="var(--primary)" stroke-width="2"/><line x1="330.2" y1="85.0" x2="330.2" y2="97.0" stroke="var(--primary)" stroke-width="2"/><line x1="381.1" y1="85.0" x2="381.1" y2="97.0" stroke="var(--primary)" stroke-width="2"/><circle cx="353.7" cy="91.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="353.7" y="81.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">92</text><g style="cursor:help"><text x="142" y="125.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IVE</text><title>Velocità di elaborazione: svolgere rapidamente compiti semplici.</title></g><line x1="302.8" y1="121.0" x2="369.3" y2="121.0" stroke="var(--primary)" stroke-width="2"/><line x1="302.8" y1="115.0" x2="302.8" y2="127.0" stroke="var(--primary)" stroke-width="2"/><line x1="369.3" y1="115.0" x2="369.3" y2="127.0" stroke="var(--primary)" stroke-width="2"/><circle cx="330.2" cy="121.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="330.2" y="111.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">86</text><g style="cursor:help"><text x="142" y="155.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">QIT</text><title>QI totale: indice intellettivo complessivo.</title></g><line x1="388.9" y1="151.0" x2="420.2" y2="151.0" stroke="var(--primary)" stroke-width="2"/><line x1="388.9" y1="145.0" x2="388.9" y2="157.0" stroke="var(--primary)" stroke-width="2"/><line x1="420.2" y1="145.0" x2="420.2" y2="157.0" stroke="var(--primary)" stroke-width="2"/><circle cx="404.6" cy="151.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="404.6" y="141.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">105</text><text x="142" y="185.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IAG</text><line x1="428.1" y1="181.0" x2="471.2" y2="181.0" stroke="var(--primary)" stroke-width="2"/><line x1="428.1" y1="175.0" x2="428.1" y2="187.0" stroke="var(--primary)" stroke-width="2"/><line x1="471.2" y1="175.0" x2="471.2" y2="187.0" stroke="var(--primary)" stroke-width="2"/><circle cx="451.6" cy="181.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="451.6" y="171.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">117</text><text x="142" y="215.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">ICC</text><line x1="310.6" y1="211.0" x2="365.4" y2="211.0" stroke="var(--primary)" stroke-width="2"/><line x1="310.6" y1="205.0" x2="310.6" y2="217.0" stroke="var(--primary)" stroke-width="2"/><line x1="365.4" y1="205.0" x2="365.4" y2="217.0" stroke="var(--primary)" stroke-width="2"/><circle cx="334.1" cy="211.0" r="6" fill="var(--deep)" stroke="var(--canvas)" stroke-width="1.5"/><text x="334.1" y="201.0" text-anchor="middle" fill="var(--ink)" font-family="inherit" font-size="12">87</text></svg><figcaption>Indici WAIS-IV con intervalli di confidenza al 95% (fascia: 85-115)</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 232" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><rect x="150.0" y="16" width="9.4" height="182" fill="var(--accent-t4)"/><rect x="159.4" y="16" width="32.9" height="182" fill="var(--primary-t5)"/><rect x="192.3" y="16" width="75.2" height="182" fill="var(--primary-t6)"/><rect x="267.5" y="16" width="235.0" height="182" fill="var(--canvas)"/><rect x="502.5" y="16" width="75.2" height="182" fill="var(--primary-t6)"/><rect x="577.7" y="16" width="32.9" height="182" fill="var(--primary-t5)"/><rect x="610.6" y="16" width="9.4" height="182" fill="var(--primary-t4)"/><line x1="150" y1="198" x2="620" y2="198" stroke="var(--muted)"/><line x1="159.4" y1="16" x2="159.4" y2="198" stroke="var(--primary-t6)"/><text x="159.4" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">2</text><line x1="192.3" y1="16" x2="192.3" y2="198" stroke="var(--primary-t6)"/><text x="192.3" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">9</text><line x1="267.5" y1="16" x2="267.5" y2="198" stroke="var(--primary-t6)"/><text x="267.5" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">25</text><line x1="385.0" y1="16" x2="385.0" y2="198" stroke="var(--primary-t6)"/><text x="385.0" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">50</text><line x1="502.5" y1="16" x2="502.5" y2="198" stroke="var(--primary-t6)"/><text x="502.5" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">75</text><line x1="577.7" y1="16" x2="577.7" y2="198" stroke="var(--primary-t6)"/><text x="577.7" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">91</text><line x1="610.6" y1="16" x2="610.6" y2="198" stroke="var(--primary-t6)"/><text x="610.6" y="214" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">98</text><g style="cursor:help"><text x="142" y="33.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">ICV</text><title>Comprensione verbale: capire e usare le parole e i concetti.</title></g><line x1="150" y1="29.0" x2="563.6" y2="29.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="563.6" cy="29.0" r="5" fill="var(--primary)"/><text x="572.6" y="33.0" fill="var(--ink)" font-family="inherit" font-size="12">88</text><g style="cursor:help"><text x="142" y="59.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IRP</text><title>Ragionamento visuo-percettivo: ragionare con figure e immagini, senza parole.</title></g><line x1="150" y1="55.0" x2="521.3" y2="55.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="521.3" cy="55.0" r="5" fill="var(--primary)"/><text x="530.3" y="59.0" fill="var(--ink)" font-family="inherit" font-size="12">79</text><g style="cursor:help"><text x="142" y="85.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IML</text><title>Memoria di lavoro: tenere a mente e manipolare informazioni per un momento.</title></g><line x1="150" y1="81.0" x2="291.0" y2="81.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="291.0" cy="81.0" r="5" fill="var(--primary)"/><text x="300.0" y="85.0" fill="var(--ink)" font-family="inherit" font-size="12">30</text><g style="cursor:help"><text x="142" y="111.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IVE</text><title>Velocità di elaborazione: svolgere rapidamente compiti semplici.</title></g><line x1="150" y1="107.0" x2="234.6" y2="107.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="234.6" cy="107.0" r="5" fill="var(--primary)"/><text x="243.6" y="111.0" fill="var(--ink)" font-family="inherit" font-size="12">18</text><g style="cursor:help"><text x="142" y="137.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">QIT</text><title>QI totale: indice intellettivo complessivo.</title></g><line x1="150" y1="133.0" x2="446.1" y2="133.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="446.1" cy="133.0" r="5" fill="var(--primary)"/><text x="455.1" y="137.0" fill="var(--ink)" font-family="inherit" font-size="12">63</text><text x="142" y="163.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">IAG</text><line x1="150" y1="159.0" x2="558.9" y2="159.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="558.9" cy="159.0" r="5" fill="var(--primary)"/><text x="567.9" y="163.0" fill="var(--ink)" font-family="inherit" font-size="12">87</text><text x="142" y="189.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">ICC</text><line x1="150" y1="185.0" x2="239.3" y2="185.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="239.3" cy="185.0" r="5" fill="var(--primary)"/><text x="248.3" y="189.0" fill="var(--ink)" font-family="inherit" font-size="12">19</text></svg><figcaption>Ranghi percentili con fasce a 2-9-25-75-91-98</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 290" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><rect x="306.7" y="16" width="156.7" height="240" fill="var(--primary-t6)"/><line x1="150" y1="256" x2="620" y2="256" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="256" stroke="var(--primary-t6)"/><text x="150.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1</text><line x1="228.3" y1="16" x2="228.3" y2="256" stroke="var(--primary-t6)"/><text x="228.3" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">4</text><line x1="306.7" y1="16" x2="306.7" y2="256" stroke="var(--primary-t6)"/><text x="306.7" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">7</text><line x1="385.0" y1="16" x2="385.0" y2="256" stroke="var(--primary-t6)"/><text x="385.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">10</text><line x1="463.3" y1="16" x2="463.3" y2="256" stroke="var(--primary-t6)"/><text x="463.3" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">13</text><line x1="541.7" y1="16" x2="541.7" y2="256" stroke="var(--primary-t6)"/><text x="541.7" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">16</text><line x1="620.0" y1="16" x2="620.0" y2="256" stroke="var(--primary-t6)"/><text x="620.0" y="272" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">19</text><line x1="385.0" y1="16" x2="385.0" y2="256" stroke="var(--primary-t3)" stroke-dasharray="4 3"/><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Disegno con cubi</text><circle cx="437.2" cy="28.0" r="5.5" fill="var(--primary)"/><text x="446.2" y="32.0" fill="var(--ink)" font-family="inherit" font-size="12">12</text><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Somiglianze</text><circle cx="463.3" cy="52.0" r="5.5" fill="var(--primary)"/><text x="472.3" y="56.0" fill="var(--ink)" font-family="inherit" font-size="12">13</text><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Memoria di cifre</text><circle cx="332.8" cy="76.0" r="5.5" fill="var(--primary)"/><text x="341.8" y="80.0" fill="var(--ink)" font-family="inherit" font-size="12">8</text><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ragionamento con matrici</text><circle cx="437.2" cy="100.0" r="5.5" fill="var(--primary)"/><text x="446.2" y="104.0" fill="var(--ink)" font-family="inherit" font-size="12">12</text><text x="142" y="128.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Vocabolario</text><circle cx="463.3" cy="124.0" r="5.5" fill="var(--primary)"/><text x="472.3" y="128.0" fill="var(--ink)" font-family="inherit" font-size="12">13</text><text x="142" y="152.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ragionamento aritmetico</text><circle cx="358.9" cy="148.0" r="5.5" fill="var(--primary)"/><text x="367.9" y="152.0" fill="var(--ink)" font-family="inherit" font-size="12">9</text><text x="142" y="176.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ricerca di simboli</text><circle cx="306.7" cy="172.0" r="5.5" fill="var(--primary)"/><text x="315.7" y="176.0" fill="var(--ink)" font-family="inherit" font-size="12">7</text><text x="142" y="200.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Puzzle</text><circle cx="411.1" cy="196.0" r="5.5" fill="var(--primary)"/><text x="420.1" y="200.0" fill="var(--ink)" font-family="inherit" font-size="12">11</text><text x="142" y="224.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Informazione</text><circle cx="437.2" cy="220.0" r="5.5" fill="var(--primary)"/><text x="446.2" y="224.0" fill="var(--ink)" font-family="inherit" font-size="12">12</text><text x="142" y="248.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Cifrario</text><circle cx="332.8" cy="244.0" r="5.5" fill="var(--primary)"/><text x="341.8" y="248.0" fill="var(--ink)" font-family="inherit" font-size="12">8</text></svg><figcaption>Punteggi ponderati dei subtest (fascia: 7-13)</figcaption></figure>
+
+<figure><svg class="chart" viewBox="0 0 640 256" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="222" x2="620" y2="222" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="222" stroke="var(--primary-t6)"/><text x="150.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">20</text><line x1="244.0" y1="16" x2="244.0" y2="222" stroke="var(--primary-t6)"/><text x="244.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">36</text><line x1="338.0" y1="16" x2="338.0" y2="222" stroke="var(--primary-t6)"/><text x="338.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">52</text><line x1="432.0" y1="16" x2="432.0" y2="222" stroke="var(--primary-t6)"/><text x="432.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">68</text><line x1="526.0" y1="16" x2="526.0" y2="222" stroke="var(--primary-t6)"/><text x="526.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">84</text><line x1="620.0" y1="16" x2="620.0" y2="222" stroke="var(--primary-t6)"/><text x="620.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">100</text><g style="cursor:help"><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">A. Disattenzione/Problemi di</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="20" width="317.2" height="16" fill="var(--deep)" rx="2"/><text x="472.2" y="32" fill="var(--ink)" font-family="inherit" font-size="12">74</text><g style="cursor:help"><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">B. Iperattività/Irrequietezz</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="44" width="252.6" height="16" fill="var(--primary)" rx="2"/><text x="407.6" y="56" fill="var(--ink)" font-family="inherit" font-size="12">63</text><g style="cursor:help"><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">C. Impulsività/Labilità emot</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="68" width="240.9" height="16" fill="var(--primary)" rx="2"/><text x="395.9" y="80" fill="var(--ink)" font-family="inherit" font-size="12">61</text><g style="cursor:help"><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">D. Problemi con il concetto </text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="92" width="223.2" height="16" fill="var(--primary)" rx="2"/><text x="378.2" y="104" fill="var(--ink)" font-family="inherit" font-size="12">58</text><g style="cursor:help"><text x="142" y="128.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">E. Sintomi DSM di disattenzi</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="116" width="334.9" height="16" fill="var(--deep)" rx="2"/><text x="489.9" y="128" fill="var(--ink)" font-family="inherit" font-size="12">77</text><g style="cursor:help"><text x="142" y="152.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">F. Sintomi DSM di iperattivi</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="140" width="270.2" height="16" fill="var(--deep)" rx="2"/><text x="425.2" y="152" fill="var(--ink)" font-family="inherit" font-size="12">66</text><g style="cursor:help"><text x="142" y="176.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">G. Totale sintomi ADHD DSM</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="164" width="323.1" height="16" fill="var(--deep)" rx="2"/><text x="478.1" y="176" fill="var(--ink)" font-family="inherit" font-size="12">75</text><g style="cursor:help"><text x="142" y="200.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">H. Indice ADHD</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="188" width="299.6" height="16" fill="var(--deep)" rx="2"/><text x="454.6" y="200" fill="var(--ink)" font-family="inherit" font-size="12">71</text><line x1="414.4" y1="12" x2="414.4" y2="222" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="414.4" y="252" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">T 65</text></svg><figcaption>CAARS, autovalutazione</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 256" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="222" x2="620" y2="222" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="222" stroke="var(--primary-t6)"/><text x="150.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">20</text><line x1="244.0" y1="16" x2="244.0" y2="222" stroke="var(--primary-t6)"/><text x="244.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">36</text><line x1="338.0" y1="16" x2="338.0" y2="222" stroke="var(--primary-t6)"/><text x="338.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">52</text><line x1="432.0" y1="16" x2="432.0" y2="222" stroke="var(--primary-t6)"/><text x="432.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">68</text><line x1="526.0" y1="16" x2="526.0" y2="222" stroke="var(--primary-t6)"/><text x="526.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">84</text><line x1="620.0" y1="16" x2="620.0" y2="222" stroke="var(--primary-t6)"/><text x="620.0" y="238" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">100</text><g style="cursor:help"><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">A. Disattenzione/Problemi di</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="20" width="270.2" height="16" fill="var(--deep)" rx="2"/><text x="425.2" y="32" fill="var(--ink)" font-family="inherit" font-size="12">66</text><g style="cursor:help"><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">B. Iperattività/Irrequietezz</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="44" width="246.8" height="16" fill="var(--primary)" rx="2"/><text x="401.8" y="56" fill="var(--ink)" font-family="inherit" font-size="12">62</text><g style="cursor:help"><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">C. Impulsività/Labilità emot</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="68" width="217.4" height="16" fill="var(--primary)" rx="2"/><text x="372.4" y="80" fill="var(--ink)" font-family="inherit" font-size="12">57</text><g style="cursor:help"><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">D. Problemi con il concetto </text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="92" width="176.2" height="16" fill="var(--primary)" rx="2"/><text x="331.2" y="104" fill="var(--ink)" font-family="inherit" font-size="12">50</text><g style="cursor:help"><text x="142" y="128.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">E. Sintomi DSM di disattenzi</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="116" width="287.9" height="16" fill="var(--deep)" rx="2"/><text x="442.9" y="128" fill="var(--ink)" font-family="inherit" font-size="12">69</text><g style="cursor:help"><text x="142" y="152.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">F. Sintomi DSM di iperattivi</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="140" width="240.9" height="16" fill="var(--primary)" rx="2"/><text x="395.9" y="152" fill="var(--ink)" font-family="inherit" font-size="12">61</text><g style="cursor:help"><text x="142" y="176.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">G. Totale sintomi ADHD DSM</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="164" width="276.1" height="16" fill="var(--deep)" rx="2"/><text x="431.1" y="176" fill="var(--ink)" font-family="inherit" font-size="12">67</text><g style="cursor:help"><text x="142" y="200.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">H. Indice ADHD</text><title>CAARS: scala dei sintomi dell&#x27;ADHD nell&#x27;adulto.</title></g><rect x="150" y="188" width="258.5" height="16" fill="var(--primary)" rx="2"/><text x="413.5" y="200" fill="var(--ink)" font-family="inherit" font-size="12">64</text><line x1="414.4" y1="12" x2="414.4" y2="222" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="414.4" y="252" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">T 65</text></svg><figcaption>CAARS, informatore</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 640" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="606" x2="620" y2="606" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="606" stroke="var(--primary-t6)"/><text x="150.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="244.0" y1="16" x2="244.0" y2="606" stroke="var(--primary-t6)"/><text x="244.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">23</text><line x1="338.0" y1="16" x2="338.0" y2="606" stroke="var(--primary-t6)"/><text x="338.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">46</text><line x1="432.0" y1="16" x2="432.0" y2="606" stroke="var(--primary-t6)"/><text x="432.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">69</text><line x1="526.0" y1="16" x2="526.0" y2="606" stroke="var(--primary-t6)"/><text x="526.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">92</text><line x1="620.0" y1="16" x2="620.0" y2="606" stroke="var(--primary-t6)"/><text x="620.0" y="622" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">115</text><g style="cursor:help"><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Schizoide</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="20" width="143.0" height="16" fill="var(--primary)" rx="2"/><text x="298.0" y="32" fill="var(--ink)" font-family="inherit" font-size="12">35</text><g style="cursor:help"><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Evitante</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="44" width="196.2" height="16" fill="var(--primary)" rx="2"/><text x="351.2" y="56" fill="var(--ink)" font-family="inherit" font-size="12">48</text><g style="cursor:help"><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Depressivo/Malinconico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="68" width="212.5" height="16" fill="var(--primary)" rx="2"/><text x="367.5" y="80" fill="var(--ink)" font-family="inherit" font-size="12">52</text><g style="cursor:help"><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Dipendente</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="92" width="163.5" height="16" fill="var(--primary)" rx="2"/><text x="318.5" y="104" fill="var(--ink)" font-family="inherit" font-size="12">40</text><g style="cursor:help"><text x="142" y="128.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Istrionico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="116" width="269.7" height="16" fill="var(--primary)" rx="2"/><text x="424.7" y="128" fill="var(--ink)" font-family="inherit" font-size="12">66</text><g style="cursor:help"><text x="142" y="152.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Narcisistico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="140" width="237.0" height="16" fill="var(--primary)" rx="2"/><text x="392.0" y="152" fill="var(--ink)" font-family="inherit" font-size="12">58</text><g style="cursor:help"><text x="142" y="176.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Antisociale</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="164" width="122.6" height="16" fill="var(--primary)" rx="2"/><text x="277.6" y="176" fill="var(--ink)" font-family="inherit" font-size="12">30</text><g style="cursor:help"><text x="142" y="200.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Sadico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="188" width="102.2" height="16" fill="var(--primary)" rx="2"/><text x="257.2" y="200" fill="var(--ink)" font-family="inherit" font-size="12">25</text><g style="cursor:help"><text x="142" y="224.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Compulsivo</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="212" width="139.0" height="16" fill="var(--primary)" rx="2"/><text x="294.0" y="224" fill="var(--ink)" font-family="inherit" font-size="12">34</text><g style="cursor:help"><text x="142" y="248.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Negativistico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="236" width="253.4" height="16" fill="var(--primary)" rx="2"/><text x="408.4" y="248" fill="var(--ink)" font-family="inherit" font-size="12">62</text><g style="cursor:help"><text x="142" y="272.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Masochistico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="260" width="155.3" height="16" fill="var(--primary)" rx="2"/><text x="310.3" y="272" fill="var(--ink)" font-family="inherit" font-size="12">38</text><g style="cursor:help"><text x="142" y="296.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Schizotipico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="284" width="81.7" height="16" fill="var(--primary)" rx="2"/><text x="236.7" y="296" fill="var(--ink)" font-family="inherit" font-size="12">20</text><g style="cursor:help"><text x="142" y="320.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Borderline</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="308" width="224.8" height="16" fill="var(--primary)" rx="2"/><text x="379.8" y="320" fill="var(--ink)" font-family="inherit" font-size="12">55</text><g style="cursor:help"><text x="142" y="344.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Paranoide</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="332" width="89.9" height="16" fill="var(--primary)" rx="2"/><text x="244.9" y="344" fill="var(--ink)" font-family="inherit" font-size="12">22</text><g style="cursor:help"><text x="142" y="368.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Ansia</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="356" width="318.8" height="16" fill="var(--deep)" rx="2"/><text x="473.8" y="368" fill="var(--ink)" font-family="inherit" font-size="12">78</text><g style="cursor:help"><text x="142" y="392.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Somatoforme</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="380" width="122.6" height="16" fill="var(--primary)" rx="2"/><text x="277.6" y="392" fill="var(--ink)" font-family="inherit" font-size="12">30</text><g style="cursor:help"><text x="142" y="416.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Bipolare/Maniacale</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="404" width="245.2" height="16" fill="var(--primary)" rx="2"/><text x="400.2" y="416" fill="var(--ink)" font-family="inherit" font-size="12">60</text><g style="cursor:help"><text x="142" y="440.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Distimia</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="428" width="261.6" height="16" fill="var(--primary)" rx="2"/><text x="416.6" y="440" fill="var(--ink)" font-family="inherit" font-size="12">64</text><g style="cursor:help"><text x="142" y="464.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Uso di alcol</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="452" width="163.5" height="16" fill="var(--primary)" rx="2"/><text x="318.5" y="464" fill="var(--ink)" font-family="inherit" font-size="12">40</text><g style="cursor:help"><text x="142" y="488.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Uso di sostanze</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="476" width="81.7" height="16" fill="var(--primary)" rx="2"/><text x="236.7" y="488" fill="var(--ink)" font-family="inherit" font-size="12">20</text><g style="cursor:help"><text x="142" y="512.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Stress post-traumatico</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="500" width="143.0" height="16" fill="var(--primary)" rx="2"/><text x="298.0" y="512" fill="var(--ink)" font-family="inherit" font-size="12">35</text><g style="cursor:help"><text x="142" y="536.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Disturbo del pensiero</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="524" width="122.6" height="16" fill="var(--primary)" rx="2"/><text x="277.6" y="536" fill="var(--ink)" font-family="inherit" font-size="12">30</text><g style="cursor:help"><text x="142" y="560.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Depressione maggiore</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="548" width="179.8" height="16" fill="var(--primary)" rx="2"/><text x="334.8" y="560" fill="var(--ink)" font-family="inherit" font-size="12">44</text><g style="cursor:help"><text x="142" y="584.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Disturbo delirante</text><title>MCMI-III: questionario ampio su tratti di personalità e sindromi cliniche (ansia, umore, ecc.).</title></g><rect x="150" y="572" width="40.9" height="16" fill="var(--primary)" rx="2"/><text x="195.9" y="584" fill="var(--ink)" font-family="inherit" font-size="12">10</text><line x1="456.5" y1="12" x2="456.5" y2="606" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="456.5" y="636" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">BR 75</text></svg><figcaption>MCMI, clinico</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 160" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="126" x2="620" y2="126" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="126" stroke="var(--primary-t6)"/><text x="150.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="244.0" y1="16" x2="244.0" y2="126" stroke="var(--primary-t6)"/><text x="244.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">10.12</text><line x1="338.0" y1="16" x2="338.0" y2="126" stroke="var(--primary-t6)"/><text x="338.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">20.24</text><line x1="432.0" y1="16" x2="432.0" y2="126" stroke="var(--primary-t6)"/><text x="432.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">30.36</text><line x1="526.0" y1="16" x2="526.0" y2="126" stroke="var(--primary-t6)"/><text x="526.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">40.48</text><line x1="620.0" y1="16" x2="620.0" y2="126" stroke="var(--primary-t6)"/><text x="620.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">50.6</text><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Parte A: risposte nelle case</text><rect x="150" y="20" width="46.4" height="16" fill="var(--deep)" rx="2"/><text x="201.4" y="32" fill="var(--ink)" font-family="inherit" font-size="12">5</text><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Disattenzione: item 1-4, 7-1</text><rect x="150" y="44" width="74.3" height="16" fill="var(--primary)" rx="2"/><text x="229.3" y="56" fill="var(--ink)" font-family="inherit" font-size="12">8</text><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Iperattività-impulsività: it</text><rect x="150" y="68" width="27.9" height="16" fill="var(--primary)" rx="2"/><text x="182.9" y="80" fill="var(--ink)" font-family="inherit" font-size="12">3</text><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Punteggio totale</text><rect x="150" y="92" width="408.7" height="16" fill="var(--primary)" rx="2"/><text x="563.7" y="104" fill="var(--ink)" font-family="inherit" font-size="12">44</text><line x1="187.2" y1="12" x2="187.2" y2="126" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="187.2" y="156" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">raw 4</text></svg><figcaption>ASRS v1.1, clinico</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 184" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="150" x2="620" y2="150" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="150" stroke="var(--primary-t6)"/><text x="150.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="244.0" y1="16" x2="244.0" y2="150" stroke="var(--primary-t6)"/><text x="244.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">29.44</text><line x1="338.0" y1="16" x2="338.0" y2="150" stroke="var(--primary-t6)"/><text x="338.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">58.88</text><line x1="432.0" y1="16" x2="432.0" y2="150" stroke="var(--primary-t6)"/><text x="432.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">88.32</text><line x1="526.0" y1="16" x2="526.0" y2="150" stroke="var(--primary-t6)"/><text x="526.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">117.76</text><line x1="620.0" y1="16" x2="620.0" y2="150" stroke="var(--primary-t6)"/><text x="620.0" y="166" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">147.2</text><g style="cursor:help"><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Punteggio totale</text><title>RAADS-R: questionario di screening per i tratti dello spettro autistico nell&#x27;adulto.</title></g><rect x="150" y="20" width="408.7" height="16" fill="var(--deep)" rx="2"/><text x="563.7" y="32" fill="var(--ink)" font-family="inherit" font-size="12">128</text><g style="cursor:help"><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Relazionalità sociale</text><title>RAADS-R: questionario di screening per i tratti dello spettro autistico nell&#x27;adulto.</title></g><rect x="150" y="44" width="185.2" height="16" fill="var(--deep)" rx="2"/><text x="340.2" y="56" fill="var(--ink)" font-family="inherit" font-size="12">58</text><g style="cursor:help"><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Interessi ristretti</text><title>RAADS-R: questionario di screening per i tratti dello spettro autistico nell&#x27;adulto.</title></g><rect x="150" y="68" width="86.2" height="16" fill="var(--deep)" rx="2"/><text x="241.2" y="80" fill="var(--ink)" font-family="inherit" font-size="12">27</text><g style="cursor:help"><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Linguaggio</text><title>RAADS-R: questionario di screening per i tratti dello spettro autistico nell&#x27;adulto.</title></g><rect x="150" y="92" width="28.7" height="16" fill="var(--deep)" rx="2"/><text x="183.7" y="104" fill="var(--ink)" font-family="inherit" font-size="12">9</text><g style="cursor:help"><text x="142" y="128.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Sensoriale-motorio</text><title>RAADS-R: questionario di screening per i tratti dello spettro autistico nell&#x27;adulto.</title></g><rect x="150" y="116" width="108.6" height="16" fill="var(--deep)" rx="2"/><text x="263.6" y="128" fill="var(--ink)" font-family="inherit" font-size="12">34</text><line x1="357.5" y1="12" x2="357.5" y2="150" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="357.5" y="180" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">raw 65</text></svg><figcaption>RAADS-R, clinico</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 160" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="126" x2="620" y2="126" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="126" stroke="var(--primary-t6)"/><text x="150.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="244.0" y1="16" x2="244.0" y2="126" stroke="var(--primary-t6)"/><text x="244.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">13.57</text><line x1="338.0" y1="16" x2="338.0" y2="126" stroke="var(--primary-t6)"/><text x="338.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">27.14</text><line x1="432.0" y1="16" x2="432.0" y2="126" stroke="var(--primary-t6)"/><text x="432.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">40.71</text><line x1="526.0" y1="16" x2="526.0" y2="126" stroke="var(--primary-t6)"/><text x="526.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">54.28</text><line x1="620.0" y1="16" x2="620.0" y2="126" stroke="var(--primary-t6)"/><text x="620.0" y="142" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">67.85</text><text x="142" y="32.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Difficoltà a identificare i </text><rect x="150" y="20" width="152.4" height="16" fill="var(--primary)" rx="2"/><text x="307.4" y="32" fill="var(--ink)" font-family="inherit" font-size="12">22</text><text x="142" y="56.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Difficoltà a descrivere i se</text><rect x="150" y="44" width="124.7" height="16" fill="var(--primary)" rx="2"/><text x="279.7" y="56" fill="var(--ink)" font-family="inherit" font-size="12">18</text><text x="142" y="80.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Pensiero orientato all&#x27;ester</text><rect x="150" y="68" width="131.6" height="16" fill="var(--primary)" rx="2"/><text x="286.6" y="80" fill="var(--ink)" font-family="inherit" font-size="12">19</text><text x="142" y="104.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Totale</text><rect x="150" y="92" width="408.7" height="16" fill="var(--primary)" rx="2"/><text x="563.7" y="104" fill="var(--ink)" font-family="inherit" font-size="12">59</text><line x1="572.5" y1="12" x2="572.5" y2="126" stroke="var(--accent-vivid)" stroke-width="2.5" stroke-dasharray="6 3"/><text x="572.5" y="156" text-anchor="middle" fill="var(--accent)" font-family="inherit" font-size="12">raw 61</text></svg><figcaption>TAS-20, clinico</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 240" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="204" x2="624" y2="204" stroke="var(--muted)"/><rect x="46.5" y="106.9" width="71.2" height="97.1" fill="var(--primary-t3)"/><rect x="118.7" y="25.9" width="71.3" height="178.1" fill="var(--primary-t3)"/><rect x="191.0" y="58.3" width="71.2" height="145.7" fill="var(--primary-t3)"/><rect x="263.2" y="155.4" width="71.2" height="48.6" fill="var(--primary-t3)"/><rect x="335.5" y="139.2" width="71.3" height="64.8" fill="var(--primary-t3)"/><rect x="407.8" y="187.8" width="71.2" height="16.2" fill="var(--primary-t3)"/><rect x="480.0" y="155.4" width="71.3" height="48.6" fill="var(--primary-t3)"/><rect x="552.2" y="187.8" width="71.2" height="16.2" fill="var(--primary-t3)"/><text x="46.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">257</text><text x="190.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">339</text><text x="335.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">421</text><text x="479.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">504</text><text x="624.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">586</text><text x="624" y="236" text-anchor="end" fill="var(--muted)" font-family="inherit" font-size="12">ms</text><polyline points="46.0,176.7 53.2,167.5 60.5,156.4 67.7,143.5 74.9,129.1 82.1,113.6 89.3,97.4 96.6,81.2 103.8,65.6 111.0,51.3 118.2,38.9 125.5,28.8 132.7,21.2 139.9,16.3 147.2,14.0 154.4,14.0 161.6,16.1 168.8,19.9 176.1,24.9 183.3,30.9 190.5,37.5 197.7,44.4 205.0,51.5 212.2,58.5 219.4,65.4 226.6,72.1 233.8,78.6 241.1,84.8 248.3,90.7 255.5,96.3 262.8,101.6 270.0,106.7 277.2,111.5 284.4,116.1 291.7,120.5 298.9,124.7 306.1,128.6 313.3,132.4 320.6,135.9 327.8,139.3 335.0,142.5 342.2,145.6 349.4,148.5 356.7,151.2 363.9,153.9 371.1,156.4 378.4,158.7 385.6,161.0 392.8,163.1 400.0,165.2 407.2,167.1 414.5,168.9 421.7,170.7 428.9,172.3 436.1,173.9 443.4,175.4 450.6,176.8 457.8,178.2 465.1,179.5 472.3,180.7 479.5,181.8 486.7,182.9 493.9,184.0 501.2,185.0 508.4,185.9 515.6,186.8 522.9,187.7 530.1,188.5 537.3,189.3 544.5,190.0 551.8,190.7 559.0,191.4 566.2,192.0 573.4,192.6 580.6,193.1 587.9,193.7 595.1,194.2 602.3,194.7 609.5,195.2 616.8,195.6 624.0,196.0" fill="none" stroke="var(--deep)" stroke-width="2.2"/></svg><figcaption>Distribuzione dei tempi di reazione: TR semplice, 24/11/2026. Istogramma dei tempi delle risposte corrette con la densità ex-Gaussiana stimata.</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 240" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="204" x2="624" y2="204" stroke="var(--muted)"/><rect x="46.5" y="71.5" width="71.2" height="132.5" fill="var(--primary-t3)"/><rect x="118.8" y="16.3" width="71.2" height="187.7" fill="var(--primary-t3)"/><rect x="191.0" y="159.8" width="71.2" height="44.2" fill="var(--primary-t3)"/><rect x="263.2" y="126.7" width="71.2" height="77.3" fill="var(--primary-t3)"/><rect x="335.5" y="170.9" width="71.2" height="33.1" fill="var(--primary-t3)"/><rect x="407.8" y="204.0" width="71.2" height="0.0" fill="var(--primary-t3)"/><rect x="480.0" y="204.0" width="71.2" height="0.0" fill="var(--primary-t3)"/><rect x="552.2" y="193.0" width="71.2" height="11.0" fill="var(--primary-t3)"/><text x="46.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">349</text><text x="190.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">469</text><text x="335.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">589</text><text x="479.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">709</text><text x="624.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">829</text><text x="624" y="236" text-anchor="end" fill="var(--muted)" font-family="inherit" font-size="12">ms</text><polyline points="46.0,151.9 53.2,134.6 60.5,115.3 67.7,94.8 74.9,74.5 82.1,55.7 89.3,39.5 96.6,27.0 103.8,18.5 111.0,14.3 118.2,14.0 125.5,16.9 132.7,22.4 139.9,29.6 147.2,37.9 154.4,46.8 161.6,55.7 168.8,64.5 176.0,73.0 183.3,81.1 190.5,88.7 197.7,95.9 205.0,102.7 212.2,109.0 219.4,115.0 226.6,120.6 233.8,125.8 241.1,130.7 248.3,135.3 255.5,139.6 262.8,143.6 270.0,147.4 277.2,150.9 284.4,154.3 291.7,157.4 298.9,160.3 306.1,163.0 313.3,165.6 320.5,168.0 327.8,170.3 335.0,172.4 342.2,174.4 349.5,176.2 356.7,178.0 363.9,179.6 371.1,181.1 378.3,182.6 385.6,183.9 392.8,185.2 400.0,186.3 407.2,187.4 414.5,188.5 421.7,189.5 428.9,190.4 436.2,191.2 443.4,192.0 450.6,192.8 457.8,193.5 465.0,194.1 472.3,194.8 479.5,195.3 486.7,195.9 494.0,196.4 501.2,196.9 508.4,197.3 515.6,197.7 522.8,198.1 530.1,198.5 537.3,198.8 544.5,199.2 551.8,199.5 559.0,199.7 566.2,200.0 573.4,200.3 580.7,200.5 587.9,200.7 595.1,200.9 602.3,201.1 609.5,201.3 616.8,201.5 624.0,201.6" fill="none" stroke="var(--deep)" stroke-width="2.2"/></svg><figcaption>Distribuzione dei tempi di reazione: TR di scelta, 24/11/2026. Istogramma dei tempi delle risposte corrette con la densità ex-Gaussiana stimata.</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 240" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="204" x2="624" y2="204" stroke="var(--muted)"/><rect x="46.5" y="197.2" width="25.3" height="6.8" fill="var(--primary-t3)"/><rect x="72.8" y="149.7" width="25.3" height="54.3" fill="var(--primary-t3)"/><rect x="99.0" y="14.0" width="25.3" height="190.0" fill="var(--primary-t3)"/><rect x="125.3" y="54.7" width="25.3" height="149.3" fill="var(--primary-t3)"/><rect x="151.6" y="81.9" width="25.3" height="122.1" fill="var(--primary-t3)"/><rect x="177.9" y="129.4" width="25.3" height="74.6" fill="var(--primary-t3)"/><rect x="204.1" y="109.0" width="25.3" height="95.0" fill="var(--primary-t3)"/><rect x="230.4" y="122.6" width="25.3" height="81.4" fill="var(--primary-t3)"/><rect x="256.7" y="170.1" width="25.3" height="33.9" fill="var(--primary-t3)"/><rect x="283.0" y="190.4" width="25.3" height="13.6" fill="var(--primary-t3)"/><rect x="309.2" y="176.9" width="25.3" height="27.1" fill="var(--primary-t3)"/><rect x="335.5" y="197.2" width="25.3" height="6.8" fill="var(--primary-t3)"/><rect x="361.8" y="190.4" width="25.3" height="13.6" fill="var(--primary-t3)"/><rect x="388.0" y="190.4" width="25.3" height="13.6" fill="var(--primary-t3)"/><rect x="414.3" y="190.4" width="25.3" height="13.6" fill="var(--primary-t3)"/><rect x="440.6" y="197.2" width="25.3" height="6.8" fill="var(--primary-t3)"/><rect x="466.9" y="204.0" width="25.3" height="0.0" fill="var(--primary-t3)"/><rect x="493.1" y="204.0" width="25.3" height="0.0" fill="var(--primary-t3)"/><rect x="519.4" y="190.4" width="25.3" height="13.6" fill="var(--primary-t3)"/><rect x="545.7" y="204.0" width="25.3" height="0.0" fill="var(--primary-t3)"/><rect x="572.0" y="204.0" width="25.3" height="0.0" fill="var(--primary-t3)"/><rect x="598.2" y="197.2" width="25.3" height="6.8" fill="var(--primary-t3)"/><text x="46.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">297</text><text x="190.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">604</text><text x="335.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">911</text><text x="479.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1218</text><text x="624.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1525</text><text x="624" y="236" text-anchor="end" fill="var(--muted)" font-family="inherit" font-size="12">ms</text><polyline points="46.0,201.9 53.2,199.1 60.4,193.7 67.7,184.4 74.9,169.9 82.1,150.0 89.4,125.8 96.6,99.6 103.8,75.0 111.0,55.2 118.2,42.3 125.5,36.8 132.7,37.8 139.9,43.4 147.1,51.7 154.4,61.3 161.6,71.1 168.8,80.6 176.0,89.5 183.3,97.9 190.5,105.7 197.7,112.9 205.0,119.5 212.2,125.7 219.4,131.5 226.6,136.8 233.8,141.7 241.1,146.3 248.3,150.5 255.5,154.4 262.8,158.1 270.0,161.4 277.2,164.6 284.4,167.4 291.6,170.1 298.9,172.6 306.1,174.9 313.3,177.0 320.6,179.0 327.8,180.9 335.0,182.5 342.2,184.1 349.5,185.6 356.7,186.9 363.9,188.2 371.1,189.3 378.4,190.4 385.6,191.4 392.8,192.3 400.0,193.2 407.2,194.0 414.5,194.7 421.7,195.4 428.9,196.0 436.1,196.6 443.4,197.2 450.6,197.7 457.8,198.1 465.1,198.6 472.3,199.0 479.5,199.3 486.7,199.7 494.0,200.0 501.2,200.3 508.4,200.5 515.6,200.8 522.8,201.0 530.1,201.3 537.3,201.5 544.5,201.6 551.7,201.8 559.0,202.0 566.2,202.1 573.4,202.3 580.7,202.4 587.9,202.5 595.1,202.6 602.3,202.7 609.6,202.8 616.8,202.9 624.0,203.0" fill="none" stroke="var(--deep)" stroke-width="2.2"/></svg><figcaption>Distribuzione dei tempi di reazione: CPT go/no-go, 24/11/2026. Istogramma dei tempi delle risposte corrette con la densità ex-Gaussiana stimata.</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 240" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="46" y1="204" x2="624" y2="204" stroke="var(--muted)"/><rect x="46.5" y="180.2" width="40.3" height="23.8" fill="var(--primary-t3)"/><rect x="87.8" y="132.5" width="40.3" height="71.5" fill="var(--primary-t3)"/><rect x="129.1" y="61.0" width="40.3" height="143.0" fill="var(--primary-t3)"/><rect x="170.4" y="25.2" width="40.3" height="178.8" fill="var(--primary-t3)"/><rect x="211.6" y="72.9" width="40.3" height="131.1" fill="var(--primary-t3)"/><rect x="252.9" y="49.0" width="40.3" height="155.0" fill="var(--primary-t3)"/><rect x="294.2" y="96.7" width="40.3" height="107.3" fill="var(--primary-t3)"/><rect x="335.5" y="120.6" width="40.3" height="83.4" fill="var(--primary-t3)"/><rect x="376.8" y="120.6" width="40.3" height="83.4" fill="var(--primary-t3)"/><rect x="418.1" y="192.1" width="40.3" height="11.9" fill="var(--primary-t3)"/><rect x="459.4" y="204.0" width="40.3" height="0.0" fill="var(--primary-t3)"/><rect x="500.6" y="192.1" width="40.3" height="11.9" fill="var(--primary-t3)"/><rect x="541.9" y="192.1" width="40.3" height="11.9" fill="var(--primary-t3)"/><rect x="583.2" y="156.3" width="40.3" height="47.7" fill="var(--primary-t3)"/><text x="46.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">514</text><text x="190.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">705</text><text x="335.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">895</text><text x="479.5" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1086</text><text x="624.0" y="219" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">1277</text><text x="624" y="236" text-anchor="end" fill="var(--muted)" font-family="inherit" font-size="12">ms</text><polyline points="46.0,196.1 53.2,193.2 60.5,189.6 67.7,185.1 74.9,179.6 82.1,173.0 89.4,165.3 96.6,156.4 103.8,146.3 111.0,135.2 118.3,123.3 125.5,110.7 132.7,97.6 139.9,84.5 147.2,71.7 154.4,59.5 161.6,48.3 168.8,38.3 176.1,29.9 183.3,23.1 190.5,18.2 197.7,15.2 204.9,14.0 212.2,14.6 219.4,16.8 226.6,20.3 233.8,25.1 241.1,30.9 248.3,37.4 255.5,44.4 262.7,51.8 270.0,59.3 277.2,66.9 284.4,74.4 291.6,81.7 298.9,88.8 306.1,95.5 313.3,102.0 320.5,108.2 327.8,114.0 335.0,119.5 342.2,124.7 349.4,129.5 356.7,134.1 363.9,138.4 371.1,142.5 378.3,146.3 385.6,149.8 392.8,153.2 400.0,156.3 407.2,159.3 414.5,162.0 421.7,164.6 428.9,167.0 436.1,169.3 443.4,171.5 450.6,173.5 457.8,175.4 465.1,177.1 472.3,178.8 479.5,180.3 486.7,181.8 493.9,183.2 501.2,184.5 508.4,185.7 515.6,186.8 522.9,187.9 530.1,188.9 537.3,189.8 544.5,190.7 551.8,191.5 559.0,192.3 566.2,193.0 573.4,193.7 580.6,194.3 587.9,194.9 595.1,195.5 602.3,196.0 609.5,196.5 616.8,197.0 624.0,197.4" fill="none" stroke="var(--deep)" stroke-width="2.2"/></svg><figcaption>Distribuzione dei tempi di reazione: Colore-parola, 24/11/2026. Istogramma dei tempi delle risposte corrette con la densità ex-Gaussiana stimata.</figcaption></figure>
+<figure><svg class="chart" viewBox="0 0 640 120" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="68" x2="620" y2="68" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="68" stroke="var(--primary-t6)"/><text x="150.0" y="84" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">0</text><line x1="267.5" y1="16" x2="267.5" y2="68" stroke="var(--primary-t6)"/><text x="267.5" y="84" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">6.75</text><line x1="385.0" y1="16" x2="385.0" y2="68" stroke="var(--primary-t6)"/><text x="385.0" y="84" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">13.5</text><line x1="502.5" y1="16" x2="502.5" y2="68" stroke="var(--primary-t6)"/><text x="502.5" y="84" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">20.25</text><line x1="620.0" y1="16" x2="620.0" y2="68" stroke="var(--primary-t6)"/><text x="620.0" y="84" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">27</text><text x="142" y="33.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Punteggio totale</text><line x1="411.1" y1="29.0" x2="306.7" y2="29.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="411.1" cy="29.0" r="4.5" fill="var(--primary-t2)"/><circle cx="306.7" cy="29.0" r="5" fill="var(--deep)"/><text x="142" y="59.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">PHQ-2 (item 1-2)</text><line x1="219.6" y1="55.0" x2="184.8" y2="55.0" stroke="var(--primary-t3)" stroke-width="2"/><circle cx="219.6" cy="55.0" r="4.5" fill="var(--primary-t2)"/><circle cx="184.8" cy="55.0" r="5" fill="var(--deep)"/><circle cx="155" cy="108" r="4.5" fill="var(--primary-t2)"/><text x="164" y="112" fill="var(--ink)" font-family="inherit" font-size="12">prima</text><circle cx="325" cy="108" r="5" fill="var(--deep)"/><text x="334" y="112" fill="var(--ink)" font-family="inherit" font-size="12">ultima</text></svg><figcaption>PHQ-9 (autovalutazione): 2026-08-27 - 2026-11-24 - RCI non calcolabile: attendibilità non disponibile</figcaption></figure><figure><svg class="chart" viewBox="0 0 640 172" role="img" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><line x1="150" y1="120" x2="620" y2="120" stroke="var(--muted)"/><line x1="150.0" y1="16" x2="150.0" y2="120" stroke="var(--primary-t6)"/><text x="150.0" y="136" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">8</text><line x1="267.5" y1="16" x2="267.5" y2="120" stroke="var(--primary-t6)"/><text x="267.5" y="136" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">49.75</text><line x1="385.0" y1="16" x2="385.0" y2="120" stroke="var(--primary-t6)"/><text x="385.0" y="136" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">91.5</text><line x1="502.5" y1="16" x2="502.5" y2="120" stroke="var(--primary-t6)"/><text x="502.5" y="136" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">133.25</text><line x1="620.0" y1="16" x2="620.0" y2="120" stroke="var(--primary-t6)"/><text x="620.0" y="136" text-anchor="middle" fill="var(--muted)" font-family="inherit" font-size="12">175</text><text x="142" y="33.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Compensazione</text><line x1="228.8" y1="29.0" x2="259.8" y2="29.0" stroke="var(--accent-vivid)" stroke-width="3"/><circle cx="228.8" cy="29.0" r="4.5" fill="var(--primary-t2)"/><circle cx="259.8" cy="29.0" r="5" fill="var(--deep)"/><text x="620" y="33.0" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">RCI +2.00</text><text x="142" y="59.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Mascheramento</text><line x1="220.4" y1="55.0" x2="254.1" y2="55.0" stroke="var(--accent-vivid)" stroke-width="3"/><circle cx="220.4" cy="55.0" r="4.5" fill="var(--primary-t2)"/><circle cx="254.1" cy="55.0" r="5" fill="var(--deep)"/><text x="620" y="59.0" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">RCI +3.08</text><text x="142" y="85.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Assimilazione</text><line x1="217.5" y1="81.0" x2="262.6" y2="81.0" stroke="var(--accent-vivid)" stroke-width="3"/><circle cx="217.5" cy="81.0" r="4.5" fill="var(--primary-t2)"/><circle cx="262.6" cy="81.0" r="5" fill="var(--deep)"/><text x="620" y="85.0" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">RCI +3.58</text><text x="142" y="111.0" text-anchor="end" fill="var(--ink)" font-family="inherit" font-size="12">Punteggio totale</text><line x1="411.7" y1="107.0" x2="521.5" y2="107.0" stroke="var(--accent-vivid)" stroke-width="3"/><circle cx="411.7" cy="107.0" r="4.5" fill="var(--primary-t2)"/><circle cx="521.5" cy="107.0" r="5" fill="var(--deep)"/><text x="620" y="111.0" text-anchor="end" fill="var(--accent)" font-family="inherit" font-size="12">RCI +3.26</text><circle cx="155" cy="160" r="4.5" fill="var(--primary-t2)"/><text x="164" y="164" fill="var(--ink)" font-family="inherit" font-size="12">prima</text><circle cx="325" cy="160" r="5" fill="var(--deep)"/><text x="334" y="164" fill="var(--ink)" font-family="inherit" font-size="12">ultima</text></svg><figcaption>CAT-Q (autovalutazione): 2026-11-24 - 2026-11-24</figcaption></figure>
+</div>
+
+</section>
+
+</main>
+<p class="proto-banner" role="note">Prototipo: usi solo dati di prova o casi anonimi, mai pazienti reali identificabili.</p>
+
+
+
+
+<script src="../assets/static/js/ui.js" defer></script>
+<script src="../assets/static/js/aura.js" defer></script>
+
+</body>
+</html>

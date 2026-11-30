@@ -1166,6 +1166,7 @@ footer {
   <a class="side" href="/optimization" data-l="en" data-section="optimization">Optimization</a><a class="side" href="/ottimizzazione" data-l="it" lang="it" data-section="optimization">Ottimizzazione</a>
   <a class="side" href="/ml" data-l="en" data-section="ml">Machine Learning</a><a class="side" href="/ml" data-l="it" lang="it" data-section="ml">Machine learning</a>
   <a class="side" href="/experts" data-l="en" data-section="experts">Expert Systems</a><a class="side" href="/esperti" data-l="it" lang="it" data-section="experts">Sistemi esperti</a>
+  <a class="side" href="/prisma-md/">Prisma MD</a>
   </div>
   <div class="row3">
   <a class="side" href="/translate" data-l="en" data-section="translate">Translate</a><a class="side" href="/traduci" data-l="it" lang="it" data-section="translate">Traduci</a>
@@ -3605,7 +3606,7 @@ Decomposition methods and solvers for large-scale
     show(current);
 
     // the menu, and the name of each section
-    var links = document.querySelectorAll('.sections a, h2 a[data-section], a.next[data-section]');
+    var links = document.querySelectorAll('.sections a[data-section], h2 a[data-section], a.next[data-section]');
     for (var i = 0; i < links.length; i++)
       links[i].addEventListener('click', function (e) {
         e.preventDefault();
