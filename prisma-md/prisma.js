@@ -1,9 +1,13 @@
 // The prism of a profile (Prisma MD showcase): the outer prism has a face per
-// side, filled from the base to its level in bands, one per condition by its
-// share (pesad/comorbidity.pl); inside, the dual of the same prism has a vertex
-// on the axis of each face at the distance of the light of the side (1 - level),
-// so that it touches the face when the side is clear: when every vertex touches,
-// the dual is the regular inscribed one and the prism shines.
+// dimension, filled from the base to its level in bands, one per condition by
+// its share (pesad/comorbidity.pl); inside, the dual of the same prism has a
+// vertex on the axis of each face at the distance 1 - level from the centre, so
+// that it touches the face when the dimension is within the norm, and the dual
+// is the regular inscribed one when every dimension is. Seen from above (the
+// camera tilted to the top), the section of the dual is drawn as a spider chart.
+// Colours: the lamalunga harmony of the primary violet (complement, analogous,
+// triad, tetrad), stepped by golden tints and shades until every pair is told
+// apart under protanopia, deuteranopia and tritanopia (OKLab Delta E >= 8).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -30,11 +34,15 @@ const T = {
       tic_related_ocd: "Tic con sintomi ossessivi: DOC correlato ai tic.", validity: "Validità delle risposte in dubbio: autovalutazioni pesate a metà.",
       reassess_after_abstinence: "Sintomi solo con le sostanze: rivalutare dopo circa un mese di astinenza.",
       psychosis_before_autism: "Sintomi psicotici: le misure dell'autismo non separano autismo e psicosi." },
-    level: "livello", light: "luce", unmeasured: "non misurato", unexplained: "non spiegato", explained: "spiegato",
-    mean: "luce media", even: "equilibrio", sides: "lati misurati", prism: "il prisma", shines: "brilla",
-    shade: "in parte in ombra", dark: "non brilla ancora", of: "di", spectrum: "spettro", personality: "personalità",
-    spin: "ruota", compare: "confronta con un profilo in equilibrio", compareNote: "profilo di confronto, non un paziente",
-    face: "faccia e vertice", measured: "misurato con",
+    level: "livello", unmeasured: "non misurato", unexplained: "non spiegato", explained: "spiegato",
+    mean: "livello medio", even: "uniformità fra i lati", sides: "dimensioni misurate", of: "di",
+    spectrum: "spettro", personality: "personalità", spin: "ruota", compare: "confronta con un profilo nella norma",
+    compareNote: "profilo di riferimento nella norma, non un paziente", face: "dimensione", measured: "misurato con",
+    top: "vista dall'alto", spider: "Sezione del duale: distanza dal centro = 1 − livello; il vertice tocca il lato quando la dimensione è nella norma.",
+    why: "Come si legge",
+    whyText: ["Ogni faccia del prisma è una dimensione del profilo, riempita dal basso fino al suo livello (0 nella norma, 1 al massimo osservato nelle scale); le bande colorate danno la parte del livello attribuita a ciascuna condizione, la banda chiara quella che resta non spiegata.",
+      "Dentro c'è il duale dello stesso prisma: un vertice per faccia, alla distanza 1 − livello dal centro. Il vertice tocca la sua faccia quando la dimensione è nella norma, e il duale è quello regolare inscritto quando lo sono tutte; più il duale è irregolare, più il profilo è sbilanciato. Inclinando il prisma verso l'alto, la sua sezione diventa un grafico a ragno.",
+      "È anche il senso del logo di Prisma MD: un prisma brilla solo se ogni sua faccia è limpida."],
   },
   en: {
     faces: { attention: "Attention", hyperactivity_impulsivity: "Hyperactivity", social_communication: "Social communication",
@@ -57,22 +65,34 @@ const T = {
       tic_related_ocd: "Tics with obsessive symptoms: tic-related OCD.", validity: "Validity of the responses in doubt: self-report weighed at half.",
       reassess_after_abstinence: "Symptoms only with substances: reassess after about one month of abstinence.",
       psychosis_before_autism: "Psychotic symptoms: the autism measures do not separate autism from psychosis." },
-    level: "level", light: "light", unmeasured: "not measured", unexplained: "unexplained", explained: "explained",
-    mean: "mean light", even: "balance", sides: "sides measured", prism: "the prism", shines: "shines",
-    shade: "partly in shade", dark: "does not shine yet", of: "of", spectrum: "spectrum", personality: "personality",
-    spin: "rotate", compare: "compare with a balanced profile", compareNote: "comparison profile, not a patient",
-    face: "face and vertex", measured: "measured with",
+    level: "level", unmeasured: "not measured", unexplained: "unexplained", explained: "explained",
+    mean: "mean level", even: "evenness across sides", sides: "dimensions measured", of: "of",
+    spectrum: "spectrum", personality: "personality", spin: "rotate", compare: "compare with a profile within the norm",
+    compareNote: "reference profile within the norm, not a patient", face: "dimension", measured: "measured with",
+    top: "top view", spider: "Section of the dual: distance from the centre = 1 − level; a vertex touches its side when the dimension is within the norm.",
+    why: "How to read it",
+    whyText: ["Each face of the prism is a dimension of the profile, filled from the base up to its level (0 within the norm, 1 at the highest observed on the scales); the coloured bands give the part of the level attributed to each condition, the light band the part left unexplained.",
+      "Inside sits the dual of the same prism: one vertex per face, at the distance 1 − level from the centre. A vertex touches its face when the dimension is within the norm, and the dual is the regular inscribed one when all of them are; the more irregular the dual, the more unbalanced the profile. Tilting the prism to the top turns its section into a spider chart.",
+      "This is also the meaning of the Prisma MD logo: a prism shines only when every face is clear."],
   },
 };
 const SP = ["attention", "hyperactivity_impulsivity", "social_communication", "restricted_repetitive", "obsessiveness",
   "emotion_regulation", "anxiety", "mood", "sleep"];
 const PE = ["negative_affect", "detachment", "antagonism", "disinhibition", "psychoticism"];
-const COLOR = { adhd: "--c-adhd", autism: "--c-autism", tic: "--c-ocd", ocd: "--c-ocd", ocpd: "--c-ocd", gad: "--c-anx",
-  social_anxiety: "--c-anx", depression: "--c-mood", bipolar: "--c-mood", borderline: "--c-pers", ptsd: "--c-pers" };
+const FAMILY = { adhd: "adhd", autism: "autism", tic: "ocd", ocd: "ocd", ocpd: "ocd", gad: "anx", social_anxiety: "anx",
+  depression: "mood", bipolar: "mood", borderline: "pers", ptsd: "pers" };
+// primary 7A52C0, its complement C09D52, analogous 5270C0 (tint), tetrad 61C052
+// (shade), analogous B152C0 (shade), triad C06652; dark: the same hues lighter
+const PAL = {
+  light: { adhd: "#7A52C0", autism: "#C09D52", ocd: "#778FCD", anx: "#2F5D28", mood: "#6D3377", pers: "#C06652", other: "#8A8F99", un: "#D9CCE8" },
+  dark: { adhd: "#AD94D8", autism: "#E0CFAB", ocd: "#ABBAE0", anx: "#4C9740", mood: "#B152C0", pers: "#D8A094", other: "#8E93A0", un: "#4A4060" } };
+const isDark = () => { const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const pal = k => PAL[isDark() ? "dark" : "light"][k];
 const ORDER = ["adhd", "autism", "tic", "ocd", "ocpd", "gad", "social_anxiety", "depression", "bipolar", "borderline", "ptsd",
   "learning", "intellectual", "substance", "sleep", "psychosis", "alexithymia"];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const col = c => css(COLOR[c] || "--c-other");
+const col = c => pal(FAMILY[c] || "other");
 const dec = (x, lang) => lang === "it" ? x.toFixed(2).replace(".", ",") : x.toFixed(2);
 const pct = x => Math.round(x * 100) + "%";
 // the instrument of a finding, by the prefix of its identifier
@@ -87,18 +107,26 @@ export function mount(box, data, lang) {
   const EVEN = Object.fromEntries([...SP, ...PE].map((id, i) => [id, { id, level: 0.03 + 0.01 * (i % 3), measures: [], shares: [], unexplained: 1 }]));
   let F = CASE, side = "spectrum", sel = SP.find(id => CASE[id]) || SP[0];
   const AX = () => side === "spectrum" ? SP : PE;
-  const light = f => f ? 1 - f.level : null;
+  const clear = f => f ? 1 - f.level : null;
   const top = f => f && f.shares.length ? [...f.shares].sort((a, b) => b.share - a.share)[0].condition : null;
 
   box.innerHTML = `
-    <div class="pz-stage"><canvas aria-label="${t.prism}"></canvas><div class="pz-tags"></div></div>
+    <div class="pz-stage"><canvas aria-label="${t.face}"></canvas><div class="pz-tags"></div>
+      <svg class="pz-spider" viewBox="-1.5 -1.5 3 3" aria-hidden="true" style="overflow:visible;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none"></svg></div>
     <div class="pz-cap">
       <span class="pz-seg" role="group"><button data-side="spectrum" aria-pressed="true">${t.spectrum}</button><button data-side="personality" aria-pressed="false">${t.personality}</button></span>
       <label><input type="checkbox" class="pz-spin" checked> ${t.spin}</label>
+      <label><input type="checkbox" class="pz-top"> ${t.top}</label>
       <label><input type="checkbox" class="pz-even"> ${t.compare}</label>
     </div>
     <div class="pz-stats"></div>
-    <div class="pz-face" aria-live="polite"></div>`;
+    <div class="pz-face" aria-live="polite"></div>
+    <details class="pz-why"><summary>${t.why}</summary>${t.whyText.map(x => `<p class="pz-note">${x}</p>`).join("")}</details>`;
+  if (!document.getElementById("pz-style")) document.head.insertAdjacentHTML("beforeend", `<style id="pz-style">
+    .pz-stage { position: relative; } .pz-why { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
+    .pz-why summary { cursor: pointer; font: 500 12px var(--mono); color: var(--accent); }
+    .pz-why p { margin: 8px 0 0; }
+    .pz-spider text { font-family: var(--mono); }</style>`);
   const canvas = box.querySelector("canvas"), tagBox = box.querySelector(".pz-tags");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -108,12 +136,15 @@ export function mount(box, data, lang) {
   const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2.5, 6, 3.5); scene.add(sun);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 4.6, 6.6);
   const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.2, maxPolarAngle: 1.6 });
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.001, maxPolarAngle: 1.6 });
   controls.target.set(0, 0.1, 0);
   const spin = box.querySelector(".pz-spin");
   let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches; spin.checked = auto;
   spin.addEventListener("change", () => auto = spin.checked);
-  canvas.addEventListener("pointerdown", () => { auto = false; spin.checked = false; }, { capture: true });
+  canvas.addEventListener("pointerdown", () => { auto = false; spin.checked = false; camGoal = null; }, { capture: true });
+  let camGoal = null;
+  const SIDE = new THREE.Vector3(0, 4.6, 6.6), TOP = new THREE.Vector3(0, 8.1, 0.01);
+  box.querySelector(".pz-top").addEventListener("change", e => { camGoal = (e.target.checked ? TOP : SIDE).clone(); auto = false; spin.checked = false; });
 
   const R = 1.3, H = 2.1, DEPTH = 0.035, Y = new THREE.Vector3(0, 1, 0);
   const ang = (n, i) => 2 * Math.PI * i / n, halfW = n => R * Math.sin(Math.PI / n), apo = n => R * Math.cos(Math.PI / n);
@@ -122,7 +153,7 @@ export function mount(box, data, lang) {
   const dispose = g => g.traverse(o => { o.geometry?.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); });
 
   function balance() {
-    const ls = AX().map(id => light(F[id])).filter(x => x !== null);
+    const ls = AX().map(id => clear(F[id])).filter(x => x !== null);
     if (!ls.length) return { mean: 0, even: 0, n: 0 };
     return { mean: ls.reduce((a, b) => a + b, 0) / ls.length, even: 1 - (Math.max(...ls) - Math.min(...ls)), n: ls.length };
   }
@@ -135,17 +166,16 @@ export function mount(box, data, lang) {
     const keep = root.rotation.y, ids = AX(), n = ids.length;
     scene.remove(root); dispose(root); root = new THREE.Group(); pick = []; tagBox.replaceChildren(); tags = [];
     const ink = new THREE.Color(css("--ink")), rule = new THREE.Color(css("--rule")), acc = new THREE.Color(css("--accent"));
-    const bal = balance(), glow = Math.max(0, bal.mean * bal.even);
     const body = new THREE.CylinderGeometry(R, R, H, n, 1, false, Math.PI / n);
-    root.add(new THREE.Mesh(body, new THREE.MeshStandardMaterial({ color: new THREE.Color(css("--c-un")), emissive: new THREE.Color("#fff4d6"),
-      emissiveIntensity: 0.9 * glow * glow, roughness: 0.2, transparent: true, opacity: 0.14 + 0.2 * glow, depthWrite: false })));
+    root.add(new THREE.Mesh(body, new THREE.MeshStandardMaterial({ color: new THREE.Color(pal("un")),
+      roughness: 0.2, transparent: true, opacity: 0.16, depthWrite: false })));
     root.add(new THREE.LineSegments(new THREE.EdgesGeometry(body), new THREE.LineBasicMaterial({ color: acc, transparent: true, opacity: 0.9 })));
     ids.forEach((id, i) => {
       const f = F[id], a = ang(n, i), w = 2 * halfW(n) * 0.88, g = new THREE.Group();
       g.rotation.y = a; g.userData = { id, a, kind: "face" };
       if (f) {
         const layers = [...f.shares].sort((x, y) => ORDER.indexOf(x.condition) - ORDER.indexOf(y.condition)).map(s => [s.share, col(s.condition)]);
-        layers.push([f.unexplained, css("--c-un")]);
+        layers.push([f.unexplained, pal("un")]);
         let y = -H / 2;
         for (const [share, color] of layers) {
           const h = share * f.level * H;
@@ -165,7 +195,7 @@ export function mount(box, data, lang) {
       const plate = new THREE.Mesh(new THREE.PlaneGeometry(2 * halfW(n), H), new THREE.MeshBasicMaterial({ visible: false }));
       plate.position.z = apo(n) + 0.003; plate.userData.id = id; pick.push(plate); g.add(plate);
       root.add(g);
-      addTag(id, `<b>${t.faces[id]}</b>${f ? `${t.light} ${dec(1 - f.level, lang)}` : t.unmeasured}`,
+      addTag(id, `<b>${t.faces[id]}</b>${f ? `${t.level} ${dec(f.level, lang)}` : t.unmeasured}`,
         new THREE.Vector3(Math.sin(a) * (apo(n) + 0.05), H / 2 + 0.26, Math.cos(a) * (apo(n) + 0.05)));
     });
     const sec = ids.map((id, i) => { const r = Math.max(0.02, F[id] ? F[id].level : 0) * apo(n), a = ang(n, i); return new THREE.Vector3(r * Math.sin(a), H / 2 + 0.004, r * Math.cos(a)); });
@@ -177,10 +207,10 @@ export function mount(box, data, lang) {
       const ring = ids.map((_, i) => { const a = ang(n, i); return new THREE.Vector3(q * apo(n) * Math.sin(a), H / 2 + 0.002, q * apo(n) * Math.cos(a)); });
       root.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ring), new THREE.LineBasicMaterial({ color: rule })));
     }
-    const pos = [], cols = [], shine = new THREE.Color("#ffe7a8");
-    const eq = ids.map((id, i) => { const l = light(F[id]), r = apo(n) * (l === null ? 0.5 : Math.max(0.06, l)), a = ang(n, i); return new THREE.Vector3(r * Math.sin(a), 0, r * Math.cos(a)); });
-    const vc = ids.map(id => { const f = F[id]; if (!f) return new THREE.Color(css("--ink-soft")); if (light(f) >= 0.95) return shine.clone(); return new THREE.Color(top(f) ? col(top(f)) : css("--c-un")); });
-    const apexC = acc.clone().lerp(shine, glow);
+    const pos = [], cols = [];
+    const eq = ids.map((id, i) => { const l = clear(F[id]), r = apo(n) * (l === null ? 0.5 : Math.max(0.06, l)), a = ang(n, i); return new THREE.Vector3(r * Math.sin(a), 0, r * Math.cos(a)); });
+    const vc = ids.map(id => { const f = F[id]; if (!f) return new THREE.Color(css("--ink-soft")); return new THREE.Color(top(f) ? col(top(f)) : pal("un")); });
+    const apexC = acc.clone();
     for (let i = 0; i < n; i++) {
       const k = (i + 1) % n;
       for (const [apex, flip] of [[new THREE.Vector3(0, H / 2 - 0.01, 0), false], [new THREE.Vector3(0, -H / 2 + 0.01, 0), true]]) {
@@ -194,13 +224,12 @@ export function mount(box, data, lang) {
     root.add(new THREE.Mesh(dual, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.05, flatShading: true, transparent: true, opacity: 0.92 })));
     root.add(new THREE.LineSegments(new THREE.EdgesGeometry(dual), new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity: 0.35 })));
     ids.forEach((id, i) => {
-      const f = F[id], touch = f && light(f) >= 0.95;
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 14), new THREE.MeshStandardMaterial({ color: vc[i], roughness: 0.3,
-        emissive: touch ? shine : new THREE.Color(0), emissiveIntensity: touch ? 1.2 : 0, wireframe: !f }));
+      const f = F[id];
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 14), new THREE.MeshStandardMaterial({ color: vc[i], roughness: 0.3, wireframe: !f }));
       ball.position.copy(eq[i]); ball.userData = { id, kind: "vertex" }; pick.push(ball); root.add(ball);
     });
     root.rotation.y = keep; scene.add(root);
-    lift(); stats();
+    lift(); stats(); spider();
   }
   function lift() {
     root.children.forEach(o => { if (o.userData.kind === "face") o.userData.goal = o.userData.id === sel ? 0.1 : 0; });
@@ -212,19 +241,46 @@ export function mount(box, data, lang) {
     turnTo = a; auto = false; spin.checked = false;
   }
   function stats() {
-    const b = balance(), all = b.n === AX().length, shines = all && b.mean >= 0.85 && b.even >= 0.85;
-    box.querySelector(".pz-stats").innerHTML = `<div>${t.mean}<b>${dec(b.mean, lang)}</b></div><div>${t.even}<b>${dec(b.even, lang)}</b></div>` +
-      `<div>${t.sides}<b>${b.n} ${t.of} ${AX().length}</b></div><div>${t.prism}<b>${shines ? t.shines : all ? t.dark : t.shade}</b></div>`;
+    const b = balance();
+    box.querySelector(".pz-stats").innerHTML = `<div>${t.mean}<b>${dec(1 - b.mean, lang)}</b></div><div>${t.even}<b>${dec(b.even, lang)}</b></div>` +
+      `<div>${t.sides}<b>${b.n} ${t.of} ${AX().length}</b></div>`;
+  }
+  // the section of the dual seen from above, as a spider chart: one axis per
+  // dimension, the radius 1 - level (as the vertices of the dual), rings at
+  // levels 0.25, 0.5, 0.75 and the outline of the prism (level 0)
+  const SVG = box.querySelector(".pz-spider");
+  function spider() {
+    const ids = AX(), n = ids.length, ink = css("--ink"), soft = css("--ink-soft"), rule = css("--rule"), acc = css("--accent");
+    const at = (i, r) => { const a = 2 * Math.PI * i / n; return [r * Math.sin(a), r * Math.cos(a)]; };
+    const poly = r => ids.map((_, i) => at(i, typeof r === "function" ? r(i) : r).map(x => x.toFixed(4)).join(",")).join(" ");
+    const rr = i => { const f = F[ids[i]]; return f ? Math.max(0.04, 1 - f.level) : 0.5; };
+    let g = `<polygon points="${poly(1)}" fill="none" stroke="${acc}" stroke-width="0.012"/>`;
+    for (const q of [0.25, 0.5, 0.75]) g += `<polygon points="${poly(1 - q)}" fill="none" stroke="${rule}" stroke-width="0.007"/>`;
+    ids.forEach((_, i) => { const [x, y] = at(i, 1); g += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${rule}" stroke-width="0.007"/>`; });
+    g += `<polygon points="${poly(rr)}" fill="${acc}" fill-opacity="0.16" stroke="${acc}" stroke-width="0.016" stroke-linejoin="round"/>`;
+    ids.forEach((id, i) => { const f = F[id], [x, y] = at(i, rr(i));
+      g += `<circle cx="${x}" cy="${y}" r="0.045" fill="${f ? (top(f) ? col(top(f)) : pal("un")) : "none"}" stroke="${f ? css("--ground") || "#fff" : soft}" stroke-width="0.014"/>`; });
+    const labels = ids.map((id, i) => { const f = F[id];
+      return `<text data-i="${i}" font-size="0.085" text-anchor="middle" dominant-baseline="middle" fill="${ink}">` +
+        `<tspan>${t.faces[id]}</tspan><tspan dy="0.11" x="0" fill="${soft}">${f ? `${t.level} ${dec(f.level, lang)}` : t.unmeasured}</tspan></text>`; }).join("");
+    SVG.innerHTML = `<g class="rot">${g}</g>${labels}<text x="0" y="1.43" font-size="0.07" text-anchor="middle" fill="${soft}">${t.top}</text>`;
+  }
+  function placeSpider(d) {
+    const n = AX().length;
+    SVG.querySelector(".rot").setAttribute("transform", `rotate(${-d * 180 / Math.PI})`);
+    SVG.querySelectorAll("text[data-i]").forEach(el => { const a = 2 * Math.PI * +el.dataset.i / n + d, x = 1.22 * Math.sin(a), y = 1.22 * Math.cos(a);
+      el.setAttribute("transform", `translate(${x.toFixed(3)},${(y - 0.05).toFixed(3)})`);
+      el.setAttribute("text-anchor", x > 0.35 ? "start" : x < -0.35 ? "end" : "middle"); });
   }
   function panel() {
     const f = F[sel], el = box.querySelector(".pz-face");
     if (!f) { el.innerHTML = `<p class="pz-label">${t.face}</p><h3>${t.faces[sel]}</h3><p class="pz-note">${t.unmeasured}</p>`; return; }
     const shares = [...f.shares].sort((a, b) => b.share - a.share);
     el.innerHTML = `<p class="pz-label">${t.face} · ${PE.includes(sel) ? t.personality : t.spectrum}</p><h3>${t.faces[sel]}</h3>
-      <div class="pz-stats"><div>${t.level}<b>${dec(f.level, lang)}</b></div><div>${t.light}<b>${dec(1 - f.level, lang)}</b></div><div>${t.explained}<b>${pct(1 - f.unexplained)}</b></div></div>
-      <div class="pz-bar">${shares.map(s => `<span style="flex:${s.share};background:${col(s.condition)}" title="${t.cond[s.condition] || s.condition} ${pct(s.share)}"></span>`).join("")}<span style="flex:${f.unexplained};background:${css("--c-un")}"></span></div>
+      <div class="pz-stats"><div>${t.level}<b>${dec(f.level, lang)}</b></div><div>${t.explained}<b>${pct(1 - f.unexplained)}</b></div></div>
+      <div class="pz-bar">${shares.map(s => `<span style="flex:${s.share};background:${col(s.condition)}" title="${t.cond[s.condition] || s.condition} ${pct(s.share)}"></span>`).join("")}<span style="flex:${f.unexplained};background:${pal("un")}"></span></div>
       <div class="pz-rows">${shares.map(s => `<div class="pz-row"><i style="background:${col(s.condition)}"></i><span>${t.cond[s.condition] || s.condition}</span><span class="pz-n">${pct(s.share)}</span></div>`).join("")}
-      <div class="pz-row"><i style="background:${css("--c-un")}"></i><span>${t.unexplained}</span><span class="pz-n">${pct(f.unexplained)}</span></div></div>
+      <div class="pz-row"><i style="background:${pal("un")}"></i><span>${t.unexplained}</span><span class="pz-n">${pct(f.unexplained)}</span></div></div>
       <p class="pz-note">${f.measures.length ? `${t.measured} ${[...new Set(f.measures.map(m => instr(m, lang)))].join(", ")}` : t.compareNote}</p>`;
   }
   function select(id) { sel = id; lift(); turn(id); panel(); }
@@ -248,18 +304,22 @@ export function mount(box, data, lang) {
   new ResizeObserver(resize).observe(canvas);
   const v = new THREE.Vector3(), cd = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
+    if (camGoal) { camera.position.lerp(camGoal, 0.12); if (camera.position.distanceTo(camGoal) < 0.01) camGoal = null; }
     controls.update();
     if (auto) root.rotation.y += 0.003;
     else if (turnTo !== null) { root.rotation.y += (turnTo - root.rotation.y) * 0.1; if (Math.abs(turnTo - root.rotation.y) < 1e-3) turnTo = null; }
     root.children.forEach(o => { if (o.userData.kind === "face") { const d = o.userData.goal; o.position.x += (Math.sin(o.userData.a) * d - o.position.x) * 0.15; o.position.z += (Math.cos(o.userData.a) * d - o.position.z) * 0.15; } });
     renderer.render(scene, camera);
+    const polar = controls.getPolarAngle(); if (!camGoal) box.querySelector(".pz-top").checked = polar < 0.3; const k = Math.min(1, Math.max(0, (0.5 - polar) / 0.35));
+    SVG.style.opacity = k; canvas.style.opacity = 1 - 0.85 * k;
+    if (k > 0) placeSpider(root.rotation.y - controls.getAzimuthalAngle());
     const w = canvas.clientWidth; camera.getWorldDirection(cd); cd.y = 0; cd.normalize();
     for (const x of tags) {
       const p = x.local.clone().applyAxisAngle(Y, root.rotation.y);
       v.copy(p).project(camera);
       x.el.style.left = ((v.x + 1) / 2 * w) + "px"; x.el.style.top = ((1 - v.y) / 2 * w) + "px";
       const back = p.setY(0).normalize().dot(cd) > 0.05;
-      x.el.style.opacity = back ? 0 : 1; x.el.style.pointerEvents = back ? "none" : "auto";
+      x.el.style.opacity = back ? 0 : 1 - k; x.el.style.pointerEvents = back || k > 0.5 ? "none" : "auto";
     }
   });
   const redraw = () => { build(); panel(); };

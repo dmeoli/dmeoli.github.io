@@ -143,3 +143,11 @@
   font-display: swap;
   src: url('/assets/static/fonts/opendyslexic-700-latin.woff2') format('woff2');
 }
+/* Open Sans, for the printed report only (report_pdf.css); Apache License 2.0,
+   see LICENSE-OpenSans-Apache-2.0.txt. Subset to Latin and Latin Extended. */
+@font-face { font-family: 'Open Sans PDF'; font-style: normal; font-weight: 400; src: url('/assets/static/fonts/open-sans-regular.ttf') format('truetype'); }
+@font-face { font-family: 'Open Sans PDF'; font-style: italic; font-weight: 400; src: url('/assets/static/fonts/open-sans-italic.ttf') format('truetype'); }
+@font-face { font-family: 'Open Sans PDF'; font-style: normal; font-weight: 600; src: url('/assets/static/fonts/open-sans-semibold.ttf') format('truetype'); }
+@font-face { font-family: 'Open Sans PDF'; font-style: italic; font-weight: 600; src: url('/assets/static/fonts/open-sans-semibolditalic.ttf') format('truetype'); }
+@font-face { font-family: 'Open Sans PDF'; font-style: normal; font-weight: 700; src: url('/assets/static/fonts/open-sans-bold.ttf') format('truetype'); }
+@font-face { font-family: 'Open Sans PDF'; font-style: normal; font-weight: 800; src: url('/assets/static/fonts/open-sans-extrabold.ttf') format('truetype'); }

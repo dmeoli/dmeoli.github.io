@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="csrf" content="daIEczBLCEbTX4BrYIf3PUT-6GL2O2eqUXUwoW0Riho">
-<title>PHQ-9 | Prisma MD</title>
+<meta name="csrf" content="D0EYZHDQf42w8Fs4yKfpO2_9PM82iB_CdOyfDriHRI8">
+<title>PCL-5 | Prisma MD</title>
 <link rel="preload" href="../assets/static/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/static/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
 
 <header class="appbar">
   <div class="appbar-in">
-    <a class="logo " href="area-paziente.html" aria-label="Prisma MD: home page"><svg class="mark" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-12.03 -11.21 24.84 24.84">
+    <a class="logo " href="clinico.html" aria-label="Prisma MD: home page"><svg class="mark" width="28" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-12.03 -11.21 24.84 24.84">
 <polygon points="2.51,-9.01 8.69,2.85 -3.52,1.56" fill="#B9A3DB" fill-opacity="0.36"/>
 <polygon points="-4.21,3.41 0.00,11.42 1.66,2.73" fill="#B98A3E" fill-opacity="0.42"/>
 <polygon points="1.66,2.73 0.00,11.42 4.36,4.38" fill="#B98A3E" fill-opacity="0.42"/>
@@ -81,8 +81,12 @@
 <span class="wordmark">Prisma<span class="wm-tag"><span class="sr-only"> </span>MD</span></span></a>
     <nav class="mainnav" aria-label="Main menu">
       
-      <a href="area-paziente.html" aria-current="page">My area</a>
-      <a href="#" data-off="1" >Self-assessment</a>
+      
+      <a href="clinico.html" aria-current="page">Patients</a>
+      <a href="#" data-off="1" >Instruments</a>
+      
+      <a href="#" data-off="1" >Organisation</a>
+      
       
     </nav>
     <div class="appbar-tools">
@@ -220,12 +224,12 @@
 </button></span>
 
       <details class="menu">
-        <summary aria-label="Profile"><span class="avatar">P</span></summary>
+        <summary aria-label="Profile"><span class="avatar">C</span></summary>
         <div class="menu-pop">
-          <div class="who"><strong>paziente@esempio.invalid</strong><span class="meta"></span></div>
-          
+          <div class="who"><strong>Clinico di esempio</strong><span class="meta">Medico chirurgo</span></div>
+          <span class="meta">Studio di Clinico di esempio &middot; owner</span>
           <a href="#" data-off="1">Profile</a>
-          
+          <a href="#" data-off="1">Directory of affiliated specialists</a><a href="#" data-off="1">Requests of assessment</a>
           <a href="#" data-off="1">Security</a>
           <form method="post" action="#" data-off="1"><button class="menu-item" type="submit">Log out</button></form>
         </div>
@@ -233,32 +237,249 @@
     </div>
   </div>
 </header>
-<main class="content" id="main"><p class="notice ui"><a href="#" data-off="1">You have 1 new account notice: read it in the Security page.</a></p>
-<div class="me">
-<p class="meta"><a href="area-paziente.html">Back to your area</a></p>
-<h1>Patient Health Questionnaire-9</h1>
-<p class="meta">27/08/2026 &middot; Mood</p>
+<main class="content" id="main"><p class="notice ui"><a href="#" data-off="1">You have 2 new account notices: read them in the Security page.</a></p>
+<p class="meta"><a href="paziente-overview.html">ES-01</a></p>
+<h1>PTSD Checklist for DSM-5</h1>
+<p class="meta">Self-report &middot; 24/11/2026 20:47 &middot; v1 &middot; IT</p>
 
+<p class="notice ui">Screening instrument: a score above threshold indicates referral for further assessment, not a diagnostic probability. A score below threshold makes the condition less likely.</p>
 
-<details class="info-block" open><summary>How to read this result</summary>
-  <p>A questionnaire gives a score from your answers. When a threshold is shown, a score above it means that the area is worth looking at more closely with the clinician; it does not mean that a condition is present.</p>
-  
-  <p class="meta">A single result is never a diagnosis: your clinician reads it together with the interviews and your history.</p>
-</details>
 
 <div class="tablewrap"><table class="ui"><tbody>
-<tr><td>Total score</td>
-<td>15</td>
-<td> </td></tr><tr><td>PHQ-2 (items 1-2)</td>
-<td>4</td>
-<td> </td></tr>
+
+<tr><td>Total symptom severity</td>
+<td class="">12
+<span class="meta">(threshold &gt;= 33)</span>
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="33.4" height="8" rx="4" fill="var(--primary)"/><rect x="89.6" y="0" width="3" height="14" fill="var(--accent-vivid)"/></svg> </td></tr>
+
+<tr><td>B (intrusion): items at 2 or more</td>
+<td class="">0
+<span class="meta">(threshold &gt;= 1)</span>
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="2.0" height="8" rx="4" fill="var(--primary)"/><rect x="43.7" y="0" width="3" height="14" fill="var(--accent-vivid)"/></svg> </td></tr>
+
+<tr><td>C (avoidance): items at 2 or more</td>
+<td class="">0
+<span class="meta">(threshold &gt;= 1)</span>
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="2.0" height="8" rx="4" fill="var(--primary)"/><rect x="108.5" y="0" width="3" height="14" fill="var(--accent-vivid)"/></svg> </td></tr>
+
+<tr><td>D (cognition and mood): items at 2 or more</td>
+<td class="">0
+<span class="meta">(threshold &gt;= 2)</span>
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="2.0" height="8" rx="4" fill="var(--primary)"/><rect x="62.2" y="0" width="3" height="14" fill="var(--accent-vivid)"/></svg> </td></tr>
+
+<tr><td>E (arousal and reactivity): items at 2 or more</td>
+<td class="">0
+<span class="meta">(threshold &gt;= 2)</span>
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="2.0" height="8" rx="4" fill="var(--primary)"/><rect x="72.5" y="0" width="3" height="14" fill="var(--accent-vivid)"/></svg> </td></tr>
+
+<tr><td>Cluster B: intrusion</td>
+<td class="">3
+
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="33.4" height="8" rx="4" fill="var(--primary)"/></svg> </td></tr>
+
+<tr><td>Cluster C: avoidance</td>
+<td class="">1
+
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="28.0" height="8" rx="4" fill="var(--primary)"/></svg> </td></tr>
+
+<tr><td>Cluster D: negative alterations in cognition and mood</td>
+<td class="">3
+
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="24.1" height="8" rx="4" fill="var(--primary)"/></svg> </td></tr>
+
+<tr><td>Cluster E: alterations in arousal and reactivity</td>
+<td class="">5
+
+
+</td>
+<td><svg class="meter" viewBox="0 0 220 14" width="220" height="14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="3" width="218" height="8" rx="4" fill="var(--primary-t5)"/><rect x="1" y="3" width="46.0" height="8" rx="4" fill="var(--primary)"/></svg> </td></tr>
+
 </tbody></table></div>
 
 
 
-</div>
-</main>
 
+
+<h3>Answers</h3>
+<div class="tablewrap"><table class="ui"><tbody>
+
+
+
+<tr><td>Repeated, disturbing, and unwanted memories of the stressful experience?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Repeated, disturbing dreams of the stressful experience?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Feeling very upset when something reminded you of the stressful experience?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Having strong physical reactions when something reminded you of the stressful experience (for example, heart pounding, trouble breathing, sweating)?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Avoiding memories, thoughts, or feelings related to the stressful experience?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Avoiding external reminders of the stressful experience (for example, people, places, conversations, activities, objects, or situations)?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Trouble remembering important parts of the stressful experience?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Having strong negative beliefs about yourself, other people, or the world (for example, having thoughts such as: I am bad, there is something seriously wrong with me, no one can be trusted, the world is completely dangerous)?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Blaming yourself or someone else for the stressful experience or what happened after it?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Having strong negative feelings such as fear, horror, anger, guilt, or shame?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Loss of interest in activities that you used to enjoy?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Feeling distant or cut off from other people?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Irritable behavior, angry outbursts, or acting aggressively?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Taking too many risks or doing things that could cause you harm?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Being “superalert” or watchful or on guard?</td><td>Not at all </td>
+<td class="meta">0</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Feeling jumpy or easily startled?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Having difficulty concentrating?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+
+
+<tr><td>Trouble falling or staying asleep?</td><td>A little bit </td>
+<td class="meta">1</td>
+<td class="meta"></td></tr>
+
+</tbody></table></div>
+
+
+
+<section class="panel ui release" id="release">
+  <h3>Share with the patient</h3>
+  
+  
+  
+  <p class="meta">The patient sees this result in the personal area only after you share it, and only the parts you tick.</p>
+  
+  
+  
+  <form method="post" action="#" data-off="1">
+    
+    <div class="row">
+    
+      <label class="check"><input type="checkbox" name="show_scores" value="1" checked> scores</label>
+      <label class="check"><input type="checkbox" name="show_chart" value="1" checked> charts</label>
+      <label class="check"><input type="checkbox" name="show_answers" value="1" > the patient&#39;s own answers</label>
+    
+    </div>
+    
+    <p class="meta">Comorbidity screener: the personal area shows only the raw scores, never the cut-offs, the bands or their reading, which stay with the clinician.</p>
+    
+    
+    <label for="rel-note">Explanation in plain words (optional)</label>
+    <textarea id="rel-note" name="note" rows="3"></textarea>
+    <div class="actions">
+      <button type="submit" name="action" value="release">Share</button>
+      
+    </div>
+  </form>
+  
+  
+</section>
+
+<form method="post" action="#" data-off="1" class="actions ui" data-confirm="Confirm deletion?">
+<button class="danger small" type="submit">Delete</button></form>
+</main>
+<p class="proto-banner" role="note">Prototype: use only test data or anonymised cases, never identifiable real patients.</p>
 
 
 
