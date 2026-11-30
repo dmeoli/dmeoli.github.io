@@ -38,7 +38,7 @@ const T = {
     mean: "livello medio", even: "uniformità fra i lati", sides: "dimensioni misurate", of: "di",
     spectrum: "spettro", personality: "personalità", spin: "ruota", compare: "confronta con un profilo nella norma",
     compareNote: "profilo di riferimento nella norma, non un paziente", face: "dimensione", measured: "misurato con",
-    top: "vista dall'alto", spider: "Sezione del duale: distanza dal centro = 1 − livello; il vertice tocca il lato quando la dimensione è nella norma.",
+    top: "vista dall'alto", bottom: "vista dal basso", spider: "Sezione del duale: distanza dal centro = 1 − livello; il vertice tocca il lato quando la dimensione è nella norma.",
     why: "Come si legge",
     whyText: ["Ogni faccia del prisma è una dimensione del profilo, riempita dal basso fino al suo livello (0 nella norma, 1 al massimo osservato nelle scale); le bande colorate danno la parte del livello attribuita a ciascuna condizione, la banda chiara quella che resta non spiegata.",
       "Dentro c'è il duale dello stesso prisma: un vertice per faccia, alla distanza 1 − livello dal centro. Il vertice tocca la sua faccia quando la dimensione è nella norma, e il duale è quello regolare inscritto quando lo sono tutte; più il duale è irregolare, più il profilo è sbilanciato. Inclinando il prisma verso l'alto, la sua sezione diventa un grafico a ragno.",
@@ -69,7 +69,7 @@ const T = {
     mean: "mean level", even: "evenness across sides", sides: "dimensions measured", of: "of",
     spectrum: "spectrum", personality: "personality", spin: "rotate", compare: "compare with a profile within the norm",
     compareNote: "reference profile within the norm, not a patient", face: "dimension", measured: "measured with",
-    top: "top view", spider: "Section of the dual: distance from the centre = 1 − level; a vertex touches its side when the dimension is within the norm.",
+    top: "top view", bottom: "bottom view", spider: "Section of the dual: distance from the centre = 1 − level; a vertex touches its side when the dimension is within the norm.",
     why: "How to read it",
     whyText: ["Each face of the prism is a dimension of the profile, filled from the base up to its level (0 within the norm, 1 at the highest observed on the scales); the coloured bands give the part of the level attributed to each condition, the light band the part left unexplained.",
       "Inside sits the dual of the same prism: one vertex per face, at the distance 1 − level from the centre. A vertex touches its face when the dimension is within the norm, and the dual is the regular inscribed one when all of them are; the more irregular the dual, the more unbalanced the profile. Tilting the prism to the top turns its section into a spider chart.",
@@ -112,7 +112,7 @@ export function mount(box, data, lang) {
 
   box.innerHTML = `
     <div class="pz-stage"><canvas aria-label="${t.face}"></canvas><div class="pz-tags"></div>
-      <svg class="pz-spider" viewBox="-1.5 -1.5 3 3" aria-hidden="true" style="overflow:visible;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none"></svg></div>
+      <svg class="pz-spider" viewBox="-1.95 -1.95 3.9 3.9" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none"></svg></div>
     <div class="pz-cap">
       <span class="pz-seg" role="group"><button data-side="spectrum" aria-pressed="true">${t.spectrum}</button><button data-side="personality" aria-pressed="false">${t.personality}</button></span>
       <label><input type="checkbox" class="pz-spin" checked> ${t.spin}</label>
@@ -136,7 +136,7 @@ export function mount(box, data, lang) {
   const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2.5, 6, 3.5); scene.add(sun);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 4.6, 6.6);
   const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.001, maxPolarAngle: 1.6 });
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.001, maxPolarAngle: Math.PI - 0.001 });
   controls.target.set(0, 0.1, 0);
   const spin = box.querySelector(".pz-spin");
   let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches; spin.checked = auto;
@@ -260,16 +260,23 @@ export function mount(box, data, lang) {
     g += `<polygon points="${poly(rr)}" fill="${acc}" fill-opacity="0.16" stroke="${acc}" stroke-width="0.016" stroke-linejoin="round"/>`;
     ids.forEach((id, i) => { const f = F[id], [x, y] = at(i, rr(i));
       g += `<circle cx="${x}" cy="${y}" r="0.045" fill="${f ? (top(f) ? col(top(f)) : pal("un")) : "none"}" stroke="${f ? css("--ground") || "#fff" : soft}" stroke-width="0.014"/>`; });
-    const labels = ids.map((id, i) => { const f = F[id];
-      return `<text data-i="${i}" font-size="0.085" text-anchor="middle" dominant-baseline="middle" fill="${ink}">` +
-        `<tspan>${t.faces[id]}</tspan><tspan dy="0.11" x="0" fill="${soft}">${f ? `${t.level} ${dec(f.level, lang)}` : t.unmeasured}</tspan></text>`; }).join("");
-    SVG.innerHTML = `<g class="rot">${g}</g>${labels}<text x="0" y="1.43" font-size="0.07" text-anchor="middle" fill="${soft}">${t.top}</text>`;
+    // the name of a dimension on two lines at most, so that the labels stay
+    // inside the square of the chart
+    const lines = name => { const w = name.split(" "); return w.length < 2 ? [name] : [w[0], w.slice(1).join(" ")]; };
+    const labels = ids.map((id, i) => { const f = F[id], ls = lines(t.faces[id]);
+      return `<text data-i="${i}" data-n="${ls.length}" font-size="0.085" dominant-baseline="middle" fill="${ink}">` +
+        ls.map((l, j) => `<tspan x="0" dy="${j ? 0.1 : 0}">${l}</tspan>`).join("") +
+        `<tspan x="0" dy="0.1" fill="${soft}">${f ? `${t.level} ${dec(f.level, lang)}` : t.unmeasured}</tspan></text>`; }).join("");
+    SVG.innerHTML = `<g class="rot">${g}</g>${labels}<text class="cap" x="0" y="1.85" font-size="0.075" text-anchor="middle" fill="${soft}">${t.top}</text>`;
   }
-  function placeSpider(d) {
-    const n = AX().length;
-    SVG.querySelector(".rot").setAttribute("transform", `rotate(${-d * 180 / Math.PI})`);
-    SVG.querySelectorAll("text[data-i]").forEach(el => { const a = 2 * Math.PI * +el.dataset.i / n + d, x = 1.22 * Math.sin(a), y = 1.22 * Math.cos(a);
-      el.setAttribute("transform", `translate(${x.toFixed(3)},${(y - 0.05).toFixed(3)})`);
+  // seen from below the chart is the mirror image of the one seen from above
+  function placeSpider(d, below) {
+    const n = AX().length, sy = below ? -1 : 1;
+    SVG.querySelector(".rot").setAttribute("transform", `scale(1,${sy}) rotate(${-d * 180 / Math.PI})`);
+    SVG.querySelector(".cap").textContent = below ? t.bottom : t.top;
+    SVG.querySelectorAll("text[data-i]").forEach(el => { const a = 2 * Math.PI * +el.dataset.i / n + d, x = 1.12 * Math.sin(a), y = sy * 1.12 * Math.cos(a);
+      const h = 0.1 * +el.dataset.n, dy = y > 0.35 ? 0.02 : y < -0.35 ? -h - 0.02 : -h / 2;
+      el.setAttribute("transform", `translate(${x.toFixed(3)},${(y + dy).toFixed(3)})`);
       el.setAttribute("text-anchor", x > 0.35 ? "start" : x < -0.35 ? "end" : "middle"); });
   }
   function panel() {
@@ -310,14 +317,16 @@ export function mount(box, data, lang) {
     else if (turnTo !== null) { root.rotation.y += (turnTo - root.rotation.y) * 0.1; if (Math.abs(turnTo - root.rotation.y) < 1e-3) turnTo = null; }
     root.children.forEach(o => { if (o.userData.kind === "face") { const d = o.userData.goal; o.position.x += (Math.sin(o.userData.a) * d - o.position.x) * 0.15; o.position.z += (Math.cos(o.userData.a) * d - o.position.z) * 0.15; } });
     renderer.render(scene, camera);
-    const polar = controls.getPolarAngle(); if (!camGoal) box.querySelector(".pz-top").checked = polar < 0.3; const k = Math.min(1, Math.max(0, (0.5 - polar) / 0.35));
-    SVG.style.opacity = k; canvas.style.opacity = 1 - 0.85 * k;
-    if (k > 0) placeSpider(root.rotation.y - controls.getAzimuthalAngle());
+    const polar = controls.getPolarAngle(); if (!camGoal) box.querySelector(".pz-top").checked = polar < 0.3; const below = polar > Math.PI / 2,
+      k = Math.min(1, Math.max(0, ((below ? polar - Math.PI : -polar) + 0.5) / 0.35));
+    SVG.style.opacity = k; canvas.style.opacity = 1 - k;
+    if (k > 0) placeSpider(root.rotation.y - controls.getAzimuthalAngle(), below);
     const w = canvas.clientWidth; camera.getWorldDirection(cd); cd.y = 0; cd.normalize();
     for (const x of tags) {
       const p = x.local.clone().applyAxisAngle(Y, root.rotation.y);
       v.copy(p).project(camera);
-      x.el.style.left = ((v.x + 1) / 2 * w) + "px"; x.el.style.top = ((1 - v.y) / 2 * w) + "px";
+      const hw = x.el.offsetWidth / 2;    // the tag stays inside the stage
+      x.el.style.left = Math.min(w - hw, Math.max(hw, (v.x + 1) / 2 * w)) + "px"; x.el.style.top = ((1 - v.y) / 2 * w) + "px";
       const back = p.setY(0).normalize().dot(cd) > 0.05;
       x.el.style.opacity = back ? 0 : 1 - k; x.el.style.pointerEvents = back || k > 0.5 ? "none" : "auto";
     }
