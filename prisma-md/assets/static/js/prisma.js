@@ -8,9 +8,43 @@
 // Colours: the lamalunga harmony of the primary violet (complement, analogous,
 // triad, tetrad), stepped by golden tints and shades until every pair is told
 // apart under protanopia, deuteranopia and tritanopia (OKLab Delta E >= 8).
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// One file for the platform (static/js, under its content security policy:
+// no inline style or script, three.js served locally) and for the public
+// showcase, which copies it with three.js next to it; the CSS is prisma.css.
+import * as THREE from "../vendor/three-0.160.0/three.module.min.js";
+
+// A minimal orbit of the camera around the target: drag to turn, wheel to
+// zoom, with damping; the polar angle runs from the top (0) to the bottom (pi).
+class Orbit {
+  constructor(camera, el, target) {
+    this.camera = camera; this.target = target; this.min = 5; this.max = 14;
+    const o = camera.position.clone().sub(target);
+    this.r = o.length(); this.phi = Math.acos(o.y / this.r); this.theta = Math.atan2(o.x, o.z);
+    this.dphi = 0; this.dtheta = 0; let last = null;
+    el.addEventListener("pointerdown", e => { last = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
+    el.addEventListener("pointermove", e => {
+      if (!last) return;
+      const k = 2 * Math.PI / Math.max(200, el.clientHeight);
+      this.dtheta -= (e.clientX - last[0]) * k; this.dphi -= (e.clientY - last[1]) * k; last = [e.clientX, e.clientY];
+    });
+    const up = () => { last = null; };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", e => { e.preventDefault(); this.r = Math.min(this.max, Math.max(this.min, this.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  }
+  sync() {   // after the camera was moved from outside
+    const o = this.camera.position.clone().sub(this.target);
+    this.r = o.length(); this.phi = Math.acos(Math.min(1, Math.max(-1, o.y / this.r))); this.theta = Math.atan2(o.x, o.z);
+  }
+  update() {
+    this.theta += this.dtheta * 0.25; this.phi += this.dphi * 0.25; this.dtheta *= 0.75; this.dphi *= 0.75;
+    this.phi = Math.min(Math.PI - 0.001, Math.max(0.001, this.phi));
+    const s = Math.sin(this.phi);
+    this.camera.position.set(this.r * s * Math.sin(this.theta), this.r * Math.cos(this.phi), this.r * s * Math.cos(this.theta)).add(this.target);
+    this.camera.lookAt(this.target);
+  }
+  getPolarAngle() { return this.phi; }
+  getAzimuthalAngle() { return this.theta; }
+}
 
 const T = {
   it: {
@@ -91,7 +125,9 @@ const isDark = () => { const t = document.documentElement.getAttribute("data-the
 const pal = k => PAL[isDark() ? "dark" : "light"][k];
 const ORDER = ["adhd", "autism", "tic", "ocd", "ocpd", "gad", "social_anxiety", "depression", "bipolar", "borderline", "ptsd",
   "learning", "intellectual", "substance", "sleep", "psychosis", "alexithymia"];
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// the names of the page's colour and font tokens (the site's by default)
+let VARS = {};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(VARS[n] || n).trim();
 const col = c => pal(FAMILY[c] || "other");
 const dec = (x, lang) => lang === "it" ? x.toFixed(2).replace(".", ",") : x.toFixed(2);
 const pct = x => Math.round(x * 100) + "%";
@@ -101,8 +137,10 @@ const INSTR = [["diva5", "DIVA-5"], ["asrs", "ASRS"], ["aq_", "AQ"], ["raads_r",
   ["mcmi", "MCMI"], ["pid5", "PID-5-BF"], ["tas20", "TAS-20"]];
 const instr = (m, lang) => (INSTR.find(([p]) => m.startsWith(p)) || [0, lang === "it" ? "osservazione clinica" : "clinical observation"])[1];
 
-export function mount(box, data, lang) {
+export function mount(box, data, lang, opts = {}) {
   const t = T[lang];
+  VARS = opts.vars || {};
+  for (const [k, v] of Object.entries(VARS)) box.style.setProperty("--pz" + k.slice(1), `var(${v})`);
   const CASE = Object.fromEntries((data.faces || []).map(f => [f.id, f]));
   const EVEN = Object.fromEntries([...SP, ...PE].map((id, i) => [id, { id, level: 0.03 + 0.01 * (i % 3), measures: [], shares: [], unexplained: 1 }]));
   let F = CASE, side = "spectrum", sel = SP.find(id => CASE[id]) || SP[0];
@@ -122,22 +160,15 @@ export function mount(box, data, lang) {
     <div class="pz-stats"></div>
     <div class="pz-face" aria-live="polite"></div>
     <details class="pz-why"><summary>${t.why}</summary>${t.whyText.map(x => `<p class="pz-note">${x}</p>`).join("")}</details>`;
-  if (!document.getElementById("pz-style")) document.head.insertAdjacentHTML("beforeend", `<style id="pz-style">
-    .pz-stage { position: relative; } .pz-why { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
-    .pz-why summary { cursor: pointer; font: 500 12px var(--mono); color: var(--accent); }
-    .pz-why p { margin: 8px 0 0; }
-    .pz-spider text { font-family: var(--mono); }</style>`);
   const canvas = box.querySelector("canvas"), tagBox = box.querySelector(".pz-tags");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2.5, 6, 3.5); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f98, 1.3));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(2.5, 6, 3.5); scene.add(sun);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 4.6, 6.6);
-  const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 5, maxDistance: 14, minPolarAngle: 0.001, maxPolarAngle: Math.PI - 0.001 });
-  controls.target.set(0, 0.1, 0);
+  const controls = new Orbit(camera, canvas, new THREE.Vector3(0, 0.1, 0));
   const spin = box.querySelector(".pz-spin");
   let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches; spin.checked = auto;
   spin.addEventListener("change", () => auto = spin.checked);
@@ -311,8 +342,8 @@ export function mount(box, data, lang) {
   new ResizeObserver(resize).observe(canvas);
   const v = new THREE.Vector3(), cd = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
-    if (camGoal) { camera.position.lerp(camGoal, 0.12); if (camera.position.distanceTo(camGoal) < 0.01) camGoal = null; }
-    controls.update();
+    if (camGoal) { camera.position.lerp(camGoal, 0.12); camera.lookAt(controls.target); controls.sync(); if (camera.position.distanceTo(camGoal) < 0.01) camGoal = null; }
+    else controls.update();
     if (auto) root.rotation.y += 0.003;
     else if (turnTo !== null) { root.rotation.y += (turnTo - root.rotation.y) * 0.1; if (Math.abs(turnTo - root.rotation.y) < 1e-3) turnTo = null; }
     root.children.forEach(o => { if (o.userData.kind === "face") { const d = o.userData.goal; o.position.x += (Math.sin(o.userData.a) * d - o.position.x) * 0.15; o.position.z += (Math.cos(o.userData.a) * d - o.position.z) * 0.15; } });

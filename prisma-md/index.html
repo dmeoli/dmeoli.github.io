@@ -127,13 +127,10 @@ footer { margin-top: 40px; font: 12px/1.6 var(--mono); color: var(--ink-soft); m
   <footer data-l="en">Prisma MD is a clinical decision support tool: it makes no diagnosis, which remains the clinician's. The case is invented; it holds no data of real people nor the text of licensed instruments, of which only the scores appear.</footer>
 </div>
 
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-</script>
+<link rel="stylesheet" href="assets/static/css/prisma.css">
 <script type="module">
-import { mount } from "./prisma.js";
+// the same viewer as the platform's, copied by the export with three.js
+import { mount } from "./assets/static/js/prisma.js";
 const STEPS = {
   it: [
     ["1", "La dashboard del clinico", "L'elenco dei pazienti e la scheda di ES-01: dati, sedute, avvisi, documenti.", [["dashboard", "it/clinico.html"], ["scheda", "it/paziente-overview.html"]]],
