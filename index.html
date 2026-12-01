@@ -446,7 +446,8 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 .repos { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--f13); }
 .cards .label { margin: var(--f21) 0 var(--f8); }
 .cards .label:first-child { margin-top: 0; }
-.cards .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--f8); }
+.cards .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--f8); }
+@media (max-width: 36rem) { .cards .row { grid-template-columns: 1fr; } }
 .cards .row > div { display: flex; flex-direction: column; gap: var(--f5); }
 .cards a { display: block; position: relative; border-radius: 6px; transition: transform .2s ease-out, box-shadow .2s ease-out; }
 .cards a:hover, .cards a:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px -8px var(--accent); }
@@ -1134,8 +1135,8 @@ footer {
     <span>&middot;</span>
     <abbr title="twice-exceptional">2e</abbr> <a data-l="en" href="adhd-assessment-en.pdf?v=3" title="Neuropsychological assessment, summary of the results (PDF)">AD(H)Der</a><a data-l="it" href="adhd-assessment-it.pdf?v=3" title="Valutazione neuropsicologica, sintesi dei risultati (PDF)">AD(H)Der</a></p>
   <nav class="links" aria-label="Elsewhere" data-label-it="Altrove">
-    <a href="cv.pdf" data-l="en">CV (PDF)</a>
-    <a href="cv-it.pdf" data-l="it" lang="it">CV (PDF)</a>
+    <a href="cv.pdf?v=1" data-l="en">CV (PDF)</a>
+    <a href="cv-it.pdf?v=1" data-l="it" lang="it">CV (PDF)</a>
     <a href="https://scholar.google.com/citations?user=wubbENgAAAAJ">Google Scholar</a>
     <a href="https://orcid.org/0009-0001-2500-2606">ORCID</a>
     <a href="https://www.semanticscholar.org/author/2383183128">Semantic Scholar</a>
