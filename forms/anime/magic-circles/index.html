@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<script>(function(){var P=history.pushState,R=history.replaceState;function f(u){if(typeof u!=='string'||u===''||u[0]==='/'||/^[a-z][a-z0-9+.-]*:/i.test(u))return u;if(u[0]==='#')return location.pathname+location.search+u;if(u[0]==='?')return location.pathname+u;return location.pathname.replace(/[^/]*$/,'')+u;}history.pushState=function(s,t,u){return arguments.length>2?P.call(this,s,t,f(u)):P.call(this,s,t);};history.replaceState=function(s,t,u){return arguments.length>2?R.call(this,s,t,f(u)):R.call(this,s,t);};})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="forms-group" content="anime">
+<title>Magic circles</title>
+<!-- scene-meta (tools/scene_meta.py) -->
+<meta name="description" content="Rings, a star polygon {n/k}, small circles on its corners, a hypotrochoid or an epitrochoid and a band of glyphs, all with n-fold rotational symmetry and drawn from a seed; they turn on the screen…">
+<link rel="canonical" href="https://dmeoli.github.io/forms/anime/magic-circles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Magic circles">
+<meta property="og:description" content="Rings, a star polygon {n/k}, small circles on its corners, a hypotrochoid or an epitrochoid and a band of glyphs, all with n-fold rotational symmetry and drawn from a seed; they turn on the screen…">
+<meta property="og:url" content="https://dmeoli.github.io/forms/anime/magic-circles/">
+<meta property="og:image" content="https://dmeoli.github.io/assets/forms/magic-circles.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=f6b6857">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+main.mc { align-items: start; }
+@media (max-width: 860px) { main.mc { grid-template-columns: minmax(0, 1fr); } }
+main.mc figcaption { min-height: 0; }
+#flat { width: 100%; aspect-ratio: 1; display: block; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+#stage canvas { border-radius: 8px; touch-action: none; }
+.inline { display: inline-flex; gap: 6px; }
+.controls input[type=number] { width: 6.5em; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 14px 0; font-size: 15px; }
+.facts dt { font: 11px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); padding-top: 4px; }
+.facts dd { margin: 0; }
+.eq { overflow-x: auto; }
+.note { font-size: 15px; color: var(--ink-soft); max-width: 80ch; }
+#print { margin-top: 28px; }
+#print h2 { font-weight: 600; font-size: 22px; margin: 0 0 6px; color: var(--accent); }
+#print .lede { max-width: 80ch; font-size: 15px; }
+</style>
+</head>
+<body>
+<nav class="pages"><span class="group"><span data-l="en">Optimization</span><span data-l="it" lang="it">Ottimizzazione</span></span> <a href="/optimization/decomposition/"><span data-l="en">Decomposition</span><span data-l="it" lang="it">Decomposizione</span></a> · <a href="/optimization/decomposition/lagrangian-dual/"><span data-l="en">Lagrangian dual</span><span data-l="it" lang="it">Duale lagrangiano</span></a> · <a href="/optimization/decomposition/components/"><span data-l="en">Components</span><span data-l="it" lang="it">Componenti</span></a> · <a href="/optimization/decomposition/benders/">Benders</a> · <a href="/optimization/lp/lp/">LP</a> · <a href="/optimization/lp/lp3d/">LP in 3D</a> · <a href="/optimization/lp/simplex-path/"><span data-l="en">Simplex path</span><span data-l="it" lang="it">Cammino del simplesso</span></a> · <a href="/optimization/lp/integer/"><span data-l="en">Integer</span><span data-l="it" lang="it">Programmazione intera</span></a> · <a href="/optimization/lp/polarity/"><span data-l="en">Polarity</span><span data-l="it" lang="it">Polarità</span></a> · <a href="/optimization/lp/packing-mip/"><span data-l="en">Packing</span><span data-l="it" lang="it">Impaccamento</span></a><br><span class="group"><span data-l="en">Machine learning</span><span data-l="it" lang="it">Machine learning</span></span> <a href="/ml/learning/learning/"><span data-l="en">Learning</span><span data-l="it" lang="it">Apprendimento</span></a> · <a href="/ml/learning/svm/">SVM</a> · <a href="/ml/learning/network/"><span data-l="en">Network</span><span data-l="it" lang="it">Rete</span></a> · <a href="/ml/learning/depth/"><span data-l="en">Depth</span><span data-l="it" lang="it">Profondità</span></a> · <a href="/ml/networks/manifolds/"><span data-l="en">Manifolds</span><span data-l="it" lang="it">Varietà</span></a> · <a href="/ml/networks/superposition/"><span data-l="en">Superposition</span><span data-l="it" lang="it">Sovrapposizione</span></a> · <a href="/ml/networks/conv/"><span data-l="en">Convolution</span><span data-l="it" lang="it">Convoluzione</span></a> · <a href="/ml/networks/lstm/">LSTM</a> · <a href="/ml/networks/attention/"><span data-l="en">Attention</span><span data-l="it" lang="it">Attention</span></a> · <a href="/ml/networks/ssm/"><span data-l="en">State space</span><span data-l="it" lang="it">Spazio degli stati</span></a> · <a href="/ml/networks/gnn/"><span data-l="en">Graphs</span><span data-l="it" lang="it">Grafi</span></a> · <a href="/ml/networks/moe/"><span data-l="en">Mixture of experts</span><span data-l="it" lang="it">Mixture of experts</span></a> · <a href="/ml/generative/representations/"><span data-l="en">Representations</span><span data-l="it" lang="it">Rappresentazioni</span></a> · <a href="/ml/generative/latent/"><span data-l="en">Latent space</span><span data-l="it" lang="it">Spazio latente</span></a> · <a href="/ml/generative/diffusion/"><span data-l="en">Diffusion</span><span data-l="it" lang="it">Diffusione</span></a><br><span class="group"><span data-l="en">Bio-inspired</span><span data-l="it" lang="it">Bio-ispirati</span></span> <a href="/ml/bio/hebbian/"><span data-l="en">Hebbian</span><span data-l="it" lang="it">Regola di Hebb</span></a> · <a href="/ml/bio/hopfield/">Hopfield</a> · <a href="/ml/bio/izhikevich/">Izhikevich</a> · <a href="/ml/bio/spiking/">Spiking</a> · <a href="/ml/bio/esn/">Echo state</a> · <a href="/talk/"><span data-l="en">Talk</span><span data-l="it" lang="it">Presentazione</span></a><br><span class="group"><span data-l="en">Games</span><span data-l="it" lang="it">Giochi</span></span> <!--games-nav--><a href="/games/"><span data-l="en">All</span><span data-l="it" lang="it">Tutti</span></a> · <a href="/games/csp/coloring/"><span data-l="en">Map coloring</span><span data-l="it" lang="it">Colorazione di mappe</span></a> · <a href="/games/csp/queens/"><span data-l="en">Queens</span><span data-l="it" lang="it">Regine</span></a> · <a href="/games/csp/sudoku/">Sudoku</a> · <a href="/games/csp/zebra/">Zebra</a> · <a href="/games/logic/zebra-logic/"><span data-l="en">Zebra by logic</span><span data-l="it" lang="it">Zebra per logica</span></a> · <a href="/games/csp/kakuro/">Kakuro</a> · <a href="/games/csp/crypto/"><span data-l="en">Cryptarithmetic</span><span data-l="it" lang="it">Criptoaritmetica</span></a> · <a href="/games/csp/crossword/"><span data-l="en">Crossword</span><span data-l="it" lang="it">Cruciverba</span></a> · <a href="/games/search/puzzle/"><span data-l="en">Sliding puzzle</span><span data-l="it" lang="it">Gioco del 15</span></a> · <a href="/games/search/grid/"><span data-l="en">Grid paths</span><span data-l="it" lang="it">Cammini su griglia</span></a> · <a href="/games/search/romania/">Romania</a> · <a href="/games/search/planning/"><span data-l="en">Planning</span><span data-l="it" lang="it">Pianificazione</span></a> · <a href="/games/search/hanoi/"><span data-l="en">Towers of Hanoi</span><span data-l="it" lang="it">Torri di Hanoi</span></a> · <a href="/games/search/cube/"><span data-l="en">Cube</span><span data-l="it" lang="it">Cubo</span></a> · <a href="/games/search/pancake/"><span data-l="en">Pancakes</span><span data-l="it" lang="it">Frittelle</span></a> · <a href="/games/search/topspin/">TopSpin</a> · <a href="/games/search/knapsack/"><span data-l="en">0-1 knapsack</span><span data-l="it" lang="it">Zaino 0-1</span></a> · <a href="/games/adversarial/tictactoe/"><span data-l="en">Tic-tac-toe</span><span data-l="it" lang="it">Tris</span></a> · <a href="/games/adversarial/connect4/"><span data-l="en">Connect four</span><span data-l="it" lang="it">Forza quattro</span></a> · <a href="/games/automata/turing/"><span data-l="en">Turing &amp; Chomsky</span><span data-l="it" lang="it">Turing e Chomsky</span></a> · <a href="/games/logic/mystery/"><span data-l="en">Deductive mystery</span><span data-l="it" lang="it">Giallo deduttivo</span></a> · <a href="/games/logic/minesweeper/"><span data-l="en">Logical minesweeper</span><span data-l="it" lang="it">Campo minato logico</span></a> · <a href="/games/logic/knights/"><span data-l="en">Knights and knaves</span><span data-l="it" lang="it">Cavalieri e furfanti</span></a> · <a href="/games/probability/bayes/"><span data-l="en">Bayesian network</span><span data-l="it" lang="it">Rete bayesiana</span></a> · <a href="/games/probability/monty/">Monty Hall</a><!--/games-nav--><br><span class="group"><span data-l="en">Forms</span><span data-l="it" lang="it">Forme</span></span> <!--forms-nav--><a href="/optimization/lp/simplex-path/?print"><span data-l="en">Simplex path</span><span data-l="it" lang="it">Cammino del simplesso</span></a> · <a href="/optimization/decomposition/lagrangian-dual/?print"><span data-l="en">Lagrangian dual</span><span data-l="it" lang="it">Duale lagrangiano</span></a> · <a href="/forms/optimization-forms/loss-landscape/"><span data-l="en">Loss landscapes</span><span data-l="it" lang="it">Paesaggi della loss</span></a> · <a href="/optimization/lp/packing-mip/?print"><span data-l="en">Packing by MIP</span><span data-l="it" lang="it">Impaccamento con MIP</span></a> · <a href="/optimization/lp/lp3d/?print"><span data-l="en">LP in 3D</span><span data-l="it" lang="it">PL in 3D</span></a> · <a href="/optimization/lp/polarity/?print"><span data-l="en">Polarity</span><span data-l="it" lang="it">Polarità</span></a> · <a href="/forms/nature/shells/"><span data-l="en">Shells</span><span data-l="it" lang="it">Conchiglie</span></a> · <a href="/forms/nature/phyllotaxis/"><span data-l="en">Phyllotaxis</span><span data-l="it" lang="it">Fillotassi</span></a> · <a href="/forms/nature/radiolarian/"><span data-l="en">Radiolarians</span><span data-l="it" lang="it">Radiolari</span></a> · <a href="/forms/nature/coral/"><span data-l="en">Coral and Turing</span><span data-l="it" lang="it">Corallo e Turing</span></a> · <a href="/forms/nature/plants/"><span data-l="en">Plants</span><span data-l="it" lang="it">Piante</span></a> · <a href="/forms/nature/snowflakes/"><span data-l="en">Snowflakes</span><span data-l="it" lang="it">Fiocchi di neve</span></a> · <a href="/forms/mathematics/batman/">Batman</a> · <a href="/forms/mathematics/minimal-surfaces/"><span data-l="en">Minimal surfaces</span><span data-l="it" lang="it">Superfici minime</span></a> · <a href="/forms/mathematics/knots/"><span data-l="en">Knots</span><span data-l="it" lang="it">Nodi</span></a> · <a href="/forms/mathematics/attractors/"><span data-l="en">Attractors</span><span data-l="it" lang="it">Attrattori</span></a> · <a href="/forms/mathematics/polytopes/"><span data-l="en">4D polytopes</span><span data-l="it" lang="it">Politopi 4D</span></a> · <a href="/forms/mathematics/chladni/">Chladni</a> · <a href="/forms/mathematics/equations/"><span data-l="en">Equations</span><span data-l="it" lang="it">Equazioni</span></a> · <a href="/forms/nerd/dice/"><span data-l="en">Fair dice</span><span data-l="it" lang="it">Dadi equi</span></a> · <a href="/forms/nerd/hat/"><span data-l="en">The hat</span><span data-l="it" lang="it">Il cappello</span></a> · <a href="/forms/nerd/fractals/"><span data-l="en">Fractals</span><span data-l="it" lang="it">Frattali</span></a> · <a href="/forms/nerd/lithophane/"><span data-l="en">Lithophanes</span><span data-l="it" lang="it">Litofanie</span></a> · <a href="/forms/anime/monsters/"><span data-l="en">Monsters</span><span data-l="it" lang="it">Mostri</span></a> · <a href="/forms/anime/monster-cards/"><span data-l="en">Monster cards</span><span data-l="it" lang="it">Carte dei mostri</span></a> · <a href="/forms/anime/dragon-curve/"><span data-l="en">Dragon curve</span><span data-l="it" lang="it">Curva del drago</span></a> · <a href="/forms/anime/robots/"><span data-l="en">Robots</span><span data-l="it" lang="it">Robot</span></a> · <a href="/forms/anime/magic-circles/" aria-current="page"><span data-l="en">Magic circles</span><span data-l="it" lang="it">Cerchi magici</span></a> · <a href="/forms/anime/origami/">Origami</a> · <a href="/forms/anime/wagara/"><span data-l="en">Japanese patterns</span><span data-l="it" lang="it">Motivi giapponesi</span></a> · <a href="/forms/anime/twisty/"><span data-l="en">Twisty puzzles</span><span data-l="it" lang="it">Rompicapi a rotazione</span></a> · <a href="/forms/fantasy/wang-dungeon/"><span data-l="en">Wang dungeon</span><span data-l="it" lang="it">Dungeon di Wang</span></a> · <a href="/forms/fantasy/mana-crystals/"><span data-l="en">Wulff crystals</span><span data-l="it" lang="it">Cristalli di Wulff</span></a> · <a href="/forms/fantasy/dragon-eggs/"><span data-l="en">Dragon eggs</span><span data-l="it" lang="it">Uova di drago</span></a> · <a href="/forms/fantasy/galton-tower/"><span data-l="en">Galton tower</span><span data-l="it" lang="it">Torre di Galton</span></a> · <a href="/forms/fantasy/escher-monsters/"><span data-l="en">Escher monsters</span><span data-l="it" lang="it">Mostri alla Escher</span></a> · <a href="/forms/fantasy/minotaur-sphere/"><span data-l="en">Sphere labyrinth</span><span data-l="it" lang="it">Labirinto sferico</span></a> · <a href="/forms/fantasy/elven-knots/"><span data-l="en">Elven amulets</span><span data-l="it" lang="it">Amuleti elfici</span></a> · <a href="/forms/fantasy/slime-den/"><span data-l="en">Slime den</span><span data-l="it" lang="it">Tana degli slime</span></a> · <a href="/forms/fantasy/antigravity-castle/"><span data-l="en">Antigravity castle</span><span data-l="it" lang="it">Castello antigravità</span></a> · <a href="/forms/fantasy/erosion-island/"><span data-l="en">Eroded island</span><span data-l="it" lang="it">Isola erosa</span></a> · <a href="/forms/fantasy/damascus-swords/"><span data-l="en">Damascus swords</span><span data-l="it" lang="it">Spade di Damasco</span></a> · <a href="/forms/fantasy/kraken-tree/"><span data-l="en">Kraken and tree</span><span data-l="it" lang="it">Kraken e albero</span></a> · <a href="/forms/fantasy/starships/"><span data-l="en">Starships</span><span data-l="it" lang="it">Astronavi</span></a> · <a href="/forms/fantasy/automaton/"><span data-l="en">Automaton</span><span data-l="it" lang="it">Automa</span></a> · <a href="/forms/fantasy/puzzle-chest/"><span data-l="en">Puzzle chest</span><span data-l="it" lang="it">Baule a incastro</span></a> · <a href="/forms/creatures/biomorphs/"><span data-l="en">Biomorphs</span><span data-l="it" lang="it">Biomorfi</span></a><!--/forms-nav--><br><span class="group"><span data-l="en">Sky</span><span data-l="it" lang="it">Cielo</span></span> <!--sky-nav--><a href="/sky/astrology/chart/"><span data-l="en">Natal chart</span><span data-l="it" lang="it">Carta natale</span></a> · <a href="/sky/astronomy/retrograde/"><span data-l="en">Retrograde motion</span><span data-l="it" lang="it">Moto retrogrado</span></a> · <a href="/sky/astronomy/precession/"><span data-l="en">Precession</span><span data-l="it" lang="it">Precessione</span></a> · <a href="/sky/astronomy/houses/"><span data-l="en">Houses</span><span data-l="it" lang="it">Case</span></a> · <a href="/sky/astronomy/roses/"><span data-l="en">Synodic roses</span><span data-l="it" lang="it">Rose sinodiche</span></a> · <a href="/sky/astronomy/analemma/">Analemma</a> · <a href="/sky/astronomy/saros/">Saros</a><!--/sky-nav--></nav>
+<header>
+  <h1><span data-l="en">Magic circles</span><span data-l="it" lang="it">Cerchi magici</span></h1>
+  <p class="lede" data-l="en">The magic circles of anime are usually built from a few plane figures with
+  rotational symmetry: concentric rings, a star polygon, small circles on its corners, a curve of the
+  spirograph and a band of glyphs. Here a seed and the order \(n\) of the symmetry draw one, which turns
+  as in the films and becomes a medallion in relief.</p>
+  <p class="lede" data-l="it" lang="it">I cerchi magici degli anime sono di solito fatti di poche figure piane con
+  simmetria di rotazione: anelli concentrici, un poligono stellato, piccoli cerchi sui suoi vertici, una
+  curva dello spirografo e una fascia di glifi. Qui un seme e l'ordine \(n\) della simmetria ne disegnano
+  uno, che gira come nei film e diventa un medaglione in rilievo.</p>
+</header>
+<section class="controls">
+  <div class="settings">
+    <label><span data-l="en">seed</span><span data-l="it" lang="it">seme</span>
+      <span class="inline"><input id="seed" type="number" min="0" max="999999" step="1" value="7"><button id="random" type="button"><span data-l="en">Random</span><span data-l="it" lang="it">A caso</span></button></span></label>
+    <label><span data-l="en">symmetry n</span><span data-l="it" lang="it">simmetria n</span><input id="n" type="range" min="3" max="12" step="1" value="6"><output id="nout">6</output></label>
+    <label><span data-l="en">star step k</span><span data-l="it" lang="it">passo k</span><input id="k" type="range" min="1" max="5" step="1" value="2"><output id="kout">2</output></label>
+    <label><span data-l="en">curve</span><span data-l="it" lang="it">curva</span><select id="curve">
+      <option value="hypo">hypotrochoid</option><option value="epi">epitrochoid</option><option value="none">star</option></select></label>
+    <label class="check"><span data-l="en">glyphs</span><span data-l="it" lang="it">glifi</span><input id="glyphs" type="checkbox" checked></label>
+    <label class="check"><span data-l="en">turning</span><span data-l="it" lang="it">in rotazione</span><input id="spin" type="checkbox" checked></label>
+  </div>
+</section>
+<main class="mc">
+  <figure>
+    <figcaption><span data-l="en">The lines of the circle; the rings turn at different speeds.</span><span data-l="it" lang="it">Le linee del cerchio; gli anelli girano a velocità diverse.</span></figcaption>
+    <canvas id="flat" width="600" height="600"></canvas>
+    <dl class="facts" id="facts"></dl>
+  </figure>
+  <figure>
+    <figcaption><span data-l="en">The medallion that is printed; drag to turn.</span><span data-l="it" lang="it">Il medaglione che si stampa; trascina per ruotare.</span></figcaption>
+    <div id="stage" class="stage"></div>
+  </figure>
+</main>
+<section class="note">
+  <p data-l="en">A star polygon \(\{n/k\}\) (Poinsot 1809; the notation is that of Coxeter, <i>Regular
+  Polytopes</i>, 1948) joins every \(k\)-th of \(n\) points equally spaced on a circle; when
+  \(d = \gcd(n, k) > 1\) the line closes before visiting all of them, and the figure is \(d\) copies of
+  \(\{n/d\,/\,k/d\}\), as the hexagram \(\{6/2\}\) is two triangles. Its sides stay at distance
+  \(r\cos(\pi k / n)\) from the centre, which is the radius of the inner ring. The curve inside is a
+  roulette: a circle of radius \(q\) rolls inside (hypotrochoid) or outside (epitrochoid) a circle of
+  radius \(p\), and a pen at distance \(d\) from its centre draws</p>
+  <p data-l="it" lang="it">Un poligono stellato \(\{n/k\}\) (Poinsot 1809; la notazione è quella di
+  Coxeter, <i>Regular Polytopes</i>, 1948) unisce un punto ogni \(k\) fra \(n\) punti equidistanti su
+  un cerchio; quando \(d = \gcd(n, k) > 1\) la linea si chiude prima di averli visitati tutti, e la
+  figura è fatta di \(d\) copie di \(\{n/d\,/\,k/d\}\), come l'esagramma \(\{6/2\}\) è fatto di due
+  triangoli. I suoi lati restano a distanza \(r\cos(\pi k / n)\) dal centro, che è il raggio
+  dell'anello interno. La curva all'interno è una rulletta: un cerchio di raggio \(q\) rotola dentro
+  (ipotrocoide) o fuori (epitrocoide) un cerchio di raggio \(p\), e una penna a distanza \(d\) dal suo
+  centro disegna</p>
+  <p class="eq">\[ x(t) = (p \mp q)\cos t \pm d \cos\!\Big(\frac{p \mp q}{q}\, t\Big), \qquad
+  y(t) = (p \mp q)\sin t - d \sin\!\Big(\frac{p \mp q}{q}\, t\Big), \]</p>
+  <p data-l="en">with the upper signs inside and the lower ones outside (see, e.g., E. H. Lockwood,
+  <i>A Book of Curves</i>, Cambridge University Press, 1961). With \(\gcd(p, q) = 1\) the curve closes
+  after \(t = 2\pi q\) and is invariant under rotations by \(2\pi/p\); here \(p\) is a multiple of
+  \(n\), so that the curve keeps the symmetry of the star. The glyphs are strokes between the points of
+  a \(3 \times 3\) lattice drawn from the seed; they are not a script, and they are the only part of the
+  circle without the \(n\)-fold symmetry.</p>
+  <p data-l="it" lang="it">con i segni di sopra dentro e quelli di sotto fuori (si veda, per esempio,
+  E. H. Lockwood, <i>A Book of Curves</i>, Cambridge University Press, 1961). Con \(\gcd(p, q) = 1\)
+  la curva si chiude dopo \(t = 2\pi q\) ed è invariante per rotazioni di \(2\pi/p\); qui \(p\) è un
+  multiplo di \(n\), così che la curva conserva la simmetria della stella. I glifi sono tratti fra i
+  punti di un reticolo \(3 \times 3\) estratti dal seme; non sono una scrittura, e sono l'unica parte
+  del cerchio senza la simmetria di ordine \(n\).</p>
+</section>
+<section id="print">
+  <h2 class="owner-only"><span data-l="en">Download for 3D printing</span><span data-l="it" lang="it">Scarica per la stampa 3D</span></h2>
+  <h2 class="public-only"><span data-l="en">A 3D print of this circle</span><span data-l="it" lang="it">Una stampa 3D di questo cerchio</span></h2>
+  <p class="lede public-only" data-l="en">The circle above can be ordered as a medallion: a disc
+  whose lines stand in relief, in the diameter and color you prefer (two colors work well, the disc in
+  one and the lines in another). The request sends the link to the circle with its seed, so that the
+  print has the same lines as the screen.</p>
+  <p class="lede public-only" data-l="it" lang="it">Puoi ordinare il cerchio qui sopra come
+  medaglione: un disco con le linee in rilievo, nel diametro e nel colore che preferisci (due colori
+  funzionano bene, il disco in uno e le linee in un altro). La richiesta manda il link al cerchio con il
+  suo seme, così che la stampa abbia le stesse linee dello schermo.</p>
+  <p class="lede owner-only" data-l="en">One closed solid: a flat disc as wide as the size, with the
+  lines raised on it by the relief, their flanks sloping over 0.35 mm. It prints flat without supports;
+  a filament change at the height of the disc gives the lines a color of their own. Lines narrower than
+  two nozzle widths (about 0.8 mm for a 0.4 mm nozzle) may print broken.</p>
+  <p class="lede owner-only" data-l="it" lang="it">Un solo solido chiuso: un disco piatto largo quanto
+  la dimensione, con le linee in rilievo sopra, i fianchi inclinati su 0.35 mm. Si stampa in piano senza
+  supporti; un cambio di filamento all'altezza del disco dà alle linee un colore proprio. Linee più
+  strette di due larghezze dell'ugello (circa 0.8 mm per un ugello da 0.4 mm) possono uscire
+  interrotte.</p>
+</section>
+<script type="module" src="src/forms/magic-circles/magic-circles.js"></script>
+</body>
+</html>
