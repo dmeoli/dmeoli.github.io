@@ -1,116 +1,143 @@
-// 2048 and its square-grid variants on one board, played against an EXPECTIMAX
-// computer (minimax with chance nodes: a MAX layer over the four slides and a
-// CHANCE layer averaging over the random spawn). Parametrized by the OPERATOR —
-// the rule two (or three) neighbours merge by — the grid side n, and the goal
-// tile. Three operators ship: the classic doubling (two equal tiles make their
-// sum), Fibonacci (two consecutive Fibonacci numbers make the next, reaching
-// 2584), and Triple (three equal tiles make their triple, the powers of three).
-// The search and its heuristic (empty cells, a monotone gradient, the largest
-// tile in a corner) are generic, so the computer plays every variant.
+// 2048 and its variants on one board, played against an EXPECTIMAX computer
+// (minimax with chance nodes: a MAX layer over the moves, a CHANCE layer over
+// the random spawn). Three things are parametrized from the menu: the SHAPE
+// (a square grid with four slides, or a hexagonal board with six), the size,
+// and the OPERATOR two or three neighbours merge by (classic doubling,
+// Fibonacci, or Triple, the powers of three). The slide is generic — a position
+// is a dictionary over the cells, and a move compresses and merges along the
+// lines parallel to a direction — so one engine and one search serve every
+// combination; only the cells, the directions and the drawing differ by shape.
 
 import { t, onLang } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------------ operators
-// the Fibonacci numbers of the 2584 variant, the sequence 1, 1, 2, 3, 5, ...; the
-// two 1s are consecutive, so a pair of 1s merges into 2, and every other merge is
-// of two consecutive values (1+2=3, 2+3=5, ...)
 const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181];
 const fibNext = new Map(fib.slice(0, -1).map((v, i) => [v, fib[i + 1]]));
 const isFibPair = (a, b) => (a === 1 && b === 1) || fibNext.get(a) === b || fibNext.get(b) === a;
 const OPS = {
-  pow2: { group: 2, can: (a, b) => a === b, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 2 : 4, goals: [1024, 2048, 8192], goal: 2048, name: ['×2 (classic)', '×2 (classico)'] },
-  fib: { group: 2, can: isFibPair, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 1 : 2, goals: [610, 2584], goal: 2584, name: ['Fibonacci', 'Fibonacci'] },
-  tri: { group: 3, can: (a, b) => a === b, merge: a => a * 3, spawn: () => Math.random() < 0.9 ? 1 : 3, goals: [27, 81, 243], goal: 81, name: ['×3 (Triple)', '×3 (Triple)'] },
+  pow2: { group: 2, can: (a, b) => a === b, merge: (a, b) => a + b, kinds: [[2, 0.9], [4, 0.1]], goals: [1024, 2048, 8192], goal: 2048, name: ['×2 (classic)', '×2 (classico)'] },
+  fib: { group: 2, can: isFibPair, merge: (a, b) => a + b, kinds: [[1, 0.9], [2, 0.1]], goals: [610, 2584], goal: 2584, name: ['Fibonacci', 'Fibonacci'] },
+  tri: { group: 3, can: (a, b) => a === b, merge: a => a * 3, kinds: [[1, 0.9], [3, 0.1]], goals: [27, 81, 243], goal: 81, name: ['×3 (Triple)', '×3 (Triple)'] },
 };
-let OP = OPS.pow2, N = 4, GOAL = 2048;
 
-// ------------------------------------------------------------------ rules
-let grid, score, best = 0, won, over, timer = null, hintDir = -1;
-const empties = g => { const e = []; for (let i = 0; i < N * N; i++) if (!g[i]) e.push(i); return e; };
-function spawn(g) { const e = empties(g); if (e.length) g[e[Math.floor(Math.random() * e.length)]] = OP.spawn(); }
-function slide(line) {
-  const r = line.filter(x => x); let gain = 0;
+// ------------------------------------------------------------------ shapes
+const K = c => c[0] + ',' + c[1];
+// the lines of a board parallel to a direction, each ordered with the
+// destination cell (the far end toward the direction) first
+function linesOf(cellset, dir) {
+  const inb = (a, b) => cellset.has(a + ',' + b);
+  const seen = new Set(), out = [];
+  for (const k of cellset) {
+    if (seen.has(k)) continue;
+    let [a, b] = k.split(',').map(Number);
+    while (inb(a - dir[0], b - dir[1])) { a -= dir[0]; b -= dir[1]; }   // back to the -dir end
+    const line = [];
+    while (inb(a, b)) { const kk = a + ',' + b; line.push(kk); seen.add(kk); a += dir[0]; b += dir[1]; }
+    out.push(line.reverse());                                          // dest (far +dir) first
+  }
+  return out;
+}
+const SHAPES = {
+  square: {
+    cells: n => { const c = []; for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) c.push([r, col]); return c; },
+    dirs: [{ d: [0, -1], key: 'ArrowLeft', arrow: '←' }, { d: [0, 1], key: 'ArrowRight', arrow: '→' },
+           { d: [-1, 0], key: 'ArrowUp', arrow: '↑' }, { d: [1, 0], key: 'ArrowDown', arrow: '↓' }],
+    pos: (n, c) => ({ x: c[1] / (n - 1), y: c[0] / (n - 1) }),
+    sizes: [['4', '4 × 4'], ['5', '5 × 5'], ['6', '6 × 6']], defSize: 4,
+  },
+  hex: {
+    // a hexagon of radius R in axial coordinates (q, r), s = -q-r
+    cells: R => { const c = []; for (let q = -R; q <= R; q++) for (let r = Math.max(-R, -q - R); r <= Math.min(R, -q + R); r++) c.push([q, r]); return c; },
+    dirs: [{ d: [1, 0], key: 'd', arrow: '→' }, { d: [-1, 0], key: 'a', arrow: '←' },
+           { d: [0, -1], key: 'w', arrow: '↗' }, { d: [0, 1], key: 's', arrow: '↙' },
+           { d: [1, -1], key: 'e', arrow: '↖' }, { d: [-1, 1], key: 'q', arrow: '↘' }],
+    pos: (R, c) => ({ x: (c[0] + c[1] / 2 + 1.5 * R) / (3 * R), y: (c[1] + R) / (2 * R) }),   // axial -> fractional [0,1]
+    sizes: [['2', '19'], ['3', '37'], ['4', '61']], defSize: 2,
+  },
+};
+
+// ------------------------------------------------------------------ engine
+let SH = SHAPES.square, OP = OPS.pow2, SIZE = 4, GOAL = 2048, CELLS = [], CELLSET = new Set(), LINES = [];
+function configure() {
+  CELLS = SH.cells(SIZE);
+  CELLSET = new Set(CELLS.map(K));
+  LINES = SH.dirs.map(dd => linesOf(CELLSET, dd.d));
+}
+function slide(vals) {                                   // array of values along one line, dest first
+  const r = vals.filter(x => x); let gain = 0;
   for (let i = 0; i <= r.length - OP.group; i++) {
     if (OP.group === 3) { if (r[i] === r[i + 1] && r[i] === r[i + 2]) { const m = OP.merge(r[i]); r[i] = m; gain += m; r.splice(i + 1, 2); } }
     else if (OP.can(r[i], r[i + 1])) { const m = OP.merge(r[i], r[i + 1]); r[i] = m; gain += m; r.splice(i + 1, 1); }
   }
-  while (r.length < N) r.push(0);
+  while (r.length < vals.length) r.push(0);
   return { r, gain };
 }
-function move(g, dir) {                                     // 0 left, 1 right, 2 up, 3 down
-  const ng = g.slice(); let gain = 0, changed = false;
-  for (let k = 0; k < N; k++) {
-    const line = [];
-    for (let j = 0; j < N; j++) line.push(ng[dir < 2 ? k * N + j : j * N + k]);
-    if (dir === 1 || dir === 3) line.reverse();
-    const s = slide(line); gain += s.gain;
-    if (dir === 1 || dir === 3) s.r.reverse();
-    for (let j = 0; j < N; j++) { const idx = dir < 2 ? k * N + j : j * N + k; if (ng[idx] !== s.r[j]) changed = true; ng[idx] = s.r[j]; }
+function move(state, di) {
+  const ns = { ...state }; let gain = 0, changed = false;
+  for (const line of LINES[di]) {
+    const s = slide(line.map(k => ns[k] || 0));
+    line.forEach((k, j) => { if ((ns[k] || 0) !== s.r[j]) changed = true; ns[k] = s.r[j]; });
+    gain += s.gain;
   }
-  return { g: ng, gain, changed };
+  return { state: ns, gain, changed };
 }
-const canMove = g => { for (let d = 0; d < 4; d++) if (move(g, d).changed) return true; return false; };
+const empties = s => CELLS.filter(c => !s[K(c)]);
+function spawn(s) { const e = empties(s); if (e.length) { const kinds = OP.kinds; const v = Math.random() < kinds[0][1] ? kinds[0][0] : kinds[1][0]; s[K(e[Math.floor(Math.random() * e.length)])] = v; } }
+const canMove = s => SH.dirs.some((_, di) => move(s, di).changed);
 
 // ------------------------------------------------------------------ expectimax
 const lg = v => v ? Math.log2(v) : 0;
-function heur(g) {
-  let emp = 0, sm = 0, mono = 0, mx = 0;
-  for (let i = 0; i < N * N; i++) { if (!g[i]) emp++; else if (g[i] > mx) mx = g[i]; }
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-    const v = lg(g[r * N + c]);
-    if (c < N - 1) { const w = lg(g[r * N + c + 1]); sm -= Math.abs(v - w); mono += v - w; }
-    if (r < N - 1) { const w = lg(g[(r + 1) * N + c]); sm -= Math.abs(v - w); mono += v - w; }
-  }
-  const corner = [g[0], g[N - 1], g[N * N - N], g[N * N - 1]].includes(mx) ? lg(mx) * 2 : 0;
-  return emp * 2.7 + sm * 0.1 + Math.abs(mono) * 0.05 + corner + lg(mx);
+function heur(s) {
+  let emp = 0, mx = 0, sm = 0;
+  for (const c of CELLS) { const v = s[K(c)] || 0; if (!v) emp++; else if (v > mx) mx = v; }
+  for (const line of LINES[0]) for (let i = 0; i < line.length - 1; i++) sm -= Math.abs(lg(s[line[i]] || 0) - lg(s[line[i + 1]] || 0));
+  return emp * 2.7 + sm * 0.1 + lg(mx);
 }
-function expecti(g, depth, isMax) {
-  if (depth === 0) return heur(g);
+function expecti(s, depth, isMax) {
+  if (depth === 0) return heur(s);
   if (isMax) {
     let best = -Infinity;
-    for (let d = 0; d < 4; d++) { const m = move(g, d); if (m.changed) best = Math.max(best, expecti(m.g, depth, false)); }
-    return best === -Infinity ? heur(g) : best;
+    for (let di = 0; di < SH.dirs.length; di++) { const m = move(s, di); if (m.changed) best = Math.max(best, expecti(m.state, depth, false)); }
+    return best === -Infinity ? heur(s) : best;
   }
-  let es = empties(g); if (!es.length) return heur(g);
-  if (es.length > 6) es = es.sort(() => Math.random() - 0.5).slice(0, 6);
-  // the two kinds of tile that can spawn, with their odds
-  const kinds = OP === OPS.pow2 ? [[2, 0.9], [4, 0.1]] : OP === OPS.fib ? [[1, 0.9], [2, 0.1]] : [[1, 0.9], [3, 0.1]];
+  let es = empties(s); if (!es.length) return heur(s);
+  if (es.length > 5) es = es.sort(() => Math.random() - 0.5).slice(0, 5);
   let sum = 0, wt = 0;
-  for (const i of es) for (const [v, p] of kinds) { const ng = g.slice(); ng[i] = v; sum += p * expecti(ng, depth - 1, true); wt += p; }
+  for (const c of es) for (const [v, p] of OP.kinds) { const ns = { ...s, [K(c)]: v }; sum += p * expecti(ns, depth - 1, true); wt += p; }
   return sum / wt;
 }
-function bestMove(g) {
-  const depth = empties(g).length > 8 ? 2 : 3;
+function bestMove(s) {
+  const depth = empties(s).length > 8 ? 2 : 3;
   let best = -Infinity, bd = -1;
-  for (let d = 0; d < 4; d++) { const m = move(g, d); if (!m.changed) continue; const v = expecti(m.g, depth, false); if (v > best) { best = v; bd = d; } }
+  for (let di = 0; di < SH.dirs.length; di++) { const m = move(s, di); if (!m.changed) continue; const v = expecti(m.state, depth, false); if (v > best) { best = v; bd = di; } }
   return bd;
 }
 
 // ------------------------------------------------------------------ play
-function reset() { stop(); grid = Array(N * N).fill(0); score = 0; won = false; over = false; spawn(grid); spawn(grid); hintDir = -1; render(); }
-function doMove(dir) {
+let state, score, best = 0, won, over, timer = null, hintDir = -1;
+function reset() { stop(); state = {}; score = 0; won = false; over = false; spawn(state); spawn(state); hintDir = -1; render(); }
+function doMove(di) {
   if (over) return false;
-  const m = move(grid, dir);
+  const m = move(state, di);
   if (!m.changed) return false;
-  grid = m.g; score += m.gain; if (score > best) best = score;
-  if (!won && grid.includes(GOAL)) won = true;
-  spawn(grid);
-  if (!canMove(grid)) over = true;
+  state = m.state; score += m.gain; if (score > best) best = score;
+  if (!won && Object.values(state).includes(GOAL)) won = true;
+  spawn(state);
+  if (!canMove(state)) over = true;
   hintDir = -1; render();
   return true;
 }
-function hint() { if (over) return; hintDir = bestMove(grid); render(); }
+function hint() { if (over) return; hintDir = bestMove(state); render(); }
 function auto() {
   if (timer) return stop();
   $('auto').textContent = t('Stop', 'Ferma');
-  timer = setInterval(() => { const d = bestMove(grid); if (d < 0 || !doMove(d)) stop(); }, 120);
+  timer = setInterval(() => { const d = bestMove(state); if (d < 0 || !doMove(d)) stop(); }, 130);
 }
 function stop() { clearInterval(timer); timer = null; const a = $('auto'); if (a) a.textContent = t('Auto (expectimax)', 'Auto (expectimax)'); }
 
 // ------------------------------------------------------------------ view
-const DIRN = { 0: ['←', 'left'], 1: ['→', 'right'], 2: ['↑', 'up'], 3: ['↓', 'down'] };
 function tileCol(v) {
   const l = lg(v), top = lg(GOAL);
   const pct = Math.min(90, 12 + (l / Math.max(6, top)) * 80);
@@ -118,21 +145,43 @@ function tileCol(v) {
   return `background:color-mix(in srgb, ${hot ? 'var(--gold)' : 'var(--accent)'} ${pct}%, var(--ground));color:${l >= top * 0.28 ? 'var(--ground)' : 'var(--ink)'}`;
 }
 function render() {
-  const b = $('board'); b.replaceChildren(); b.style.setProperty('--n', N);
-  for (let i = 0; i < N * N; i++) {
-    const cell = document.createElement('div'); cell.className = 'tile' + (grid[i] ? ' on' : '');
-    if (grid[i]) { cell.textContent = grid[i]; const sz = grid[i] >= 1000 ? 1.3 : grid[i] >= 100 ? 1.6 : 1.9; cell.setAttribute('style', tileCol(grid[i]) + `;font-size:clamp(.7rem, ${sz / N * 4}vw + .3rem, ${sz}rem)`); }
+  const b = $('board'); b.replaceChildren();
+  b.className = 'board2048 ' + (SH === SHAPES.hex ? 'hexboard' : '');
+  const hex = SH === SHAPES.hex;
+  b.style.setProperty('--n', SIZE);
+  if (!hex) b.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
+  for (const c of CELLS) {
+    const v = state[K(c)] || 0;
+    const cell = document.createElement('div'); cell.className = (hex ? 'htile' : 'tile') + (v ? ' on' : '');
+    if (hex) { const p = SH.pos(SIZE, c); const span = 1 / (2 * SIZE + 1); cell.style.left = (p.x * (1 - span) * 100) + '%'; cell.style.top = (p.y * (1 - span) * 100) + '%'; cell.style.width = (span * 100) + '%'; }
+    if (v) { cell.textContent = v; const sz = v >= 1000 ? 1.2 : v >= 100 ? 1.5 : 1.8; cell.setAttribute('style', (cell.getAttribute('style') || '') + ';' + tileCol(v) + `;font-size:clamp(.6rem, ${sz / SIZE * 3.5}vw + .25rem, ${sz}rem)`); }
     b.appendChild(cell);
   }
   $('score').textContent = score; $('best').textContent = best;
-  for (let d = 0; d < 4; d++) { const el = $('pad' + d); if (el) el.classList.toggle('hint', d === hintDir); }
+  const dirs = SH.dirs;
+  $('pad').querySelectorAll('button').forEach((el, i) => el.classList.toggle('hint', i === hintDir));
   let msg;
-  if (over) msg = t(`Game over — no move left. Best tile ${Math.max(...grid)}.`, `Fine partita — nessuna mossa. Tessera migliore ${Math.max(...grid)}.`);
+  if (over) msg = t(`Game over — no move left. Best tile ${Math.max(0, ...Object.values(state))}.`, `Fine partita. Tessera migliore ${Math.max(0, ...Object.values(state))}.`);
   else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per di più.`);
-  else if (hintDir >= 0) msg = t(`Expectimax suggests ${DIRN[hintDir][0]} (${DIRN[hintDir][1]}).`, `Expectimax suggerisce ${DIRN[hintDir][0]}.`);
-  else msg = t(`Slide with the arrow keys or the pad. Reach the ${GOAL} tile.`, `Scorri con le frecce o il tastierino. Raggiungi la tessera ${GOAL}.`);
+  else if (hintDir >= 0) msg = t(`Expectimax suggests ${dirs[hintDir].arrow}.`, `Expectimax suggerisce ${dirs[hintDir].arrow}.`);
+  else msg = hex ? t(`Slide with Q W E A S D or the pad. Reach the ${GOAL} tile.`, `Scorri con Q W E A S D o il tastierino. Raggiungi la tessera ${GOAL}.`)
+    : t(`Slide with the arrow keys or the pad. Reach the ${GOAL} tile.`, `Scorri con le frecce o il tastierino. Raggiungi la tessera ${GOAL}.`);
   $('event').textContent = msg;
   $('event').className = 'event' + (won ? ' done' : over ? ' over' : '');
+}
+
+// the direction pad: four around a cross for the square, six for the hex
+function buildPad() {
+  const pad = $('pad'); pad.replaceChildren();
+  pad.className = 'pad ' + (SH === SHAPES.hex ? 'hexpad' : '');
+  const lay = SH === SHAPES.hex
+    ? [[2, '1 / 2'], [4, '1 / 3'], [0, '2 / 1'], [3, '2 / 2'], [1, '2 / 3'], [5, '3 / 2']]   // di, grid-area(row/col)
+    : [[2, '1 / 2'], [0, '2 / 1'], [3, '2 / 2'], [1, '2 / 3']];
+  for (const [di, area] of lay) {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = SH.dirs[di].arrow;
+    btn.style.gridArea = area; btn.onclick = () => { stop(); doMove(di); };
+    pad.appendChild(btn);
+  }
 }
 
 function setGoals() {
@@ -140,30 +189,39 @@ function setGoals() {
   for (const g of OP.goals) { const o = document.createElement('option'); o.value = g; o.textContent = g; if (g === OP.goal) o.selected = true; sel.appendChild(o); }
   GOAL = OP.goal;
 }
+function setSizes() {
+  const sel = $('size'); sel.replaceChildren();
+  for (const [v, lab] of SH.sizes) { const o = document.createElement('option'); o.value = v; o.textContent = lab; sel.appendChild(o); }
+  SIZE = SH.defSize; sel.value = SIZE;
+}
+function apply() {
+  SH = SHAPES[$('shape').value]; OP = OPS[$('op').value];
+  setSizes(); SIZE = +$('size').value; setGoals();
+  configure(); buildPad(); reset();
+}
+
 function words() {
   document.title = '2048';
   $('new').textContent = t('New game', 'Nuova partita');
   $('hint').textContent = t('Hint', 'Suggerimento');
   $('auto').textContent = timer ? t('Stop', 'Ferma') : t('Auto (expectimax)', 'Auto (expectimax)');
-  $('oplab').textContent = t('rule', 'regola'); $('sizelab').textContent = t('grid', 'griglia'); $('goallab').textContent = t('goal', 'obiettivo');
-  [...$('op').options].forEach(o => { o.textContent = OPS[o.value].name[t('en', 'it') === 'en' ? 0 : 1]; });
-  render();
+  $('shapelab').textContent = t('shape', 'forma'); $('oplab').textContent = t('rule', 'regola');
+  $('sizelab').textContent = t('size', 'dimensione'); $('goallab').textContent = t('goal', 'obiettivo');
+  [...$('shape').options].forEach(o => o.textContent = o.value === 'square' ? t('square', 'quadrata') : t('hexagonal', 'esagonale'));
+  [...$('op').options].forEach(o => o.textContent = OPS[o.value].name[t('en', 'it') === 'en' ? 0 : 1]);
+  if (state) render();
 }
 
-function apply() {
-  OP = OPS[$('op').value]; N = +$('size').value; setGoals(); reset();
-}
-
-const KEY = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3 };
-window.addEventListener('keydown', e => { if (e.key in KEY) { e.preventDefault(); stop(); doMove(KEY[e.key]); } });
+window.addEventListener('keydown', e => {
+  const i = SH.dirs.findIndex(d => d.key === e.key || d.key === e.key.toLowerCase());
+  if (i >= 0) { e.preventDefault(); stop(); doMove(i); }
+});
 $('new').onclick = reset;
 $('hint').onclick = hint;
 $('auto').onclick = auto;
+$('shape').onchange = apply;
 $('op').onchange = apply;
-$('size').onchange = apply;
+$('size').onchange = () => { SIZE = +$('size').value; configure(); reset(); };
 $('goal').onchange = () => { GOAL = +$('goal').value; render(); };
-for (let d = 0; d < 4; d++) { const el = $('pad' + d); if (el) el.onclick = () => { stop(); doMove(d); }; }
 onLang(words);
-setGoals();
-reset();
-words();
+setSizes(); setGoals(); configure(); buildPad(); reset(); words();

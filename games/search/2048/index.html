@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab233d5">
+<link rel="stylesheet" href="style.css?v=58c059d">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -44,6 +44,10 @@
 .pad button { border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--ground)); border-radius: 10px; font: 1.3rem 'IBM Plex Mono', monospace; color: var(--ink); cursor: pointer; transition: background .15s, box-shadow .15s; }
 .pad button:hover { background: color-mix(in srgb, var(--accent) 18%, var(--ground)); }
 .pad button.hint { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 24%, var(--ground)); box-shadow: 0 0 0 2px var(--gold); }
+.pad.hexpad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 44px); }
+/* hexagonal board */
+.board2048.hexboard { display: block; position: relative; background: transparent; padding: 0; }
+.htile { position: absolute; aspect-ratio: 1; clip-path: polygon(25% 1%, 75% 1%, 100% 50%, 75% 99%, 25% 99%, 0 50%); display: grid; place-items: center; font: 700 1.4rem 'IBM Plex Mono', monospace; background: color-mix(in srgb, var(--accent) 7%, var(--ground)); transition: background .1s; }
 .expl { max-width: 620px; margin: 14px auto 0; font-size: .85rem; color: var(--ink-soft); line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) { .tile, .pad button { transition: none; } }
 </style>
@@ -75,8 +79,9 @@
 </header>
 <section class="controls">
   <div class="settings">
+    <label><span id="shapelab">shape</span><select id="shape"><option value="square" selected>square</option><option value="hex">hexagonal</option></select></label>
     <label><span id="oplab">rule</span><select id="op"><option value="pow2" selected>×2</option><option value="fib">Fibonacci</option><option value="tri">×3</option></select></label>
-    <label><span id="sizelab">grid</span><select id="size"><option value="4" selected>4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select></label>
+    <label><span id="sizelab">size</span><select id="size"></select></label>
     <label><span id="goallab">goal</span><select id="goal"></select></label>
   </div>
   <div class="transport"><button id="new" type="button">New game</button><button id="hint" type="button">Hint</button><button id="auto" type="button">Auto (expectimax)</button></div>
@@ -93,13 +98,8 @@
     <div class="scorebox"><div class="lbl" id="bestlbl">best</div><b id="best">0</b></div>
   </div>
   <div class="board2048" id="board"></div>
-  <div class="pad">
-    <button id="pad2" type="button" style="grid-column:2;grid-row:1" aria-label="up">&uarr;</button>
-    <button id="pad0" type="button" style="grid-column:1;grid-row:2" aria-label="left">&larr;</button>
-    <button id="pad3" type="button" style="grid-column:2;grid-row:2" aria-label="down">&darr;</button>
-    <button id="pad1" type="button" style="grid-column:3;grid-row:2" aria-label="right">&rarr;</button>
-  </div>
-  <p class="expl"><span data-l="en">Expectimax searches two or three moves ahead: at a MAX node it takes the best of the four slides, at a CHANCE node the probability-weighted average over the next random tile; Hint highlights the move it would make. The <b>rule</b> menu switches the variant — the classic doubling, <b>Fibonacci</b> (two consecutive numbers merge into the next, up to 2584), or <b>Triple</b> (three equal tiles make their triple, the powers of three) — and the grid side and the goal change with it, while the same expectimax plays them all.</span><span data-l="it" lang="it">L'expectimax guarda due o tre mosse avanti: in un nodo MAX prende la migliore delle quattro scorse, in un nodo di CASO la media pesata sulle probabilità della prossima tessera casuale; Suggerimento evidenzia la mossa che farebbe. Il menu <b>regola</b> cambia la variante — il raddoppio classico, <b>Fibonacci</b> (due numeri consecutivi si fondono nel successivo, fino a 2584) o <b>Triple</b> (tre tessere uguali fanno il loro triplo, le potenze di tre) — e il lato della griglia e l'obiettivo cambiano con essa, mentre lo stesso expectimax le gioca tutte.</span></p>
+  <div class="pad" id="pad"></div>
+  <p class="expl"><span data-l="en">Expectimax looks two or three moves ahead, taking at a MAX node the best of the slides and at a CHANCE node the probability-weighted average over the next random tile, and Hint marks the move it would make. The menus set the <b>shape</b> (a square grid, slid with the arrow keys, or a hexagonal one, slid with Q W E A S D), the <b>rule</b> (the classic doubling, <b>Fibonacci</b>, where two consecutive numbers merge into the next up to 2584, or <b>Triple</b>, where three equal tiles make their triple, the powers of three), and the size and goal; since the slide is defined on the lines of the board, one engine and the same search serve every combination.</span><span data-l="it" lang="it">L'expectimax guarda due o tre mosse avanti, prendendo in un nodo MAX la migliore delle scorse e in un nodo di CASO la media pesata sulla prossima tessera casuale, e Suggerimento segna la mossa che farebbe. I menu scelgono la <b>forma</b> (una griglia quadrata, scorsa con le frecce, o una esagonale, scorsa con Q W E A S D), la <b>regola</b> (il raddoppio classico, <b>Fibonacci</b>, dove due numeri consecutivi si fondono nel successivo fino a 2584, oppure <b>Triple</b>, dove tre tessere uguali fanno il loro triplo, le potenze di tre), e la dimensione e l'obiettivo; poiché lo scorrimento è definito sulle righe della tavola, un solo motore e la stessa ricerca servono ogni combinazione.</span></p>
 </main>
 <footer><span data-l="en">This scene: 2048 played with an expectimax computer player, minimax
 extended with chance nodes for the random tile. The search looks a few moves ahead and scores a position
