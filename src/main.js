@@ -221,7 +221,7 @@ $('step').addEventListener('click', step);
 // export the current run as a trace, import a trace to replay it
 $('exportTrace').addEventListener('click', () => {
   const pr = scene.problems.presets[presetName];
-  const tc = { kind: sceneName === 'a2' ? 'dual2d' : 'dual1d', source: 'opt-playground ' + scene.algorithms[runs[0].algo].name,
+  const tc = { kind: sceneName === 'a2' ? 'dual2d' : 'dual1d', source: scene.algorithms[runs[0].algo].name,
               config: runs[0].params, problem: { points: pr.points || null, polygon: pr.polygon, c: pr.c, A: pr.A || [pr.a], b: Array.isArray(pr.b) ? pr.b : [pr.b], lmax: pr.lmax },
               iterations: runs[0].state.trace.map(o => ({ lam: o.lam, value: o.value, subgradient: o.subgradient, column: o.column, serious: o.serious, center: o.center })) };
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(tc)], { type: 'application/json' })), download: `trace-${presetName}-${runs[0].algo}.json` });
