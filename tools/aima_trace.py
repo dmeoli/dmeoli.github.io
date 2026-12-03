@@ -518,7 +518,7 @@ SEARCHES = {
     'rbfs': ('RBFS', lambda S, P: S.recursive_best_first_search(P)),
     'idastar': ('IDA*', lambda S, P: S.iterative_deepening_astar_search(P)),
 }
-SEARCHPLAN = {'puzzle': ['astar', 'idastar', 'rbfs', 'bfs'], 'romania': ['bfs', 'ucs', 'greedy', 'astar', 'rbfs']}
+SEARCHPLAN = {'puzzle': ['astar', 'idastar', 'rbfs', 'bfs']}
 
 
 def romania_instance(S):
