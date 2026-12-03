@@ -1,24 +1,42 @@
-// 2048: slide the tiles with the arrow keys; two equal tiles that meet merge
-// into their sum, a power of two, and the goal is the 2048 tile (2^11). The
-// algorithmic hook is the computer player: an EXPECTIMAX search, the version of
-// minimax for a game against chance — a MAX layer over your four moves and,
-// between them, a CHANCE layer that averages over where the random 2 or 4
-// spawns. A short search with a hand heuristic (empty cells, a monotone
-// gradient, the largest tile in a corner) plays a good game; Hint shows its
-// move, Auto lets it play on.
+// 2048 and its square-grid variants on one board, played against an EXPECTIMAX
+// computer (minimax with chance nodes: a MAX layer over the four slides and a
+// CHANCE layer averaging over the random spawn). Parametrized by the OPERATOR —
+// the rule two (or three) neighbours merge by — the grid side n, and the goal
+// tile. Three operators ship: the classic doubling (two equal tiles make their
+// sum), Fibonacci (two consecutive Fibonacci numbers make the next, reaching
+// 2584), and Triple (three equal tiles make their triple, the powers of three).
+// The search and its heuristic (empty cells, a monotone gradient, the largest
+// tile in a corner) are generic, so the computer plays every variant.
 
 import { t, onLang } from './i18n.js';
 
 const $ = id => document.getElementById(id);
-const N = 4;
-let grid, score, best = 0, won, over, timer = null, hintDir = -1;
+
+// ------------------------------------------------------------------ operators
+const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181];
+const fibNext = new Map(fib.slice(0, -1).map((v, i) => [v, fib[i + 1]]));
+const isFibPair = (a, b) => fibNext.get(a) === b || fibNext.get(b) === a;
+const OPS = {
+  pow2: { group: 2, can: (a, b) => a === b, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 2 : 4, goals: [1024, 2048, 8192], goal: 2048, name: ['×2 (classic)', '×2 (classico)'] },
+  fib: { group: 2, can: isFibPair, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 1 : 2, goals: [610, 2584], goal: 2584, name: ['Fibonacci', 'Fibonacci'] },
+  tri: { group: 3, can: (a, b) => a === b, merge: a => a * 3, spawn: () => Math.random() < 0.9 ? 1 : 3, goals: [243, 729, 2187], goal: 729, name: ['×3 (Triple)', '×3 (Triple)'] },
+};
+let OP = OPS.pow2, N = 4, GOAL = 2048;
 
 // ------------------------------------------------------------------ rules
+let grid, score, best = 0, won, over, timer = null, hintDir = -1;
 const empties = g => { const e = []; for (let i = 0; i < N * N; i++) if (!g[i]) e.push(i); return e; };
-function spawn(g) { const e = empties(g); if (e.length) g[e[Math.floor(Math.random() * e.length)]] = Math.random() < 0.9 ? 2 : 4; }
-function slide(line) { const r = line.filter(x => x); let gain = 0; for (let i = 0; i < r.length - 1; i++) if (r[i] === r[i + 1]) { r[i] *= 2; gain += r[i]; r.splice(i + 1, 1); } while (r.length < N) r.push(0); return { r, gain }; }
-// dir: 0 left, 1 right, 2 up, 3 down
-function move(g, dir) {
+function spawn(g) { const e = empties(g); if (e.length) g[e[Math.floor(Math.random() * e.length)]] = OP.spawn(); }
+function slide(line) {
+  const r = line.filter(x => x); let gain = 0;
+  for (let i = 0; i <= r.length - OP.group; i++) {
+    if (OP.group === 3) { if (r[i] === r[i + 1] && r[i] === r[i + 2]) { const m = OP.merge(r[i]); r[i] = m; gain += m; r.splice(i + 1, 2); } }
+    else if (OP.can(r[i], r[i + 1])) { const m = OP.merge(r[i], r[i + 1]); r[i] = m; gain += m; r.splice(i + 1, 1); }
+  }
+  while (r.length < N) r.push(0);
+  return { r, gain };
+}
+function move(g, dir) {                                     // 0 left, 1 right, 2 up, 3 down
   const ng = g.slice(); let gain = 0, changed = false;
   for (let k = 0; k < N; k++) {
     const line = [];
@@ -54,8 +72,10 @@ function expecti(g, depth, isMax) {
   }
   let es = empties(g); if (!es.length) return heur(g);
   if (es.length > 6) es = es.sort(() => Math.random() - 0.5).slice(0, 6);
+  // the two kinds of tile that can spawn, with their odds
+  const kinds = OP === OPS.pow2 ? [[2, 0.9], [4, 0.1]] : OP === OPS.fib ? [[1, 0.9], [2, 0.1]] : [[1, 0.9], [3, 0.1]];
   let sum = 0, wt = 0;
-  for (const i of es) for (const [v, p] of [[2, 0.9], [4, 0.1]]) { const ng = g.slice(); ng[i] = v; sum += p * expecti(ng, depth - 1, true); wt += p; }
+  for (const i of es) for (const [v, p] of kinds) { const ng = g.slice(); ng[i] = v; sum += p * expecti(ng, depth - 1, true); wt += p; }
   return sum / wt;
 }
 function bestMove(g) {
@@ -72,7 +92,7 @@ function doMove(dir) {
   const m = move(grid, dir);
   if (!m.changed) return false;
   grid = m.g; score += m.gain; if (score > best) best = score;
-  if (!won && grid.includes(2048)) { won = true; }
+  if (!won && grid.includes(GOAL)) won = true;
   spawn(grid);
   if (!canMove(grid)) over = true;
   hintDir = -1; render();
@@ -89,37 +109,46 @@ function stop() { clearInterval(timer); timer = null; const a = $('auto'); if (a
 // ------------------------------------------------------------------ view
 const DIRN = { 0: ['←', 'left'], 1: ['→', 'right'], 2: ['↑', 'up'], 3: ['↓', 'down'] };
 function tileCol(v) {
-  const l = lg(v);                                    // 1..11
-  const pct = Math.min(90, 12 + l * 8);
-  const hot = l >= 7;
-  return `background:color-mix(in srgb, ${hot ? 'var(--gold)' : 'var(--accent)'} ${pct}%, var(--ground));color:${l >= 3 ? 'var(--ground)' : 'var(--ink)'}`;
+  const l = lg(v), top = lg(GOAL);
+  const pct = Math.min(90, 12 + (l / Math.max(6, top)) * 80);
+  const hot = l >= top * 0.65;
+  return `background:color-mix(in srgb, ${hot ? 'var(--gold)' : 'var(--accent)'} ${pct}%, var(--ground));color:${l >= top * 0.28 ? 'var(--ground)' : 'var(--ink)'}`;
 }
 function render() {
-  const b = $('board'); b.replaceChildren();
+  const b = $('board'); b.replaceChildren(); b.style.setProperty('--n', N);
   for (let i = 0; i < N * N; i++) {
     const cell = document.createElement('div'); cell.className = 'tile' + (grid[i] ? ' on' : '');
-    if (grid[i]) { cell.textContent = grid[i]; cell.setAttribute('style', tileCol(grid[i]) + `;font-size:${grid[i] >= 1024 ? 1.4 : grid[i] >= 128 ? 1.7 : 2}rem`); }
+    if (grid[i]) { cell.textContent = grid[i]; const sz = grid[i] >= 1000 ? 1.3 : grid[i] >= 100 ? 1.6 : 1.9; cell.setAttribute('style', tileCol(grid[i]) + `;font-size:clamp(.7rem, ${sz / N * 4}vw + .3rem, ${sz}rem)`); }
     b.appendChild(cell);
   }
   $('score').textContent = score; $('best').textContent = best;
-  // hint arrow on the pad
   for (let d = 0; d < 4; d++) { const el = $('pad' + d); if (el) el.classList.toggle('hint', d === hintDir); }
   let msg;
   if (over) msg = t(`Game over — no move left. Best tile ${Math.max(...grid)}.`, `Fine partita — nessuna mossa. Tessera migliore ${Math.max(...grid)}.`);
-  else if (won) msg = t('You reached 2048 = 2¹¹! Keep going for more.', 'Hai raggiunto 2048 = 2¹¹! Continua per di più.');
+  else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per di più.`);
   else if (hintDir >= 0) msg = t(`Expectimax suggests ${DIRN[hintDir][0]} (${DIRN[hintDir][1]}).`, `Expectimax suggerisce ${DIRN[hintDir][0]}.`);
-  else msg = t('Slide with the arrow keys or the pad. Reach the 2048 tile.', 'Scorri con le frecce o il tastierino. Raggiungi la tessera 2048.');
+  else msg = t(`Slide with the arrow keys or the pad. Reach the ${GOAL} tile.`, `Scorri con le frecce o il tastierino. Raggiungi la tessera ${GOAL}.`);
   $('event').textContent = msg;
   $('event').className = 'event' + (won ? ' done' : over ? ' over' : '');
 }
 
+function setGoals() {
+  const sel = $('goal'); sel.replaceChildren();
+  for (const g of OP.goals) { const o = document.createElement('option'); o.value = g; o.textContent = g; if (g === OP.goal) o.selected = true; sel.appendChild(o); }
+  GOAL = OP.goal;
+}
 function words() {
-  document.title = t('2048', '2048');
+  document.title = '2048';
   $('new').textContent = t('New game', 'Nuova partita');
   $('hint').textContent = t('Hint', 'Suggerimento');
   $('auto').textContent = timer ? t('Stop', 'Ferma') : t('Auto (expectimax)', 'Auto (expectimax)');
-  $('scorelbl').textContent = t('score', 'punti'); $('bestlbl').textContent = t('best', 'record');
+  $('oplab').textContent = t('rule', 'regola'); $('sizelab').textContent = t('grid', 'griglia'); $('goallab').textContent = t('goal', 'obiettivo');
+  [...$('op').options].forEach(o => { o.textContent = OPS[o.value].name[t('en', 'it') === 'en' ? 0 : 1]; });
   render();
+}
+
+function apply() {
+  OP = OPS[$('op').value]; N = +$('size').value; setGoals(); reset();
 }
 
 const KEY = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3 };
@@ -127,6 +156,11 @@ window.addEventListener('keydown', e => { if (e.key in KEY) { e.preventDefault()
 $('new').onclick = reset;
 $('hint').onclick = hint;
 $('auto').onclick = auto;
+$('op').onchange = apply;
+$('size').onchange = apply;
+$('goal').onchange = () => { GOAL = +$('goal').value; render(); };
 for (let d = 0; d < 4; d++) { const el = $('pad' + d); if (el) el.onclick = () => { stop(); doMove(d); }; }
 onLang(words);
+setGoals();
 reset();
+words();
