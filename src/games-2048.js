@@ -50,9 +50,11 @@ const SHAPES = {
   hex: {
     // a hexagon of radius R in axial coordinates (q, r), s = -q-r
     cells: R => { const c = []; for (let q = -R; q <= R; q++) for (let r = Math.max(-R, -q - R); r <= Math.min(R, -q + R); r++) c.push([q, r]); return c; },
-    dirs: [{ d: [1, 0], key: 'd', arrow: '→' }, { d: [-1, 0], key: 'a', arrow: '←' },
-           { d: [0, -1], key: 'w', arrow: '↗' }, { d: [0, 1], key: 's', arrow: '↙' },
-           { d: [1, -1], key: 'e', arrow: '↖' }, { d: [-1, 1], key: 'q', arrow: '↘' }],
+    // the six screen directions of the axial moves (checked against pos below):
+    // [0,-1] NW, [1,-1] NE, [-1,0] W, [1,0] E, [-1,1] SW, [0,1] SE
+    dirs: [{ d: [0, -1], key: 'q', arrow: '↖' }, { d: [1, -1], key: 'w', arrow: '↗' },
+           { d: [-1, 0], key: 'a', arrow: '←' }, { d: [1, 0], key: 'd', arrow: '→' },
+           { d: [-1, 1], key: 'z', arrow: '↙' }, { d: [0, 1], key: 'x', arrow: '↘' }],
     pos: (R, c) => ({ x: (c[0] + c[1] / 2 + 1.5 * R) / (3 * R), y: (c[1] + R) / (2 * R) }),   // axial -> fractional [0,1]
     sizes: [['2', '19'], ['3', '37'], ['4', '61']], defSize: 2,
   },
@@ -153,7 +155,14 @@ function render() {
   for (const c of CELLS) {
     const v = state[K(c)] || 0;
     const cell = document.createElement('div'); cell.className = (hex ? 'htile' : 'tile') + (v ? ' on' : '');
-    if (hex) { const p = SH.pos(SIZE, c); const span = 1 / (2 * SIZE + 1); cell.style.left = (p.x * (1 - span) * 100) + '%'; cell.style.top = (p.y * (1 - span) * 100) + '%'; cell.style.width = (span * 100) + '%'; }
+    if (hex) {
+      // pointy-top tessellation: columns a tile-width apart (no overlap), rows at
+      // three quarters of the height so the hexagons interlock, centred vertically
+      const span = 1 / (2 * SIZE + 1), rowH = span * 0.75, vOff = (1 - ((2 * SIZE) * rowH + span)) / 2;
+      cell.style.left = ((c[0] + c[1] / 2 + SIZE) * span * 100) + '%';
+      cell.style.top = (((c[1] + SIZE) * rowH + vOff) * 100) + '%';
+      cell.style.width = (span * 100) + '%';
+    }
     if (v) { cell.textContent = v; const sz = v >= 1000 ? 1.2 : v >= 100 ? 1.5 : 1.8; cell.setAttribute('style', (cell.getAttribute('style') || '') + ';' + tileCol(v) + `;font-size:clamp(.6rem, ${sz / SIZE * 3.5}vw + .25rem, ${sz}rem)`); }
     b.appendChild(cell);
   }
@@ -164,7 +173,7 @@ function render() {
   if (over) msg = t(`Game over — no move left. Best tile ${Math.max(0, ...Object.values(state))}.`, `Fine partita. Tessera migliore ${Math.max(0, ...Object.values(state))}.`);
   else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per di più.`);
   else if (hintDir >= 0) msg = t(`Expectimax suggests ${dirs[hintDir].arrow}.`, `Expectimax suggerisce ${dirs[hintDir].arrow}.`);
-  else msg = hex ? t(`Slide with Q W E A S D or the pad. Reach the ${GOAL} tile.`, `Scorri con Q W E A S D o il tastierino. Raggiungi la tessera ${GOAL}.`)
+  else msg = hex ? t(`Slide with Q W A D Z X or the pad. Reach the ${GOAL} tile.`, `Scorri con Q W A D Z X o il tastierino. Raggiungi la tessera ${GOAL}.`)
     : t(`Slide with the arrow keys or the pad. Reach the ${GOAL} tile.`, `Scorri con le frecce o il tastierino. Raggiungi la tessera ${GOAL}.`);
   $('event').textContent = msg;
   $('event').className = 'event' + (won ? ' done' : over ? ' over' : '');
@@ -175,7 +184,7 @@ function buildPad() {
   const pad = $('pad'); pad.replaceChildren();
   pad.className = 'pad ' + (SH === SHAPES.hex ? 'hexpad' : '');
   const lay = SH === SHAPES.hex
-    ? [[2, '1 / 2'], [4, '1 / 3'], [0, '2 / 1'], [3, '2 / 2'], [1, '2 / 3'], [5, '3 / 2']]   // di, grid-area(row/col)
+    ? [[0, '1 / 1'], [1, '1 / 3'], [2, '2 / 1'], [3, '2 / 3'], [4, '3 / 1'], [5, '3 / 3']]   // NW NE / W E / SW SE
     : [[2, '1 / 2'], [0, '2 / 1'], [3, '2 / 2'], [1, '2 / 3']];
   for (const [di, area] of lay) {
     const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = SH.dirs[di].arrow;
