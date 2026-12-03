@@ -2,6 +2,32 @@
  "game": "crypto",
  "traces": [
   {
+   "file": "crypto-send-aima-cdcl.jsonl",
+   "instance": "crypto-send",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "crypto-send-aima-dpll.jsonl",
+   "instance": "crypto-send",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
+   },
+   "sample": false
+  },
+  {
    "file": "crypto-send-aima-gac.jsonl",
    "instance": "crypto-send",
    "solver": {
@@ -9,7 +35,7 @@
     "name": "aima GAC with domain splitting",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "gac"
    },
    "sample": false
@@ -57,6 +83,32 @@
    "sample": false
   },
   {
+   "file": "crypto-two-aima-cdcl.jsonl",
+   "instance": "crypto-two",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "crypto-two-aima-dpll.jsonl",
+   "instance": "crypto-two",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
+   },
+   "sample": false
+  },
+  {
    "file": "crypto-two-aima-gac.jsonl",
    "instance": "crypto-two",
    "solver": {
@@ -64,7 +116,7 @@
     "name": "aima GAC with domain splitting",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "gac"
    },
    "sample": false

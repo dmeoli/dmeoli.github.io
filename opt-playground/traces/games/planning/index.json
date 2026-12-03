@@ -9,7 +9,7 @@
     "name": "aima GraphPlan",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "graphplan",
      "heuristic": "",
@@ -26,7 +26,7 @@
     "name": "aima ForwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-astar",
      "heuristic": "ignore delete lists",
@@ -43,7 +43,7 @@
     "name": "aima BackwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "backward-astar",
      "heuristic": "ignore delete lists",
@@ -60,7 +60,7 @@
     "name": "aima ForwardPlan, uniform cost",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-ucs",
      "heuristic": "",
@@ -77,7 +77,7 @@
     "name": "aima GraphPlan",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "graphplan",
      "heuristic": "",
@@ -94,7 +94,7 @@
     "name": "aima ForwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-astar",
      "heuristic": "ignore delete lists",
@@ -111,7 +111,7 @@
     "name": "aima BackwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "backward-astar",
      "heuristic": "ignore delete lists",
@@ -128,7 +128,7 @@
     "name": "aima ForwardPlan, uniform cost",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-ucs",
      "heuristic": "",
@@ -145,7 +145,7 @@
     "name": "aima GraphPlan",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "graphplan",
      "heuristic": "",
@@ -162,7 +162,7 @@
     "name": "aima ForwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-astar",
      "heuristic": "ignore delete lists",
@@ -179,7 +179,7 @@
     "name": "aima BackwardPlan, A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "backward-astar",
      "heuristic": "ignore delete lists",
@@ -196,7 +196,7 @@
     "name": "aima ForwardPlan, uniform cost",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "forward-ucs",
      "heuristic": "",

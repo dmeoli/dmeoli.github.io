@@ -35,6 +35,7 @@ And a few other functions:
 import heapq
 import itertools
 import random
+import sys
 from collections import defaultdict, Counter
 
 import networkx as nx
@@ -81,8 +82,8 @@ class PropKB(KB):
     """A KB for propositional logic. Inefficient, with no indexing."""
 
     def __init__(self, sentence=None):
-        super().__init__(sentence)
         self.clauses = []
+        super().__init__(sentence)
 
     def tell(self, sentence):
         """Add the sentence's clauses to the KB."""
@@ -112,14 +113,19 @@ class PropKB(KB):
 def KBAgentProgram(kb):
     """
     [Figure 7.1]
-    A generic logical knowledge-based agent program.
+    A generic logical knowledge-based agent program. It returns the action that
+    ASK binds in ShouldDo(action, t), or None (no action) when the knowledge base
+    entails none, in which case there is no action sentence to tell.
     """
     steps = itertools.count()
 
     def program(percept):
         t = next(steps)
         kb.tell(make_percept_sentence(percept, t))
-        action = kb.ask(make_action_query(t))
+        answer = kb.ask(make_action_query(t))
+        if not answer:
+            return None
+        action = answer[expr('action')]
         kb.tell(make_action_sentence(action, t))
         return action
 
@@ -130,7 +136,7 @@ def KBAgentProgram(kb):
         return expr('ShouldDo(action, {})'.format(t))
 
     def make_action_sentence(action, t):
-        return Expr('Did')(action[expr('action')], t)
+        return Expr('Did')(action, t)
 
     return program
 
@@ -321,9 +327,9 @@ def pl_true(exp, model={}):
         return result
     p, q = args
     if op == '==>':
-        return pl_true(~p | q, model)
+        return pl_true(Expr('|', Expr('~', p), q), model)
     elif op == '<==':
-        return pl_true(p | ~q, model)
+        return pl_true(Expr('|', p, Expr('~', q)), model)
     pt = pl_true(p, model)
     if pt is None:
         return None
@@ -362,22 +368,49 @@ def to_cnf(s):
 def eliminate_implications(s):
     r"""Change implications into equivalent form with only &, \|, and ~ as logical operators."""
     s = expr(s)
-    if not s.args or is_symbol(s.op):
-        return s  # Atoms are unchanged.
+    if isinstance(s, bool) or not s.args or is_symbol(s.op):
+        return s  # Atoms and the constants True and False are unchanged.
     args = list(map(eliminate_implications, s.args))
     a, b = args[0], args[-1]
     if s.op == '==>':
-        return b | ~a
+        return _or(b, _not(a))
     elif s.op == '<==':
-        return a | ~b
+        return _or(a, _not(b))
     elif s.op == '<=>':
-        return (a | ~b) & (b | ~a)
+        return _and(_or(a, _not(b)), _or(b, _not(a)))
     elif s.op == '^':
         assert len(args) == 2  # TODO: relax this restriction
-        return (a & ~b) | (~a & b)
+        return _or(_and(a, _not(b)), _and(_not(a), b))
+    elif s.op == '~':
+        return _not(a)
+    elif s.op == '&':
+        return _and(*args)
     else:
-        assert s.op in ('&', '|', '~')
-        return Expr(s.op, *args)
+        assert s.op == '|'
+        return _or(*args)
+
+
+def _not(a):
+    """~a, with ~True = False and ~False = True."""
+    return (not a) if isinstance(a, bool) else ~a
+
+
+def _and(*args):
+    """The conjunction of args, simplified: False if one of them is False, and
+    without the conjuncts True."""
+    if any(a is False for a in args):
+        return False
+    args = [a for a in args if a is not True]
+    return Expr('&', *args) if len(args) > 1 else (args[0] if args else True)
+
+
+def _or(*args):
+    """The disjunction of args, simplified: True if one of them is True, and
+    without the disjuncts False."""
+    if any(a is True for a in args):
+        return True
+    args = [a for a in args if a is not False]
+    return Expr('|', *args) if len(args) > 1 else (args[0] if args else False)
 
 
 def move_not_inwards(s):
@@ -386,11 +419,15 @@ def move_not_inwards(s):
     (~A & ~B)
     """
     s = expr(s)
+    if isinstance(s, bool):
+        return s
     if s.op == '~':
         def NOT(b):
-            return move_not_inwards(~b)
+            return move_not_inwards(_not(b))
 
         a = s.args[0]
+        if isinstance(a, bool):
+            return not a
         if a.op == '~':
             return move_not_inwards(a.args[0])  # ~~A ==> A
         if a.op == '&':
@@ -411,6 +448,8 @@ def distribute_and_over_or(s):
     ((A | C) & (B | C))
     """
     s = expr(s)
+    if isinstance(s, bool):
+        return s
     if s.op == '|':
         s = associate('|', s.args)
         if s.op != '|':
@@ -465,7 +504,11 @@ def dissociate(op, args):
 
     def collect(subargs):
         for arg in subargs:
-            if arg.op == op:
+            if isinstance(arg, bool) and arg is _op_identity.get(op):
+                continue  # True in a conjunction, False in a disjunction
+            if isinstance(arg, bool):
+                result.append(arg)
+            elif arg.op == op:
                 collect(arg.args)
             else:
                 result.append(arg)
@@ -504,7 +547,9 @@ def pl_resolution(kb, alpha):
     >>> pl_resolution(horn_clauses_KB, A)
     True
     """
-    clauses = kb.clauses + conjuncts(to_cnf(~alpha))
+    clauses = kb.clauses + conjuncts(to_cnf(_not(expr(alpha))))
+    if False in clauses:
+        return True  # the empty clause is already there
     new = set()
     while True:
         n = len(clauses)
@@ -545,7 +590,7 @@ class PropDefiniteKB(PropKB):
 
     def ask_generator(self, query):
         """Yield the empty substitution if KB implies query; else nothing."""
-        if pl_fc_entails(self.clauses, query):
+        if pl_fc_entails(self, query):
             yield {}
 
     def retract(self, sentence):
@@ -658,7 +703,8 @@ def posit(symbols, clauses):
     Returns x if f(x) >= f(-x) otherwise -x
     """
     scores = Counter(l for c in min_clauses(clauses) for l in disjuncts(c))
-    P = max(symbols, key=lambda symbol: scores[symbol] + scores[~symbol])
+    # ties go to the first symbol by name (the order of a set changes with PYTHONHASHSEED)
+    P = max(sorted(symbols, key=str), key=lambda symbol: scores[symbol] + scores[~symbol])
     return P, True if scores[P] >= scores[~P] else False
 
 
@@ -735,8 +781,17 @@ def dpll_satisfiable(s, branching_heuristic=no_branching_heuristic):
 
     >>> dpll_satisfiable(A |'<=>'| B) == {A: True, B: True}
     True
+
+    The empty set of clauses (the sentence True, e.g., the empty conjunction that
+    associate('&', []) returns) is satisfied by the empty model, while False has
+    no model.
     """
-    return dpll(conjuncts(to_cnf(s)), prop_symbols(s), {}, branching_heuristic)
+    s = to_cnf(s)
+    if s is True or s is False:
+        return {} if s else False
+    # the symbols in the order of their names, so that the model found is the same
+    # in every run (the order of a set changes with PYTHONHASHSEED)
+    return dpll(conjuncts(s), sorted(prop_symbols(s), key=str), {}, branching_heuristic)
 
 
 def dpll(clauses, symbols, model, branching_heuristic=no_branching_heuristic):
@@ -762,6 +817,38 @@ def dpll(clauses, symbols, model, branching_heuristic=no_branching_heuristic):
     P, value = branching_heuristic(symbols, unknown_clauses)
     return (dpll(clauses, remove_all(P, symbols), extend(model, P, value), branching_heuristic) or
             dpll(clauses, remove_all(P, symbols), extend(model, P, not value), branching_heuristic))
+
+
+def traced_dpll_satisfiable(s, branching_heuristic=no_branching_heuristic):
+    """Run dpll_satisfiable(s) and return its result together with the calls of
+    dpll it made, so that the search can be replayed step by step: a list of
+    ('call', model, depth) and ('return', result, depth) events, in order. The
+    calls are observed with a profile hook (sys.setprofile), so dpll runs
+    unchanged.
+    >>> result, events = traced_dpll_satisfiable(A & ~B)
+    >>> [event for event in events if event[0] == 'call'][-1][1] == {A: True, B: False}
+    True
+    """
+    events, depth = [], [0]
+    previous = sys.getprofile()
+
+    def profile(frame, event, arg):
+        if frame.f_code is dpll.__code__:
+            if event == 'call':
+                events.append(('call', dict(frame.f_locals['model']), depth[0]))
+                depth[0] += 1
+            elif event == 'return':
+                depth[0] -= 1
+                events.append(('return', arg, depth[0]))
+        if previous is not None:
+            previous(frame, event, arg)
+
+    sys.setprofile(profile)
+    try:
+        result = dpll_satisfiable(s, branching_heuristic)
+    finally:
+        sys.setprofile(previous)
+    return result, events
 
 
 def find_pure_symbol(symbols, clauses):
@@ -865,12 +952,32 @@ def glucose(conflicts, restarts, queue_lbd, sum_lbd, x=100, k=0.7):
     return len(queue_lbd) >= x and sum(queue_lbd) / len(queue_lbd) * k > sum_lbd / conflicts
 
 
+def simplify_clauses(clauses):
+    """Drop the repeated literals of each clause and the tautologies, since two watched literals
+    on the same symbol would never see the clause become unit.
+    >>> simplify_clauses([A | A | B, A | ~A, ~B])
+    [(A | B), ~B]
+    """
+    result = []
+    for clause in clauses:
+        literals = list(dict.fromkeys(disjuncts(clause)))
+        if not any(~l in literals for l in literals):
+            result.append(associate('|', literals))
+    return result
+
+
 def cdcl_satisfiable(s, vsids_decay=0.95, restart_strategy=no_restart):
     """
     >>> cdcl_satisfiable(A |'<=>'| B) == {A: True, B: True}
     True
+
+    As for dpll_satisfiable, the sentence True (no clauses) has the empty model
+    and False has none.
     """
-    clauses = TwoWLClauseDatabase(conjuncts(to_cnf(s)))
+    s = to_cnf(s)
+    if s is True or s is False:
+        return {} if s else False
+    clauses = TwoWLClauseDatabase(simplify_clauses(conjuncts(s)))
     symbols = prop_symbols(s)
     scores = Counter()
     G = nx.DiGraph()
@@ -1042,27 +1149,27 @@ class TwoWLClauseDatabase:
 
     def set_first_watched(self, clause, new_watching):
         """Set the first watched literal of ``clause`` (no-op for clauses of length <= 2)."""
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) > 2:
             self.__twl[clause][0] = new_watching
 
     def set_second_watched(self, clause, new_watching):
         """Set the second watched literal of ``clause`` (no-op for clauses of length <= 2)."""
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) > 2:
             self.__twl[clause][1] = new_watching
 
     def get_first_watched(self, clause):
         """Return the first watched literal of ``clause``."""
-        if len(clause.args) == 2:
-            return clause.args[0]
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) == 2:
+            return disjuncts(clause)[0]
+        if len(disjuncts(clause)) > 2:
             return self.__twl[clause][0]
         return clause
 
     def get_second_watched(self, clause):
         """Return the second watched literal of ``clause``."""
-        if len(clause.args) == 2:
-            return clause.args[-1]
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) == 2:
+            return disjuncts(clause)[-1]
+        if len(disjuncts(clause)) > 2:
             return self.__twl[clause][1]
         return clause
 
@@ -1124,7 +1231,7 @@ class TwoWLClauseDatabase:
 
     def __find_new_watching_literal(self, clause, other_watched, model):
         # if a non-zero literal different from the other watched literal is found
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) > 2:
             for l in disjuncts(clause):
                 if l != other_watched and pl_true(l, model) is not False:
                     # then it is returned
@@ -1132,9 +1239,9 @@ class TwoWLClauseDatabase:
         return False, None
 
     def __assign_watching_literals(self, clause, model=None):
-        if len(clause.args) > 2:
+        if len(disjuncts(clause)) > 2:
             if model is None or not model:
-                return [clause.args[0], clause.args[-1]]
+                return [disjuncts(clause)[0], disjuncts(clause)[-1]]
             else:
                 return [next(l for l in disjuncts(clause) if pl_true(l, model) is None),
                         next(l for l in disjuncts(clause) if pl_true(l, model) is False)]
@@ -1149,6 +1256,8 @@ def WalkSAT(clauses, p=0.5, max_flips=10000):
     >>> WalkSAT([A & ~A], 0.5, 100) is None
     True
     """
+    if any(clause is False for clause in clauses):
+        return None  # the empty clause has no model
     # Set of all symbols in all clauses
     symbols = {sym for clause in clauses for sym in prop_symbols(clause)}
     # model is a random assignment of true/false to the symbols in clauses
@@ -1190,12 +1299,12 @@ def MapColoringSAT(colors, neighbors):
         neighbors = parse_neighbors(neighbors)
     colors = UniversalDict(colors)
     clauses = []
+    visited = set()
     for state in neighbors.keys():
         clause = [expr(state + '_' + c) for c in colors[state]]
         clauses.append(clause)
         for t in itertools.combinations(clause, 2):
             clauses.append([~t[0], ~t[1]])
-        visited = set()
         adj = set(neighbors[state]) - visited
         visited.add(state)
         for n_state in adj:
@@ -1379,7 +1488,9 @@ class WumpusKB(PropKB):
             for x in range(1, dimrow + 1):
 
                 pits_in = list()
-                wumpus_in = list()
+                # as in the book, the stench is in the wumpus' square too (where the
+                # agent can be once the wumpus is dead)
+                wumpus_in = [wumpus(x, y)]
 
                 if x > 1:  # West room exists
                     pits_in.append(pit(x - 1, y))
@@ -1422,10 +1533,10 @@ class WumpusKB(PropKB):
             for j in range(1, dimrow + 1):
                 self.tell(implies(location(i, j, 0), equiv(percept_breeze(0), breeze(i, j))))
                 self.tell(implies(location(i, j, 0), equiv(percept_stench(0), stench(i, j))))
-                # a square is safe to move into at time 0 iff it has no pit, no
-                # (live) wumpus -- without this the agent cannot even prove [1,1]
+                # a square is safe to move into at time 0 iff it has no pit and no
+                # live wumpus -- without this the agent cannot even prove [1,1]
                 # safe on its first move (the rule was only added for time > 0)
-                self.tell(equiv(ok_to_move(i, j, 0), ~pit(i, j) & ~wumpus(i, j) & wumpus_alive(0)))
+                self.tell(equiv(ok_to_move(i, j, 0), ~pit(i, j) & ~(wumpus(i, j) & wumpus_alive(0))))
                 if i != 1 or j != 1:
                     self.tell(~location(i, j, 0))
 
@@ -1441,8 +1552,9 @@ class WumpusKB(PropKB):
         actions = [move_forward(time), shoot(time), turn_left(time), turn_right(time)]
 
         for a in actions:
-            if action is a:
-                self.tell(action)
+            # the agent names its actions by strings ('Forward', 'Shoot', ...)
+            if action == a or action == a.op:
+                self.tell(a)
             else:
                 self.tell(~a)
 
@@ -1454,6 +1566,8 @@ class WumpusKB(PropKB):
         (the format produced by ``WumpusEnvironment.percept``); ``None`` means
         nothing was perceived.
         """
+        if isinstance(percept, list) and percept and isinstance(percept[-1], list):
+            percept = percept[-1]  # the WumpusEnvironment format: what is perceived here comes last
         if percept is None:
             percepts = []
         elif isinstance(percept, (list, tuple, set)):
@@ -1482,8 +1596,11 @@ class WumpusKB(PropKB):
             for j in range(1, self.dimrow + 1):
                 self.tell(implies(location(i, j, time), equiv(percept_breeze(time), breeze(i, j))))
                 self.tell(implies(location(i, j, time), equiv(percept_stench(time), stench(i, j))))
+                # successor-state axiom: the agent is in [i,j] at time iff it was
+                # there at t and did not move forward (or bumped into a wall), or it
+                # moved forward into [i,j] from a neighbouring square
                 s = list()
-                s.append(equiv(location(i, j, time), location(i, j, time) & ~move_forward(time) | percept_bump(time)))
+                s.append(location(i, j, t) & (~move_forward(t) | percept_bump(time)))
                 if i != 1:
                     s.append(location(i - 1, j, t) & facing_east(t) & move_forward(t))
                 if i != self.dimrow:
@@ -1494,10 +1611,12 @@ class WumpusKB(PropKB):
                     s.append(location(i, j + 1, t) & facing_south(t) & move_forward(t))
 
                 # add sentence about location i,j
-                self.tell(new_disjunction(s))
+                self.tell(equiv(location(i, j, time), new_disjunction(s)))
 
                 # add sentence about safety of location i,j
-                self.tell(equiv(ok_to_move(i, j, time), ~pit(i, j) & ~wumpus(i, j) & wumpus_alive(time)))
+                self.tell(equiv(ok_to_move(i, j, time), ~pit(i, j) & ~(wumpus(i, j) & wumpus_alive(time))))
+                # the agent is alive (or it would not be asked), so where it is is safe
+                self.tell(implies(location(i, j, time), ok_to_move(i, j, time)))
 
         # Rules about current orientation
 
@@ -1536,11 +1655,79 @@ class WumpusKB(PropKB):
         self.tell(equiv(wumpus_alive(time), wumpus_alive(t) & ~percept_scream(time)))
 
     def ask_if_true(self, query):
-        """Return True if the KB entails ``query``, decided via a SAT check on ``KB & ~query``."""
-        # the KB entails the query iff KB & ~query is unsatisfiable; using a SAT
-        # solver here instead of pl_resolution keeps inference tractable on the
-        # large wumpus clause set (full resolution closure does not terminate)
-        return not dpll_satisfiable(associate('&', self.clauses + conjuncts(to_cnf(~query))))
+        """Return True if the KB entails ``query``, i.e., if ``KB & ~query`` is unsatisfiable.
+
+        The temporal KB grows at every step, but the percepts and the actions it is told
+        fix most of its symbols: the KB keeps the literals that unit propagation derives
+        from its clauses and the clauses that they leave open, and updates them as new
+        clauses arrive, so that each query is a DPLL search on those few clauses only."""
+        units, residual = self._simplified()
+        if is_prop_symbol(query.op) or query.op == '~':  # a literal that propagation decided
+            symbol, value = inspect_literal(query)
+            if symbol in self._numbers and self._numbers[symbol] * (1 if value else -1) in units:
+                return True
+            if symbol in self._numbers and self._numbers[symbol] * (-1 if value else 1) in units:
+                return False
+        negated = [self._encode(c) for c in conjuncts(to_cnf(~query))]
+        return not _dpll_units(residual + [c for c in negated if c is not None], set(units))
+
+    def _encode(self, clause):
+        """The clause as a frozenset of signed integers, or None if it is a tautology."""
+        literals = set()
+        for literal in disjuncts(clause):
+            symbol, value = inspect_literal(literal)
+            if symbol not in self._numbers:
+                self._numbers[symbol] = len(self._numbers) + 1
+            literals.add(self._numbers[symbol] if value else -self._numbers[symbol])
+        return None if any(-l in literals for l in literals) else frozenset(literals)
+
+    def _simplified(self):
+        """The literals that unit propagation derives from the KB and the clauses left open."""
+        if getattr(self, '_told', None) is None or self._told > len(self.clauses):
+            self._numbers, self._told, self._units, self._residual = {}, 0, set(), []
+        if self._told == len(self.clauses):
+            return self._units, self._residual
+        new = [self._encode(c) for c in self.clauses[self._told:]]
+        self._told = len(self.clauses)
+        result = _propagate_units(self._residual + [c for c in new if c is not None], self._units)
+        if result is None:
+            raise ValueError('the wumpus KB is inconsistent')
+        self._residual = result
+        return self._units, self._residual
+
+
+def _propagate_units(clauses, units):
+    """Simplify clauses (frozensets of signed integers) by the literals in the set units,
+    adding to it the literals of the unit clauses found on the way; return the clauses
+    that are not yet satisfied, or None on a conflict."""
+    while True:
+        open_clauses, found = [], False
+        for c in clauses:
+            if any(l in units for l in c):
+                continue
+            c = frozenset(l for l in c if -l not in units)
+            if not c:
+                return None
+            if len(c) == 1:
+                units.add(next(iter(c)))
+                found = True
+            else:
+                open_clauses.append(c)
+        if not found:
+            return open_clauses
+        clauses = open_clauses
+
+
+def _dpll_units(clauses, units):
+    """Is the conjunction of clauses and units satisfiable? DPLL with unit propagation,
+    branching on a literal of a shortest clause."""
+    clauses = _propagate_units(clauses, units)
+    if clauses is None:
+        return False
+    if not clauses:
+        return True
+    literal = next(iter(min(clauses, key=len)))
+    return any(_dpll_units(clauses, units | {l}) for l in (literal, -literal))
 
 
 # ______________________________________________________________________________
@@ -1595,7 +1782,7 @@ class HybridWumpusAgent(Agent):
         self.kb = WumpusKB(self.dimrow)
         self.t = 0
         self.plan = list()
-        self.current_position = WumpusPosition(1, 1, 'UP')
+        self.current_position = WumpusPosition(1, 1, 'RIGHT')  # facing east, as the KB says
         super().__init__(self.execute)
 
     def execute(self, percept):
@@ -1640,9 +1827,9 @@ class HybridWumpusAgent(Agent):
             self.plan.extend(actions)
             self.plan.append('Climb')
 
+        # unvisited = squares the agent has never been located in (for all t' <= t)
+        unvisited = list()
         if len(self.plan) == 0:
-            # unvisited = squares the agent has never been located in (for all t' <= t)
-            unvisited = list()
             for i in range(1, self.dimrow + 1):
                 for j in range(1, self.dimrow + 1):
                     if not any(self.kb.ask_if_true(location(i, j, k)) for k in range(self.t + 1)):
@@ -1663,12 +1850,13 @@ class HybridWumpusAgent(Agent):
             self.plan.extend(temp)
 
         if len(self.plan) == 0:
+            # unvisited squares that are not provably unsafe (the current square, always
+            # in this set otherwise, would give an empty plan)
             not_unsafe = list()
-            for i in range(1, self.dimrow + 1):
-                for j in range(1, self.dimrow + 1):
-                    if not self.kb.ask_if_true(~ok_to_move(i, j, self.t)):
-                        not_unsafe.append([i, j])
-            temp = self.plan_route(self.current_position, not_unsafe, safe_points)
+            for i, j in unvisited:
+                if not self.kb.ask_if_true(~ok_to_move(i, j, self.t)):
+                    not_unsafe.append([i, j])
+            temp = self.plan_route(self.current_position, not_unsafe, safe_points + not_unsafe)
             self.plan.extend(temp)
 
         if len(self.plan) == 0:
@@ -1719,6 +1907,187 @@ class HybridWumpusAgent(Agent):
         actions.extend(self.plan_route(current, shooting_positions, allowed))
         actions.append('Shoot')
         return actions
+
+
+# ______________________________________________________________________________
+# A hybrid agent with a 1-CNF belief state [Exercise 7.35]
+
+
+def wumpus_neighbours(square, dimrow):
+    """The squares next to square in a dimrow x dimrow cave."""
+    x, y = square
+    return [(a, b) for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+            if 1 <= a <= dimrow and 1 <= b <= dimrow]
+
+
+def wumpus_models(dimrow, literals):
+    """The models of a conjunction of literals over P(x, y), W(x, y), B(x, y) and S(x, y)
+    together with the atemporal wumpus physics (B(x, y) iff a pit is next to [x, y],
+    S(x, y) iff the wumpus is in [x, y] or next to it, exactly one wumpus), by model checking on the
+    symbols that the literals constrain. ``literals`` maps each symbol to its value.
+    Return (pits, pit_models, wumpus_squares): pit_models lists the consistent truth
+    values of the pits in the squares listed in pits (the unknown pits next to a breeze),
+    every other pit being false if a literal says so and unconstrained otherwise; and
+    wumpus_squares are the squares where the wumpus can be. Raise ValueError if the
+    literals are inconsistent."""
+    squares = [(x, y) for x in range(1, dimrow + 1) for y in range(1, dimrow + 1)]
+    known = {s: literals[pit(*s)] for s in squares if pit(*s) in literals}
+    breezes = {s: literals[breeze(*s)] for s in squares if breeze(*s) in literals}
+    for s, b in breezes.items():
+        if not b:
+            for n in wumpus_neighbours(s, dimrow):
+                if known.get(n):
+                    raise ValueError('inconsistent literals')
+                known[n] = False
+    constraints = [wumpus_neighbours(s, dimrow) for s, b in breezes.items() if b]
+    pits = sorted({n for c in constraints for n in c if n not in known})
+    pit_models = []
+    for values in itertools.product((True, False), repeat=len(pits)):
+        model = {**known, **dict(zip(pits, values))}
+        if all(any(model.get(n) for n in c) for c in constraints):
+            pit_models.append(values)
+    wumpus_squares = [s for s in squares if literals.get(wumpus(*s)) is not False and
+                      all(literals.get(wumpus(*t)) is not True for t in squares if t != s)]
+    for s in squares:
+        if stench(*s) in literals:
+            wumpus_squares = [w for w in wumpus_squares
+                              if (w == s or w in wumpus_neighbours(s, dimrow)) == literals[stench(*s)]]
+    if not pit_models or not wumpus_squares:
+        raise ValueError('inconsistent literals')
+    return pits, pit_models, wumpus_squares
+
+
+def wumpus_entailed_literals(dimrow, literals):
+    """[Section 7.7.3] The literals over P(x, y) and W(x, y) that a conjunction of literals
+    over P, W, B and S entails together with the wumpus physics: the 1-CNF belief state
+    that follows from them."""
+    pits, pit_models, wumpus_squares = wumpus_models(dimrow, literals)
+    result = {s: v for s, v in literals.items() if s.op == 'P'}
+    for x, y in itertools.product(range(1, dimrow + 1), repeat=2):
+        if literals.get(breeze(x, y)) is False:
+            for n in wumpus_neighbours((x, y), dimrow):
+                result[pit(*n)] = False
+    for i, s in enumerate(pits):
+        values = {m[i] for m in pit_models}
+        if len(values) == 1:
+            result[pit(*s)] = values.pop()
+    for x, y in itertools.product(range(1, dimrow + 1), repeat=2):
+        if (x, y) not in wumpus_squares:
+            result[wumpus(x, y)] = False
+        elif len(wumpus_squares) == 1:
+            result[wumpus(x, y)] = True
+    return result
+
+
+class OneCNFWumpusAgent(Agent):
+    """[Exercise 7.35] A hybrid wumpus agent (Figure 7.20) for the WumpusEnvironment whose
+    belief state is in 1-CNF, a conjunction of literals over the pits P(x, y) and the
+    wumpus W(x, y): after each percept the agent keeps exactly the literals that the old
+    belief state, the percept and the wumpus physics entail (wumpus_entailed_literals).
+    Such a belief state cannot hold a disjunction like P(3, 1) | P(2, 2); with
+    extra_symbols=True the agent also keeps the literals B(x, y) and S(x, y) of what it
+    perceived, which stand for the disjunctions of the physics (B(2, 1) iff P(1, 1) |
+    P(3, 1) | P(2, 2)), and then knows everything that the full knowledge base entails.
+    The agent knows where it is by dead reckoning, grabs the gold when it sees it,
+    explores the unvisited squares it proves safe, otherwise takes a risk on an unvisited
+    square next to a visited one that it cannot prove unsafe (chosen by choose_risk), and
+    otherwise climbs out of the cave; it never shoots. It records what it perceived in
+    each square in observations, and the squares it took risks on in risks."""
+
+    headings = [(1, 0), (0, -1), (-1, 0), (0, 1)]  # right, down, left, up, as in the WumpusEnvironment
+
+    def __init__(self, dimrow=4, extra_symbols=False):
+        super().__init__(self.execute)
+        self.dimrow = dimrow
+        self.extra_symbols = extra_symbols
+        self.belief = {}
+        self.location, self.heading = (1, 1), 0
+        self.visited = {(1, 1)}
+        self.observations = {}
+        self.risks = []
+        self.plan = []
+
+    def squares(self):
+        return [(x, y) for x in range(1, self.dimrow + 1) for y in range(1, self.dimrow + 1)]
+
+    def safe(self, square):
+        """The belief state entails that the square has no pit and no wumpus."""
+        return self.belief.get(pit(*square)) is False and self.belief.get(wumpus(*square)) is False
+
+    def unsafe(self, square):
+        """The belief state entails a pit or the wumpus in the square."""
+        return self.belief.get(pit(*square)) is True or self.belief.get(wumpus(*square)) is True
+
+    def tell(self, percept):
+        """Update the belief state with what is perceived in the current square."""
+        here = percept[4] if percept and isinstance(percept[0], list) else (percept or [])
+        b, s = any(isinstance(p, Breeze) for p in here), any(isinstance(p, Stench) for p in here)
+        literals = dict(self.belief)
+        literals.update({breeze(*self.location): b, stench(*self.location): s,
+                         pit(*self.location): False, wumpus(*self.location): False})
+        self.belief = wumpus_entailed_literals(self.dimrow, literals)
+        self.observations[self.location] = (b, s)
+        if self.extra_symbols:
+            self.belief.update({k: v for k, v in literals.items() if k.op in ('B', 'S')})
+        return any(isinstance(p, Glitter) for p in here)
+
+    def route(self, goals, allowed):
+        """Turn and Forward actions along a shortest path to one of goals through allowed."""
+        frontier, parents = [self.location], {self.location: None}
+        while frontier:
+            square = frontier.pop(0)
+            if square in goals:
+                path = []
+                while square != self.location:
+                    path.insert(0, square)
+                    square = parents[square]
+                return self.actions_along(path)
+            for n in wumpus_neighbours(square, self.dimrow):
+                if n not in parents and (n in allowed or n in goals):
+                    parents[n] = square
+                    frontier.append(n)
+        return []
+
+    def actions_along(self, path):
+        actions, square, heading = [], self.location, self.heading
+        for nxt in path:
+            target = self.headings.index((nxt[0] - square[0], nxt[1] - square[1]))
+            turns = (target - heading) % 4
+            actions += ['TurnRight'] * turns if turns < 3 else ['TurnLeft']
+            actions.append('Forward')
+            square, heading = nxt, target
+        return actions
+
+    def choose_risk(self, candidates):
+        """The square to risk among the candidates (the first one, by default)."""
+        return candidates[0]
+
+    def execute(self, percept):
+        glitter = self.tell(percept)
+        safe = {s for s in self.squares() if self.safe(s)} | self.visited
+        if glitter:
+            self.plan = ['Grab'] + self.route({(1, 1)}, safe) + ['Climb']
+        if not self.plan:
+            self.plan = self.route({s for s in safe if s not in self.visited}, safe)
+        if not self.plan:
+            candidates = [s for s in self.squares() if s not in self.visited and not self.unsafe(s) and
+                          any(n in self.visited for n in wumpus_neighbours(s, self.dimrow))]
+            if candidates:
+                target = self.choose_risk(candidates)
+                self.risks.append((target, candidates))
+                self.plan = self.route({target}, safe)
+        if not self.plan:
+            self.plan = self.route({(1, 1)}, safe) + ['Climb']
+        action = self.plan.pop(0)
+        if action == 'Forward':
+            dx, dy = self.headings[self.heading]
+            x, y = self.location[0] + dx, self.location[1] + dy
+            if 1 <= x <= self.dimrow and 1 <= y <= self.dimrow:
+                self.location = (x, y)
+                self.visited.add(self.location)
+        elif action in ('TurnRight', 'TurnLeft'):
+            self.heading = (self.heading + (1 if action == 'TurnRight' else -1)) % 4
+        return action
 
 
 # ______________________________________________________________________________
@@ -1946,7 +2315,7 @@ def unify_mm(x, y, s={}):
             elif not is_variable(x) and not is_variable(y):
                 # in which case x and y are not variables, if the two root function symbols
                 # are different, stop with failure, else apply term reduction (rule c)
-                if x.op is y.op and len(x.args) == len(y.args):
+                if isinstance(x, Expr) and isinstance(y, Expr) and x.op == y.op and len(x.args) == len(y.args):
                     term_reduction(x, y, s)
                     del s[x]
                 else:
@@ -2141,6 +2510,409 @@ def fol_bc_and(kb, goals, theta):
                 yield theta2
 
 
+# ______________________________________________________________________________
+# Compiled logic programming (Section 9.4.4)
+
+
+class LogicVariable:
+    """A variable of compiled Prolog code: binding it is destructive, and the
+    global trail records it so that backtracking can undo the binding."""
+
+    def __init__(self):
+        self.binding = None
+
+    def __repr__(self):
+        return '_G{}'.format(id(self) % 10000)
+
+
+NIL = ()  # the empty Prolog list; a non-empty list is a cons cell ('.', head, tail)
+
+TRAIL = []  # the global trail of bound variables
+
+
+def cons(head, tail):
+    return '.', head, tail
+
+
+def prolog_list(items, tail=NIL):
+    """Build the Prolog list of items, ending with tail."""
+    for item in reversed(items):
+        tail = cons(item, tail)
+    return tail
+
+
+def deref(term):
+    """Follow the bindings of a variable to the term it stands for."""
+    while isinstance(term, LogicVariable) and term.binding is not None:
+        term = term.binding
+    return term
+
+
+def unify_trail(x, y):
+    """Unify two terms by binding variables in place, recording each binding on
+    TRAIL. On failure some bindings may remain: the caller resets the trail."""
+    x, y = deref(x), deref(y)
+    if x is y or x == y:
+        return True
+    if isinstance(x, LogicVariable):
+        x.binding = y
+        TRAIL.append(x)
+        return True
+    if isinstance(y, LogicVariable):
+        y.binding = x
+        TRAIL.append(y)
+        return True
+    if isinstance(x, tuple) and isinstance(y, tuple) and len(x) == len(y):
+        return all(unify_trail(a, b) for a, b in zip(x, y))
+    return False
+
+
+def reset_trail(mark):
+    """Undo the bindings made since the trail had length mark."""
+    while len(TRAIL) > mark:
+        TRAIL.pop().binding = None
+
+
+def append(ax, y, az, continuation):
+    """[Figure 9.8] The compiled form of the Prolog predicate
+    Append([], Y, Y) and Append([A|X], Y, [A|Z]) :- Append(X, Y, Z):
+    it calls continuation once for every way of satisfying Append(ax, y, az)."""
+    trail = len(TRAIL)
+    if unify_trail(ax, NIL) and unify_trail(y, az):
+        continuation()
+    reset_trail(trail)
+    a, x, z = LogicVariable(), LogicVariable(), LogicVariable()
+    if unify_trail(ax, cons(a, x)) and unify_trail(az, cons(a, z)):
+        append(x, y, z, continuation)
+
+
+def resolve(term):
+    """The term with every bound variable replaced by its value, and Prolog lists
+    turned back into Python lists when they end with NIL."""
+    term = deref(term)
+    if term == NIL:
+        return []
+    if isinstance(term, tuple) and len(term) == 3 and term[0] == '.':
+        items = []
+        while isinstance(term, tuple) and len(term) == 3 and term[0] == '.':
+            items.append(resolve(term[1]))
+            term = deref(term[2])
+        return items if term == NIL else items + [resolve(term)]
+    return term
+
+
+def append_solutions(ax, y, az):
+    """All the solutions of Append(ax, y, az) as (ax, y, az) triples of Python
+    lists; Python lists are taken as Prolog lists, LogicVariable as unknowns."""
+    ax, y, az = (prolog_list(t) if isinstance(t, list) else t for t in (ax, y, az))
+    solutions = []
+    mark = len(TRAIL)
+    append(ax, y, az, lambda: solutions.append((resolve(ax), resolve(y), resolve(az))))
+    reset_trail(mark)
+    return solutions
+
+
+# ______________________________________________________________________________
+# First-order resolution (Section 9.5)
+# Clauses are disjunctions of literals in conjunctive normal form, with Skolem
+# functions in place of existential variables and the other variables implicitly
+# universally quantified, as in Figure 9.12; equality is the predicate Equal.
+
+
+def full_subst(theta, x):
+    """Apply theta to x until no bound variable is left (unify may return chains)."""
+    while True:
+        y = subst(theta, x)
+        if y == x:
+            return y
+        x = y
+
+
+def negate_literal(literal):
+    return literal.args[0] if literal.op == '~' else Expr('~', literal)
+
+
+def atom(literal):
+    return literal.args[0] if literal.op == '~' else literal
+
+
+def make_clause(literals):
+    """The clause of the given literals (False when there are none, i.e., the
+    empty clause), without duplicates, kept in a fixed order."""
+    literals = list(dict.fromkeys(literals))
+    return associate('|', literals) if literals else False
+
+
+def canonical_clause(clause):
+    """A string that is the same for clauses equal up to the order of their
+    literals and the names of their variables."""
+    names = {}
+
+    def rename(x):
+        if not isinstance(x, Expr):
+            return x
+        if is_var_symbol(x.op) and not x.args:
+            return names.setdefault(x, Expr('V{}'.format(len(names))))
+        return Expr(x.op, *map(rename, x.args))
+
+    return ' | '.join(sorted(str(rename(lit)) for lit in sorted(disjuncts(clause), key=str)))
+
+
+def is_tautology(clause):
+    lits = set(disjuncts(clause))
+    return any(negate_literal(lit) in lits for lit in lits)
+
+
+def fol_resolvents(ci, cj):
+    """All the binary resolvents of two clauses, after renaming the variables of cj
+    apart from those of ci."""
+    cj = standardize_variables(cj)
+    resolvents = []
+    for li in disjuncts(ci):
+        for lj in disjuncts(cj):
+            if (li.op == '~') != (lj.op == '~'):
+                theta = unify(atom(li), atom(lj), {})
+                if theta is not None:
+                    rest = [lit for lit in disjuncts(ci) if lit is not li] + [lit for lit in disjuncts(cj) if lit is not lj]
+                    resolvents.append(make_clause([full_subst(theta, lit) for lit in rest]))
+    return resolvents
+
+
+def fol_factors(clause):
+    """The factors of a clause: two literals of the same sign that unify become one."""
+    lits = disjuncts(clause)
+    factors = []
+    for i, li in enumerate(lits):
+        for lj in lits[i + 1:]:
+            if (li.op == '~') == (lj.op == '~'):
+                theta = unify(li, lj, {})
+                if theta is not None:
+                    factors.append(make_clause([full_subst(theta, lit) for lit in lits]))
+    return factors
+
+
+def subterms(x, path=()):
+    """Yield (path, subterm) for every compound term or constant inside the
+    arguments of x; a path is a tuple of argument indices."""
+    for k, arg in enumerate(x.args):
+        if isinstance(arg, Expr) and not (is_var_symbol(arg.op) and not arg.args):
+            yield path + (k,), arg
+            yield from subterms(arg, path + (k,))
+
+
+def replace_at(x, path, new):
+    if not path:
+        return new
+    k = path[0]
+    return Expr(x.op, *[replace_at(a, path[1:], new) if i == k else a for i, a in enumerate(x.args)])
+
+
+def match(pattern, term, theta=None):
+    """One-way unification: a substitution for the variables of pattern only that
+    makes it equal to term, or None."""
+    theta = {} if theta is None else theta
+    if is_var_symbol(getattr(pattern, 'op', '')) and not pattern.args:
+        if pattern in theta:
+            return theta if theta[pattern] == term else None
+        return {**theta, pattern: term}
+    if not isinstance(pattern, Expr) or not isinstance(term, Expr):
+        return theta if pattern == term else None
+    if pattern.op != term.op or len(pattern.args) != len(term.args):
+        return None
+    for p, t in zip(pattern.args, term.args):
+        theta = match(p, t, theta)
+        if theta is None:
+            return None
+    return theta
+
+
+def demodulate(equation, clause):
+    """[Section 9.5.5] Demodulation: rewrite, until none is left, every subterm of
+    clause that is an instance of the left side of the unit equation Equal(x, z)
+    with the matching instance of its right side."""
+    x, z = equation.args
+    changed = True
+    while changed:
+        changed = False
+        new_lits = []
+        for lit in disjuncts(clause):
+            a = atom(lit)
+            for path, t in subterms(a):
+                theta = match(x, t)
+                if theta is not None:
+                    a = replace_at(a, path, subst(theta, z))
+                    changed = True
+                    break
+            new_lits.append(Expr('~', a) if lit.op == '~' else a)
+        clause = make_clause(new_lits)
+    return clause
+
+
+def paramodulate(c1, c2):
+    """[Section 9.5.5] Paramodulation: for every literal Equal(x, z) of c1 and every
+    subterm of c2 that unifies with x, the clause of the other literals of c1 and
+    of c2 with that subterm replaced by z, under the unifier; equality being
+    symmetric, Equal(x, z) is also used to replace z by x."""
+    c2 = standardize_variables(c2)
+    results = []
+    for eq in disjuncts(c1):
+        if eq.op != 'Equal':
+            continue
+        others1 = [lit for lit in disjuncts(c1) if lit is not eq]
+        for x, z in (eq.args, eq.args[::-1]):
+            for lit in disjuncts(c2):
+                a = atom(lit)
+                for path, t in subterms(a):
+                    theta = unify(x, t, {})
+                    if theta is not None:
+                        new_a = replace_at(a, path, z)
+                        new_lit = Expr('~', new_a) if lit.op == '~' else new_a
+                        rest = others1 + [new_lit if l is lit else l for l in disjuncts(c2)]
+                        results.append(make_clause([full_subst(theta, l) for l in rest]))
+    return results
+
+
+def is_quantified(s):
+    """Whether s is ForAll(x, body) or Exists(x, body), the quantifiers read by fol_to_cnf."""
+    return isinstance(s, Expr) and s.op in ('ForAll', 'Exists') and len(s.args) == 2
+
+
+def fol_eliminate_implications(s):
+    r"""Rewrite ==>, <==, <=> and ^ with &, \|, ~, also inside the quantifiers."""
+    if is_quantified(s):
+        return Expr(s.op, s.args[0], fol_eliminate_implications(s.args[1]))
+    if not s.args or is_symbol(s.op):
+        return s
+    return eliminate_implications(Expr(s.op, *map(fol_eliminate_implications, s.args)))
+
+
+def fol_move_not_inwards(s):
+    """Move the negations inwards down to the atoms, with ~ForAll(x, p) giving
+    Exists(x, ~p) and ~Exists(x, p) giving ForAll(x, ~p)."""
+    if s.op == '~':
+        a = s.args[0]
+        if a.op == '~':
+            return fol_move_not_inwards(a.args[0])
+        if a.op in ('&', '|'):
+            return associate('|' if a.op == '&' else '&', [fol_move_not_inwards(~b) for b in a.args])
+        if is_quantified(a):
+            return Expr('Exists' if a.op == 'ForAll' else 'ForAll', a.args[0], fol_move_not_inwards(~a.args[1]))
+        return s
+    if is_quantified(s):
+        return Expr(s.op, s.args[0], fol_move_not_inwards(s.args[1]))
+    if is_symbol(s.op) or not s.args:
+        return s
+    return Expr(s.op, *map(fol_move_not_inwards, s.args))
+
+
+def standardize_quantified_variables(s, env=None):
+    """Give every quantifier a variable of its own, never used elsewhere."""
+    env = env or {}
+    if is_quantified(s):
+        v = Expr('v_{}'.format(next(standardize_variables.counter)))
+        return Expr(s.op, v, standardize_quantified_variables(s.args[1], {**env, s.args[0]: v}))
+    if not isinstance(s, Expr):
+        return s
+    if is_var_symbol(s.op) and not s.args:
+        return env.get(s, s)
+    return Expr(s.op, *[standardize_quantified_variables(a, env) for a in s.args])
+
+
+def skolemize(s, universals=()):
+    """Drop the quantifiers of s, whose variables are standardized apart: the
+    universal variables become implicit and each existential variable is replaced
+    by a new Skolem function of the universal variables in whose scope it is (a
+    Skolem constant when there are none)."""
+    if s.op == 'ForAll' and is_quantified(s):
+        return skolemize(s.args[1], universals + (s.args[0],))
+    if s.op == 'Exists' and is_quantified(s):
+        term = Expr('Sk{}'.format(next(skolemize.counter)), *universals)
+        return skolemize(subst({s.args[0]: term}, s.args[1]), universals)
+    if s.op in ('&', '|', '~'):
+        return Expr(s.op, *[skolemize(a, universals) for a in s.args])
+    return s
+
+
+skolemize.counter = itertools.count(1)
+
+
+def fol_to_cnf(s):
+    r"""[Section 9.5.1] Convert a first-order sentence, with the quantifiers
+    written ForAll(x, body) and Exists(x, body), to conjunctive normal form:
+    eliminate implications, move ~ inwards, standardize the variables, Skolemize,
+    drop the universal quantifiers and distribute & over \|. For instance,
+    ``ForAll(x, Cat(x) ==> Animal(x))`` becomes ``(Animal(v_1) | ~Cat(v_1))``,
+    with a fresh variable v_1."""
+    s = fol_move_not_inwards(fol_eliminate_implications(expr(s)))
+    return distribute_and_over_or(skolemize(standardize_quantified_variables(s)))
+
+
+def subsumes(c, d):
+    """[Section 9.5.6] Whether clause c subsumes clause d, i.e., some substitution
+    for the variables of c maps every literal of c onto a literal of d (d is then
+    more specific than c and can be dropped). The empty clause, False, has no
+    literal to map, so it subsumes every clause, and is subsumed only by itself."""
+    d_lits = [] if d is False else disjuncts(d)
+
+    def cover(lits, theta):
+        return not lits or any(t is not None and cover(lits[1:], t)
+                               for t in (match(lits[0], lit, theta) for lit in d_lits))
+
+    return cover([] if c is False else disjuncts(c), {})
+
+
+def fol_resolution(clauses, query, equality=False, max_clauses=5000, subsumption=False):
+    """[Section 9.5] Prove query from clauses by refutation: add the clause of
+    the negated query (its variables existential, so universal once negated) and
+    resolve until the empty clause appears. The set-of-support strategy resolves
+    only with a clause derived from the negated query, shortest first (unit
+    preference), and factors every new clause. With equality, paramodulation and
+    the resolution of ~Equal(s, t) with unifiable s and t are added. With
+    subsumption, a new clause subsumed by one already kept is dropped. Returns
+    True when the empty clause is derived, False when the clauses are saturated
+    or max_clauses have been generated. Of course, as section 9.5.6 remarks, the
+    strategy is complete only when the clauses outside the set of support are
+    jointly satisfiable: two clauses of an inconsistent knowledge base are never
+    resolved with each other, so a contradiction that does not involve the
+    negated query is missed and the answer is False (e.g., P(A) and ~P(A) do not
+    give Q(B)), whereas the query follows vacuously from such a knowledge base."""
+    # the input clauses and the negated query are factored too, as resolution
+    # without their factors is incomplete (e.g., on S(Sk, q) | S(q, q))
+    usable = [d for c in clauses for d in [c] + fol_factors(c) if not is_tautology(d)]
+    seen = {canonical_clause(c) for c in usable}
+    negated = make_clause([negate_literal(c) for c in conjuncts(query)])
+    support = [negated] + fol_factors(negated)
+    seen.update(canonical_clause(c) for c in support)
+    while support:
+        support.sort(key=lambda c: len(disjuncts(c)))
+        given = support.pop(0)
+        new = []
+        for other in usable + [given]:
+            new.extend(fol_resolvents(given, other))
+            if equality:
+                new.extend(paramodulate(given, other))
+                new.extend(paramodulate(other, given))
+        if equality:
+            for lit in disjuncts(given):
+                if lit.op == '~' and lit.args[0].op == 'Equal':
+                    theta = unify(*lit.args[0].args, {})
+                    if theta is not None:
+                        new.append(make_clause([full_subst(theta, l) for l in disjuncts(given) if l is not lit]))
+        usable.append(given)
+        for c in new:
+            if c is False:
+                return True
+            for d in [c] + fol_factors(c):
+                key = canonical_clause(d)
+                if key not in seen and not is_tautology(d):
+                    seen.add(key)
+                    if not (subsumption and any(subsumes(e, d) for e in usable + support)):
+                        support.append(d)
+        if len(seen) > max_clauses:
+            return False
+    return False
+
+
 # A simple KB that defines the relevant conditions of the Wumpus World as in Figure 7.4.
 # See Sec. 7.4.3
 wumpus_kb = PropKB()
@@ -2190,7 +2962,7 @@ def diff(y, x):
     """
     if y == x:
         return 1
-    elif not y.args:
+    elif isnumber(y) or not y.args:
         return 0
     else:
         u, op, v = y.args[0], y.op, y.args[-1]
@@ -2204,7 +2976,7 @@ def diff(y, x):
             return u * diff(v, x) + v * diff(u, x)
         elif op == '/':
             return (v * diff(u, x) - u * diff(v, x)) / (v * v)
-        elif op == '**' and isnumber(x.op):
+        elif op == '**' and isnumber(v):
             return v * u ** (v - 1) * diff(u, x)
         elif op == '**':
             return (v * u ** (v - 1) * diff(u, x) +
@@ -2231,6 +3003,8 @@ def simp(x):
         if u == -v or v == -u:
             return 0
     elif op == '-' and len(args) == 1:
+        if isnumber(u):
+            return -u
         if u.op == '-' and len(u.args) == 1:
             return u.args[0]  # --y ==> y
     elif op == '-':
@@ -2241,7 +3015,7 @@ def simp(x):
         if u == v:
             return 0
         if u == -v or v == -u:
-            return 0
+            return 2 * u  # u - (-u)
     elif op == '*':
         if u == 0 or v == 0:
             return 0
@@ -2259,7 +3033,7 @@ def simp(x):
         if u == v:
             return 1
         if u == -v or v == -u:
-            return 0
+            return -1
     elif op == '**':
         if u == 0:
             return 0

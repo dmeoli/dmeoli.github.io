@@ -10,6 +10,7 @@ import heapq
 import operator
 import os.path
 import random
+import re
 from itertools import chain, combinations
 from statistics import mean
 
@@ -38,8 +39,10 @@ def remove_all(item, seq):
 
 
 def unique(seq):
-    """Remove duplicate elements from seq. Assumes hashable elements."""
-    return list(set(seq))
+    """Remove the duplicate elements of seq (which must be hashable), keeping the first
+    occurrence of each in the order of seq, so that the result does not depend on the
+    hash seed (as list(set(seq)) would, e.g., for the values of a DataSet)."""
+    return list(dict.fromkeys(seq))
 
 
 def count(seq):
@@ -199,16 +202,9 @@ def weighted_sampler(seq, weights):
 
 
 def weighted_choice(choices):
-    """A weighted version of random.choice"""
-    # NOTE: should be replaced by random.choices if we port to Python 3.6
-
-    total = sum(w for _, w in choices)
-    r = random.uniform(0, total)
-    upto = 0
-    for c, w in choices:
-        if upto + w >= r:
-            return c, w
-        upto += w
+    """A weighted version of random.choice: choices is a list of (item, weight)
+    pairs, and the chosen pair is returned."""
+    return random.choices(choices, weights=[w for _, w in choices])[0]
 
 
 def rounder(numbers, d=4):
@@ -689,7 +685,7 @@ class PartialExpr:
     r"""Given 'P \|'==>'\| Q, first form PartialExpr('==>', P), then combine with Q."""
 
     def __init__(self, op, lhs):
-        self.op, self.lhs = op, lhs
+        self.op, self.lhs = str(op) if isinstance(op, str) else op, lhs
 
     def __or__(self, rhs):
         return Expr(self.op, self.lhs, rhs)
@@ -707,7 +703,38 @@ def expr(x):
     >>> expr('P & Q ==> Q')
     ((P & Q) ==> Q)
     """
-    return eval(expr_handle_infix_ops(x), defaultkeydict(Symbol)) if isinstance(x, str) else x
+    if not isinstance(x, str):
+        return x
+    x = expr_handle_infix_ops(expr_negate_constants(x))
+    # the operators as InfixOp, so that a left operand True or False works too
+    names = defaultkeydict(Symbol)
+    for i, op in enumerate(infix_ops):
+        x = x.replace('|' + repr(op) + '|', '|_infix_op_{}_|'.format(i))
+        names['_infix_op_{}_'.format(i)] = InfixOp(op)
+    return eval(x, names)
+
+
+class InfixOp(str):
+    r"""An infix operator such as '==>' in P \|'==>'\| Q: with a left operand that is
+    not an Expr, such as False, Python calls __ror__."""
+
+    def __ror__(self, lhs):
+        return PartialExpr(self, lhs)
+
+
+def expr_negate_constants(x):
+    """Replace ~True and ~False with False and True, since Python evaluates ~ on a
+    bool as an integer (~False is -1).
+
+    >>> expr_negate_constants('A | ~~False')
+    'A | (False)'
+    """
+    pattern = re.compile(r'~\s*(?:(True|False)\b|\(\s*(True|False)\s*\))')
+    while True:
+        y = pattern.sub(lambda m: '(False)' if 'True' in (m.group(1), m.group(2)) else '(True)', x)
+        if y == x:
+            return x
+        x = y
 
 
 infix_ops = '==> <== <=>'.split()
@@ -845,8 +872,40 @@ def gaussian_kernel_2D(size=3, sigma=0.5):
 
 
 def conv1D(x, k):
-    """1D convolution. x: input vector; K: kernel vector."""
-    return np.convolve(x, k, mode='same')
+    """1D convolution of the input vector x with the kernel vector k, as in equation
+    (21.8): z_i = sum_{j=1..l} k_j x_{j+i-(l+1)/2}, where l is the length of k.
+
+    As in the book (footnote 4 of chapter 21), the kernel is not flipped, i.e., this is
+    the cross-correlation of signal processing, and as in figure 21.5 the input is
+    padded with zeros, so that z is as long as x also when k is longer than x. For an
+    even l, (l+1)/2 is rounded down: the kernel covers one element more to the right
+    of x_i than to the left, as the 'same' padding of the deep-learning libraries.
+    """
+    x, k = np.asarray(x), np.asarray(k)
+    n, l = len(x), len(k)
+    left = (l - 1) // 2
+    padded = np.pad(x, (left, l - 1 - left))
+    z = np.zeros(n, dtype=np.result_type(x, k))
+    for j in range(l):
+        z += k[j] * padded[j:j + n]
+    return z
+
+
+def conv2D(X, K):
+    """2D convolution of the matrix X with the kernel matrix K: equation (21.8) applied
+    along both dimensions, i.e., z_{r,c} = sum_{a,b} K_{a,b} X_{a+r-(l_1+1)/2, b+c-(l_2+1)/2}
+    for a kernel of l_1 rows and l_2 columns, with the same conventions as conv1D (kernel
+    not flipped, zero padding, output of the shape of X, extra element of an even kernel
+    side below and to the right)."""
+    X, K = np.asarray(X), np.asarray(K)
+    (n1, n2), (l1, l2) = X.shape, K.shape
+    top, left = (l1 - 1) // 2, (l2 - 1) // 2
+    padded = np.pad(X, ((top, l1 - 1 - top), (left, l2 - 1 - left)))
+    Z = np.zeros((n1, n2), dtype=np.result_type(X, K))
+    for a in range(l1):
+        for b in range(l2):
+            Z += K[a, b] * padded[a:a + n1, b:b + n2]
+    return Z
 
 
 def map_vector(f, x):
@@ -870,3 +929,12 @@ def ucb(n, C=1.4):
     selection in Monte Carlo tree search.
     """
     return np.inf if n.N == 0 else n.U / n.N + C * np.sqrt(np.log(n.parent.N) / n.N)
+
+
+def powers_of_2():
+    """[Figure 29.1, 3rd edition] The generator of the book's appendix on
+    pseudocode: it yields 1, 2, 4, 8, ... for as long as it is asked."""
+    i = 1
+    while True:
+        yield i
+        i *= 2

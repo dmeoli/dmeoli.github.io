@@ -2,6 +2,32 @@
  "game": "sudoku",
  "traces": [
   {
+   "file": "sudoku-easy1-aima-ac3.jsonl",
+   "instance": "sudoku-easy1",
+   "solver": {
+    "id": "aima-ac3",
+    "name": "aima AC-3",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "ac3"
+   },
+   "sample": false
+  },
+  {
+   "file": "sudoku-easy1-aima-bt-fc.jsonl",
+   "instance": "sudoku-easy1",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "sudoku-easy1-aima-bt-mac.jsonl",
    "instance": "sudoku-easy1",
    "solver": {
@@ -9,8 +35,21 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "sudoku-easy1-aima-cdcl.jsonl",
+   "instance": "sudoku-easy1",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
    },
    "sample": false
   },
@@ -57,6 +96,32 @@
    "sample": false
   },
   {
+   "file": "sudoku-harder1-aima-ac3.jsonl",
+   "instance": "sudoku-harder1",
+   "solver": {
+    "id": "aima-ac3",
+    "name": "aima AC-3",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "ac3"
+   },
+   "sample": false
+  },
+  {
+   "file": "sudoku-harder1-aima-bt-fc.jsonl",
+   "instance": "sudoku-harder1",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "sudoku-harder1-aima-bt-mac.jsonl",
    "instance": "sudoku-harder1",
    "solver": {
@@ -64,8 +129,21 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "sudoku-harder1-aima-cdcl.jsonl",
+   "instance": "sudoku-harder1",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
    },
    "sample": false
   },

@@ -6,6 +6,8 @@ then create problem instances and solve them with calls to the various search
 functions.
 """
 
+import itertools
+import math
 import sys
 from collections import deque
 
@@ -362,25 +364,86 @@ def iterative_deepening_search(problem):
             return result
 
 
+def join_nodes(problem, forward, backward):
+    """[Figure 3.14] JOIN-NODES: the forward node extended along the states of
+    the backward path, which ends in the goal; the actions must be reversible, so
+    that the action leading to each state is found with problem.actions."""
+    node = forward
+    for state in [n.state for n in reversed(backward.path()[:-1])]:
+        action = first(a for a in problem.actions(node.state) if problem.result(node.state, a) == state)
+        node = node.child_node(problem, action)
+    return node
+
+
+def bidirectional_breadth_first_search(problem):
+    """[Section 3.4.5] Uninformed bidirectional search: two breadth-first
+    searches, one forward from problem.initial and one backward from the single
+    state problem.goal, expanding in turn a whole level of the smaller frontier
+    until a generated state has been reached by the other search. The actions
+    must be reversible (the predecessors of a state are found with
+    problem.actions and problem.result), as on an undirected graph or the
+    8-puzzle. Returns the goal Node of a path with the fewest steps, or None."""
+
+    if problem.goal_test(problem.initial):
+        return Node(problem.initial)
+    reached_f, reached_b = {problem.initial: Node(problem.initial)}, {problem.goal: Node(problem.goal)}
+    frontier_f, frontier_b = [reached_f[problem.initial]], [reached_b[problem.goal]]
+    while frontier_f and frontier_b:
+        forward = len(frontier_f) <= len(frontier_b)
+        frontier, reached, other = ((frontier_f, reached_f, reached_b) if forward
+                                    else (frontier_b, reached_b, reached_f))
+        level, best = [], None
+        for node in frontier:
+            for child in node.expand(problem):
+                if child.state not in reached:
+                    reached[child.state] = child
+                    level.append(child)
+                    if child.state in other:
+                        f, b = (child, other[child.state]) if forward else (other[child.state], child)
+                        if best is None or f.depth + b.depth < best[0].depth + best[1].depth:
+                            best = (f, b)
+        if best:
+            return join_nodes(problem, *best)
+        if forward:
+            frontier_f = level
+        else:
+            frontier_b = level
+    return None
+
+
 # ______________________________________________________________________________
 # Bidirectional Search
 # Pseudocode from https://webdocs.cs.ualberta.ca/%7Eholte/Publications/MM-AAAI2016.pdf
 
 def bidirectional_search(problem):
-    """Meet-in-the-middle (MM) bidirectional search. Searches forward from the
-    initial state and backward from the goal at the same time, returning the cost
-    of the optimal path where the two frontiers meet (np.inf if no path exists)."""
+    """[Figure 3.14] Meet-in-the-middle (MM) bidirectional search. Searches forward
+    from the initial state and backward from the goal at the same time, and returns
+    the goal Node of the optimal path, joined where the two frontiers meet, or None
+    (failure) if no path exists; as in BIBF-SEARCH, a start that is already the goal
+    is returned as the solution with the empty path."""
+    if problem.goal_test(problem.initial):
+        return Node(problem.initial)
     e = 0
     if isinstance(problem, GraphProblem):
         e = problem.find_min_edge()
+    # the backward search estimates the distance to the initial state
+    hF = problem.h
+    hB = GraphProblem(problem.goal, problem.initial, problem.graph).h if isinstance(problem, GraphProblem) \
+        else (lambda n: 0)
     gF, gB = {Node(problem.initial): 0}, {Node(problem.goal): 0}
     openF, openB = [Node(problem.initial)], [Node(problem.goal)]
     closedF, closedB = [], []
     U = np.inf
+    # the node of the cheapest path found so far to each state, in either direction,
+    # and the pair of nodes whose join is the best solution (failure while None)
+    nodeF, nodeB = {problem.initial: openF[0]}, {problem.goal: openB[0]}
+    solution = None
 
-    def extend(U, open_dir, open_other, g_dir, g_other, closed_dir):
+    def extend(U, open_dir, open_other, g_dir, g_other, closed_dir, h):
+        nonlocal solution
+        node_dir, node_other = (nodeF, nodeB) if g_dir is gF else (nodeB, nodeF)
         """Extend search in given direction"""
-        n = find_key(C, open_dir, g_dir)
+        n = find_key(C, open_dir, g_dir, h)
 
         open_dir.remove(n)
         closed_dir.append(n)
@@ -390,36 +453,38 @@ def bidirectional_search(problem):
                 if g_dir[c] <= problem.path_cost(g_dir[n], n.state, None, c.state):
                     continue
 
-                open_dir.remove(c)
+                (open_dir if c in open_dir else closed_dir).remove(c)
 
             g_dir[c] = problem.path_cost(g_dir[n], n.state, None, c.state)
+            node_dir[c.state] = c
             open_dir.append(c)
 
-            if c in open_other:
-                U = min(U, g_dir[c] + g_other[c])
+            if c in open_other and g_dir[c] + g_other[c] < U:
+                U = g_dir[c] + g_other[c]
+                solution = (c, node_other[c.state]) if g_dir is gF else (node_other[c.state], c)
 
         return U, open_dir, closed_dir, g_dir
 
-    def find_min(open_dir, g):
+    def find_min(open_dir, g, h):
         """Finds minimum priority, g and f values in open_dir"""
         # pr_min_f isn't forward pr_min instead it's the f-value
         # of node with priority pr_min.
         pr_min, pr_min_f = np.inf, np.inf
         for n in open_dir:
-            f = g[n] + problem.h(n)
+            f = g[n] + h(n)
             pr = max(f, 2 * g[n])
             pr_min = min(pr_min, pr)
             pr_min_f = min(pr_min_f, f)
 
-        return pr_min, pr_min_f, min(g.values())
+        return pr_min, pr_min_f, min(g[n] for n in open_dir)
 
-    def find_key(pr_min, open_dir, g):
+    def find_key(pr_min, open_dir, g, h):
         """Finds key in open_dir with value equal to pr_min
         and minimum g value."""
         m = np.inf
         node = Node(-1)
         for n in open_dir:
-            pr = max(g[n] + problem.h(n), 2 * g[n])
+            pr = max(g[n] + h(n), 2 * g[n])
             if pr == pr_min:
                 if g[n] < m:
                     m = g[n]
@@ -428,21 +493,21 @@ def bidirectional_search(problem):
         return node
 
     while openF and openB:
-        pr_min_f, f_min_f, g_min_f = find_min(openF, gF)
-        pr_min_b, f_min_b, g_min_b = find_min(openB, gB)
+        pr_min_f, f_min_f, g_min_f = find_min(openF, gF, hF)
+        pr_min_b, f_min_b, g_min_b = find_min(openB, gB, hB)
         C = min(pr_min_f, pr_min_b)
 
         if U <= max(C, f_min_f, f_min_b, g_min_f + g_min_b + e):
-            return U
+            break
 
         if C == pr_min_f:
             # Extend forward
-            U, openF, closedF, gF = extend(U, openF, openB, gF, gB, closedF)
+            U, openF, closedF, gF = extend(U, openF, openB, gF, gB, closedF, hF)
         else:
             # Extend backward
-            U, openB, closedB, gB = extend(U, openB, openF, gB, gF, closedB)
+            U, openB, closedB, gB = extend(U, openB, openF, gB, gF, closedB, hB)
 
-    return np.inf
+    return join_nodes(problem, *solution) if solution else None
 
 
 # ______________________________________________________________________________
@@ -708,7 +773,7 @@ class TravelingSalesman(Problem):
         """ Return the actions that can be executed in the given state.
         The result would be a list"""
         if len(state) == self.cities_amount:
-            return [0]
+            return [state[0]]
         return self.get_unvisited_cities(state)
 
     def result(self, state, action):
@@ -922,7 +987,7 @@ def recursive_best_first_search(problem, h=None):
             # Order by lowest f value
             successors.sort(key=lambda x: x.f)
             best = successors[0]
-            if best.f > flimit:
+            if best.f > flimit or best.f == np.inf:
                 return None, best.f
             if len(successors) > 1:
                 alternative = successors[1].f
@@ -936,6 +1001,81 @@ def recursive_best_first_search(problem, h=None):
     node.f = h(node)
     result, bestf = RBFS(problem, node, np.inf)
     return result
+
+
+def sma_star_search(problem, memory, h=None):
+    """[Section 3.5.5] Simplified memory-bounded A*: it proceeds like A* until the
+    search tree holds `memory` nodes, then drops the worst leaf (highest f, the
+    oldest among ties) and backs its f-value up to the parent, which regenerates
+    the forgotten subtree only when every other path looks worse. It expands the
+    newest best leaf, so a leaf is never chosen for expansion and deletion at once.
+    Returns the goal node of the best solution reachable within the memory, or
+    None if no solution fits in it."""
+    h = memoize(h or problem.h, 'h')
+    clock = itertools.count()
+
+    def make(node, parent_f=0, remembered=None):
+        node.children = []  # successors currently in memory
+        node.pending = list(reversed(problem.actions(node.state)))  # actions not tried yet
+        node.forgotten = {}  # action -> backed-up f of a dropped successor
+        node.time = next(clock)
+        if problem.goal_test(node.state):
+            node.f = max(parent_f, node.path_cost + h(node))
+        elif node.depth >= memory - 1 or not node.pending:
+            node.f = np.inf  # it cannot lead to a solution that fits in memory
+        else:
+            node.f = max(parent_f, node.path_cost + h(node), remembered or 0)
+        return node
+
+    def complete(node):  # all the successors of node are in memory
+        return not node.pending and not node.forgotten
+
+    def backup(node):  # once all its successors are generated, a node is worth the best
+        while node is not None and not node.pending:
+            f = min([c.f for c in node.children] + list(node.forgotten.values()), default=np.inf)
+            if f == node.f:
+                break
+            node.f = f
+            node = node.parent
+
+    def priority(node):  # the f of the next successor node would generate
+        if node.pending or problem.goal_test(node.state):
+            return node.f
+        return min(node.forgotten.values())
+
+    root = make(Node(problem.initial))
+    tree = [root]
+    while True:
+        leaves = [n for n in tree if not complete(n) or problem.goal_test(n.state)]
+        if not leaves:
+            return None
+        n = min(leaves, key=lambda x: (priority(x), -x.time))
+        if priority(n) == np.inf:
+            return None
+        if problem.goal_test(n.state):
+            return n
+        if len(tree) >= memory:
+            droppable = [x for x in tree if not x.children and x is not root and x is not n]
+            if not droppable:  # the tree is one path that fills the memory
+                n.f, n.pending, n.forgotten = np.inf, [], {}
+                backup(n.parent)
+                continue
+            worst = max(droppable, key=lambda x: (x.f, -x.time))  # the oldest among the worst
+            # Nodes compare by state, so remove this very node, not an equal one
+            tree = [x for x in tree if x is not worst]
+            parent = worst.parent
+            parent.children = [c for c in parent.children if c is not worst]
+            parent.forgotten[worst.action] = worst.f
+            backup(parent)
+        if n.pending:
+            action, remembered = n.pending.pop(), None
+        else:
+            action = min(n.forgotten, key=n.forgotten.get)
+            remembered = n.forgotten.pop(action)
+        s = make(n.child_node(problem, action), n.f, remembered)
+        n.children.append(s)
+        tree.append(s)
+        backup(n)
 
 
 def hill_climbing(problem):
@@ -1187,6 +1327,151 @@ class PeakFindingProblem(Problem):
         return self.grid[x][y]
 
 
+class SlidingManipulatorsProblem(Problem):
+    """[Exercises 25.3 and 25.4] The configuration space of two square blocks of side 2: A
+    slides along the x-axis and B along the y-axis, both between -10 and 10, and a
+    configuration (x, y) gives the centres of A, at (x, 0), and of B, at (0, y). The blocks
+    may touch but not overlap. The space is discretised with the given step, and hill
+    climbing descends the potential, which by default is that of exercise 25.4:
+    D(A, Goal)^2 + D(B, Goal)^2 + 1 / D(A, B)^2."""
+
+    def __init__(self, initial, goal, step=0.5, potential=None, limit=10):
+        super().__init__(tuple(initial), tuple(goal))
+        self.step = step
+        self.limit = limit
+        self.potential = potential or self.default_potential
+
+    def free(self, state):
+        """The blocks do not overlap (touching is allowed)."""
+        x, y = state
+        return abs(x) >= 2 or abs(y) >= 2
+
+    @staticmethod
+    def blocks_distance(state):
+        """The distance between the closest points of A and B."""
+        x, y = state
+        return math.hypot(max(0, abs(x) - 2), max(0, abs(y) - 2))
+
+    def default_potential(self, state):
+        """D(A, Goal)^2 + D(B, Goal)^2 + 1 / D(A, B)^2, infinite when the blocks touch."""
+        d = self.blocks_distance(state)
+        return ((state[0] - self.goal[0]) ** 2 + (state[1] - self.goal[1]) ** 2 +
+                (1 / d ** 2 if d > 0 else math.inf))
+
+    def actions(self, state):
+        """Move A or B by one step, staying on the rods and in free space."""
+        moves = [(self.step, 0), (-self.step, 0), (0, self.step), (0, -self.step)]
+        return [m for m in moves if all(abs(c) <= self.limit for c in vector_add(state, m)) and
+                self.free(vector_add(state, m))]
+
+    def result(self, state, action):
+        return vector_add(state, action)
+
+    def value(self, state):
+        """Hill climbing maximises, so the value is minus the potential."""
+        return -self.potential(state)
+
+
+class PolygonNavigationProblem(Problem):
+    """[Exercise 3.9] The shortest path between two points of a plane with convex polygonal
+    obstacles: the states are the start, the goal and the vertices of the obstacles, and
+    an action goes straight to a state that is visible from the current one. The
+    obstacles are PolygonObstacles (anything with coordinates and entry(p, q))."""
+
+    def __init__(self, initial, goal, obstacles):
+        super().__init__(tuple(initial), tuple(goal))
+        self.obstacles = obstacles
+        self.points = [self.goal] + [v for obstacle in obstacles for v in obstacle.coordinates]
+
+    def visible(self, p, q):
+        """Can one go from p to q without entering an obstacle?"""
+        return all(obstacle.entry(p, q) is None for obstacle in self.obstacles)
+
+    def actions(self, state):
+        return [q for q in self.points if q != state and self.visible(state, q)]
+
+    def result(self, state, action):
+        return action
+
+    def path_cost(self, c, state1, action, state2):
+        return c + distance(state1, state2)
+
+    def h(self, node):
+        return distance(node.state, self.goal)
+
+
+class PolygonNavigationAgentProgram(SimpleProblemSolvingAgentProgram):
+    """[Exercise 4.12] A problem-solving agent for the PolygonWorld. It knows the obstacles
+    and the goal but not its own position, which it finds by matching the percept (the
+    visible vertices, relative to itself) with the map; it then follows the shortest path
+    to the goal, and at the goal returns the zero vector. When it finds itself where it
+    did not plan to be (a motion error), it recovers by one of three schemes: 'back' goes
+    back to where the failed move started and resumes the old plan, 'route' heads for the
+    closest point of the old route and resumes from there, and 'replan' plans a new route
+    to the goal. The agent writes its commentary in self.log."""
+
+    def __init__(self, obstacles, goal, recovery='replan', tolerance=1e-6):
+        super().__init__()
+        self.obstacles = obstacles
+        self.goal = tuple(goal)
+        self.recovery = recovery
+        self.tolerance = tolerance
+        self.vertices = [v for obstacle in obstacles for v in obstacle.coordinates]
+        self.route = []  # the points still to visit
+        self.expected = None  # where the last move should have taken the agent
+        self.previous = None  # where the last move started
+        self.log = []
+
+    def update_state(self, state, percept):
+        """Localise: the position p such that the vertices visible from p, relative to p,
+        are exactly the percept (each location is assumed to have a different view)."""
+        if not percept:
+            return state
+        seen = sorted(percept)
+        for v in self.vertices:
+            p = (v[0] - seen[0][0], v[1] - seen[0][1])
+            view = sorted((w[0] - p[0], w[1] - p[1]) for w in self.vertices
+                          if all(obstacle.entry(p, w) is None for obstacle in self.obstacles))
+            if len(view) == len(seen) and all(distance(a, b) < self.tolerance for a, b in zip(view, seen)):
+                return p
+        return state
+
+    def path(self, start, goal):
+        """The points after start on the shortest path from start to goal."""
+        node = astar_search(PolygonNavigationProblem(start, goal, self.obstacles))
+        return node.path_states()[1:] if node else []
+
+    def at(self, p, q):
+        return q is not None and distance(p, q) < self.tolerance
+
+    def recover(self, position):
+        """Rebuild the route after a motion error, by the chosen scheme."""
+        old = [self.expected] + self.route
+        if self.recovery == 'back':
+            self.route = self.path(position, self.previous) + old
+        elif self.recovery == 'route':
+            closest = min(range(len(old)), key=lambda i: distance(position, old[i]))
+            self.route = self.path(position, old[closest]) + old[closest + 1:]
+        else:
+            self.route = self.path(position, self.goal)
+        self.log.append('motion error: at {} instead of {}, {}'.format(position, self.expected, self.recovery))
+
+    def __call__(self, percept):
+        self.state = self.update_state(self.state, percept)
+        position = self.state
+        if self.at(position, self.goal):
+            self.log.append('at the goal')
+            self.route, self.expected = [], None
+            return 0, 0
+        if self.expected is not None and not self.at(position, self.expected):
+            self.recover(position)
+        if not self.route:
+            self.log.append('localised at {}, planning'.format(position))
+            self.route = self.path(position, self.goal)
+        self.previous, self.expected = position, self.route.pop(0)
+        return self.expected[0] - position[0], self.expected[1] - position[1]
+
+
 class GridProblem(Problem):
     """Shortest-path finding on a 2-D grid.
 
@@ -1243,6 +1528,7 @@ class OnlineDFSAgent:
         self.untried = dict()
         self.unbacktracked = dict()
         self.result = {}
+        self.backtracking = False
 
     def __call__(self, percept):
         s1 = self.update_state(percept)
@@ -1254,16 +1540,22 @@ class OnlineDFSAgent:
                 self.unbacktracked[s1] = []
             if self.s is not None:
                 self.result[(self.s, self.a)] = s1
-                self.unbacktracked[s1].insert(0, self.s)
+                # a move made to backtrack must not be recorded as a new step
+                # forward, or the agent would go back and forth between two states
+                if not self.backtracking:
+                    self.unbacktracked[s1].insert(0, self.s)
+            self.backtracking = False
             if len(self.untried[s1]) == 0:
                 if len(self.unbacktracked[s1]) == 0:
                     self.a = None
                 else:
                     # else a <- an action b such that result[s', b] = POP(unbacktracked[s'])
                     unbacktracked_pop = self.unbacktracked[s1].pop(0)
+                    self.a = None
                     for (s, b) in self.result.keys():
                         if s == s1 and self.result[(s, b)] == unbacktracked_pop:
                             self.a = b
+                            self.backtracking = True
                             break
             else:
                 self.a = self.untried[s1].pop()
@@ -1355,7 +1647,6 @@ class LRTAStarAgent:
     def LRTA_cost(self, s, a, s1, H):
         """Returns cost to move from state 's' to state 's1' plus
         estimated cost to get to goal from s1."""
-        print(s, a, s1)
         if s1 is None:
             return self.problem.h(s)
         else:
@@ -1595,6 +1886,13 @@ romania_map.locations = dict(
     Oradea=(131, 571), Pitesti=(320, 368), Rimnicu=(233, 410),
     Sibiu=(207, 457), Timisoara=(94, 410), Urziceni=(456, 350),
     Vaslui=(509, 444), Zerind=(108, 531))
+# [Figure 3.16] the straight-line distances to Bucharest of the book, the heuristic
+# h_SLD; the locations above are only approximate, and are kept for drawing the map
+romania_map.straight_line_distances = dict(Bucharest=dict(
+    Arad=366, Bucharest=0, Craiova=160, Drobeta=242, Eforie=161, Fagaras=176,
+    Giurgiu=77, Hirsova=151, Iasi=226, Lugoj=244, Mehadia=241, Neamt=234,
+    Oradea=380, Pitesti=100, Rimnicu=193, Sibiu=253, Timisoara=329, Urziceni=80,
+    Vaslui=199, Zerind=374))
 
 """ [Figure 4.9]
 Eight possible states of the vacumm world
@@ -1612,7 +1910,7 @@ Each state is represented as
 """
 vacuum_world = Graph(dict(
     State_1=dict(Suck=['State_7', 'State_5'], Right=['State_2']),
-    State_2=dict(Suck=['State_8', 'State_4'], Left=['State_2']),
+    State_2=dict(Suck=['State_8', 'State_4'], Left=['State_1']),
     State_3=dict(Suck=['State_7'], Right=['State_4']),
     State_4=dict(Suck=['State_4', 'State_2'], Left=['State_3']),
     State_5=dict(Suck=['State_5', 'State_1'], Right=['State_6']),
@@ -1682,7 +1980,12 @@ class GraphProblem(Problem):
         return m
 
     def h(self, node):
-        """h function is straight-line distance from a node's state to goal."""
+        """h function is straight-line distance from a node's state to goal: the
+        table of the graph for that goal if it has one (the book's figure 3.16 for
+        Bucharest on the Romania map), else the distance of the locations."""
+        table = getattr(self.graph, 'straight_line_distances', {}).get(self.goal)
+        if table:
+            return table[node if type(node) is str else node.state]
         locs = getattr(self.graph, 'locations', None)
         if locs:
             if type(node) is str:
@@ -2037,6 +2340,61 @@ class InstrumentedProblem(Problem):
     def __repr__(self):
         return '<{:4d}/{:4d}/{:4d}/{}>'.format(self.succs, self.goal_tests,
                                                self.states, str(self.found)[:4])
+
+
+class RecordingProblem(InstrumentedProblem):
+    """Delegates to a problem, like InstrumentedProblem, and also records the
+    order in which states are expanded and generated, so that a run of any
+    search function can be replayed step by step. The search function is called
+    unchanged, with this wrapper in place of the problem:
+    >>> problem = RecordingProblem(GraphProblem('Arad', 'Bucharest', romania_map))
+    >>> goal = astar_search(problem)
+    >>> [step['current'] for step in problem.steps()][:4]
+    [None, 'Arad', 'Sibiu', 'Fagaras']
+    """
+
+    def __init__(self, problem):
+        super().__init__(problem)
+        self.events = []
+
+    def actions(self, state):
+        """A search function asks for the actions of a state when it expands it."""
+        self.events.append(('expand', state))
+        return super().actions(state)
+
+    def result(self, state, action):
+        """Delegate to the wrapped problem, recording the generated state."""
+        child = super().result(state, action)
+        self.events.append(('generate', child))
+        return child
+
+    def steps(self, goal=None):
+        """Return the recorded run as a list of steps, one per expansion. Each step
+        is a dict with the state being expanded ('current'), the states expanded
+        so far ('explored') and the states generated but not yet expanded
+        ('frontier'). The first step shows the initial state alone in the frontier;
+        if the goal node returned by the search is given, a last step adds its
+        'path' (a list of states) and its 'cost'. The frontier is a set of states,
+        which is exact for graph search; tree search may hold the same state in
+        several nodes."""
+        reached, explored = {self.problem.initial}, set()
+        steps = [dict(current=None, frontier=set(reached), explored=set())]
+        current = None
+        for kind, state in self.events:
+            if kind == 'expand':
+                if current is not None:
+                    steps.append(dict(current=current, frontier=reached - explored,
+                                      explored=set(explored)))
+                current = state
+                explored.add(state)
+            else:
+                reached.add(state)
+        if current is not None:
+            steps.append(dict(current=current, frontier=reached - explored, explored=set(explored)))
+        if goal is not None:
+            steps.append(dict(current=goal.state, frontier=reached - explored - {goal.state},
+                              explored=set(explored), path=goal.path_states(), cost=goal.path_cost))
+        return steps
 
 
 def compare_searchers(problems, header,

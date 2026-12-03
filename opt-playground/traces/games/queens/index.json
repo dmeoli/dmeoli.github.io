@@ -2,6 +2,19 @@
  "game": "queens",
  "traces": [
   {
+   "file": "queens-12-aima-bt-fc.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "queens-12-aima-bt-mac.jsonl",
    "instance": "queens-12",
    "solver": {
@@ -9,8 +22,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-12-aima-cdcl.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-12-aima-dpll.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -22,8 +61,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-12-aima-walksat.jsonl",
+   "instance": "queens-12",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -70,6 +122,19 @@
    "sample": false
   },
   {
+   "file": "queens-20-aima-bt-fc.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "queens-20-aima-bt-mac.jsonl",
    "instance": "queens-20",
    "solver": {
@@ -77,8 +142,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-20-aima-cdcl.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-20-aima-dpll.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -90,8 +181,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-20-aima-walksat.jsonl",
+   "instance": "queens-20",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -138,6 +242,19 @@
    "sample": false
   },
   {
+   "file": "queens-8-aima-bt-fc.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "queens-8-aima-bt-mac.jsonl",
    "instance": "queens-8",
    "solver": {
@@ -145,8 +262,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-8-aima-cdcl.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-8-aima-dpll.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -158,8 +301,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "queens-8-aima-walksat.jsonl",
+   "instance": "queens-8",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },

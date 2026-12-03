@@ -2,6 +2,19 @@
  "game": "coloring",
  "traces": [
   {
+   "file": "australia-aima-bt-fc.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "australia-aima-bt-mac.jsonl",
    "instance": "australia",
    "solver": {
@@ -9,8 +22,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "australia-aima-cdcl.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "australia-aima-dpll.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -22,8 +61,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "australia-aima-walksat.jsonl",
+   "instance": "australia",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -70,6 +122,19 @@
    "sample": false
   },
   {
+   "file": "france-aima-bt-fc.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "france-aima-bt-mac.jsonl",
    "instance": "france",
    "solver": {
@@ -77,8 +142,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "france-aima-cdcl.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "france-aima-dpll.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -90,8 +181,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "france-aima-walksat.jsonl",
+   "instance": "france",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -138,6 +242,19 @@
    "sample": false
   },
   {
+   "file": "planar-easy-1-aima-bt-fc.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-easy-1-aima-bt-mac.jsonl",
    "instance": "planar-easy-1",
    "solver": {
@@ -145,8 +262,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-1-aima-cdcl.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-1-aima-dpll.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -158,8 +301,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-1-aima-walksat.jsonl",
+   "instance": "planar-easy-1",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -206,6 +362,19 @@
    "sample": false
   },
   {
+   "file": "planar-easy-2-aima-bt-fc.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-easy-2-aima-bt-mac.jsonl",
    "instance": "planar-easy-2",
    "solver": {
@@ -213,8 +382,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-2-aima-cdcl.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-2-aima-dpll.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -226,8 +421,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-2-aima-walksat.jsonl",
+   "instance": "planar-easy-2",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -274,6 +482,19 @@
    "sample": false
   },
   {
+   "file": "planar-easy-3-aima-bt-fc.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-easy-3-aima-bt-mac.jsonl",
    "instance": "planar-easy-3",
    "solver": {
@@ -281,8 +502,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-3-aima-cdcl.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-3-aima-dpll.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -294,8 +541,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-easy-3-aima-walksat.jsonl",
+   "instance": "planar-easy-3",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -342,6 +602,19 @@
    "sample": false
   },
   {
+   "file": "planar-hard-1-aima-bt-fc.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-hard-1-aima-bt-mac.jsonl",
    "instance": "planar-hard-1",
    "solver": {
@@ -349,8 +622,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-1-aima-cdcl.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-1-aima-dpll.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -362,8 +661,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-1-aima-walksat.jsonl",
+   "instance": "planar-hard-1",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -410,6 +722,19 @@
    "sample": false
   },
   {
+   "file": "planar-hard-2-aima-bt-fc.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-hard-2-aima-bt-mac.jsonl",
    "instance": "planar-hard-2",
    "solver": {
@@ -417,8 +742,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-2-aima-cdcl.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-2-aima-dpll.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -430,8 +781,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-2-aima-walksat.jsonl",
+   "instance": "planar-hard-2",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -478,6 +842,19 @@
    "sample": false
   },
   {
+   "file": "planar-hard-3-aima-bt-fc.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-hard-3-aima-bt-mac.jsonl",
    "instance": "planar-hard-3",
    "solver": {
@@ -485,8 +862,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-3-aima-cdcl.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-3-aima-dpll.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -498,8 +901,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-hard-3-aima-walksat.jsonl",
+   "instance": "planar-hard-3",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -546,6 +962,19 @@
    "sample": false
   },
   {
+   "file": "planar-medium-1-aima-bt-fc.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-medium-1-aima-bt-mac.jsonl",
    "instance": "planar-medium-1",
    "solver": {
@@ -553,8 +982,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-1-aima-cdcl.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-1-aima-dpll.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -566,8 +1021,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-1-aima-walksat.jsonl",
+   "instance": "planar-medium-1",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -614,6 +1082,19 @@
    "sample": false
   },
   {
+   "file": "planar-medium-2-aima-bt-fc.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-medium-2-aima-bt-mac.jsonl",
    "instance": "planar-medium-2",
    "solver": {
@@ -621,8 +1102,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-2-aima-cdcl.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-2-aima-dpll.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -634,8 +1141,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-2-aima-walksat.jsonl",
+   "instance": "planar-medium-2",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -682,6 +1202,19 @@
    "sample": false
   },
   {
+   "file": "planar-medium-3-aima-bt-fc.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "planar-medium-3-aima-bt-mac.jsonl",
    "instance": "planar-medium-3",
    "solver": {
@@ -689,8 +1222,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-3-aima-cdcl.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-3-aima-dpll.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -702,8 +1261,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "planar-medium-3-aima-walksat.jsonl",
+   "instance": "planar-medium-3",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },
@@ -750,6 +1322,19 @@
    "sample": false
   },
   {
+   "file": "usa-aima-bt-fc.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "aima-bt-fc",
+    "name": "aima Backtracking, MRV + forward checking",
+    "block": "aima-python",
+    "paradigm": "csp",
+    "code": "aima-python f2b817e",
+    "config": "bt-fc"
+   },
+   "sample": false
+  },
+  {
    "file": "usa-aima-bt-mac.jsonl",
    "instance": "usa",
    "solver": {
@@ -757,8 +1342,34 @@
     "name": "aima Backtracking, MRV + MAC",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "bt-mac"
+   },
+   "sample": false
+  },
+  {
+   "file": "usa-aima-cdcl.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "usa-aima-dpll.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
    },
    "sample": false
   },
@@ -770,8 +1381,21 @@
     "name": "aima Min-conflicts",
     "block": "aima-python",
     "paradigm": "local search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "minconf"
+   },
+   "sample": false
+  },
+  {
+   "file": "usa-aima-walksat.jsonl",
+   "instance": "usa",
+   "solver": {
+    "id": "aima-walksat",
+    "name": "aima WalkSAT",
+    "block": "aima-python",
+    "paradigm": "local search",
+    "code": "aima-python f2b817e",
+    "config": "walksat"
    },
    "sample": false
   },

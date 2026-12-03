@@ -186,6 +186,25 @@ class CSP(search.Problem):
 # Constraint Propagation with AC3
 
 
+class ArcQueue(dict):
+    """An insertion-ordered set of arcs, the queue of AC3, AC3b and AC4 when no
+    heuristic orders it: pop returns the arc added last. Unlike a set, its order
+    does not depend on the hash of the variables, so the checks counted and the
+    order of the prunings are the same in every run (whatever PYTHONHASHSEED)."""
+
+    def __init__(self, arcs=()):
+        super().__init__((arc, None) for arc in arcs)
+
+    def add(self, arc):
+        self[arc] = None
+
+    def pop(self):
+        return self.popitem()[0]
+
+    def discard(self, arc):
+        super().pop(arc, None)
+
+
 def no_arc_heuristic(csp, queue):
     """Return the arc queue unchanged (no ordering heuristic for AC3)."""
     return queue
@@ -193,14 +212,20 @@ def no_arc_heuristic(csp, queue):
 
 def dom_j_up(csp, queue):
     """Order the arc queue so arcs whose second variable has the smallest current
-    domain are popped first (a SortedSet keyed by the negated domain size)."""
-    return SortedSet(queue, key=lambda t: neg(len(csp.curr_domains[t[1]])))
+    domain are popped first (a SortedSet keyed by the negated domain size). The arcs
+    are added one at a time, since SortedSet(queue) would go through a set: arcs with
+    domains of the same size then keep the order of queue (a set would order them by
+    their hash, which changes with PYTHONHASHSEED)."""
+    sorted_queue = SortedSet(key=lambda t: neg(len(csp.curr_domains[t[1]])))
+    for arc in queue:
+        sorted_queue.add(arc)
+    return sorted_queue
 
 
 def AC3(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
     """[Figure 6.3]"""
-    if queue is None:
-        queue = {(Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]}
+    queue = ArcQueue((Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]) if queue is None \
+        else ArcQueue(queue)
     csp.support_pruning()
     queue = arc_heuristic(csp, queue)
     checks = 0
@@ -243,8 +268,8 @@ def AC3b(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
     between an arc (Xi, Xj) and its reverse (Xj, Xi). Returns a tuple
     (is_consistent, checks): False if a domain is wiped out, True if the CSP is
     made arc-consistent, where checks counts the consistency checks performed."""
-    if queue is None:
-        queue = {(Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]}
+    queue = ArcQueue((Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]) if queue is None \
+        else ArcQueue(queue)
     csp.support_pruning()
     queue = arc_heuristic(csp, queue)
     checks = 0
@@ -257,7 +282,7 @@ def AC3b(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
         if not Si_p:
             return False, checks  # CSP is inconsistent
         revised = False
-        for x in set(csp.curr_domains[Xi]) - Si_p:
+        for x in [x for x in csp.curr_domains[Xi] if x not in Si_p]:
             csp.prune(Xi, x, removals)
             revised = True
         if revised:
@@ -265,15 +290,16 @@ def AC3b(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
                 if Xk != Xj:
                     queue.add((Xk, Xi))
         if (Xj, Xi) in queue:
-            if isinstance(queue, set):
-                # or queue -= {(Xj, Xi)} or queue.remove((Xj, Xi))
-                queue.difference_update({(Xj, Xi)})
+            if isinstance(queue, (set, ArcQueue)):
+                queue.discard((Xj, Xi))
             else:
-                queue.difference_update((Xj, Xi))
+                # the sort keys of a SortedSet may be stale (domains shrink after
+                # insertion), so remove the arc by its position, not by its key
+                del queue[list(queue).index((Xj, Xi))]
             # the elements in D_j which are supported by Xi are given by the union of Sj_p with the set of those
             # elements of Sj_u which further processing will show to be supported by some vi_p in Si_p
-            for vj_p in Sj_u:
-                for vi_p in Si_p:
+            for vj_p in [v for v in csp.curr_domains[Xj] if v in Sj_u]:
+                for vi_p in [v for v in csp.curr_domains[Xi] if v in Si_p]:
                     conflict = True
                     if csp.constraints(Xj, vj_p, Xi, vi_p):
                         conflict = False
@@ -282,7 +308,7 @@ def AC3b(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
                     if not conflict:
                         break
             revised = False
-            for x in set(csp.curr_domains[Xj]) - Sj_p:
+            for x in [x for x in csp.curr_domains[Xj] if x not in Sj_p]:
                 csp.prune(Xj, x, removals)
                 revised = True
             if revised:
@@ -296,7 +322,9 @@ def partition(csp, Xi, Xj, checks=0):
     """Helper for AC3b: split the domains of Xi and Xj using double-support checks.
     Returns (Si_p, Sj_p, Sj_u, checks) where Si_p is the set of Xi values supported
     by Xj, Sj_p the set of Xj values already known to be supported by Xi, Sj_u the
-    remaining (as yet unconfirmed) Xj values, and checks the updated check count."""
+    remaining (as yet unconfirmed) Xj values, and checks the updated check count.
+    The values are tried in the order of the domains, so that the checks counted are
+    the same in every run (the order of a set of strings changes with PYTHONHASHSEED)."""
     Si_p = set()
     Sj_p = set()
     Sj_u = set(csp.curr_domains[Xj])
@@ -305,7 +333,7 @@ def partition(csp, Xi, Xj, checks=0):
         # now, in order to establish support for a value vi_u in Di it seems better to try to find a support among
         # the values in Sj_u first, because for each vj_u in Sj_u the check (vi_u, vj_u) is a double-support check
         # and it is just as likely that any vj_u in Sj_u supports vi_u than it is that any vj_p in Sj_p does...
-        for vj_u in Sj_u - Sj_p:
+        for vj_u in [v for v in csp.curr_domains[Xj] if v in Sj_u and v not in Sj_p]:
             # double-support check
             if csp.constraints(Xi, vi_u, Xj, vj_u):
                 conflict = False
@@ -317,7 +345,7 @@ def partition(csp, Xi, Xj, checks=0):
         # ... and only if no support can be found among the elements in Sj_u, should the elements vj_p in Sj_p be used
         # for single-support checks (vi_u, vj_p)
         if conflict:
-            for vj_p in Sj_p:
+            for vj_p in [v for v in csp.curr_domains[Xj] if v in Sj_p]:
                 # single-support check
                 if csp.constraints(Xi, vi_u, Xj, vj_p):
                     conflict = False
@@ -335,8 +363,8 @@ def AC4(csp, queue=None, removals=None, arc_heuristic=dom_j_up):
     that pruning a value only triggers re-checks of the values it supported. Returns
     a tuple (is_consistent, checks): False if a domain is wiped out, True if the CSP
     is made arc-consistent, where checks counts the consistency checks performed."""
-    if queue is None:
-        queue = {(Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]}
+    queue = ArcQueue((Xi, Xk) for Xi in csp.variables for Xk in csp.neighbors[Xi]) if queue is None \
+        else ArcQueue(queue)
     csp.support_pruning()
     queue = arc_heuristic(csp, queue)
     support_counter = Counter()
@@ -439,8 +467,9 @@ def forward_checking(csp, var, value, assignment, removals):
 
 
 def mac(csp, var, value, assignment, removals, constraint_propagation=AC3b):
-    """Maintain arc consistency."""
-    return constraint_propagation(csp, {(X, var) for X in csp.neighbors[var]}, removals)
+    """Maintain arc consistency: False if propagating var=value wipes out a domain."""
+    consistent, _ = constraint_propagation(csp, [(X, var) for X in csp.neighbors[var]], removals)
+    return consistent
 
 
 # The search, proper
@@ -476,7 +505,10 @@ def backtracking_search(csp, select_unassigned_variable=first_unassigned_variabl
 
 
 def min_conflicts(csp, max_steps=100000):
-    """Solve a CSP by stochastic Hill Climbing on the number of conflicts."""
+    """[Figure 6.8] Solve a CSP by stochastic hill climbing on the number of
+    conflicts. As in the figure, the assignment is tested only at the start of
+    each of the max_steps steps, so with max_steps = 0 the result is None
+    (failure) even when the initial assignment is already a solution."""
     # Generate a complete assignment for all variables (probably with conflicts)
     csp.current = current = {}
     for var in csp.variables:
@@ -502,6 +534,51 @@ def min_conflicts_value(csp, var, current):
 # ______________________________________________________________________________
 
 
+def record_csp(csp):
+    """Record what a solver does to csp, so that the run can be replayed step by
+    step: return a list that gets an event for every call of csp.assign
+    ('assign', var, val), csp.unassign ('unassign', var), csp.suppose
+    ('suppose', var, val), csp.prune ('prune', var, val) and csp.restore
+    ('restore', removals). The methods are
+    wrapped on this instance only, and still do what they did, so the solvers
+    (backtracking_search, AC3, min_conflicts, ...) are called unchanged:
+    >>> csp = MapColoringCSP(list('RGB'), 'SA: WA NT Q NSW V; NT: WA Q; NSW: Q V; T: ')
+    >>> events = record_csp(csp)
+    >>> solution = backtracking_search(csp)
+    >>> events[0]
+    ('assign', 'SA', 'R')
+    """
+    events = []
+    assign, unassign, prune, restore = csp.assign, csp.unassign, csp.prune, csp.restore
+    suppose = csp.suppose
+
+    def recorded_assign(var, val, assignment):
+        assign(var, val, assignment)
+        events.append(('assign', var, val))
+
+    def recorded_unassign(var, assignment):
+        if var in assignment:
+            events.append(('unassign', var))
+        unassign(var, assignment)
+
+    def recorded_prune(var, value, removals):
+        prune(var, value, removals)
+        events.append(('prune', var, value))
+
+    def recorded_suppose(var, value):
+        removals = suppose(var, value)
+        events.append(('suppose', var, value))
+        return removals
+
+    def recorded_restore(removals):
+        restore(removals)
+        events.append(('restore', list(removals)))
+
+    csp.assign, csp.unassign = recorded_assign, recorded_unassign
+    csp.prune, csp.restore, csp.suppose = recorded_prune, recorded_restore, recorded_suppose
+    return events
+
+
 def tree_csp_solver(csp):
     """[Figure 6.11] Solve a tree-structured CSP in linear time: order the variables
     so each has at most one parent, make the tree directionally arc-consistent from
@@ -518,7 +595,7 @@ def tree_csp_solver(csp):
     assignment[root] = csp.curr_domains[root][0]
     for Xi in X[1:]:
         assignment[Xi] = assign_value(parent[Xi], Xi, csp, assignment)
-        if not assignment[Xi]:
+        if assignment[Xi] is None:
             return None
     return assignment
 
@@ -565,10 +642,10 @@ def build_topological(node, parent, neighbors, visited, stack, parents):
 def make_arc_consistent(Xj, Xk, csp):
     """Make arc between parent (Xj) and child (Xk) consistent under the csp's constraints,
     by removing the possible values of Xj that cause inconsistencies."""
-    # csp.curr_domains[Xj] = []
-    for val1 in csp.domains[Xj]:
+    # check against the current (already reduced) domain of the child
+    for val1 in list(csp.curr_domains[Xj]):
         keep = False  # Keep or remove val1
-        for val2 in csp.domains[Xk]:
+        for val2 in csp.curr_domains[Xk]:
             if csp.constraints(Xj, val1, Xk, val2):
                 # Found a consistent assignment for val1, keep it
                 keep = True
@@ -639,6 +716,7 @@ def parse_neighbors(neighbors):
     specs = [spec.split(':') for spec in neighbors.split(';')]
     for (A, Aneighbors) in specs:
         A = A.strip()
+        dic[A]  # a region with no neighbors (e.g. 'T: ') is still a region
         for B in Aneighbors.split():
             dic[A].append(B)
             dic[B].append(A)
@@ -1012,7 +1090,7 @@ class Constraint:
 
 def all_diff_constraint(*values):
     """Returns True if all values are different, False otherwise"""
-    return len(values) is len(set(values))
+    return len(values) == len(set(values))
 
 
 def is_word_constraint(words):
@@ -1043,7 +1121,7 @@ def sum_constraint(n):
     """Returns a function that is True when the the sum of all values is n, False otherwise"""
 
     def sumv(*values):
-        return sum(values) is n
+        return sum(values) == n
 
     sumv.__name__ = str(n) + "==sum"
     return sumv
@@ -1173,14 +1251,14 @@ class ACSolver:
 
     def domain_splitting(self, domains=None, to_do=None, arc_heuristic=sat_up):
         """
-        Return a solution to the current CSP or False if there are no solutions
-        to_do is the list of arcs to check
+        Return a solution to the current CSP, or None (failure, as in the rest of
+        this module) if there is none; to_do is the list of arcs to check.
         """
         if domains is None:
             domains = self.csp.domains
         consistency, new_domains, _ = self.GAC(domains, to_do, arc_heuristic)
         if not consistency:
-            return False
+            return None
         elif all(len(new_domains[var]) == 1 for var in domains):
             return {var: first(new_domains[var]) for var in domains}
         else:
@@ -1190,8 +1268,10 @@ class ACSolver:
                 new_doms1 = extend(new_domains, var, dom1)
                 new_doms2 = extend(new_domains, var, dom2)
                 to_do = self.new_to_do(var, None)
-                return self.domain_splitting(new_doms1, to_do, arc_heuristic) or \
-                       self.domain_splitting(new_doms2, to_do, arc_heuristic)
+                solution = self.domain_splitting(new_doms1, to_do, arc_heuristic)
+                if solution is None:
+                    solution = self.domain_splitting(new_doms2, to_do, arc_heuristic)
+                return solution
 
 
 def partition_domain(dom):
@@ -1252,7 +1332,7 @@ def ac_search_solver(csp, arc_heuristic=sat_up):
         solution = depth_first_tree_search(ACSearchSolver(csp, arc_heuristic=arc_heuristic)).state
     except:
         return solution
-    if solution:
+    if solution is not None:
         return {var: first(solution[var]) for var in solution}
 
 

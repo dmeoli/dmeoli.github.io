@@ -176,6 +176,12 @@ def run_backtracking(C, csp, inst, R, inference):
     def w_inference(*a, **k):
         r = inf(*a, **k)
         flush()
+        # MAC (AC3b) returns False without pruning a domain to empty (it stops at
+        # an unsupported variable), so the wipeout never reaches w_prune: count it
+        # here and mark the failed decision with a conflict, as forward checking does
+        if inference == 'mac' and not r:
+            R.n['wipeouts'] += 1
+            R.emit({'type': 'conflict', 'level': R.level})
         return r
     res = C.backtracking_search(csp, select_unassigned_variable=C.mrv, inference=w_inference)
     flush()

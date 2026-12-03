@@ -2,6 +2,32 @@
  "game": "kakuro",
  "traces": [
   {
+   "file": "kakuro-2-aima-cdcl.jsonl",
+   "instance": "kakuro-2",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-2-aima-dpll.jsonl",
+   "instance": "kakuro-2",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
+   },
+   "sample": false
+  },
+  {
    "file": "kakuro-2-aima-gac.jsonl",
    "instance": "kakuro-2",
    "solver": {
@@ -9,7 +35,7 @@
     "name": "aima GAC with domain splitting",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "gac"
    },
    "sample": false
@@ -57,6 +83,32 @@
    "sample": false
   },
   {
+   "file": "kakuro-3-aima-cdcl.jsonl",
+   "instance": "kakuro-3",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-3-aima-dpll.jsonl",
+   "instance": "kakuro-3",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
+   },
+   "sample": false
+  },
+  {
    "file": "kakuro-3-aima-gac.jsonl",
    "instance": "kakuro-3",
    "solver": {
@@ -64,7 +116,7 @@
     "name": "aima GAC with domain splitting",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "gac"
    },
    "sample": false
@@ -112,6 +164,32 @@
    "sample": false
   },
   {
+   "file": "kakuro-4-aima-cdcl.jsonl",
+   "instance": "kakuro-4",
+   "solver": {
+    "id": "aima-cdcl",
+    "name": "aima CDCL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "cdcl"
+   },
+   "sample": false
+  },
+  {
+   "file": "kakuro-4-aima-dpll.jsonl",
+   "instance": "kakuro-4",
+   "solver": {
+    "id": "aima-dpll",
+    "name": "aima DPLL",
+    "block": "aima-python",
+    "paradigm": "sat",
+    "code": "aima-python f2b817e",
+    "config": "dpll"
+   },
+   "sample": false
+  },
+  {
    "file": "kakuro-4-aima-gac.jsonl",
    "instance": "kakuro-4",
    "solver": {
@@ -119,7 +197,7 @@
     "name": "aima GAC with domain splitting",
     "block": "aima-python",
     "paradigm": "csp",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": "gac"
    },
    "sample": false

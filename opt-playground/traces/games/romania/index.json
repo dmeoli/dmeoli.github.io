@@ -9,7 +9,7 @@
     "name": "aima breadth-first",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "bfs",
      "heuristic": "",
@@ -26,7 +26,7 @@
     "name": "aima uniform cost",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "ucs",
      "heuristic": "",
@@ -43,7 +43,7 @@
     "name": "aima greedy best-first",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "greedy",
      "heuristic": "straight-line distance",
@@ -60,7 +60,7 @@
     "name": "aima A*",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "astar",
      "heuristic": "straight-line distance",
@@ -77,7 +77,7 @@
     "name": "aima RBFS",
     "block": "aima-python",
     "paradigm": "heuristic search",
-    "code": "aima-python 49ebbc3",
+    "code": "aima-python f2b817e",
     "config": {
      "algorithm": "rbfs",
      "heuristic": "straight-line distance",

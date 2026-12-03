@@ -1,0 +1,13 @@
+{"kind":"arena","v":1,"game":"coloring","sample":false,"instance":{"id":"australia","kind":"map","colours":["R","G","B"],"vertices":["SA","WA","NT","Q","NSW","V","T"],"edges":[["NSW","Q"],["NSW","SA"],["NSW","V"],["NT","Q"],["NT","SA"],["NT","WA"],["Q","SA"],["SA","V"],["SA","WA"]]},"encoding":{"form":"cnf","translator":"aima.logic.MapColoringSAT","variables":21,"clauses":55,"symbols":["SA_R","SA_G","SA_B","WA_R","WA_G","WA_B","NT_R","NT_G","NT_B","Q_R","Q_G","Q_B","NSW_R","NSW_G","NSW_B","V_R","V_G","V_B","T_R","T_G","T_B"]},"solver":{"id":"aima-bt-fc","name":"aima Backtracking, MRV + forward checking","block":"aima-python","paradigm":"csp","code":"aima-python f2b817e","config":"bt-fc"},"counters":["assigns","prunings","backtracks","wipeouts"]}
+{"step":0,"type":"decide","level":1,"lit":10,"n":{"assigns":1,"prunings":0,"backtracks":0,"wipeouts":0}}
+{"step":1,"type":"propagate","level":1,"lits":[-13,-7,-1],"arcs":[["NSW","Q"],["NT","Q"],["SA","Q"]],"n":{"assigns":1,"prunings":3,"backtracks":0,"wipeouts":0}}
+{"step":2,"type":"decide","level":2,"lit":8,"n":{"assigns":2,"prunings":3,"backtracks":0,"wipeouts":0}}
+{"step":3,"type":"propagate","level":2,"lits":[-2,3,-5],"arcs":[["SA","NT"],["SA","NT"],["WA","NT"]],"n":{"assigns":2,"prunings":5,"backtracks":0,"wipeouts":0}}
+{"step":4,"type":"decide","level":3,"lit":3,"n":{"assigns":3,"prunings":5,"backtracks":0,"wipeouts":0}}
+{"step":5,"type":"propagate","level":3,"lits":[-15,14,-18,-6,4],"arcs":[["NSW","SA"],["NSW","SA"],["V","SA"],["WA","SA"],["WA","SA"]],"n":{"assigns":3,"prunings":8,"backtracks":0,"wipeouts":0}}
+{"step":6,"type":"decide","level":4,"lit":14,"n":{"assigns":4,"prunings":8,"backtracks":0,"wipeouts":0}}
+{"step":7,"type":"propagate","level":4,"lits":[-17,16],"arcs":[["V","NSW"],["V","NSW"]],"arc":["V","NSW"],"n":{"assigns":4,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":8,"type":"decide","level":5,"lit":4,"n":{"assigns":5,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":9,"type":"decide","level":6,"lit":16,"n":{"assigns":6,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":10,"type":"decide","level":7,"lit":19,"n":{"assigns":7,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"type":"result","status":"sat","seconds":0.0003,"stats":{"assigns":7,"prunings":9,"backtracks":0,"wipeouts":0},"events":11,"capped":false,"solution":{"Q":"R","NT":"G","SA":"B","NSW":"G","WA":"R","V":"R","T":"R"}}

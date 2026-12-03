@@ -1,10 +1,11 @@
-{"kind":"arena","v":1,"game":"coloring","sample":false,"instance":{"id":"australia","kind":"map","colours":["R","G","B"],"vertices":["SA","WA","NT","Q","NSW","V"],"edges":[["NSW","Q"],["NSW","SA"],["NSW","V"],["NT","Q"],["NT","SA"],["NT","WA"],["Q","SA"],["SA","V"],["SA","WA"]]},"encoding":{"form":"cnf","translator":"aima.logic.MapColoringSAT","variables":18,"clauses":78,"symbols":["SA_R","SA_G","SA_B","WA_R","WA_G","WA_B","NT_R","NT_G","NT_B","Q_R","Q_G","Q_B","NSW_R","NSW_G","NSW_B","V_R","V_G","V_B"]},"solver":{"id":"aima-bt-mac","name":"aima Backtracking, MRV + MAC","block":"aima-python","paradigm":"csp","code":"aima-python 49ebbc3","config":"bt-mac"},"counters":["assigns","prunings","backtracks","wipeouts"]}
-{"step":0,"type":"decide","level":1,"lit":7,"n":{"assigns":1,"prunings":0,"backtracks":0,"wipeouts":0}}
-{"step":1,"type":"propagate","level":1,"lits":[-10,-4,-1],"n":{"assigns":1,"prunings":3,"backtracks":0,"wipeouts":0},"arcs":[["Q","NT"],["WA","NT"],["SA","NT"]]}
-{"step":2,"type":"decide","level":2,"lit":2,"n":{"assigns":2,"prunings":3,"backtracks":0,"wipeouts":0}}
-{"step":3,"type":"propagate","level":2,"lits":[-17,-14,-11,12,-15,13,-16,18,-5,6],"n":{"assigns":2,"prunings":9,"backtracks":0,"wipeouts":0},"arcs":[["V","SA"],["NSW","SA"],["Q","SA"],["Q","SA"],["NSW","Q"],["NSW","Q"],["V","NSW"],["V","NSW"],["WA","SA"],["WA","SA"]]}
-{"step":4,"type":"decide","level":3,"lit":13,"n":{"assigns":3,"prunings":9,"backtracks":0,"wipeouts":0}}
-{"step":5,"type":"decide","level":4,"lit":18,"n":{"assigns":4,"prunings":9,"backtracks":0,"wipeouts":0}}
-{"step":6,"type":"decide","level":5,"lit":6,"n":{"assigns":5,"prunings":9,"backtracks":0,"wipeouts":0}}
-{"step":7,"type":"decide","level":6,"lit":12,"n":{"assigns":6,"prunings":9,"backtracks":0,"wipeouts":0}}
-{"type":"result","status":"sat","seconds":0.0011,"stats":{"assigns":6,"prunings":9,"backtracks":0,"wipeouts":0},"events":8,"capped":false,"solution":{"NT":"R","SA":"G","NSW":"R","V":"B","WA":"B","Q":"B"}}
+{"kind":"arena","v":1,"game":"coloring","sample":false,"instance":{"id":"australia","kind":"map","colours":["R","G","B"],"vertices":["SA","WA","NT","Q","NSW","V","T"],"edges":[["NSW","Q"],["NSW","SA"],["NSW","V"],["NT","Q"],["NT","SA"],["NT","WA"],["Q","SA"],["SA","V"],["SA","WA"]]},"encoding":{"form":"cnf","translator":"aima.logic.MapColoringSAT","variables":21,"clauses":55,"symbols":["SA_R","SA_G","SA_B","WA_R","WA_G","WA_B","NT_R","NT_G","NT_B","Q_R","Q_G","Q_B","NSW_R","NSW_G","NSW_B","V_R","V_G","V_B","T_R","T_G","T_B"]},"solver":{"id":"aima-bt-mac","name":"aima Backtracking, MRV + MAC","block":"aima-python","paradigm":"csp","code":"aima-python f2b817e","config":"bt-mac"},"counters":["assigns","prunings","backtracks","wipeouts"]}
+{"step":0,"type":"decide","level":1,"lit":10,"n":{"assigns":1,"prunings":0,"backtracks":0,"wipeouts":0}}
+{"step":1,"type":"propagate","level":1,"lits":[-1,-7,-13],"arcs":[["SA","Q"],["NT","Q"],["NSW","Q"]],"n":{"assigns":1,"prunings":3,"backtracks":0,"wipeouts":0}}
+{"step":2,"type":"decide","level":2,"lit":8,"n":{"assigns":2,"prunings":3,"backtracks":0,"wipeouts":0}}
+{"step":3,"type":"propagate","level":2,"lits":[-5,-2,3,-6,4,-18,-15,14,-17,16],"arcs":[["WA","NT"],["SA","NT"],["SA","NT"],["WA","SA"],["WA","SA"],["V","SA"],["NSW","SA"],["NSW","SA"],["V","NSW"],["V","NSW"]],"n":{"assigns":2,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":4,"type":"decide","level":3,"lit":14,"n":{"assigns":3,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":5,"type":"decide","level":4,"lit":4,"n":{"assigns":4,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":6,"type":"decide","level":5,"lit":3,"n":{"assigns":5,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":7,"type":"decide","level":6,"lit":16,"n":{"assigns":6,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"step":8,"type":"decide","level":7,"lit":19,"n":{"assigns":7,"prunings":9,"backtracks":0,"wipeouts":0}}
+{"type":"result","status":"sat","seconds":0.0009,"stats":{"assigns":7,"prunings":9,"backtracks":0,"wipeouts":0},"events":9,"capped":false,"solution":{"Q":"R","NT":"G","NSW":"G","WA":"R","SA":"B","V":"R","T":"R"}}
