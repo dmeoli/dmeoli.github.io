@@ -13,7 +13,7 @@
 <meta property="og:title" content="Zebra by logic">
 <meta property="og:description" content="The Zebra riddle (Lewis Carroll&#x27;s puzzle, five houses in a row) solved the human way, as logic rather than as a constraint program. Each clue is read as an implication that rules houses in or out…">
 <meta property="og:url" content="https://dmeoli.github.io/games/logic/zebra-logic/">
-<meta property="og:image" content="https://dmeoli.github.io/og.png">
+<meta property="og:image" content="https://dmeoli.github.io/assets/play/games-zebra-logic.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=f6b6857">
+<link rel="stylesheet" href="style.css?v=2d68c8c">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -48,12 +48,34 @@
 .zc.chg { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent); transform: scale(1.03); }
 /* clue list */
 .clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 5px 16px; margin-top: 4px; }
-.clue { display: flex; gap: 8px; align-items: baseline; font-size: .8rem; color: var(--ink-soft); padding: 3px 7px; border-radius: 7px; border: 1px solid transparent; transition: background .25s, border-color .25s, color .25s; }
-.clue .n { flex: none; display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 18%, var(--ground)); color: var(--ink); font: 600 .68rem 'IBM Plex Mono', monospace; }
+.clue { display: grid; grid-template-columns: 19px 1fr; gap: 1px 8px; align-items: baseline; font-size: .8rem; color: var(--ink-soft); padding: 4px 8px; border-radius: 7px; border: 1px solid transparent; transition: background .25s, border-color .25s, color .25s; }
+.clue .n { grid-row: 1 / span 2; align-self: start; display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 18%, var(--ground)); color: var(--ink); font: 600 .68rem 'IBM Plex Mono', monospace; }
 .clue.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--ink); }
 .clue.on .n { background: var(--gold); }
+.clue .cl { grid-column: 2; font: 500 .82rem 'IBM Plex Mono', monospace; color: var(--ink); white-space: nowrap; overflow-x: auto; }
+.clue .tx { grid-column: 2; }
 .cluehead { margin: 2px 0 6px; font: 600 .82rem 'Spectral', serif; color: var(--ink-soft); }
-@media (prefers-reduced-motion: reduce) { .zc { transition: none; } }
+.cluehead .small { font: 400 .75rem 'IBM Plex Mono', monospace; color: var(--ink-soft); }
+/* mode tabs and play controls */
+.modetabs { display: inline-flex; border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; margin-right: 10px; }
+.mt { border: 0; background: transparent; color: var(--ink-soft); font: 500 .85rem 'IBM Plex Mono', monospace; padding: 6px 14px; cursor: pointer; }
+.mt.on { background: var(--accent); color: var(--ground); }
+/* the refutation decision tree */
+.tree { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: .8rem 'IBM Plex Mono', monospace; margin: 2px 0 12px; }
+.tree .tn { padding: 3px 9px; border-radius: 8px; border: 1px solid var(--rule); white-space: nowrap; }
+.tree .tn.assume { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.tree .tn.clash { border-color: #b03a54; color: #b03a54; }
+.tree .tn.concl { border-color: var(--accent); color: var(--accent); }
+.tree .ta { color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; }
+.tree .tl { font-size: .68rem; }
+/* play mode: live chips and flagged cells */
+.zc .chip.live { cursor: pointer; opacity: .8; transition: transform .15s, opacity .15s; }
+.zc .chip.live:hover { opacity: 1; transform: scale(1.25); }
+.zc.wrong { border-color: #b03a54; box-shadow: 0 0 0 2px color-mix(in srgb, #b03a54 45%, transparent); }
+.zc.empty { color: #b03a54; font: 600 1.1rem 'IBM Plex Mono', monospace; }
+.answer.wrong { border-color: #b03a54; background: color-mix(in srgb, #b03a54 9%, var(--ground)); }
+.answer.ok { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--ground)); }
+@media (prefers-reduced-motion: reduce) { .zc, .zc .chip.live { transition: none; } }
 </style>
 </head>
 <body>
@@ -77,19 +99,22 @@
   istanza SAT con le tracce di solutori reali (CaDiCaL, Gecode, Chuffed, aima-python) affiancate.</p>
 </header>
 <section class="controls">
-  <div class="transport"><button id="reset" type="button">Reset</button><button id="back" type="button">Back</button><button id="step" type="button">Step</button><button id="play" type="button">Play</button></div>
+  <div class="modetabs"><button id="mwatch" class="mt on" type="button">Watch</button><button id="mplay" class="mt" type="button">Play</button></div>
+  <div id="watchctl" class="transport"><button id="reset" type="button">Reset</button><button id="back" type="button">Back</button><button id="step" type="button">Step</button><button id="play" type="button">Play</button></div>
+  <div id="playctl" class="transport" style="display:none"><button id="restart" type="button">Restart</button><button id="hint" type="button">Hint</button><button id="check" type="button">Check</button></div>
 </section>
 <ol class="steps">
-  <li><b>1</b><span data-l="en">Step the deduction; changed cells flash, the clue used lights up</span><span data-l="it" lang="it">Avanza la deduzione; le celle cambiate lampeggiano, l'indizio usato si accende</span></li>
-  <li><b>2</b><span data-l="en">Candidates shrink until each cell holds one value</span><span data-l="it" lang="it">I candidati si riducono finché ogni cella ha un solo valore</span></li>
-  <li><b>3</b><span data-l="en">A red step is a refutation: a supposition that clashes</span><span data-l="it" lang="it">Un passo rosso è una refutazione: un'ipotesi che si contraddice</span></li>
+  <li><b>1</b><span data-l="en"><b>Watch</b>: step the deduction — the clue that fires lights up and the cells it changes flash</span><span data-l="it" lang="it"><b>Guarda</b>: avanza la deduzione — l'indizio che scatta si accende e le celle cambiate lampeggiano</span></li>
+  <li><b>2</b><span data-l="en">A red step is a refutation, drawn as a decision tree: a supposition that clashes</span><span data-l="it" lang="it">Un passo rosso è una refutazione, disegnata come albero di decisione: un'ipotesi che si contraddice</span></li>
+  <li><b>3</b><span data-l="en"><b>Play</b>: click a candidate to rule it out yourself; ask for a hint or check your grid</span><span data-l="it" lang="it"><b>Gioca</b>: clicca un candidato per escluderlo tu; chiedi un suggerimento o verifica la griglia</span></li>
 </ol>
 <p id="event" class="event" aria-live="polite"></p>
 <p id="count" class="count"></p>
-<div id="answer" class="answer" style="display:none"></div>
+<div id="tree" class="tree" style="display:none"></div>
+<div id="banner" class="answer" style="display:none"></div>
 <main class="single">
   <div class="gridwrap"><div id="grid" class="zgrid"></div></div>
-  <p class="cluehead"><span data-l="en">The clues</span><span data-l="it" lang="it">Gli indizi</span></p>
+  <p class="cluehead"><span data-l="en">The clues as position constraints</span><span data-l="it" lang="it">Gli indizi come vincoli di posizione</span> <span class="small">—</span> <span class="small" data-l="en">h(x) is the house (1–5) of x</span><span class="small" data-l="it" lang="it">h(x) è la casa (1–5) di x</span></p>
   <div id="clues" class="clues"></div>
 </main>
 <footer><span data-l="en">Scene of opt-playground: the Zebra puzzle solved by logical deduction (unit
