@@ -13,13 +13,16 @@ import { t, onLang } from './i18n.js';
 const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------------ operators
+// the Fibonacci numbers of the 2584 variant, the sequence 1, 1, 2, 3, 5, ...; the
+// two 1s are consecutive, so a pair of 1s merges into 2, and every other merge is
+// of two consecutive values (1+2=3, 2+3=5, ...)
 const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181];
 const fibNext = new Map(fib.slice(0, -1).map((v, i) => [v, fib[i + 1]]));
-const isFibPair = (a, b) => fibNext.get(a) === b || fibNext.get(b) === a;
+const isFibPair = (a, b) => (a === 1 && b === 1) || fibNext.get(a) === b || fibNext.get(b) === a;
 const OPS = {
   pow2: { group: 2, can: (a, b) => a === b, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 2 : 4, goals: [1024, 2048, 8192], goal: 2048, name: ['×2 (classic)', '×2 (classico)'] },
   fib: { group: 2, can: isFibPair, merge: (a, b) => a + b, spawn: () => Math.random() < 0.9 ? 1 : 2, goals: [610, 2584], goal: 2584, name: ['Fibonacci', 'Fibonacci'] },
-  tri: { group: 3, can: (a, b) => a === b, merge: a => a * 3, spawn: () => Math.random() < 0.9 ? 1 : 3, goals: [243, 729, 2187], goal: 729, name: ['×3 (Triple)', '×3 (Triple)'] },
+  tri: { group: 3, can: (a, b) => a === b, merge: a => a * 3, spawn: () => Math.random() < 0.9 ? 1 : 3, goals: [27, 81, 243], goal: 81, name: ['×3 (Triple)', '×3 (Triple)'] },
 };
 let OP = OPS.pow2, N = 4, GOAL = 2048;
 
