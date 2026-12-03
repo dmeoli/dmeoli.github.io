@@ -126,7 +126,7 @@ function build() {
 }
 
 // ------------------------------------------------------------------ view
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById('zl-' + id);
 const cellCands = (s, c, h) => CATS[c].filter(v => s[c][v].includes(h));
 let mode = 'watch', pos = 0, timer = null;
 
@@ -262,7 +262,6 @@ function renderClues() {
   });
 }
 function words() {
-  document.title = t('Zebra by logic', 'Zebra per logica');
   $('mwatch').textContent = t('Watch', 'Guarda'); $('mplay').textContent = t('Play', 'Gioca');
   $('step').textContent = t('Step', 'Passo'); $('back').textContent = t('Back', 'Indietro'); $('reset').textContent = t('Reset', 'Ricomincia');
   $('play').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');
