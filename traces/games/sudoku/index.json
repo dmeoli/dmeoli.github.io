@@ -41,19 +41,6 @@
    "sample": false
   },
   {
-   "file": "sudoku-easy1-aima-cdcl.jsonl",
-   "instance": "sudoku-easy1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "sudoku-easy1-cadical.jsonl",
    "instance": "sudoku-easy1",
    "solver": {
@@ -131,19 +118,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "sudoku-harder1-aima-cdcl.jsonl",
-   "instance": "sudoku-harder1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },

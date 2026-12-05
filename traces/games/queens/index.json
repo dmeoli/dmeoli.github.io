@@ -28,19 +28,6 @@
    "sample": false
   },
   {
-   "file": "queens-12-aima-cdcl.jsonl",
-   "instance": "queens-12",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "queens-12-aima-dpll.jsonl",
    "instance": "queens-12",
    "solver": {
@@ -148,19 +135,6 @@
    "sample": false
   },
   {
-   "file": "queens-20-aima-cdcl.jsonl",
-   "instance": "queens-20",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "queens-20-aima-dpll.jsonl",
    "instance": "queens-20",
    "solver": {
@@ -264,19 +238,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "queens-8-aima-cdcl.jsonl",
-   "instance": "queens-8",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },

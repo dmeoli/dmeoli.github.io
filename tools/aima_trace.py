@@ -2,7 +2,7 @@
 """Records traces of the solvers of aima-python for the games of the
 playground (docs/study-search-games.md, section 5.1): the CSP solvers
 (backtracking with MRV and forward checking or MAC, AC-3 alone,
-min-conflicts) on the CSP of an instance, and the SAT solvers (DPLL, CDCL,
+min-conflicts) on the CSP of an instance, and the SAT solvers (DPLL and
 WalkSAT) on the CNF that src/arena/translate.py writes for it, the same that
 SMS++ reads, with the variables numbered alike, so that the lanes of aima
 and of SMS++ are drawn by the same replay.
@@ -395,60 +395,6 @@ def run_dpll(L, s, sym_index, R):
         L.dpll, L.find_pure_symbol, L.find_unit_clause = dpll, pure, unit
 
 
-def run_cdcl(L, s, sym_index, R):
-    """CDCL of aima.logic; a propagate event gives, for each literal, the
-    clause that forced it (reasons: the antecedent that unit_propagation
-    writes on the edges of the implication graph into the literal, or the
-    literal alone for a clause of one literal), and a conflict the clause
-    falsified (clause, the antecedent of the conflict node K) and the clause
-    that conflict_analysis learns from it (learned)."""
-    dec, up, bj, ca = L.assign_decision_literal, L.unit_propagation, L.backjump, L.conflict_analysis
-    lits = lambda c: clause_lits(L, sym_index, c)
-
-    def reason(G, P, value):
-        pred = list(G.pred[P])
-        return lits(G[pred[0]][P]['antecedent']) if pred else [number(sym_index, P, value)]
-
-    def w_dec(symbols, model, scores, G, dl):
-        before = set(model)
-        dec(symbols, model, scores, G, dl)
-        (P,) = set(model) - before
-        R.n['decisions'] += 1
-        R.level = dl
-        R.emit({'type': 'decide', 'level': dl, 'lit': number(sym_index, P, model[P])})
-
-    def w_up(clauses, symbols, model, G, dl):
-        before = set(model)
-        r = up(clauses, symbols, model, G, dl)
-        new = [P for P in model if P not in before]
-        # the literals in the order of their propagation, 9 to an event, so that
-        # a propagation that fills a whole Sudoku is seen spreading
-        for i in range(0, len(new), 9):
-            R.n['propagations'] += len(new[i:i + 9])
-            R.emit({'type': 'propagate', 'level': dl, 'lits': [number(sym_index, P, model[P]) for P in new[i:i + 9]],
-                    'reasons': [reason(G, P, model[P]) for P in new[i:i + 9]]})
-        if r:
-            R.n['conflicts'] += 1
-            R.emit({'type': 'conflict', 'level': dl, 'clause': lits(next(G[p]['K']['antecedent'] for p in G.pred['K']))})
-        return r
-
-    def w_ca(G, dl):
-        out = ca(G, dl)
-        assert R.events[-1]['type'] == 'conflict'
-        R.events[-1]['learned'] = lits(out[1])
-        return out
-
-    def w_bj(symbols, model, G, dl=0):
-        bj(symbols, model, G, dl)
-        R.level = dl
-        R.emit({'type': 'backtrack', 'level': dl, **({'restart': True} if dl == 0 else {})})
-    L.assign_decision_literal, L.unit_propagation, L.backjump, L.conflict_analysis = w_dec, w_up, w_bj, w_ca
-    try:
-        return L.cdcl_satisfiable(s)
-    finally:
-        L.assign_decision_literal, L.unit_propagation, L.backjump, L.conflict_analysis = dec, up, bj, ca
-
-
 def run_walksat(L, s, sym_index, R, max_flips):
     code = L.WalkSAT.__code__
     last = {}
@@ -756,16 +702,15 @@ ALGOS = {
     'ac3': ('AC-3', 'csp', ['assigns', 'prunings', 'backtracks', 'wipeouts']),
     'minconf': ('Min-conflicts', 'local search', ['assigns', 'conflicted']),
     'dpll': ('DPLL', 'sat', ['decisions', 'propagations', 'conflicts', 'backtracks']),
-    'cdcl': ('CDCL', 'sat', ['decisions', 'propagations', 'conflicts']),
     'walksat': ('WalkSAT', 'local search', ['flips']),
     'gac': ('GAC with domain splitting', 'csp', ['splits', 'prunings', 'checks', 'backtracks', 'wipeouts']),
 }
 # the solvers run on each game, those that end in time on its instances
-PLAN = {'coloring': ['bt-fc', 'bt-mac', 'minconf', 'dpll', 'cdcl', 'walksat'],
-        'queens': ['bt-fc', 'bt-mac', 'minconf', 'dpll', 'cdcl', 'walksat'],
-        'sudoku': ['ac3', 'bt-fc', 'bt-mac', 'cdcl'],
-        'zebra': ['ac3', 'bt-fc', 'bt-mac', 'minconf', 'dpll', 'cdcl', 'walksat'],
-        'kakuro': ['gac', 'dpll', 'cdcl'], 'crypto': ['gac', 'dpll', 'cdcl'], 'crossword': ['gac', 'dpll', 'cdcl']}
+PLAN = {'coloring': ['bt-fc', 'bt-mac', 'minconf', 'dpll', 'walksat'],
+        'queens': ['bt-fc', 'bt-mac', 'minconf', 'dpll', 'walksat'],
+        'sudoku': ['ac3', 'bt-fc', 'bt-mac'],
+        'zebra': ['ac3', 'bt-fc', 'bt-mac', 'minconf', 'dpll', 'walksat'],
+        'kakuro': ['gac', 'dpll'], 'crypto': ['gac', 'dpll'], 'crossword': ['gac', 'dpll']}
 # the instances of the games that have no trace of SMS++ yet to list them
 INSTANCES = {'zebra': ['zebra'], 'kakuro': ['kakuro-2', 'kakuro-3', 'kakuro-4'], 'crypto': ['crypto-send', 'crypto-two'],
              'crossword': ['crossword-1']}
@@ -815,7 +760,7 @@ def record(aima, game, name, algo, out, cap, timeout, seed):
             symbols = [x[0].upper() + x[1:] for x in hdr['encoding']['symbols']]
             sym_index = {s: i + 1 for i, s in enumerate(symbols)}
             _, s = sentence(L, symbols, clauses)
-            res = (run_dpll(L, s, sym_index, R) if algo == 'dpll' else run_cdcl(L, s, sym_index, R) if algo == 'cdcl'
+            res = (run_dpll(L, s, sym_index, R) if algo == 'dpll'
                    else run_walksat(L, s, sym_index, R, 3000))
             if res:
                 status = 'sat'

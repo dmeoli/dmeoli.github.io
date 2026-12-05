@@ -28,19 +28,6 @@
    "sample": false
   },
   {
-   "file": "australia-aima-cdcl.jsonl",
-   "instance": "australia",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "australia-aima-dpll.jsonl",
    "instance": "australia",
    "solver": {
@@ -144,19 +131,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "france-aima-cdcl.jsonl",
-   "instance": "france",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },
@@ -268,19 +242,6 @@
    "sample": false
   },
   {
-   "file": "planar-easy-1-aima-cdcl.jsonl",
-   "instance": "planar-easy-1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "planar-easy-1-aima-dpll.jsonl",
    "instance": "planar-easy-1",
    "solver": {
@@ -384,19 +345,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "planar-easy-2-aima-cdcl.jsonl",
-   "instance": "planar-easy-2",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },
@@ -508,19 +456,6 @@
    "sample": false
   },
   {
-   "file": "planar-easy-3-aima-cdcl.jsonl",
-   "instance": "planar-easy-3",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "planar-easy-3-aima-dpll.jsonl",
    "instance": "planar-easy-3",
    "solver": {
@@ -624,19 +559,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "planar-hard-1-aima-cdcl.jsonl",
-   "instance": "planar-hard-1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },
@@ -748,19 +670,6 @@
    "sample": false
   },
   {
-   "file": "planar-hard-2-aima-cdcl.jsonl",
-   "instance": "planar-hard-2",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "planar-hard-2-aima-dpll.jsonl",
    "instance": "planar-hard-2",
    "solver": {
@@ -864,19 +773,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "planar-hard-3-aima-cdcl.jsonl",
-   "instance": "planar-hard-3",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },
@@ -988,19 +884,6 @@
    "sample": false
   },
   {
-   "file": "planar-medium-1-aima-cdcl.jsonl",
-   "instance": "planar-medium-1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "planar-medium-1-aima-dpll.jsonl",
    "instance": "planar-medium-1",
    "solver": {
@@ -1104,19 +987,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "planar-medium-2-aima-cdcl.jsonl",
-   "instance": "planar-medium-2",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },
@@ -1228,19 +1098,6 @@
    "sample": false
   },
   {
-   "file": "planar-medium-3-aima-cdcl.jsonl",
-   "instance": "planar-medium-3",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "planar-medium-3-aima-dpll.jsonl",
    "instance": "planar-medium-3",
    "solver": {
@@ -1344,19 +1201,6 @@
     "paradigm": "csp",
     "code": "aima-python f2b817e",
     "config": "bt-mac"
-   },
-   "sample": false
-  },
-  {
-   "file": "usa-aima-cdcl.jsonl",
-   "instance": "usa",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },

@@ -2,19 +2,6 @@
  "game": "crypto",
  "traces": [
   {
-   "file": "crypto-send-aima-cdcl.jsonl",
-   "instance": "crypto-send",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "crypto-send-aima-dpll.jsonl",
    "instance": "crypto-send",
    "solver": {
@@ -79,19 +66,6 @@
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
-   },
-   "sample": false
-  },
-  {
-   "file": "crypto-two-aima-cdcl.jsonl",
-   "instance": "crypto-two",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },

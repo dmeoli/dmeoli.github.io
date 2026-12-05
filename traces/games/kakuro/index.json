@@ -2,19 +2,6 @@
  "game": "kakuro",
  "traces": [
   {
-   "file": "kakuro-2-aima-cdcl.jsonl",
-   "instance": "kakuro-2",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "kakuro-2-aima-dpll.jsonl",
    "instance": "kakuro-2",
    "solver": {
@@ -83,19 +70,6 @@
    "sample": false
   },
   {
-   "file": "kakuro-3-aima-cdcl.jsonl",
-   "instance": "kakuro-3",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "kakuro-3-aima-dpll.jsonl",
    "instance": "kakuro-3",
    "solver": {
@@ -160,19 +134,6 @@
     "code": "minizinc 2.8.5",
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
-   },
-   "sample": false
-  },
-  {
-   "file": "kakuro-4-aima-cdcl.jsonl",
-   "instance": "kakuro-4",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
    },
    "sample": false
   },

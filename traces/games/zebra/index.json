@@ -41,19 +41,6 @@
    "sample": false
   },
   {
-   "file": "zebra-aima-cdcl.jsonl",
-   "instance": "zebra",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "zebra-aima-dpll.jsonl",
    "instance": "zebra",
    "solver": {

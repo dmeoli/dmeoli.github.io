@@ -2,19 +2,6 @@
  "game": "crossword",
  "traces": [
   {
-   "file": "crossword-1-aima-cdcl.jsonl",
-   "instance": "crossword-1",
-   "solver": {
-    "id": "aima-cdcl",
-    "name": "aima CDCL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "cdcl"
-   },
-   "sample": false
-  },
-  {
    "file": "crossword-1-aima-dpll.jsonl",
    "instance": "crossword-1",
    "solver": {
