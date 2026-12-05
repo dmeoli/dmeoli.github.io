@@ -2,32 +2,6 @@
  "game": "crossword",
  "traces": [
   {
-   "file": "crossword-1-aima-dpll.jsonl",
-   "instance": "crossword-1",
-   "solver": {
-    "id": "aima-dpll",
-    "name": "aima DPLL",
-    "block": "aima-python",
-    "paradigm": "sat",
-    "code": "aima-python f2b817e",
-    "config": "dpll"
-   },
-   "sample": false
-  },
-  {
-   "file": "crossword-1-aima-gac.jsonl",
-   "instance": "crossword-1",
-   "solver": {
-    "id": "aima-gac",
-    "name": "aima GAC with domain splitting",
-    "block": "aima-python",
-    "paradigm": "csp",
-    "code": "aima-python f2b817e",
-    "config": "gac"
-   },
-   "sample": false
-  },
-  {
    "file": "crossword-1-cadical.jsonl",
    "instance": "crossword-1",
    "solver": {
