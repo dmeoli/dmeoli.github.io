@@ -692,6 +692,7 @@ footer {
 .sections .menu { display: inline-flex; flex-direction: column; align-items: center; gap: var(--f5); max-width: 100%; }
 .sections .row1 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f5) var(--f21); }
 .sections .row2, .sections .row3, .sections .row4 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f5) var(--f21); }
+.sections .row3 { column-gap: calc(3 * var(--f34)); }   /* the two ventures spaced so the rows narrow evenly */
 @media (max-width: 760px) {
   .sections .menu { display: flex; }
   .sections .row1, .sections .row2, .sections .row3, .sections .row4 { justify-content: center; padding: 0; }
