@@ -685,22 +685,23 @@ footer {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--f13) var(--f8); }
   .gallery figcaption { font-size: var(--s-05); }
 }
-/* the second row of the menu: the scenes of optimization and of machine
-   learning, translate and art, apart from the academic sections, smaller and
-   in the lilac of the accent; the two rows are centred on each other */
+/* the rows below the first: the scenes of optimization and of machine
+   learning, the games and art, and on the last row the two ventures, Prisma
+   MD and Vernacvla Italiae, smaller and in the lilac of the accent; the rows
+   are centred on each other */
 .sections .menu { display: inline-flex; flex-direction: column; align-items: center; gap: var(--f5); max-width: 100%; }
 .sections .row1 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f5) var(--f21); }
-.sections .row2, .sections .row3 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f5) var(--f21); }
+.sections .row2, .sections .row3, .sections .row4 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f5) var(--f21); }
 @media (max-width: 760px) {
   .sections .menu { display: flex; }
-  .sections .row1, .sections .row2, .sections .row3 { justify-content: center; padding: 0; }
+  .sections .row1, .sections .row2, .sections .row3, .sections .row4 { justify-content: center; padding: 0; }
   .links { justify-content: center; }
   .contact { grid-template-columns: minmax(0, 1fr); }
 }
 .sections a.side { font-size: var(--s-075); color: var(--heading); letter-spacing: .146em; }
 .sections a.side:hover, .sections a.side:focus-visible, .sections a.side[aria-current="true"] { color: var(--accent); }
 @media (max-width: 30rem) {
-  .sections .row2, .sections .row3 { flex-wrap: nowrap; column-gap: 1rem; }
+  .sections .row2, .sections .row3, .sections .row4 { flex-wrap: nowrap; column-gap: 1rem; }
   .sections a.side { font-size: min(var(--s-075), 2.6vw); letter-spacing: .03em; white-space: nowrap; }
 }
 /* a scene of play opened over the page, as wide as the screen, with the
@@ -1175,14 +1176,16 @@ footer {
   <a class="side" href="/optimization" data-l="en" data-section="optimization">Optimization</a><a class="side" href="/ottimizzazione" data-l="it" lang="it" data-section="optimization">Ottimizzazione</a>
   <a class="side" href="/ml" data-l="en" data-section="ml">Machine Learning</a><a class="side" href="/ml" data-l="it" lang="it" data-section="ml">Machine learning</a>
   <a class="side" href="/experts" data-l="en" data-section="experts">Expert Systems</a><a class="side" href="/esperti" data-l="it" lang="it" data-section="experts">Sistemi esperti</a>
-  <a class="side" href="/prisma-md/">Prisma MD</a>
   </div>
   <div class="row3">
-  <a class="side" href="https://vernacvla-italiae.github.io" data-l="en">Translate</a><a class="side" href="https://vernacvla-italiae.github.io" data-l="it" lang="it">Traduci</a>
   <a class="side" href="/games" data-l="en" data-section="games">Games</a><a class="side" href="/giochi" data-l="it" lang="it" data-section="games">Giochi</a>
   <a class="side" href="/sky" data-l="en" data-section="sky">Sky</a><a class="side" href="/cielo" data-l="it" lang="it" data-section="sky">Cielo</a>
   <a class="side" href="/forms" data-l="en" data-section="forms">Forms</a><a class="side" href="/forme" data-l="it" lang="it" data-section="forms">Forme</a>
   <a class="side" href="/art" data-l="en" data-section="art">Art</a><a class="side" href="/arte" data-l="it" lang="it" data-section="art">Arte</a>
+  </div>
+  <div class="row4">
+  <a class="side" href="/prisma-md/">Prisma MD</a>
+  <a class="side" href="https://vernacvla-italiae.github.io">Vernacvla Itali&aelig;</a>
   </div>
   </div>
 </nav>
