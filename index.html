@@ -396,6 +396,7 @@ section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); sc
 /* and then the menu already names the section: its title leaves the left
    column, kept only for screen readers, and the body takes the whole width */
 .paged main > section > .grid { grid-template-columns: minmax(0, 1fr); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .paged main > section > .grid > h2 {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
@@ -3241,6 +3242,7 @@ Decomposition methods and solvers for large-scale
 </footer>
 
 </div>
+<p class="sr" id="say" aria-live="polite"></p>
 <dialog class="lightbox" id="artbox" aria-label="Artwork" data-label-it="Opera"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
 <dialog class="agegate" id="agegate" aria-labelledby="agegate-t">
   <h3 id="agegate-t"><span data-l="en">Artistic nudity</span><span data-l="it" lang="it">Nudo artistico</span></h3>
@@ -3680,20 +3682,26 @@ Decomposition methods and solvers for large-scale
 </script>
 <script>
   /* BibTeX of a publication: copied to the clipboard, or opened as a file
-     where the clipboard cannot be written */
+     where the clipboard cannot be written. Safari writes the clipboard only
+     within the click, so the entry goes there as the promise of its text;
+     the word "copied" is also said to the screen readers */
   (function () {
-    var cites = document.querySelectorAll('a.cite');
+    var cites = document.querySelectorAll('a.cite'), say = document.getElementById('say');
     for (var i = 0; i < cites.length; i++)
       cites[i].addEventListener('click', function (e) {
         if (!navigator.clipboard || !window.fetch) return;
         e.preventDefault();
-        var a = this;
-        fetch(a.href).then(function (r) { return r.text(); })
-          .then(function (t) { return navigator.clipboard.writeText(t); })
-          .then(function () {
-            a.textContent = document.documentElement.getAttribute('data-lang') === 'it'
-                            ? 'copiato' : 'copied';
-            setTimeout(function () { a.textContent = 'BibTeX'; }, 1500);
+        var a = this, it = document.documentElement.getAttribute('data-lang') === 'it',
+            text = fetch(a.href).then(function (r) { if (!r.ok) throw r; return r.text(); }),
+            plain = function () { return text.then(function (t) { return navigator.clipboard.writeText(t); }); },
+            w = window.ClipboardItem && navigator.clipboard.write
+              ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(function (t) {
+                  return new Blob([t], { type: 'text/plain' }); }) })]).catch(plain)
+              : plain();
+        w.then(function () {
+            a.textContent = it ? 'copiato' : 'copied';
+            if (say) say.textContent = it ? 'BibTeX copiato negli appunti' : 'BibTeX copied to the clipboard';
+            setTimeout(function () { a.textContent = 'BibTeX'; if (say) say.textContent = ''; }, 1500);
           }, function () { location.href = a.href; });
       });
   })();

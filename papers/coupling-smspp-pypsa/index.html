@@ -127,6 +127,7 @@ button.cite { font: inherit; font-family: var(--mono); font-size: var(--s-075); 
   color: var(--heading); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 2px 8px; cursor: pointer;
   margin-top: var(--f8); }
 button.cite:hover, button.cite:focus-visible { color: var(--accent); border-color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
@@ -161,15 +162,23 @@ button.cite:hover, button.cite:focus-visible { color: var(--accent); border-colo
   doi       = {10.1109/EEEIC/ICPSEurope64998.2025.11169291}
 }</pre>
   <button class="cite" type="button">Copy BibTeX</button>
+  <p class="sr" aria-live="polite"></p>
 </main>
 <script>
-  // copies the BibTeX entry of the paper
+  // copies the BibTeX entry of the paper, within the click as Safari wants,
+  // and says so to the screen readers; without a clipboard the entry is
+  // selected, ready to be copied by hand
   document.querySelector('button.cite').addEventListener('click', function () {
-    var b = this;
-    navigator.clipboard.writeText(document.querySelector('pre').textContent).then(function () {
-      b.textContent = 'Copied';
-      setTimeout(function () { b.textContent = 'Copy BibTeX'; }, 1500);
-    });
+    var b = this, pre = document.querySelector('pre'), say = document.querySelector('.sr');
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    if (!navigator.clipboard) { select(); return; }
+    navigator.clipboard.writeText(pre.textContent).then(function () {
+      b.textContent = 'Copied'; say.textContent = 'BibTeX copied to the clipboard';
+      setTimeout(function () { b.textContent = 'Copy BibTeX'; say.textContent = ''; }, 1500);
+    }, select);
   });
 </script>
 </body>
