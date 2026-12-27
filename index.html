@@ -3635,7 +3635,7 @@ Decomposition methods and solvers for large-scale
       var nav = document.querySelector('.sections'),
           y = document.querySelector('main').getBoundingClientRect().top +
               window.scrollY - nav.offsetHeight;
-      if (window.scrollY > y) window.scrollTo(0, y);
+      if (window.scrollY > y) { window.dmeoliJump = true; window.scrollTo(0, y); }
     }
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
@@ -3679,6 +3679,7 @@ Decomposition methods and solvers for large-scale
     }
     function land() {
       var t = anchor(), m = document.querySelector('main').getBoundingClientRect().top;
+      window.dmeoliJump = true;
       if (t) t.scrollIntoView({ block: 'start' });
       else if (m > innerHeight / 2) window.scrollTo(0, m + window.scrollY - document.querySelector('.sections').offsetHeight);
       return window.scrollY;
@@ -4202,6 +4203,8 @@ Decomposition methods and solvers for large-scale
         narrow = matchMedia('(max-width: 46rem)');
     window.addEventListener('scroll', function () {
       var y = window.scrollY, stuck = nav.getBoundingClientRect().top <= 0;
+      // a jump of the page to a section leaves the menu in sight
+      if (window.dmeoliJump) { window.dmeoliJump = false; nav.classList.remove('away'); last = y; return; }
       if (Math.abs(y - last) < 8) return;
       nav.classList.toggle('away', narrow.matches && stuck && y > last &&
                            !nav.contains(document.activeElement));
