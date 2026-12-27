@@ -3575,7 +3575,7 @@ Decomposition methods and solvers for large-scale
       if (how === 'push')
         history.pushState({ section: id }, '', p);
       else if (location.pathname !== p || location.search)
-        history.replaceState({ section: id }, '', p + location.hash);
+        history.replaceState(Object.assign({}, history.state, { section: id }), '', p + location.hash);
       retitle();
     }
     // the title of the tab names the section, in the language of the page,
@@ -3597,6 +3597,10 @@ Decomposition methods and solvers for large-scale
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
     window.dmeoliSection = null;
+    // the title of each section takes the focus after a click of the menu,
+    // so that the keyboard and the screen readers go on from there
+    var heads = document.querySelectorAll('main > section > .grid > h2');
+    for (var h = 0; h < heads.length; h++) heads[h].setAttribute('tabindex', '-1');
 
     // the path asked for (or an old #anchor of a section)
     var asked = new URLSearchParams(location.search).get('section'),
@@ -3620,6 +3624,32 @@ Decomposition methods and solvers for large-scale
     }
     show(current);
 
+    // a page opened on a section, or on a paragraph of it (/research#r-opt,
+    // /ricerca#r-opt-it, either name in either language), shows it at once
+    // instead of the masthead, which on a phone fills the first screens
+    function anchor() {
+      var h = decodeURIComponent(location.hash.slice(1)).replace(/-it$/, '');
+      if (!h) return null;
+      var e = document.getElementById(root.getAttribute('data-lang') === 'it' ? h + '-it' : h) ||
+              document.getElementById(h);
+      return e && e.closest('main > section.on') && e.offsetParent ? e : null;
+    }
+    function land() {
+      var t = anchor(), m = document.querySelector('main').getBoundingClientRect().top;
+      if (t) t.scrollIntoView({ block: 'start' });
+      else if (m > innerHeight / 2) window.scrollTo(0, m + window.scrollY - document.querySelector('.sections').offsetHeight);
+      return window.scrollY;
+    }
+    var nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!home && !(nav0 && /reload|back_forward/.test(nav0.type))) {
+      var landed = land();
+      // again once the fonts and the images have taken their room, unless
+      // the reader has moved meanwhile
+      window.addEventListener('load', function () {
+        if (Math.abs(window.scrollY - landed) < 2) land();
+      });
+    }
+
     // the menu, and the name of each section
     var links = document.querySelectorAll('.sections a[data-section], h2 a[data-section], a.next[data-section]');
     for (var i = 0; i < links.length; i++)
@@ -3630,9 +3660,13 @@ Decomposition methods and solvers for large-scale
         home = false;
         show(id, 'push');
         top();
+        var h2 = document.querySelector('#' + id + ' > .grid > h2');
+        if (h2) h2.focus({ preventScroll: true });
       });
     window.addEventListener('popstate', function (e) {
       var id = e.state && e.state.section;
+      // the back button that closes a work or a scene leaves the section as it is
+      if ((id || 'research') === current && !id === home) return;
       home = !id;
       show(id || 'research');
       top();
