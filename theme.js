@@ -49,16 +49,27 @@
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  // the way back goes to the section of the site that lists the scene: a form
-  // says its group in <meta name="forms-group" content="nature">
-  var path = location.pathname.replace(/\/$/, '/index.html'),
-      back = /^\/opt-playground\/(games|arena)(-[a-z]+)?(\.html)?$/.test(path)
-        ? '<a class="home" href="/games"><span data-l="en">&larr; Games</span><span data-l="it" lang="it">&larr; Giochi</span></a>'
-        : /^\/opt-playground\/(astro|sky)(-[a-z]+)?(\.html)?$/.test(path)
-        ? '<a class="home" href="/sky"><span data-l="en">&larr; Sky</span><span data-l="it" lang="it">&larr; Cielo</span></a>'
-        : /^\/opt-playground\/(index|components|benders|lp|lp3d|integer|polarity|packing-mip|simplex-path|lagrangian-dual)?(\.html)?$/.test(path)
-        ? '<a class="home" href="/optimization"><span data-l="en">&larr; Optimization</span><span data-l="it" lang="it">&larr; Ottimizzazione</span></a>'
-        : '<a class="home" href="/ml"><span data-l="en">&larr; Machine Learning</span><span data-l="it" lang="it">&larr; Machine learning</span></a>';
+  // the way back goes to the section of the site that lists the scene, named
+  // by the first segment of its path (/games/csp/sudoku/ -> Games); in this
+  // repository, where the scenes are files at the top, by the prefix of the
+  // file; a form says its group in <meta name="forms-group" content="nature">
+  var BACK = {
+        games: ['/games', 'Games', 'Giochi'],
+        optimization: ['/optimization', 'Optimization', 'Ottimizzazione'],
+        ml: ['/ml', 'Machine Learning', 'Machine learning'],
+        sky: ['/sky', 'Sky', 'Cielo'],
+        forms: ['/forms', 'Forms', 'Forme'],
+        talk: ['/optimization', 'Optimization', 'Ottimizzazione']
+      },
+      seg = location.pathname.split('/')[1] || '',
+      file = location.pathname.replace(/\/$/, '/index.html').split('/').pop(),
+      key = BACK[seg] ? seg
+        : /^(games|arena)(-[a-z0-9]+)?\.html$/.test(file) ? 'games'
+        : /^(astro|sky)(-[a-z]+)?\.html$/.test(file) ? 'sky'
+        : /^(index|components|benders|lp|lp3d|integer|polarity|packing-mip|simplex-path|lagrangian-dual)\.html$/.test(file) ? 'optimization'
+        : 'ml',
+      back = '<a class="home" href="' + BACK[key][0] + '"><span data-l="en">&larr; ' + BACK[key][1] +
+             '</span><span data-l="it" lang="it">&larr; ' + BACK[key][2] + '</span></a>';
   document.addEventListener('DOMContentLoaded', function () {
     var bar = document.createElement('div');
     bar.className = 'scenebar';
