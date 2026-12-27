@@ -7,7 +7,7 @@
 // instance" have been retired from the scenes (see init below); what remains
 // here serves the model panel and a possible return of a drawn instance.
 
-import { t } from '../i18n.js?v=e638aa6';
+import { t } from '../i18n.js?v=3062c84';
 
 // ---------------------------------------------------------------- the worker
 let W = null, seq = 0;
@@ -15,7 +15,7 @@ const waiting = new Map();
 // the one worker of the page, shared with the model of main.js
 export function worker() {
   if (W) return W;
-  W = new Worker('src/arena/pyworker.js?v=e638aa6');
+  W = new Worker('src/arena/pyworker.js?v=3062c84');
   W.addEventListener('message', e => {
     const m = e.data, w = m && waiting.get(m.id);
     if (!w) return;

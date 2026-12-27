@@ -4,9 +4,9 @@
 // side, as the contour and the 3D plots of optiml; one iteration index drives
 // both, and a click on the map moves the start.
 
-import { proxMax } from './problems/lagrangian2d.js?v=e638aa6';
-import { createSurface, niceTicks, fmt } from './learning3d.js?v=e638aa6';
-import { t as tr, onLang } from './i18n.js?v=e638aa6';
+import { proxMax } from './problems/lagrangian2d.js?v=3062c84';
+import { createSurface, niceTicks, fmt } from './learning3d.js?v=3062c84';
+import { t as tr, onLang } from './i18n.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 

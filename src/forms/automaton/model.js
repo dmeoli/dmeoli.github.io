@@ -9,7 +9,7 @@
 // plates in four layers, joined by pins with stated clearances. All lengths
 // are in mm, for a frame of about 120 mm.
 
-import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=e638aa6';
+import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=3062c84';
 
 // the layers and the hardware, mm
 export const HW = { t: 3, gap: 0.4, w: 8, pin: 1.5, axle: 2.5, spacer: 3.5, head: 3.2, headT: 1.2 };

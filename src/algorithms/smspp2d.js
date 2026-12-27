@@ -3,8 +3,8 @@
 // configuration there. SMS++ minimizes a convex f; here f = -L, and the code
 // works in the terms of SMS++ (f, its subgradients) where the rules are stated.
 
-import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=e638aa6';
-import { t } from '../i18n.js?v=e638aa6';
+import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=3062c84';
+import { t } from '../i18n.js?v=3062c84';
 
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const box = (l, m) => [Math.min(m, Math.max(0, l[0])), Math.min(m, Math.max(0, l[1]))];

@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=e638aa6';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e638aa6';
-import { SOLIDS, puzzle, play, parseMoves, writeMoves, rotation, apply, sculpture, fileName } from './model.js?v=e638aa6';
+import { t, onLang, onTheme } from '../../i18n.js?v=3062c84';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3062c84';
+import { SOLIDS, puzzle, play, parseMoves, writeMoves, rotation, apply, sculpture, fileName } from './model.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -127,7 +127,7 @@ function computeOrder() {
   if (key === orderKey) return;
   orderKey = key; orderText = '';
   if (worker) worker.terminate();
-  worker = new Worker(new URL('./group-worker.js?v=e638aa6', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./group-worker.js?v=3062c84', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => { if (data.key !== orderKey) return; orderText = data.error ? '' : data.order; facts(); };
   worker.postMessage({ solid: state.solid, kind: state.kind, depth: state.depth, key });
 }
@@ -154,7 +154,8 @@ function facts() {
 }
 
 function status() {
-  $('status').textContent = list.length ? t(`${list.length} moves from the start`, `${list.length} mosse dall'inizio`) : t('solved', 'risolto');
+  const n = list.length;
+  $('status').textContent = n ? t(`${n} ${n === 1 ? 'move' : 'moves'} from the start`, `${n} ${n === 1 ? 'mossa' : 'mosse'} dall'inizio`) : t('solved', 'risolto');
 }
 
 function legend() {
@@ -174,6 +175,11 @@ function rebuild() {
   ({ rot, cen } = play(Z, list));
   writeState(SPEC, state);
   buildMeshes(); place();
+  // the caps by number, for a turn without the pointer
+  const ax = $('axis'), was = +ax.value || 1;
+  ax.textContent = '';
+  for (let j = 1; j <= Z.axes.length; j++) ax.appendChild(new Option(String(j), String(j)));
+  ax.value = String(Math.min(was, Z.axes.length));
   if (sculpt) showSculpture(); legend(); computeOrder(); facts(); status();
 }
 
@@ -211,6 +217,7 @@ function init() {
     if (sculpt) showSculpture();
   });
   $('reset').addEventListener('click', () => { state.mv = ''; rebuild(); });
+  $('turn').addEventListener('click', () => { if (!anim && !sculpt) turn(+$('axis').value - 1, !state.rev); });
   $('undo').addEventListener('click', () => { if (!list.length || anim) return; list.pop(); state.mv = writeMoves(list); rebuild(); });
   $('sculpt').addEventListener('change', e => {
     if (e.target.checked) { sculpt = true; showSculpture(); }
@@ -226,7 +233,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=e638aa6', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o, twistAxis: list.length ? list[list.length - 1].axis : 0 }] },
+    worker: { module: new URL('./model.js?v=3062c84', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o, twistAxis: list.length ? list[list.length - 1].axis : 0 }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a twisty puzzle sculpture',
     object: 'twisty puzzle',

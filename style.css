@@ -153,6 +153,7 @@ nav.pages .in { margin-left: -1em; }
 nav.pages .it { white-space: nowrap; }
 nav.pages .d { display: inline-block; width: 1em; text-align: left; }
 nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+nav.pages a.group:hover, nav.pages a.tab:hover, nav.pages a.group:focus-visible, nav.pages a.tab:focus-visible { color: var(--accent); text-decoration: underline; }
 nav.pages .all { display: none; }
 /* inside the site the overlay bar already names the scene and closes it */
 .embedded nav.pages { display: none; }

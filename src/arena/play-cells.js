@@ -10,10 +10,10 @@
 // box holds is refused.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=e638aa6';
-import { QueensView, SudokuView, Marks } from './cells.js?v=e638aa6';
-import { BoardView } from './view3d.js?v=e638aa6';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=e638aa6';
+import { label } from '../stage3d.js?v=3062c84';
+import { QueensView, SudokuView, Marks } from './cells.js?v=3062c84';
+import { BoardView } from './view3d.js?v=3062c84';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=3062c84';
 
 // QueensView with the names of the columns (on the far side) and of the rows,
 // so that the event line can be read on it

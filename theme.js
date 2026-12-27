@@ -137,6 +137,17 @@
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !e.defaultPrevented) try { window.parent.postMessage('scene:escape', '*'); } catch (x) {}
     });
+    // a link to another page of the site (another scene, the ?print form of
+    // this one) replaces the page in the frame instead of adding an entry to
+    // the history of the site, so that closing the scene and Back act at once
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+          (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin ||
+          (a.pathname === location.pathname && a.search === location.search)) return;
+      e.preventDefault();
+      location.replace(a.href);
+    });
     return;
   }
   function dark() {
@@ -183,7 +194,15 @@
     return '<a class="home" data-l="en" href="' + b[0] + h + '">&larr; ' + b[2] + '</a>' +
            '<a class="home" data-l="it" lang="it" href="' + b[1] + h + '">&larr; ' + b[3] + '</a>';
   }
-  document.addEventListener('DOMContentLoaded', function () {
+  // the bar goes in as soon as the body opens, before the first paint, so that
+  // the page does not move down when the modules of the scene have loaded
+  // (DOMContentLoaded waits for them)
+  function onBody(fn) {
+    if (document.body) return fn();
+    var mo = new MutationObserver(function () { if (document.body) { mo.disconnect(); fn(); } });
+    mo.observe(document.documentElement, { childList: true });
+  }
+  onBody(function () {
     var bar = document.createElement('div');
     bar.className = 'scenebar';
     var form = document.querySelector('meta[name="forms-group"]');
@@ -212,9 +231,11 @@
     window.addEventListener('langchange', mark); mark();
     // on a phone the index of the scenes shows the row of this one, and the
     // others on request
-    var pages = document.querySelector('nav.pages'), all = pages && pages.querySelector('.all');
-    if (all) all.addEventListener('click', function () {
-      all.setAttribute('aria-expanded', pages.classList.toggle('open'));
+    document.addEventListener('DOMContentLoaded', function () {
+      var pages = document.querySelector('nav.pages'), all = pages && pages.querySelector('.all');
+      if (all) all.addEventListener('click', function () {
+        all.setAttribute('aria-expanded', pages.classList.toggle('open'));
+      });
     });
   });
 })();

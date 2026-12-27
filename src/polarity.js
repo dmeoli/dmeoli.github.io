@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
-import { setTex } from './tex.js?v=e638aa6';
-import { t, onLang, onTheme } from './i18n.js?v=e638aa6';
+import { setTex } from './tex.js?v=3062c84';
+import { t, onLang, onTheme } from './i18n.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 const phi = (1 + Math.sqrt(5)) / 2;

@@ -6,7 +6,7 @@
 // tiles change only as the trace says.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=e638aa6';
+import { stage3d, clear } from '../stage3d.js?v=3062c84';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

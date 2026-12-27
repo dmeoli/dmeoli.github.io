@@ -8,13 +8,13 @@
 // position has no recorded trace, with the port of engine.js.
 
 import * as THREE from 'three';
-import { t, bi, onLang } from '../i18n.js?v=e638aa6';
-import { GameBoard, cellName } from './board.js?v=e638aa6';
-import { parseTrace, fmt, same } from './replay.js?v=e638aa6';
-import { TreePanel } from './gametree.js?v=e638aa6';
-import * as E from './engine.js?v=e638aa6';
-import { attachCode } from '../arena/pseudocode.js?v=e638aa6';
-import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=e638aa6';
+import { t, bi, onLang } from '../i18n.js?v=3062c84';
+import { GameBoard, cellName } from './board.js?v=3062c84';
+import { parseTrace, fmt, same } from './replay.js?v=3062c84';
+import { TreePanel } from './gametree.js?v=3062c84';
+import * as E from './engine.js?v=3062c84';
+import { attachCode } from '../arena/pseudocode.js?v=3062c84';
+import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game, C4 = GAME === 'connect4';
@@ -154,8 +154,8 @@ class YouLane {
     this.art.classList.toggle('conflict', this.kind === 'conflict');
     this.art.classList.toggle('solved', this.kind === 'end');
     this.art.querySelector('.howto').textContent = C4
-      ? t('Click a column to drop your disc; the search answers with its move. Drag to turn the board.', 'Fai clic su una colonna per lasciar cadere il tuo disco; la ricerca risponde con la sua mossa. Trascina per ruotare la tavola.')
-      : t('Click an empty cell to play your mark; the search answers with its move. Drag to turn the board.', 'Fai clic su una cella vuota per mettere il tuo segno; la ricerca risponde con la sua mossa. Trascina per ruotare la tavola.');
+      ? t('Click a column to drop your disc (or, on the board, choose it with the arrow keys and press Enter); the search answers with its move. Drag to turn the board.', 'Fai clic su una colonna per lasciar cadere il tuo disco (o, sulla tavola, sceglila con le frecce e premi Invio); la ricerca risponde con la sua mossa. Trascina per ruotare la tavola.')
+      : t('Click an empty cell to play your mark (or, on the board, choose it with the arrow keys and press Enter); the search answers with its move. Drag to turn the board.', 'Fai clic su una cella vuota per mettere il tuo segno (o, sulla tavola, sceglila con le frecce e premi Invio); la ricerca risponde con la sua mossa. Trascina per ruotare la tavola.');
   }
   refuse(en, it) {
     this.refused++;
@@ -276,6 +276,37 @@ class YouLane {
       this.view.setHover(C4 ? E.dropCell(this.g, this.s, p) : (this.s.board[E.key(...p)] ? null : p));
     });
     cv.addEventListener('pointerleave', () => this.view.setHover(null));
+    // the keyboard: the board takes the focus, the arrows move the cell (the
+    // column in connect four) and Enter or Space plays it; the line under the
+    // title (aria-live) says the move and the answer of the search
+    const g = this.g;
+    let cur = C4 ? Math.ceil(g.v / 2) : [Math.ceil(g.h / 2), Math.ceil(g.v / 2)];
+    cv.tabIndex = 0;
+    cv.setAttribute('role', 'application');
+    const name = () => C4 ? t(`column ${cur}`, `colonna ${cur}`) : cellName(false, cur);
+    const label = () => cv.setAttribute('aria-label', t(`your board, ${name()}: the arrow keys choose, Enter plays`,
+                                                         `la tua tavola, ${name()}: le frecce scelgono, Invio gioca`));
+    const hover = () => {
+      label();
+      if (E.terminal(this.s)) { this.view.setHover(null); return; }
+      this.view.setHover(C4 ? E.dropCell(g, this.s, cur) : (this.s.board[E.key(...cur)] ? null : cur));
+    };
+    label();
+    cv.addEventListener('focus', hover);
+    cv.addEventListener('blur', () => this.view.setHover(null));
+    cv.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (d) {
+        e.preventDefault();
+        if (C4) cur = Math.min(g.v, Math.max(1, cur + d[1]));
+        else cur = [Math.min(g.h, Math.max(1, cur[0] + d[0])), Math.min(g.v, Math.max(1, cur[1] + d[1]))];
+        hover();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.act(C4 ? cur : [...cur]);
+        hover();
+      }
+    });
     // for the tests: the point of the canvas where a cell or a column is picked
     this.where = c => {
       const v = new THREE.Vector3(...this.view.at(...(C4 ? [3, c] : c))).project(S.camera), r = cv.getBoundingClientRect();

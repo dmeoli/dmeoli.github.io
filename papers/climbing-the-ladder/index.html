@@ -125,11 +125,15 @@ button.cite:hover, button.cite:focus-visible { color: var(--accent); border-colo
 <main class="page">
   <p class="back"><a href="/publications#p1">&larr; Donato, Maria Meoli</a></p>
   <script>
-    /* back to the entry of the paper, in the language of the visitor: the
-       home reads the name of the path as the language of the visit */
+    /* back to the entry of the paper, in the language of the visit: the
+       home reads the name of the path as that language without storing it,
+       so the page it came from says it first, then the choice stored */
     (function () {
-      var l = null, a = document.querySelector('.back a');
-      try { l = localStorage.getItem('lang'); } catch (e) {}
+      var l = null, a = document.querySelector('.back a'), r = null;
+      try { r = new URL(document.referrer); } catch (e) {}
+      if (r && r.origin === location.origin && /^\/(pubblicazioni|publications)(\/|$)/.test(r.pathname))
+        l = r.pathname.indexOf('/pubblicazioni') === 0 ? 'it' : 'en';
+      else try { l = localStorage.getItem('lang'); } catch (e) {}
       if (l === 'it' || (!l && /^it/i.test(navigator.language || ''))) a.href = '/pubblicazioni#p1';
     })();
   </script>

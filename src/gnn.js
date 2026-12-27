@@ -7,12 +7,12 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=e638aa6';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=e638aa6';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=e638aa6';
-import { rng } from './nn.js?v=e638aa6';
-import { setTex } from './tex.js?v=e638aa6';
-import { t, onLang, onTheme } from './i18n.js?v=e638aa6';
+import { createModel, forward, incoming } from './gnn-model.js?v=3062c84';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=3062c84';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=3062c84';
+import { rng } from './nn.js?v=3062c84';
+import { setTex } from './tex.js?v=3062c84';
+import { t, onLang, onTheme } from './i18n.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };

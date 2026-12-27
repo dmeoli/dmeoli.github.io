@@ -5,10 +5,10 @@
 // experts over the epochs. The colours are the tokens of style.css and the
 // --x0 ... --x7 of the page, read at every draw so that both themes work.
 
-import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=e638aa6';
-import { rng } from './nn.js?v=e638aa6';
-import { t as tx, onLang, onTheme } from './i18n.js?v=e638aa6';
-import { texClear, texSet } from './tex.js?v=e638aa6';
+import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=3062c84';
+import { rng } from './nn.js?v=3062c84';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3062c84';
+import { texClear, texSet } from './tex.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 

@@ -6,10 +6,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=e638aa6';
-import { printPanel } from '../../print/index.js?v=e638aa6';
-import { presets, fileName } from './model.js?v=e638aa6';
-import { build } from './viewgeom.js?v=e638aa6';
+import { t, onLang, onTheme } from '../../i18n.js?v=3062c84';
+import { printPanel } from '../../print/index.js?v=3062c84';
+import { presets, fileName } from './model.js?v=3062c84';
+import { build } from './viewgeom.js?v=3062c84';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -79,7 +79,7 @@ function setup() {
 
 /* ------------------------------------------- the worker of the view ---- */
 
-const worker = new Worker(new URL('./view.js?v=e638aa6', import.meta.url), { type: 'module' });
+const worker = new Worker(new URL('./view.js?v=3062c84', import.meta.url), { type: 'module' });
 let asked = 0, busy = false, again = false, first = true;
 const opts = () => ({ text: state.text, n: state.n, delta: state.delta, tropism: state.tropism, exp: state.exp, tip: state.tip, seed: state.seed });
 function rebuild() {
@@ -210,7 +210,7 @@ function printSetup() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=e638aa6', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
+    worker: { module: new URL('./model.js?v=3062c84', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, an L-system plant',
     object: 'plant',
