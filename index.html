@@ -957,6 +957,20 @@ footer {
 @media (max-width: 46rem) {
   .aura { inset: var(--f21) 16px auto 16px; width: auto; max-height: calc(100vh - var(--f34)); }
 }
+/* on a phone the menu comes right after the name and the role, before the
+   mottos, the ventures and the links, so that the sections are reached
+   without scrolling the whole masthead; the masthead and its column give
+   their children to the page, which orders them (the desktop is untouched) */
+@media (max-width: 46rem) {
+  .page { display: flex; flex-direction: column; row-gap: var(--f8); }
+  .masthead, .masthead > .intro { display: contents; }
+  .masthead > .portrait { order: 1; margin-bottom: var(--f13); }
+  .intro > .eyebrow, .intro > h1, .intro > .role { order: 2; }
+  .page > .sections { order: 3; margin-top: var(--f13); margin-bottom: var(--f8); }
+  .intro > .mottos, .intro > .standfirst, .intro > .venture, .intro > .creed, .intro > .links { order: 4; }
+  .page > main { order: 5; margin-top: var(--f21); }
+  .page > footer { order: 6; }
+}
 </style>
 <script>
   /* the aura: the visitor may move the whole palette to another hue and
@@ -3630,12 +3644,14 @@ Decomposition methods and solvers for large-scale
       document.title = home || !a ? NAME : a.textContent.trim() + ' \u00b7 ' + NAME;
     }
     // the new section starts right under the menu, if the page was
-    // scrolled past it
+    // scrolled past it; on a phone, where the menu stands above the mottos
+    // and the ventures, also when the section is still below them
+    var phone = matchMedia('(max-width: 46rem)');
     function top() {
       var nav = document.querySelector('.sections'),
-          y = document.querySelector('main').getBoundingClientRect().top +
-              window.scrollY - nav.offsetHeight;
-      if (window.scrollY > y) { window.dmeoliJump = true; window.scrollTo(0, y); }
+          m = document.querySelector('main').getBoundingClientRect().top,
+          y = m + window.scrollY - nav.offsetHeight;
+      if (window.scrollY > y || (phone.matches && m > innerHeight / 2)) { window.dmeoliJump = true; window.scrollTo(0, y); }
     }
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
