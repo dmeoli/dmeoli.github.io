@@ -199,6 +199,13 @@ body {
 /* ---- languages: both versions sit side by side in the source ------------ */
 :root:not([data-lang="it"]) body [data-l="it"],
 :root[data-lang="it"] body [data-l="en"] { display: none !important; }
+/* for the keyboard: a way past the masthead to the menu, seen when focused */
+.skip {
+  position: absolute; left: var(--f21); top: var(--f13); z-index: 5; transform: translateY(-300%);
+  padding: var(--f5) var(--f13); background: var(--surface); color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; font-family: var(--mono); font-size: var(--s-075); letter-spacing: .09em; text-decoration: none;
+}
+.skip:focus { transform: none; }
 .lang {
   position: absolute; top: var(--f21); right: var(--f21); display: flex; gap: 2px;
   font-family: var(--mono); font-size: var(--s-075); letter-spacing: .09em;
@@ -1096,6 +1103,7 @@ footer {
 <body>
 <div class="page">
 
+<a class="skip" href="#sections"><span data-l="en">Skip to sections</span><span data-l="it" lang="it">Vai alle sezioni</span></a>
 <div class="lang" role="group" aria-label="Language" data-label-it="Lingua">
   <button type="button" data-set="en" aria-pressed="false" title="English">EN</button>
   <span aria-hidden="true">&middot;</span>
@@ -1171,7 +1179,7 @@ footer {
   </a>
 </header>
 
-<nav class="sections" aria-label="Sections" data-label-it="Sezioni">
+<nav class="sections" id="sections" aria-label="Sections" data-label-it="Sezioni">
   <div class="menu">
   <div class="row1">
   <a href="/research" data-l="en" data-section="research">Research</a><a href="/ricerca" data-l="it" lang="it" data-section="research">Ricerca</a>
@@ -3681,6 +3689,16 @@ Decomposition methods and solvers for large-scale
       top();
     });
 
+    // the skip link leads to the link of the section shown, leaving the hash
+    var skip = document.querySelector('a.skip');
+    if (skip) skip.addEventListener('click', function (e) {
+      e.preventDefault();
+      var l = root.getAttribute('data-lang') === 'it' ? 'it' : 'en',
+          a = document.querySelector('.sections a[aria-current="true"][data-l="' + l + '"]') ||
+              document.querySelector('.sections a[data-l="' + l + '"]');
+      if (a) a.focus();
+    });
+
     // a change of language changes the name in the path
     var buttons = document.querySelectorAll('.lang button');
     for (var j = 0; j < buttons.length; j++)
@@ -3955,6 +3973,18 @@ Decomposition methods and solvers for large-scale
       body.classList.add('tabs');
       // for each tab: its key (data-sub) and its slug in each language, from the
       // label spans; a tab with a plain text label keeps the key as its slug
+      // each tab names its panel, and the panel its tab
+      var sid = nav.closest('main > section').id;
+      for (var q = 0; q < bs.length; q++) {
+        var k0 = bs[q].getAttribute('data-sub'),
+            panel = body.querySelector(':scope > .sub[data-sub="' + k0 + '"]');
+        bs[q].id = sid + '-tab-' + k0;
+        if (panel) {
+          panel.id = sid + '-panel-' + k0;
+          bs[q].setAttribute('aria-controls', panel.id);
+          panel.setAttribute('aria-labelledby', bs[q].id);
+        }
+      }
       var slugs = {};
       for (var s = 0; s < bs.length; s++) {
         var key = bs[s].getAttribute('data-sub'),
@@ -3969,8 +3999,12 @@ Decomposition methods and solvers for large-scale
         return null;
       }
       function pick(k, keep) {
-        for (var i = 0; i < bs.length; i++)
+        // only the tab chosen is in the order of the Tab key, the arrows
+        // move among the others
+        for (var i = 0; i < bs.length; i++) {
           bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-sub') === k);
+          bs[i].tabIndex = bs[i].getAttribute('data-sub') === k ? 0 : -1;
+        }
         for (var j = 0; j < subs.length; j++)
           subs[j].classList.toggle('on', subs[j].getAttribute('data-sub') === k);
         if (!keep) history.replaceState(history.state, '', location.pathname + '#' + hashOf(k));
@@ -3983,10 +4017,10 @@ Decomposition methods and solvers for large-scale
         bs[i].addEventListener('click', function () { pick(this.getAttribute('data-sub')); });
       nav.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
+        if (!d && e.key !== 'Home' && e.key !== 'End') return;
         var k = Array.prototype.indexOf.call(bs, document.activeElement);
         if (k < 0) return;
-        var b = bs[(k + d + bs.length) % bs.length];
+        var b = d ? bs[(k + d + bs.length) % bs.length] : bs[e.key === 'Home' ? 0 : bs.length - 1];
         b.focus(); pick(b.getAttribute('data-sub')); e.preventDefault();
       });
       var nx = body.querySelectorAll('.next[data-goto]');
