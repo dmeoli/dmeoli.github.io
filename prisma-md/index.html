@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prisma MD · vetrina</title>
+<title>Prisma MD · showcase</title>
 <meta name="description" content="Prisma MD, a platform for the assessment of ADHD and autism in adults: a teaching case with invented data, from the clinician's pages to the report.">
 <link rel="canonical" href="https://dmeoli.github.io/prisma-md/">
 <meta property="og:type" content="website">
@@ -149,13 +149,15 @@ const STEPS = {
     ["6", "What the patient sees", "Her personal area: the reports and the results the clinician chose to share.", [["area", "en/area-paziente.html"]]],
   ],
 };
+// the language of the site (its key 'lang'), else the browser's
 let lang = "it";
 let saved = null;
-try { saved = localStorage.getItem("prisma-md-lang"); } catch (e) {}
+try { saved = localStorage.getItem("lang"); } catch (e) {}
 if (saved === "en" || saved === "it") lang = saved;
 else if (navigator.language && !navigator.language.toLowerCase().startsWith("it")) lang = "en";
 async function show() {
   document.documentElement.lang = lang;
+  document.title = lang === "it" ? "Prisma MD · vetrina" : "Prisma MD · showcase";
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === lang));
   themeBtn.setAttribute("aria-label", lang === "it" ? "Tema chiaro o scuro" : "Light or dark theme");
   themeBtn.title = themeBtn.getAttribute("aria-label");
@@ -171,7 +173,7 @@ async function show() {
     `<p class="pz-label" style="margin-top:10px">${L.f}</p><ul class="flags">${out.flags.map(f => `<li>${f}</li>`).join("")}</ul>`;
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.set; try { localStorage.setItem("prisma-md-lang", lang); } catch (e) {} show();
+  lang = b.dataset.set; try { localStorage.setItem("lang", lang); } catch (e) {} show();
 }));
 // the theme toggle, with the site's shared 'theme' key: the prism redraws on data-theme
 const themeBtn = document.querySelector(".scenebar .theme");

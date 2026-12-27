@@ -11,12 +11,21 @@
   /* The paths of the sections (/software, /pubblicazioni, ...) have a page
      of their own, which gives the preview of a shared link and sends to
      index.html with ?section= [see the end of index.html]; this one catches
-     a section path with a trailing name (/publications/foo), which goes to
-     the section, and shows the message below for any other path. */
+     a section path with a trailing name (/publications/foo, /games/csp/),
+     which goes to the section and to the tab named, the folder /papers,
+     and shows the message below for any other path. */
   (function () {
     var SECTIONS = /^(research|ricerca|publications|pubblicazioni|software|optimization|ottimizzazione|ml|experts|esperti|games|giochi|sky|cielo|forms|forme|art|arte|experience|esperienze|education|formazione|contact|contatti)$/,
-        p = location.pathname.replace(/^\/+/, '').split('/')[0];
-    if (SECTIONS.test(p)) location.replace('/?section=' + p + location.hash);
+        seg = location.pathname.replace(/^\/+/, '').split('/'), p = seg[0],
+        // a scene path cut short (/games/csp/) names the tab of its section
+        hash = location.hash || (seg[1] ? '#' + seg[1] : '');
+    // the folder of the pages of the papers belongs to the publications
+    if (p === 'papers') {
+      var l = null;
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      location.replace('/?section=' + (l === 'it' || (!l && /^it/i.test(navigator.language || '')) ? 'pubblicazioni' : 'publications') + location.hash);
+    }
+    else if (SECTIONS.test(p)) location.replace('/?section=' + p + hash);
   })();
 </script>
 <style>

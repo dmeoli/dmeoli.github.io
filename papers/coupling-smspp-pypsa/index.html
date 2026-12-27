@@ -134,7 +134,16 @@ button.cite:hover, button.cite:focus-visible { color: var(--accent); border-colo
 </head>
 <body>
 <main class="page">
-  <p class="back"><a href="/publications">&larr; Donato, Maria Meoli</a></p>
+  <p class="back"><a href="/publications#c1">&larr; Donato, Maria Meoli</a></p>
+  <script>
+    /* back to the entry of the paper, in the language of the visitor: the
+       home reads the name of the path as the language of the visit */
+    (function () {
+      var l = null, a = document.querySelector('.back a');
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l === 'it' || (!l && /^it/i.test(navigator.language || ''))) a.href = '/pubblicazioni#c1';
+    })();
+  </script>
   <h1>Enhancing Energy System Modelling with Advanced Mathematical Decomposition Techniques: Feasibility of Coupling SMS++ and PyPSA</h1>
   <p class="authors">D. Fioriti, A. Pampado, C. Scarpelli, G. Pasini, G. Lutzemberger, S. Barsali, D. Poli, <b>D. Meoli</b>, L. Mencarelli, A. Frangioni</p>
   <p class="venue">2025 IEEE International Conference on Environment and Electrical Engineering / Industrial and Commercial Power Systems Europe (EEEIC / I&amp;CPS Europe), pp. 1&ndash;6, 2025</p>

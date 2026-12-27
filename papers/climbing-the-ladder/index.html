@@ -123,7 +123,16 @@ button.cite:hover, button.cite:focus-visible { color: var(--accent); border-colo
 </head>
 <body>
 <main class="page">
-  <p class="back"><a href="/publications">&larr; Donato, Maria Meoli</a></p>
+  <p class="back"><a href="/publications#p1">&larr; Donato, Maria Meoli</a></p>
+  <script>
+    /* back to the entry of the paper, in the language of the visitor: the
+       home reads the name of the path as the language of the visit */
+    (function () {
+      var l = null, a = document.querySelector('.back a');
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l === 'it' || (!l && /^it/i.test(navigator.language || ''))) a.href = '/pubblicazioni#p1';
+    })();
+  </script>
   <h1>Climbing the Ladder: Automating Data Pipelines and Reproducing Baselines in Low-Resource Settings</h1>
   <p class="authors"><b>D. Meoli</b>, E. Wdowiak</p>
   <p class="venue">arXiv preprint 2610.30374, 2026</p>

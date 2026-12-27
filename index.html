@@ -268,8 +268,18 @@ body::before {
 }
 .lightbox:focus, .lightbox:focus-visible { outline: none; }
 .lightbox::backdrop { background: rgb(20 14 30 / .78); backdrop-filter: blur(4px); }
-.lightbox[open] { animation: lb-in .25s ease; }
-@keyframes lb-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+/* the dialogs (a work, a scene, the aura) fade in and out, their backdrop with them */
+.lightbox, #sceneview, .aura, .lightbox::backdrop, #sceneview::backdrop, .aura::backdrop {
+  opacity: 0; transition: opacity .2s ease-out, transform .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.lightbox { transform: scale(.96); }
+.lightbox[open], #sceneview[open], .aura[open], .lightbox[open]::backdrop, #sceneview[open]::backdrop, .aura[open]::backdrop { opacity: 1; transform: none; }
+@starting-style {
+  .lightbox[open], #sceneview[open], .aura[open], .lightbox[open]::backdrop, #sceneview[open]::backdrop, .aura[open]::backdrop { opacity: 0; }
+  .lightbox[open] { transform: scale(.96); }
+  #sceneview[open] { transform: translateY(12px); }
+  .aura[open] { transform: translateY(-6px); }
+}
 /* under a work: its HD image and the request of a textured print */
 .lightbox .lb-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--f8) var(--f21); margin: var(--f13) 0 0; }
 .lightbox .lb-bar a { font-family: var(--mono); font-size: var(--s-075); letter-spacing: .1em; text-transform: uppercase; color: #f4eefc; text-decoration: none; border: 1px solid rgb(244 238 252 / .45); border-radius: 999px; padding: var(--f3, .2rem) var(--f13); cursor: pointer; }
@@ -277,7 +287,10 @@ body::before {
 .lightbox .lb-bar a[hidden] { display: none; }
 #artbox img { max-height: calc(90vh - 6rem); }
 /* the short title of the open work, and the way to the works beside it */
-#artbox .lb-head { display: flex; align-items: center; justify-content: center; gap: var(--f13); margin: var(--f8) 0 0; }
+/* the arrows stay at the two ends, whatever the length of the title */
+#artbox .lb-head { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 2rem; align-items: center; gap: var(--f13); width: min(92vw, 36rem); margin: var(--f8) auto 0; }
+#artbox img.lb-new { animation: lb-new .15s ease-out; }
+@keyframes lb-new { from { opacity: .4; } }
 #artbox .lb-title { text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--s0); color: #f4eefc; }
 #artbox.flipped .lb-title { visibility: hidden; }
 #artbox .lb-head button { flex: none; width: 2rem; height: 2rem; padding: 0 0 .15em; font: inherit; font-size: 1.4rem; line-height: 1; color: #f4eefc; background: none; border: 1px solid rgb(244 238 252 / .45); border-radius: 50%; cursor: pointer; }
@@ -310,13 +323,12 @@ body::before {
 .lightbox .lb-bar button:hover, .lightbox .lb-bar button:focus-visible { background: rgb(244 238 252 / .16); }
 .lightbox .lb-bar button[aria-expanded="true"] { border-color: var(--gold); background: rgb(244 238 252 / .16); }
 @media (max-width: 480px) { #artbox .lb-back { padding: var(--f13); } #artbox .lb-back p { font-size: var(--s-05); } }
+/* with reduced motion the faces change in place, without turning */
 @media (prefers-reduced-motion: reduce) {
-  #artbox { overflow-y: auto; max-height: 92vh; }
   #artbox.flipped .lb-card { transform: none; }
-  /* as wide as the image, whatever the length of the text */
-  #artbox .lb-back { position: static; transform: none; display: none; contain: inline-size; margin-top: var(--f13); grid-area: 2 / 1; }
-  #artbox.flipped .lb-back { display: block; }
-  #artbox.flipped img { max-height: 45vh; }
+  #artbox .lb-back { transform: none; visibility: hidden; }
+  #artbox.flipped .lb-back { visibility: visible; }
+  #artbox.flipped .lb-front { visibility: hidden; }
 }
 .art .materico { margin-top: var(--line); font-size: var(--s-025); color: var(--ink-soft); }
 .eyebrow {
@@ -428,10 +440,10 @@ section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); sc
 /* and then the menu already names the section: its title leaves the left
    column, kept only for screen readers, and the body takes the whole width */
 .paged main > section > .grid { grid-template-columns: minmax(0, 1fr); }
-/* on a phone every small link and button is a target at least 24 px high:
-   an invisible band around it takes the touch, and the underlines and the
-   rows of the menu stay where they are */
-@media (max-width: 46rem) {
+/* on a phone, and on any touch screen, every small link and button is a
+   target at least 24 px high: an invisible band around it takes the touch,
+   and the underlines and the rows of the menu stay where they are */
+@media (max-width: 46rem), (pointer: coarse) {
   .sections a, .lang button, .meta a, .lightbox .lb-bar a, .lightbox .lb-bar button { position: relative; }
   .sections a::after, .lang button::after, .meta a::after,
   .lightbox .lb-bar a::after, .lightbox .lb-bar button::after {
@@ -773,8 +785,7 @@ footer {
    controls of the site above it; one scene at a time, unloaded when closed */
 #sceneview { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); }
 #sceneview::backdrop { background: color-mix(in srgb, var(--ground) 70%, transparent); }
-#sceneview[open] { display: flex; flex-direction: column; animation: sv-in .25s ease-out; }
-@keyframes sv-in { from { opacity: 0; transform: translateY(12px); } }
+#sceneview[open] { display: flex; flex-direction: column; }
 .sv-bar { display: flex; align-items: center; gap: var(--f13); padding: var(--f8) var(--f21); border-bottom: 1px solid var(--rule);
   font-family: var(--mono); font-size: var(--s-075); letter-spacing: .12em; text-transform: uppercase; }
 .sv-title { margin-right: auto; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -788,7 +799,10 @@ footer {
     display: inline-flex; align-items: center; justify-content: center; }
 }
 .sv-frame { flex: 1; width: 100%; border: 0; background: var(--ground); }
-@media (prefers-reduced-motion: reduce) { #sceneview[open] { animation: none; } }
+/* on a touch tablet the two links of the bar are as large to touch as on a phone */
+@media (pointer: coarse) {
+  .sv-bar .sv-tab, .sv-bar .sv-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
 /* the thumbnails of play in the theme of the page */
 .th-dark { display: none !important; }
 :root[data-theme="dark"] .th-light { display: none !important; }
@@ -908,8 +922,7 @@ footer {
   border: 0; border-radius: 14px; padding: var(--f21); color: var(--ink); background: var(--tone-2);
   box-shadow: inset 0 0 0 1px var(--gold-3), 0 24px 80px rgb(0 0 0 / .35);
 }
-.aura[open] { display: grid; gap: var(--f13); animation: aura-in .2s ease-out; }
-@keyframes aura-in { from { opacity: 0; transform: translateY(-6px); } }
+.aura[open] { display: grid; gap: var(--f13); }
 .aura::backdrop { background: rgb(20 14 30 / .18); }
 .aura .aura-head { display: flex; align-items: start; gap: var(--f8); }
 .aura h3 { margin: 0; margin-right: auto; font-weight: 500; color: var(--title); font-size: var(--s025); line-height: var(--lead-display); }
@@ -1813,7 +1826,7 @@ footer {
             <p class="num">01 / 03</p>
             <h3><a href="https://dmeoli.github.io/ml/generative/representations/"><span data-l="en">Representations</span><span data-l="it" lang="it">Rappresentazioni</span></a></h3>
             <p class="desc"><span data-l="en">Five hundred digits followed through the layers of a network while it trains, each layer drawn with PCA, t-SNE, or a linear probe: the classes overlap in the pixels and separate layer after layer (after Olah).</span><span data-l="it" lang="it">Cinquecento cifre seguite attraverso gli strati di una rete mentre si addestra, ogni strato disegnato con PCA, t-SNE o una sonda lineare: le classi si sovrappongono nei pixel e si separano strato dopo strato (da Olah).</span></p>
-            <ul class="tags"><li>PCA</li><li>t-SNE</li><li><span data-l="en">Nearest neighbours</span><span data-l="it" lang="it">Vicini</span></li></ul>
+            <ul class="tags"><li>PCA</li><li>t-SNE</li><li><span data-l="en">Nearest neighbors</span><span data-l="it" lang="it">Vicini</span></li></ul>
             <a class="go" href="https://dmeoli.github.io/ml/generative/representations/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
@@ -1832,7 +1845,7 @@ footer {
           <div class="text">
             <p class="num">03 / 03</p>
             <h3><a href="https://dmeoli.github.io/ml/generative/diffusion/"><span data-l="en">Diffusion</span><span data-l="it" lang="it">Diffusione</span></a></h3>
-            <p class="desc"><span data-l="en">A cloud of points turned into noise step by step and brought back by a small network that learns the noise: the forward process, the learnt field of directions, and the samples falling onto the shape.</span><span data-l="it" lang="it">Una nuvola di punti trasformata in rumore passo dopo passo e riportata indietro da una piccola rete che impara il rumore: il processo in avanti, il campo di direzioni appreso e i campioni che ricadono sulla forma.</span></p>
+            <p class="desc"><span data-l="en">A cloud of points turned into noise step by step and brought back by a small network that learns the noise: the forward process, the learned field of directions, and the samples falling onto the shape.</span><span data-l="it" lang="it">Una nuvola di punti trasformata in rumore passo dopo passo e riportata indietro da una piccola rete che impara il rumore: il processo in avanti, il campo di direzioni appreso e i campioni che ricadono sulla forma.</span></p>
             <ul class="tags"><li>DDPM</li><li>DDIM</li><li><span data-l="en">Score</span><span data-l="it" lang="it">Score</span></li></ul>
             <a class="go" href="https://dmeoli.github.io/ml/generative/diffusion/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
@@ -2409,7 +2422,7 @@ Decomposition methods and solvers for large-scale
       <p class="intro" data-l="it" lang="it">Forme di esseri viventi generate da pochi numeri, nel browser, secondo i modelli della morfologia teorica: la conchiglia, che cresce solo sul margine, le spirali del girasole e della pigna dettate dall'angolo aureo, gli scheletri a reticolo dei radiolari di Haeckel, i coralli che crescono per aggregazione e le macchie di Turing su un vaso, le piante scritte come sistemi L e i fiocchi di neve cresciuti da un automa cellulare. Ognuna puoi girarla in 3D e ordinarla come stampa 3D.</p>
       <div class="scenes">
         <article class="scene">
-          <a class="media" href="https://dmeoli.github.io/forms/nature/shells/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/forms/shells.webm" poster="/assets/forms/shells.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Shells from Three Numbers"></video><video class="th-dark" src="/assets/forms/shells-dark.webm" poster="/assets/forms/shells-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Shells from Three Numbers"></video></a>
+          <a class="media" href="https://dmeoli.github.io/forms/nature/shells/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/forms/shells.webm" data-poster="/assets/forms/shells.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Shells from Three Numbers"></video><video class="th-dark" src="/assets/forms/shells-dark.webm" data-poster="/assets/forms/shells-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Shells from Three Numbers"></video></a>
           <div class="text">
             <p class="num">01 / 06</p>
             <h3><a href="https://dmeoli.github.io/forms/nature/shells/"><span data-l="en">Shells from Three Numbers</span><span data-l="it" lang="it">Conchiglie da tre numeri</span></a></h3>
@@ -2483,7 +2496,7 @@ Decomposition methods and solvers for large-scale
       <p class="intro" data-l="it" lang="it">Forme disegnate da equazioni, che puoi girare in 3D nel browser e ordinare come stampe 3D: lo stemma di Batman del 2011 come regione fra sette funzioni, le superfici minime delle lamine di sapone dal giroide alla superficie di Costa, nodi e superfici a una sola faccia, l'attrattore di Lorenz, i politopi regolari a quattro dimensioni, le figure di Chladni di una piastra che vibra e alcune curve e superfici famose, ognuna con la sua formula e una riga della sua storia.</p>
       <div class="scenes">
         <article class="scene">
-          <a class="media" href="https://dmeoli.github.io/forms/mathematics/batman/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/forms/batman.webm" poster="/assets/forms/batman.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="The Batman Equation"></video><video class="th-dark" src="/assets/forms/batman-dark.webm" poster="/assets/forms/batman-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="The Batman Equation"></video></a>
+          <a class="media" href="https://dmeoli.github.io/forms/mathematics/batman/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/forms/batman.webm" data-poster="/assets/forms/batman.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="The Batman Equation"></video><video class="th-dark" src="/assets/forms/batman-dark.webm" data-poster="/assets/forms/batman-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="The Batman Equation"></video></a>
           <div class="text">
             <p class="num">01 / 07</p>
             <h3><a href="https://dmeoli.github.io/forms/mathematics/batman/"><span data-l="en">The Batman Equation</span><span data-l="it" lang="it">L'equazione di Batman</span></a></h3>
@@ -2655,7 +2668,7 @@ Decomposition methods and solvers for large-scale
           <div class="text">
             <p class="num">04 / 08</p>
             <h3><a href="https://dmeoli.github.io/forms/anime/robots/"><span data-l="en">Giant Robots from a Shape Grammar</span><span data-l="it" lang="it">Robot giganti da una grammatica di forme</span></a></h3>
-            <p class="desc"><span data-l="en">A grammar of a few rules, each with its alternatives drawn from a seed, assembles legs, torso, head, arms and armour out of superquadrics, mirrored left to right, so that every seed gives a different robot; it prints as one figure or as four parts joined by pins.</span><span data-l="it" lang="it">Una grammatica di poche regole, ognuna con le sue alternative estratte da un seme, monta gambe, torso, testa, braccia e corazza fatti di superquadriche, specchiati da sinistra a destra, così che ogni seme dà un robot diverso; si stampa come una figura o come quattro pezzi uniti da perni.</span></p>
+            <p class="desc"><span data-l="en">A grammar of a few rules, each with its alternatives drawn from a seed, assembles legs, torso, head, arms and armor out of superquadrics, mirrored left to right, so that every seed gives a different robot; it prints as one figure or as four parts joined by pins.</span><span data-l="it" lang="it">Una grammatica di poche regole, ognuna con le sue alternative estratte da un seme, monta gambe, torso, testa, braccia e corazza fatti di superquadriche, specchiati da sinistra a destra, così che ogni seme dà un robot diverso; si stampa come una figura o come quattro pezzi uniti da perni.</span></p>
             <ul class="tags"><li><span data-l="en">Shape grammars</span><span data-l="it" lang="it">Grammatiche di forme</span></li><li><span data-l="en">Superquadrics</span><span data-l="it" lang="it">Superquadriche</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
             <a class="go" href="https://dmeoli.github.io/forms/anime/robots/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2710,7 +2723,7 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub" data-sub="fantasy" role="tabpanel">
       <p class="eyebrow label"><span data-l="en">Fantasy and Tabletop</span><span data-l="it" lang="it">Fantasy e giochi da tavolo</span></p>
-      <p class="intro" data-l="en">Props for fantasy and tabletop games, each generated by an algorithm or a formula, which you can turn in 3D in the browser and order as 3D prints. There are dungeon tiles that always match, crystals at equilibrium, dragon eggs, a dice tower built on a wrapped Galton board, monsters that tile the plane, a labyrinth on a sphere, Celtic knots for amulets and shields, the den of a slime mould, a castle whose wall walks seem to climb while they descend, an island carved by erosion, swords bred by eye with the pattern of Damascus steel, a kraken and an elven tree grown by space colonization, a fleet of starships bred by a genetic algorithm, the leg of a steampunk automaton driven by a linkage, and a treasure chest that is an interlocking puzzle.</p>
+      <p class="intro" data-l="en">Props for fantasy and tabletop games, each generated by an algorithm or a formula, which you can turn in 3D in the browser and order as 3D prints. There are dungeon tiles that always match, crystals at equilibrium, dragon eggs, a dice tower built on a wrapped Galton board, monsters that tile the plane, a labyrinth on a sphere, Celtic knots for amulets and shields, the den of a slime mold, a castle whose wall walks seem to climb while they descend, an island carved by erosion, swords bred by eye with the pattern of Damascus steel, a kraken and an elven tree grown by space colonization, a fleet of starships bred by a genetic algorithm, the leg of a steampunk automaton driven by a linkage, and a treasure chest that is an interlocking puzzle.</p>
       <p class="intro" data-l="it" lang="it">Oggetti per il fantasy e i giochi da tavolo, ognuno generato da un algoritmo o da una formula, che puoi girare in 3D nel browser e ordinare come stampe 3D. Ci sono tessere di dungeon che combaciano sempre, cristalli all'equilibrio, uova di drago, una torre per i dadi costruita su un quincunx di Galton avvolto, mostri che tassellano il piano, un labirinto su una sfera, intrecci celtici per amuleti e scudi, la tana di una muffa mucillaginosa, un castello i cui camminamenti sembrano salire mentre scendono, un'isola scolpita dall'erosione, spade allevate a occhio con il disegno dell'acciaio di Damasco, un kraken e un albero degli elfi cresciuti per colonizzazione dello spazio, una flotta di astronavi allevata da un algoritmo genetico, la gamba di un automa steampunk mossa da un quadrilatero articolato e un baule del tesoro che è un rompicapo a incastro.</p>
       <div class="scenes">
         <article class="scene">
@@ -2795,7 +2808,7 @@ Decomposition methods and solvers for large-scale
           <div class="text">
             <p class="num">08 / 15</p>
             <h3><a href="https://dmeoli.github.io/forms/fantasy/slime-den/"><span data-l="en">A Slime Den</span><span data-l="it" lang="it">La tana degli slime</span></a></h3>
-            <p class="desc"><span data-l="en">The transport network of the slime mould grown by the agents of Jones (2010) between crystals, raised as a relief at least 1.5 mm wide, with slimes made of metaballs (Blinn 1982) sitting on it; the agents run in the browser and the den is printed in one piece.</span><span data-l="it" lang="it">La rete di trasporto della muffa mucillaginosa cresciuta dagli agenti di Jones (2010) fra cristalli, in rilievo largo almeno 1.5 mm, con slime fatti di metaball (Blinn 1982) sopra; gli agenti girano nel browser e la tana si stampa in un pezzo.</span></p>
+            <p class="desc"><span data-l="en">The transport network of the slime mold grown by the agents of Jones (2010) between crystals, raised as a relief at least 1.5 mm wide, with slimes made of metaballs (Blinn 1982) sitting on it; the agents run in the browser and the den is printed in one piece.</span><span data-l="it" lang="it">La rete di trasporto della muffa mucillaginosa cresciuta dagli agenti di Jones (2010) fra cristalli, in rilievo largo almeno 1.5 mm, con slime fatti di metaball (Blinn 1982) sopra; gli agenti girano nel browser e la tana si stampa in un pezzo.</span></p>
             <ul class="tags"><li>Physarum</li><li><span data-l="en">Agents</span><span data-l="it" lang="it">Agenti</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
             <a class="go" href="https://dmeoli.github.io/forms/fantasy/slime-den/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -3058,7 +3071,7 @@ Decomposition methods and solvers for large-scale
         <figure><button type="button" data-full="/assets/art/hill/hill_elefanti_s2.webp" data-buy><img src="/assets/art/hill/thumb/hill_elefanti_s2.webp" srcset="/assets/art/hill/thumb/hill_elefanti_s2.webp 480w, /assets/art/hill/hill_elefanti_s2.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="Elephants in a Strange Land, after Carl Fredrik Hill" data-alt-it="Elefanti in una terra strana, da Carl Fredrik Hill" loading="lazy"></button><figcaption><span data-l="en">Elephants in a Strange Land</span><span data-l="it" lang="it">Elefanti in una terra strana</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/hill/hill_cavaliere_s1.webp" data-buy><img src="/assets/art/hill/thumb/hill_cavaliere_s1.webp" srcset="/assets/art/hill/thumb/hill_cavaliere_s1.webp 480w, /assets/art/hill/hill_cavaliere_s1.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="The Rider, after Carl Fredrik Hill" data-alt-it="Il cavaliere, da Carl Fredrik Hill" loading="lazy"></button><figcaption><span data-l="en">The Rider</span><span data-l="it" lang="it">Il cavaliere</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/hill/hill_ventaglio_s1.webp" data-buy><img src="/assets/art/hill/thumb/hill_ventaglio_s1.webp" srcset="/assets/art/hill/thumb/hill_ventaglio_s1.webp 480w, /assets/art/hill/hill_ventaglio_s1.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="Woman with a Fan, after Carl Fredrik Hill" data-alt-it="Donna col ventaglio, da Carl Fredrik Hill" loading="lazy"></button><figcaption><span data-l="en">Woman with a Fan</span><span data-l="it" lang="it">Donna col ventaglio</span></figcaption></figure>
-        <figure><button type="button" data-full="/assets/art/hill/hill_navi_s2.webp" data-buy><img src="/assets/art/hill/thumb/hill_navi_s2.webp" srcset="/assets/art/hill/thumb/hill_navi_s2.webp 480w, /assets/art/hill/hill_navi_s2.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="Ships above the City, after Carl Fredrik Hill" data-alt-it="Navi sopra la città, da Carl Fredrik Hill" loading="lazy"></button><figcaption><span data-l="en">Ships above the City</span><span data-l="it" lang="it">Navi sopra la citta&#x27;</span></figcaption></figure>
+        <figure><button type="button" data-full="/assets/art/hill/hill_navi_s2.webp" data-buy><img src="/assets/art/hill/thumb/hill_navi_s2.webp" srcset="/assets/art/hill/thumb/hill_navi_s2.webp 480w, /assets/art/hill/hill_navi_s2.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="Ships above the City, after Carl Fredrik Hill" data-alt-it="Navi sopra la città, da Carl Fredrik Hill" loading="lazy"></button><figcaption><span data-l="en">Ships above the City</span><span data-l="it" lang="it">Navi sopra la città</span></figcaption></figure>
       </div>
       <button type="button" class="next" data-goto="josephson"><span data-l="en">Next: Josephson</span><span data-l="it" lang="it">Avanti: Josephson</span> <span class="arrow" aria-hidden="true">&rarr;</span></button>
       </div>
@@ -3181,7 +3194,7 @@ Decomposition methods and solvers for large-scale
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_palco_s2.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_palco_s2.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_palco_s2.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_palco_s2.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="In the Theater Box, after Henri de Toulouse-Lautrec" data-alt-it="Nel palco a teatro, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">In the Theater Box</span><span data-l="it" lang="it">Nel palco a teatro</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_cocchiere_s3.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_cocchiere_s3.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_cocchiere_s3.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_cocchiere_s3.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="The Coachman, after Henri de Toulouse-Lautrec" data-alt-it="Il cocchiere, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">The Coachman</span><span data-l="it" lang="it">Il cocchiere</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_ballerina_s3.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_ballerina_s3.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_ballerina_s3.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_ballerina_s3.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="Dancer Resting Backstage, after Henri de Toulouse-Lautrec" data-alt-it="Ballerina che riposa dietro le quinte, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">Dancer Resting Backstage</span><span data-l="it" lang="it">Ballerina che riposa dietro le quinte</span></figcaption></figure>
-        <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_assenzio_s1.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_assenzio_s1.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_assenzio_s1.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_assenzio_s1.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="Woman at a Cafe Table, after Henri de Toulouse-Lautrec" data-alt-it="Donna al tavolino del caffe&#x27;, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">Woman at a Cafe Table</span><span data-l="it" lang="it">Donna al tavolino del caffe&#x27;</span></figcaption></figure>
+        <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_assenzio_s1.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_assenzio_s1.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_assenzio_s1.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_assenzio_s1.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="Woman at a Cafe Table, after Henri de Toulouse-Lautrec" data-alt-it="Donna al tavolino del caffè, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">Woman at a Cafe Table</span><span data-l="it" lang="it">Donna al tavolino del caffè</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_calesse_s1.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_calesse_s1.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_calesse_s1.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_calesse_s1.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="Horse and Trap in the Bois, after Henri de Toulouse-Lautrec" data-alt-it="Calesse al Bois, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">Horse and Trap in the Bois</span><span data-l="it" lang="it">Calesse al Bois</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_pianista_s1.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_pianista_s1.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_pianista_s1.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_pianista_s1.webp 639w" sizes="(max-width: 600px) 45vw, 230px" width="639" height="900" alt="The Pianist, after Henri de Toulouse-Lautrec" data-alt-it="Il pianista, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">The Pianist</span><span data-l="it" lang="it">Il pianista</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/toulouse_lautrec/toulouse_lautrec_clown_s3.webp" data-buy><img src="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_clown_s3.webp" srcset="/assets/art/toulouse_lautrec/thumb/toulouse_lautrec_clown_s3.webp 480w, /assets/art/toulouse_lautrec/toulouse_lautrec_clown_s3.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="639" alt="Rehearsal at the Circus, after Henri de Toulouse-Lautrec" data-alt-it="Prova al circo, da Henri de Toulouse-Lautrec" loading="lazy"></button><figcaption><span data-l="en">Rehearsal at the Circus</span><span data-l="it" lang="it">Prova al circo</span></figcaption></figure>
@@ -3325,7 +3338,7 @@ Decomposition methods and solvers for large-scale
 
 </div>
 <p class="sr" id="say" aria-live="polite"></p>
-<dialog class="lightbox" id="artbox" aria-label="Artwork" data-label-it="Opera"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-head"><button type="button" class="lb-prev" aria-label="Previous work" title="Previous work" data-label-it="Opera precedente" data-title-it="Opera precedente">&lsaquo;</button><span class="lb-title"></span><button type="button" class="lb-next" aria-label="Next work" title="Next work" data-label-it="Opera successiva" data-title-it="Opera successiva">&rsaquo;</button></p><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
+<dialog class="lightbox" id="artbox" aria-labelledby="artbox-title"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-head"><button type="button" class="lb-prev" aria-label="Previous work" title="Previous work" data-label-it="Opera precedente" data-title-it="Opera precedente">&lsaquo;</button><span class="lb-title" id="artbox-title" aria-live="polite"></span><button type="button" class="lb-next" aria-label="Next work" title="Next work" data-label-it="Opera successiva" data-title-it="Opera successiva">&rsaquo;</button></p><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
 <dialog class="agegate" id="agegate" aria-labelledby="agegate-t">
   <h3 id="agegate-t"><span data-l="en">Artistic nudity</span><span data-l="it" lang="it">Nudo artistico</span></h3>
   <p data-l="en">Some works in this exhibition show nude adult figures. To see them, confirm that you are at least 18 years old. The confirmation lasts while you stay on this page and is not stored: when you reload or come back, the works are covered again.</p>
@@ -3618,7 +3631,7 @@ Decomposition methods and solvers for large-scale
         });
         // the section asked for by the path [see below], now that the cards
         // have made the page longer
-        if (window.dmeoliSection) window.dmeoliSection.scrollIntoView();
+        if (window.dmeoliLand) window.dmeoliLand();
       }).catch(function () {
         var p = el('p'), a = el('a', '', 'github.com/dmeoli');
         a.href = 'https://github.com/dmeoli';
@@ -3703,11 +3716,15 @@ Decomposition methods and solvers for large-scale
     }
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
-    window.dmeoliSection = null;
     // the title of each section takes the focus after a click of the menu,
-    // so that the keyboard and the screen readers go on from there
+    // so that the keyboard and the screen readers go on from there; the
+    // title is hidden in this mode, and so are its links, which leave the
+    // order of Tab
     var heads = document.querySelectorAll('main > section > .grid > h2');
-    for (var h = 0; h < heads.length; h++) heads[h].setAttribute('tabindex', '-1');
+    for (var h = 0; h < heads.length; h++) {
+      heads[h].setAttribute('tabindex', '-1');
+      heads[h].querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    }
 
     // the path asked for (or an old #anchor of a section)
     var asked = new URLSearchParams(location.search).get('section'),
@@ -3748,14 +3765,16 @@ Decomposition methods and solvers for large-scale
       else if (m > innerHeight / 2) window.scrollTo(0, m + window.scrollY - document.querySelector('.sections').offsetHeight);
       return window.scrollY;
     }
-    var nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0],
+        landed = null;
+    // again once the fonts, the images and the cards of the software have
+    // taken their room, unless the reader has moved meanwhile
+    window.dmeoliLand = function () {
+      if (!home && landed !== null && Math.abs(window.scrollY - landed) < 2) landed = land();
+    };
     if (!home && !(nav0 && /reload|back_forward/.test(nav0.type))) {
-      var landed = land();
-      // again once the fonts and the images have taken their room, unless
-      // the reader has moved meanwhile
-      window.addEventListener('load', function () {
-        if (Math.abs(window.scrollY - landed) < 2) land();
-      });
+      landed = land();
+      window.addEventListener('load', window.dmeoliLand);
     }
 
     // the menu, and the name of each section
@@ -3764,9 +3783,8 @@ Decomposition methods and solvers for large-scale
       links[i].addEventListener('click', function (e) {
         e.preventDefault();
         var id = this.getAttribute('data-section');
-        if (id === current && !home) return;
-        home = false;
-        show(id, 'push');
+        // the section already shown goes back to its start
+        if (id !== current || home) { home = false; show(id, 'push'); }
         top();
         var h2 = document.querySelector('#' + id + ' > .grid > h2');
         if (h2) h2.focus({ preventScroll: true });
@@ -3859,10 +3877,27 @@ Decomposition methods and solvers for large-scale
       return all[all.indexOf(b) + d] || null;
     }
     function step(d) {
-      var n = current && near(current, d);
+      var c = want || current, n = c && near(c, d);
       if (n) open(n);
     }
+    /* from one work to the next, the image is loaded before anything
+       changes, so that the title never sits over the work before it; the
+       works beside are loaded ahead */
+    var want = null;
     function open(b, quiet) {
+      if (!box.open) { show(b, quiet); return; }
+      want = b;
+      var n = new Image(); n.src = b.getAttribute('data-full');
+      (n.decode ? n.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        if (want !== b) return;
+        want = null; show(b, quiet);
+        img.classList.remove('lb-new'); void img.offsetWidth; img.classList.add('lb-new');
+      });
+    }
+    function ahead(b) {
+      [near(b, 1), near(b, -1)].forEach(function (x) { if (x) new Image().src = x.getAttribute('data-full'); });
+    }
+    function show(b, quiet) {
       img.src = b.getAttribute('data-full');
       img.alt = b.querySelector('img').alt;
       /* the HD image and the request of a Materico print, for the works on
@@ -3896,6 +3931,7 @@ Decomposition methods and solvers for large-scale
         if (quiet) history.replaceState(st, ''); else history.pushState(st, '');
       } else history.replaceState(st, '');
       fill();
+      ahead(b);
     }
     /* the back of the work: who it is after, the series and its story, from
        assets/art/retro.json (written by the builder), read at the first opening */
@@ -3972,7 +4008,10 @@ Decomposition methods and solvers for large-scale
       if (box.classList.contains('flipped')) { e.preventDefault(); turn(false); }
     });
     box.addEventListener('close', function () {
-      turn(false, true); current = null;
+      // the focus goes back to the work last seen, not to the one opened first
+      var c = current;
+      turn(false, true); current = null; want = null;
+      if (c) c.focus();
       if (history.state && history.state.art) history.back();
     });
     function work(full) {
@@ -4101,6 +4140,9 @@ Decomposition methods and solvers for large-scale
       // label spans; a tab with a plain text label keeps the key as its slug
       // each tab names its panel, and the panel its tab
       var sid = nav.closest('main > section').id;
+      // the row of tabs is named after its section
+      var h2 = document.querySelector('#' + sid + ' > .grid > h2');
+      if (h2) { if (!h2.id) h2.id = sid + '-title'; nav.setAttribute('aria-labelledby', h2.id); }
       for (var q = 0; q < bs.length; q++) {
         var k0 = bs[q].getAttribute('data-sub'),
             panel = body.querySelector(':scope > .sub[data-sub="' + k0 + '"]');
@@ -4153,6 +4195,9 @@ Decomposition methods and solvers for large-scale
       for (var j = 0; j < nx.length; j++)
         nx[j].addEventListener('click', function () {
           pick(this.getAttribute('data-goto'));
+          // the button leaves with its panel: the focus goes to the new tab
+          var on = nav.querySelector('[aria-selected="true"]');
+          if (on) on.focus({ preventScroll: true });
           nav.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
         });
       // a hash moved by hand or by a link (#tab) picks its tab
@@ -4236,7 +4281,7 @@ Decomposition methods and solvers for large-scale
     </div>
     <button type="button" class="sv-close" aria-label="Close" data-label-it="Chiudi"><span class="sv-word"><span data-l="en">close</span><span data-l="it" lang="it">chiudi</span></span> &times;</button>
   </div>
-  <iframe class="sv-frame" title="" allow="fullscreen" allowfullscreen></iframe>
+  <iframe class="sv-frame" title="" allow="fullscreen"></iframe>
 </dialog>
 <script>
   /* the scenes of play open over the page instead of leaving it: the language
@@ -4281,6 +4326,11 @@ Decomposition methods and solvers for large-scale
       if (history.state && history.state.scene) history.back();
     });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+    // the keyboard is inside the scene, so its Esc arrives from there
+    // (theme.js passes on the Esc that the scene does not use)
+    window.addEventListener('message', function (e) {
+      if (e.data === 'scene:escape' && e.source === frame.contentWindow) shut();
+    });
     dlg.querySelector('.sv-close').addEventListener('click', shut);
     window.addEventListener('popstate', function () {
       var s = history.state && history.state.scene;
