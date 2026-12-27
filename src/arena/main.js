@@ -9,25 +9,25 @@
 // same five rows (header, counters, event, board, the panel of its
 // paradigm), so that the parts of the lanes sit on the same lines.
 
-import { t, bi, onLang } from '../i18n.js';
-import { openTrace, Replay, timed } from './trace.js';
-import { BoardView } from './view3d.js';
-import { drawTree } from './tree.js';
-import { makePanel } from './panels.js';
-import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js';
-import { drawCharts } from './charts.js';
-import { CubeView } from './cube.js';
-import { QueensView, SudokuView } from './cells.js';
-import { HanoiView } from './hanoi.js';
-import { PlanView } from './plan.js';
-import { CellGridView, ZebraView } from './puzzles.js';
-import { KnapsackView } from './knapsack.js';
-import { PancakeView, TopSpinView } from './stacks.js';
-import { PlayLane } from './play.js';
-import { attachCode } from './pseudocode.js';
-import { Predict, arenaQuestion, arenaNote } from './predict.js';
+import { t, bi, onLang } from '../i18n.js?v=e638aa6';
+import { openTrace, Replay, timed } from './trace.js?v=e638aa6';
+import { BoardView } from './view3d.js?v=e638aa6';
+import { drawTree } from './tree.js?v=e638aa6';
+import { makePanel } from './panels.js?v=e638aa6';
+import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=e638aa6';
+import { drawCharts } from './charts.js?v=e638aa6';
+import { CubeView } from './cube.js?v=e638aa6';
+import { QueensView, SudokuView } from './cells.js?v=e638aa6';
+import { HanoiView } from './hanoi.js?v=e638aa6';
+import { PlanView } from './plan.js?v=e638aa6';
+import { CellGridView, ZebraView } from './puzzles.js?v=e638aa6';
+import { KnapsackView } from './knapsack.js?v=e638aa6';
+import { PancakeView, TopSpinView } from './stacks.js?v=e638aa6';
+import { PlayLane } from './play.js?v=e638aa6';
+import { attachCode } from './pseudocode.js?v=e638aa6';
+import { Predict, arenaQuestion, arenaNote } from './predict.js?v=e638aa6';
 // the runs of the reader and the instances the reader draws (ownrun.js)
-import * as OWN from './ownrun.js';
+import * as OWN from './ownrun.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game;
@@ -84,14 +84,14 @@ const INSTNAMES = {
 // the games that the reader can play in the lane "You" (play.js), first in the row
 // (module, class), loaded only on the page of that game
 const PLAY = {
-  queens: ['./play-cells.js', 'QueensPlay'], coloring: ['./play-cells.js', 'ColoringPlay'], sudoku: ['./play-cells.js', 'SudokuPlay'],
-  zebra: ['./play-zebra.js', 'ZebraPlay'],
-  kakuro: ['./play-puzzles.js', 'KakuroPlay'], crypto: ['./play-puzzles.js', 'CryptoPlay'], crossword: ['./play-puzzles.js', 'CrosswordPlay'],
-  knapsack: ['./play-knapsack.js', 'KnapsackPlay'],
-  pancake: ['./play-stacks.js', 'PancakePlay'], topspin: ['./play-stacks.js', 'TopSpinPlay'],
-  hanoi: ['./play-hanoi.js', 'HanoiPlay'], cube: ['./play-cube.js', 'CubePlay'],
-  puzzle: ['./play-search.js', 'PuzzlePlay'],
-  planning: ['./play-plan.js', 'PlanningPlay'] };
+  queens: ['./play-cells.js?v=e638aa6', 'QueensPlay'], coloring: ['./play-cells.js?v=e638aa6', 'ColoringPlay'], sudoku: ['./play-cells.js?v=e638aa6', 'SudokuPlay'],
+  zebra: ['./play-zebra.js?v=e638aa6', 'ZebraPlay'],
+  kakuro: ['./play-puzzles.js?v=e638aa6', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=e638aa6', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=e638aa6', 'CrosswordPlay'],
+  knapsack: ['./play-knapsack.js?v=e638aa6', 'KnapsackPlay'],
+  pancake: ['./play-stacks.js?v=e638aa6', 'PancakePlay'], topspin: ['./play-stacks.js?v=e638aa6', 'TopSpinPlay'],
+  hanoi: ['./play-hanoi.js?v=e638aa6', 'HanoiPlay'], cube: ['./play-cube.js?v=e638aa6', 'CubePlay'],
+  puzzle: ['./play-search.js?v=e638aa6', 'PuzzlePlay'],
+  planning: ['./play-plan.js?v=e638aa6', 'PlanningPlay'] };
 const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, game: GAME, lanes: () => lanes };
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));

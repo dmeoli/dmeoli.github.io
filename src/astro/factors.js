@@ -8,7 +8,7 @@
 // the dates on which each is exact, found by bisection on the ephemeris.
 // Every factor is { key, weight, tags, data }; the key names its fragment.
 
-import { BODIES, SIGNS, ASPECTS, norm, delta, signOf, eclOfDate } from './core.js';
+import { BODIES, SIGNS, ASPECTS, norm, delta, signOf, eclOfDate } from './core.js?v=e638aa6';
 
 const TEN = BODIES.filter(b => b !== 'Node');
 const ANGLE_OF = { Asc: c => c.asc, Dsc: c => c.asc + 180, MC: c => c.mc, IC: c => c.mc + 180 };

@@ -3,9 +3,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js';
-import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js';
+import { t, onLang, onTheme } from '../../i18n.js?v=e638aa6';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e638aa6';
+import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

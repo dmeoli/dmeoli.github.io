@@ -1,7 +1,7 @@
 // Search (chapters 3-4), after aima-python's search.py. Subclass Problem, then
 // solve its instances with the search functions; they return the goal Node.
 
-import { FIFOQueue } from './utils.js';
+import { FIFOQueue } from './utils.js?v=e638aa6';
 
 let rng = Math.random;
 

@@ -11,12 +11,12 @@
 // probe from its previous weights, so that the picture moves continuously.
 // All the work is done in slices, within a time budget per animation frame.
 
-import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js';
-import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js';
-import { makeSet } from './convdata.js';
-import { rng } from './nn.js';
-import { N } from './convnet.js';
-import { t, onLang, onTheme } from './i18n.js';
+import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=e638aa6';
+import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=e638aa6';
+import { makeSet } from './convdata.js?v=e638aa6';
+import { rng } from './nn.js?v=e638aa6';
+import { N } from './convnet.js?v=e638aa6';
+import { t, onLang, onTheme } from './i18n.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const S = { view: 'tsne', perp: 30, hid: '64-32', lr: 0.003, seed: 1, marks: 'dots' };

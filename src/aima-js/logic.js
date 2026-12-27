@@ -2,8 +2,8 @@
 // by truth tables, resolution, chaining, DPLL, CDCL and WalkSAT, the hybrid wumpus agent,
 // SATPlan, unification and first-order inference.
 
-import { argmax, PriorityQueue } from './utils.js';
-import { parseNeighbors } from './csp.js';
+import { argmax, PriorityQueue } from './utils.js?v=e638aa6';
+import { parseNeighbors } from './csp.js?v=e638aa6';
 
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 

@@ -8,7 +8,7 @@
 // 3 (the classic game) or 4. The rules live here, generic over actions/result/
 // terminal/utility, so the self-contained MCTS below plays any n.
 
-import { t, onLang } from '../i18n.js';
+import { t, onLang } from '../i18n.js?v=e638aa6';
 
 // ---------------------------------------------------------------- rules
 function linesOf(n) {

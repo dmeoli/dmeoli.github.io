@@ -7,8 +7,8 @@
 // here: the boards change only as the traces say.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js';
-import { t } from '../i18n.js';
+import { stage3d, clear } from '../stage3d.js?v=e638aa6';
+import { t } from '../i18n.js?v=e638aa6';
 
 // one colour per worker of a parallel search
 export const WORKERS = ['#7338a8', '#2f8f83', '#c47a1c', '#3f6fb5', '#b2456e', '#5f8a2d', '#8a6d3b', '#4b4b9a'];

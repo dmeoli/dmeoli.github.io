@@ -2,7 +2,7 @@
 // 3rd edition, chapter 19 in the 4th) and learning probabilistic models (chapter 20).
 
 import { readFileSync } from 'node:fs';
-import { argmax } from './utils.js';
+import { argmax } from './utils.js?v=e638aa6';
 
 // ______________________________________________________________________________
 // Helpers

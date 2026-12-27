@@ -8,8 +8,8 @@
 // trace, the replay gives the path from the root to the node the event
 // acts on, the position on the board and the line that says what happens.
 
-import { t } from '../i18n.js';
-import { cellName } from './board.js';
+import { t } from '../i18n.js?v=e638aa6';
+import { cellName } from './board.js?v=e638aa6';
 
 const inf = v => (v === 'inf' ? Infinity : v === '-inf' ? -Infinity : v);
 export const fmt = v => (v === Infinity ? '+∞' : v === -Infinity ? '−∞' : v > 0 ? '+' + v : v < 0 ? '−' + -v : '0');

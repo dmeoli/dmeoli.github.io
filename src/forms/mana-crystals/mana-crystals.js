@@ -2,9 +2,9 @@
 // the classical habits, the shares of the faces, the solid in 3D and the
 // print panel.
 
-import { t, onLang } from '../../i18n.js';
-import { fantasyScene } from '../fantasy/scene.js';
-import { wulff, shares } from './model.js';
+import { t, onLang } from '../../i18n.js?v=e638aa6';
+import { fantasyScene } from '../fantasy/scene.js?v=e638aa6';
+import { wulff, shares } from './model.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -44,7 +44,7 @@ function stats(state) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js', import.meta.url).href,
+  model: new URL('./model.js?v=e638aa6', import.meta.url).href,
   eye: [1, -1.5, 0.75],
   onChange: stats,
   panel: {

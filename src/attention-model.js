@@ -5,7 +5,7 @@
 // layer norms can be switched off; all arrays are flat Float64Arrays in
 // row-major order, a matrix W of a layer in -> out being W[i * out + j].
 
-import { rng } from './nn.js';
+import { rng } from './nn.js?v=e638aa6';
 
 function tensor(name, n, scale, r) {
   const data = new Float64Array(n);

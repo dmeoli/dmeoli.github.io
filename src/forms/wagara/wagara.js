@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js';
-import { PATTERNS, distance, tileUnits, solid, fileName } from './model.js';
+import { t, onLang, onTheme } from '../../i18n.js?v=e638aa6';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e638aa6';
+import { PATTERNS, distance, tileUnits, solid, fileName } from './model.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -142,7 +142,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
+    worker: { module: new URL('./model.js?v=e638aa6', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a wagara relief tile',
     object: 'wagara tile',

@@ -3,15 +3,15 @@
 // state lives in the address. In a race two algorithms run on the same
 // instance from the same start, each with its primal and its dual.
 
-import * as p1 from './problems/lagrangian1d.js';
-import * as p2 from './problems/lagrangian2d.js';
-import { algorithms as a1 } from './algorithms/dual1d.js';
-import { algorithms as a2 } from './algorithms/dual2d.js';
-import { primal, dual, curve } from './views.js';
-import { primal2, dualMap, curve2 } from './views2d.js';
-import { dual3d, dispose3d } from './views3d.js';
-import { texClear, texSet } from './tex.js';
-import { t, onLang } from './i18n.js';
+import * as p1 from './problems/lagrangian1d.js?v=e638aa6';
+import * as p2 from './problems/lagrangian2d.js?v=e638aa6';
+import { algorithms as a1 } from './algorithms/dual1d.js?v=e638aa6';
+import { algorithms as a2 } from './algorithms/dual2d.js?v=e638aa6';
+import { primal, dual, curve } from './views.js?v=e638aa6';
+import { primal2, dualMap, curve2 } from './views2d.js?v=e638aa6';
+import { dual3d, dispose3d } from './views3d.js?v=e638aa6';
+import { texClear, texSet } from './tex.js?v=e638aa6';
+import { t, onLang } from './i18n.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 

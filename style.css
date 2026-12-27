@@ -258,7 +258,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .scenebar .home { margin-right: auto; color: var(--ink-soft); text-decoration: none; }
 .scenebar .home:hover { color: var(--accent); }
 .scenebar button { font: inherit; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 2px 3px; cursor: pointer; }
-.scenebar button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.scenebar button[data-set][aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .scenebar button:hover { color: var(--accent); }
 .scenebar .theme { font-size: 14px; margin-left: 6px; }
 /* on a touch screen the sliders are taller to grab, and the small links and
@@ -273,6 +273,12 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
   nav.pages { line-height: 2.2; }
   nav.pages a { position: relative; }
   nav.pages a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 28px); transform: translateY(-50%); }
+  /* the buttons inside the figures, and the options next to Step and Play */
+  figure .row button, .controls .row button, .stepper button, .knobs button { min-height: 36px; min-width: 36px; }
+  .predictopt, .algo { min-height: 32px; }
+  /* the links of the sources in the footers, and the way back of a booklet */
+  footer a, a.back { position: relative; }
+  footer a::after, a.back::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 32px); transform: translateY(-50%); }
 }
 /* bilingual text inside a button of the bar keeps the look of the button */
 .controls button span { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }

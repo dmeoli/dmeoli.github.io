@@ -10,7 +10,7 @@
 //       of a vase of revolution, whose pattern raises the outer wall.
 // solid(o, progress) is the printable mesh, in millimetres.
 
-import { implicitSolid, onBed, outwards } from '../../print/index.js';
+import { implicitSolid, onBed, outwards } from '../../print/index.js?v=e638aa6';
 
 // a small seeded generator (mulberry32), the same numbers in every browser
 export function rng(seed) {

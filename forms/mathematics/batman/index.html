@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=3ada852">
+<script src="theme.js?v=e638aa6"></script>
+<link rel="stylesheet" href="style.css?v=e638aa6">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -67,7 +67,9 @@ main.batman figcaption { min-height: 0; }
 #tip.show { color: var(--ink); }
 #tip .what { font: 11px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); display: block; }
 .legend2 { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
-.legend2 li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; font-size: 14px; }
+.legend2 li { padding: 3px 6px; border-radius: 6px; font-size: 14px; }
+.legend2 label { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px; cursor: pointer; }
+@media (pointer: coarse) { .legend2 label { min-height: 44px; } }
 .legend2 li.on { background: var(--panel); }
 .legend2 input { accent-color: var(--accent); margin: 0; }
 .legend2 i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; }
@@ -199,6 +201,6 @@ lang="it">Scena Y. L'equazione come pubblicata su Reddit (r/pics, 28 luglio
 <a href="https://math.stackexchange.com/questions/54506">"Is this Batman equation for real?"</a>;
 si veda anche E. W. Weisstein, <a href="https://mathworld.wolfram.com/BatmanCurve.html">Batman curve</a>, MathWorld. Le funzioni e le disuguaglianze
 sono quelle del file di GeoGebra qui sopra, dell'agosto 2011.</span></footer>
-<script type="module" src="src/batman.js"></script>
+<script type="module" src="src/batman.js?v=e638aa6"></script>
 </body>
 </html>

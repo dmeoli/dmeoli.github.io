@@ -7,7 +7,7 @@
 // the page and the download panel call; sand(o, n) gives the grains of the 2D
 // view.
 
-import { onBed } from '../../print/index.js';
+import { onBed } from '../../print/index.js?v=e638aa6';
 
 /* ---------------------------------------------------------- Bessel J_n -- */
 

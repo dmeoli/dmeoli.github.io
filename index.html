@@ -215,7 +215,7 @@ body {
   font: inherit; letter-spacing: inherit; color: var(--ink-faint); padding: var(--f3) var(--f5);
 }
 .lang button:hover { color: var(--link); }
-.lang button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--gold); }
+.lang button[data-set][aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--gold); }
 .lang span { color: var(--rule); align-self: center; }
 .lang .theme { display: flex; align-items: center; }
 .lang .theme svg {
@@ -267,6 +267,8 @@ body::before {
   border-radius: 4px; box-shadow: 0 24px 80px rgb(0 0 0 / .45);
 }
 .lightbox:focus, .lightbox:focus-visible { outline: none; }
+/* on the dark backdrop the focus ring takes the light ink of the buttons */
+.lightbox :focus-visible { outline-color: #f4eefc; }
 .lightbox::backdrop { background: rgb(20 14 30 / .78); backdrop-filter: blur(4px); }
 /* the dialogs (a work, a scene, the aura) fade in and out, their backdrop with them */
 .lightbox, #sceneview, .aura, .lightbox::backdrop, #sceneview::backdrop, .aura::backdrop {
@@ -286,6 +288,7 @@ body::before {
 .lightbox .lb-bar a:hover, .lightbox .lb-bar a:focus-visible { background: rgb(244 238 252 / .16); }
 .lightbox .lb-bar a[hidden] { display: none; }
 #artbox img { max-height: calc(90vh - 6rem); }
+#photo img { max-height: calc(90vh - 4rem); }
 /* the short title of the open work, and the way to the works beside it */
 /* the arrows stay at the two ends, whatever the length of the title */
 #artbox .lb-head { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 2rem; align-items: center; gap: var(--f13); width: min(92vw, 36rem); margin: var(--f8) auto 0; }
@@ -352,7 +355,10 @@ h1 {
 /* the separators of a row that wraps: each item carries the one before it,
    and the row is pulled left by its width and clipped, so that the separator
    of an item that starts a line is never seen */
-.role, .meta { overflow-x: clip; }
+/* (with 5px of room on each side, given back by the margin, for the focus
+   ring of the first link of a line) */
+.role, .meta { overflow-x: clip; padding-inline: 5px; margin-inline: -5px; }
+.body .meta { margin-inline: -5px; max-width: calc(33em + 10px); }
 .seps { display: block; margin-left: -1.2em; }
 .seps .sep { display: inline-block; width: 1.2em; text-align: center; }
 .role .sep { color: var(--gold); }
@@ -490,6 +496,8 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 /* ---- publications ------------------------------------------------------ */
 .pub { display: grid; grid-template-columns: var(--f34) 1fr; gap: var(--f13); }
 .pub + .pub { margin-top: var(--f21); }
+/* a heading for the screen readers alone, kept out of sight */
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .pubgroup { margin: var(--f55) 0 var(--f13); font-size: var(--s-025); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .tag {
   font-family: var(--mono); font-size: var(--s-075); color: var(--gold);
@@ -498,9 +506,9 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 }
 a.tag { text-decoration: none; }
 a.tag:hover, a.tag:focus-visible { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.pub h3 { margin: 0 0 var(--f3); font-size: var(--s0); font-weight: 500; line-height: var(--lead-display); color: var(--title); }
-.pub h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
-.pub h3 a:hover, .pub h3 a:focus-visible { color: var(--accent); border-color: var(--accent); }
+.pub h4 { margin: 0 0 var(--f3); font-size: var(--s0); font-weight: 500; line-height: var(--lead-display); color: var(--title); }
+.pub h4 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.pub h4 a:hover, .pub h4 a:focus-visible { color: var(--accent); border-color: var(--accent); }
 .authors { margin: 0; color: var(--ink-soft); font-size: var(--s-025); }
 .authors b { font-weight: 500; color: var(--ink); }
 .venue { margin: var(--f3) 0 0; font-size: var(--s-025); color: var(--ink-soft); font-style: italic; }
@@ -528,6 +536,11 @@ a.tag:hover, a.tag:focus-visible { color: var(--accent); box-shadow: inset 0 0 0
 .cards .label:first-child { margin-top: 0; }
 .cards .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--f8); }
 @media (max-width: 36rem) { .cards .row { grid-template-columns: 1fr; } }
+/* the cards arrive after the first paint: until then their list keeps about
+   the room they will take (measured on the list of December 2026), so that the
+   footer does not jump under the reader */
+#software-cards:empty { min-height: min(calc(210vw + 245px), 2300px); }
+@media (max-width: 36rem) { #software-cards:empty { min-height: calc(750vw + 150px); } }
 .cards .row > div { display: flex; flex-direction: column; gap: var(--f5); }
 .cards a { display: block; position: relative; border-radius: 6px; transition: transform .2s ease-out, box-shadow .2s ease-out; }
 .cards a:hover, .cards a:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px -8px var(--accent); }
@@ -595,7 +608,7 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* ---- play, translate, art ---------------------------------------------- */
+/* ---- play, art ---------------------------------------------------------- */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--f21) var(--f13); }
 .gallery figure { margin: 0; display: grid; gap: var(--f5); align-content: start; }
 /* the picture, its caption and its player in rows shared by the whole row of
@@ -614,7 +627,8 @@ footer {
   text-align: center; color: #f4eefc; background: rgb(20 14 30 / .38);
   font-family: var(--mono); font-size: var(--s-075); letter-spacing: .12em; text-transform: uppercase;
 }
-.gallery .veil b { font-size: 1.6em; font-weight: 500; color: var(--gold); letter-spacing: .06em; }
+/* the veil is dark in both themes, so its label takes the light gold of the dark one */
+.gallery .veil b { font-size: 1.6em; font-weight: 500; color: #b59a45; letter-spacing: .06em; }
 .gallery .veil .show { justify-self: center; margin-top: var(--f5); padding: var(--f3, .2rem) var(--f13); border-radius: 999px;
   border: 1px solid rgb(244 238 252 / .7); }
 .gallery button:hover .veil .show, .gallery button:focus-visible .veil .show { background: rgb(244 238 252 / .16); }
@@ -660,6 +674,7 @@ footer {
 }
 .chat-tools button:hover, .chat-tools button:focus-visible { border-color: var(--accent); color: var(--accent); }
 .chat-tools button:disabled { opacity: .4; cursor: default; border-color: transparent; color: var(--ink); }
+@media (pointer: coarse) { .chat-tools button { min-width: 36px; min-height: 36px; } }
 .chat-progress { height: 2px; background: var(--gold-5); }
 .chat-progress i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .6s cubic-bezier(.2,.8,.2,1); }
 .chat-log {
@@ -737,26 +752,13 @@ footer {
   .chat { height: 78vh; border-radius: 12px; }
   .chat-head { padding: var(--f8) var(--f13); gap: var(--f8); }
   .chat-tools { flex-shrink: 1; min-width: 0; }
-  .chat-tools select { max-width: 6.5em; text-overflow: ellipsis; }
+  .chat-tools select { max-width: 9em; text-overflow: ellipsis; }
   .chat-status { white-space: nowrap; }
   .chat-log { padding: var(--f13); }
   .chat-options { padding: var(--f8) var(--f13) var(--f13); justify-content: center; }
   .msg { max-width: 92%; }
 }
-.translate form { display: grid; gap: var(--f8); max-width: 33em; }
-.translate textarea, .translate output {
-  font: inherit; color: var(--ink); background: var(--tone-2); border: 1px solid var(--rule);
-  border-radius: var(--f5); padding: var(--f8) var(--f13); min-height: 5.5em; display: block; width: 100%;
-}
-.translate output { color: var(--ink-soft); white-space: pre-wrap; }
-.translate .bar { display: flex; gap: var(--f13); align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: var(--s-05); }
-.translate select, .translate button {
-  font: inherit; color: var(--ink); background: var(--tone-2); border: 1px solid var(--rule);
-  border-radius: var(--f5); padding: var(--f5) var(--f8);
-}
-.translate button { cursor: pointer; color: var(--accent); }
-.translate button:hover { border-color: var(--accent); }
-/* on a phone two works a row, and the panel of the translator with a smaller margin */
+/* on a phone two works a row */
 @media (max-width: 600px) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--f13) var(--f8); }
   .gallery figcaption { font-size: var(--s-05); }
@@ -1186,7 +1188,7 @@ footer {
   <span aria-hidden="true">&middot;</span>
   <button type="button" data-set="it" aria-pressed="false" title="Italiano">IT</button>
   <span aria-hidden="true">&middot;</span>
-  <button type="button" class="theme" aria-label="Light or dark theme" title="Light or dark theme">
+  <button type="button" class="theme" aria-label="Dark theme" title="Dark theme" aria-pressed="false">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
   </button>
@@ -1415,11 +1417,12 @@ footer {
   <div class="grid">
     <h2><a href="/publications" data-l="en" data-section="publications">Publications</a><a href="/pubblicazioni" data-l="it" lang="it" data-section="publications">Pubblicazioni</a></h2>
     <div class="body">
+      <h3 class="pubgroup vh"><span data-l="en">Papers</span><span data-l="it" lang="it">Articoli</span></h3>
       <article class="pub" id="p2">
         <a class="tag" href="#p2" title="Link to P2" data-title-it="Link a P2">P2</a>
         <div>
-          <h3 lang="en">Some Clauses Are More Equal Than Others: Graph Attention in a Learned
-              Branching Heuristic for SAT</h3>
+          <h4 lang="en">Some Clauses Are More Equal Than Others: Graph Attention in a Learned
+              Branching Heuristic for SAT</h4>
           <p class="authors">A. Frangioni, <b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Submitted, 2026</span><span data-l="it" lang="it">Sottomesso, 2026</span></p>
           <p class="meta">
@@ -1430,9 +1433,9 @@ footer {
       <article class="pub" id="j1">
         <a class="tag" href="#j1" title="Link to J1" data-title-it="Link a J1">J1</a>
         <div>
-          <h3 lang="en">Extending and Improving Dynamic Programming Algorithms for the
+          <h4 lang="en">Extending and Improving Dynamic Programming Algorithms for the
               Single-Unit Commitment Problem with Spinning Reserves and
-              Reactive Power</h3>
+              Reactive Power</h4>
           <p class="authors">A. Frangioni, C. Gentile, <b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">In preparation, 2026</span><span data-l="it" lang="it">In preparazione, 2026</span></p>
         </div>
@@ -1440,9 +1443,9 @@ footer {
       <article class="pub" id="p1">
         <a class="tag" href="#p1" title="Link to P1" data-title-it="Link a P1">P1</a>
         <div>
-          <h3 lang="en"><a href="/papers/climbing-the-ladder/">Climbing the Ladder:
+          <h4 lang="en"><a href="/papers/climbing-the-ladder/">Climbing the Ladder:
               Automating Data Pipelines and Reproducing Baselines in Low-Resource
-              Settings</a></h3>
+              Settings</a></h4>
           <p class="authors"><b>D. Meoli</b>, E. Wdowiak</p>
           <p class="venue"><span data-l="en">arXiv preprint 2610.30374, 2026</span><span data-l="it" lang="it">Preprint arXiv 2610.30374, 2026</span></p>
           <p class="meta"><span class="seps">
@@ -1456,9 +1459,9 @@ footer {
       <article class="pub" id="c1">
         <a class="tag" href="#c1" title="Link to C1" data-title-it="Link a C1">C1</a>
         <div>
-          <h3 lang="en"><a href="/papers/coupling-smspp-pypsa/">Enhancing
+          <h4 lang="en"><a href="/papers/coupling-smspp-pypsa/">Enhancing
               Energy System Modelling with Advanced Mathematical Decomposition
-              Techniques: Feasibility of Coupling SMS++ and PyPSA</a></h3>
+              Techniques: Feasibility of Coupling SMS++ and PyPSA</a></h4>
           <p class="authors">D. Fioriti, A. Pampado, C. Scarpelli, G. Pasini,
             G. Lutzemberger, S. Barsali, D. Poli, <b>D. Meoli</b>, L. Mencarelli,
             A. Frangioni</p>
@@ -1479,7 +1482,7 @@ footer {
       <article class="pub" id="t1">
         <a class="tag" href="#t1" title="Link to T1" data-title-it="Link a T1">T1</a>
         <div>
-          <h3 lang="en"><a href="https://smspp.gitlab.io/smspp-project/manual/">SMS++: a Structured Modeling System for mathematical models</a></h3>
+          <h4 lang="en"><a href="https://smspp.gitlab.io/smspp-project/manual/">SMS++: a Structured Modeling System for mathematical models</a></h4>
           <p class="authors">A. Frangioni, <b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Technical report and manual</span><span data-l="it" lang="it">Technical report e manuale</span></p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://gitlab.com/smspp/smspp-project"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://smspp.gitlab.io/smspp-project/"><span data-l="en">docs</span><span data-l="it" lang="it">documentazione</span></a></span></span></p>
@@ -1489,7 +1492,7 @@ footer {
       <article class="pub" id="t2">
         <a class="tag" href="#t2" title="Link to T2" data-title-it="Link a T2">T2</a>
         <div>
-          <h3 lang="en"><a href="https://dmeoli.github.io/abLEMON/manual/">abLEMON: a better LEMON, and an able one</a></h3>
+          <h4 lang="en"><a href="https://dmeoli.github.io/abLEMON/manual/">abLEMON: a better LEMON, and an able one</a></h4>
           <p class="authors"><b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Technical report and manual</span><span data-l="it" lang="it">Technical report e manuale</span></p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/dmeoli/abLEMON"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://dmeoli.github.io/abLEMON/"><span data-l="en">docs</span><span data-l="it" lang="it">documentazione</span></a></span></span></p>
@@ -1499,7 +1502,7 @@ footer {
       <article class="pub" id="t3">
         <a class="tag" href="#t3" title="Link to T3" data-title-it="Link a T3">T3</a>
         <div>
-          <h3 lang="en"><a href="https://dmeoli.github.io/ADS/manual/">ADS: Algorithms and Data Structures, and Advanced ones</a></h3>
+          <h4 lang="en"><a href="https://dmeoli.github.io/ADS/manual/">ADS: Algorithms and Data Structures, and Advanced ones</a></h4>
           <p class="authors"><b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Technical report and manual</span><span data-l="it" lang="it">Technical report e manuale</span></p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/dmeoli/ADS"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://dmeoli.github.io/ADS/"><span data-l="en">docs</span><span data-l="it" lang="it">documentazione</span></a></span></span></p>
@@ -1509,7 +1512,7 @@ footer {
       <article class="pub" id="t4">
         <a class="tag" href="#t4" title="Link to T4" data-title-it="Link a T4">T4</a>
         <div>
-          <h3 lang="en"><a href="https://dmeoli.github.io/PBeFS/manual/">PBeFS: Parallel Best-First Search</a></h3>
+          <h4 lang="en"><a href="https://dmeoli.github.io/PBeFS/manual/">PBeFS: Parallel Best-First Search</a></h4>
           <p class="authors"><b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Technical report and manual</span><span data-l="it" lang="it">Technical report e manuale</span></p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/dmeoli/PBeFS"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://dmeoli.github.io/PBeFS/"><span data-l="en">docs</span><span data-l="it" lang="it">documentazione</span></a></span></span></p>
@@ -1519,7 +1522,7 @@ footer {
       <article class="pub" id="t5">
         <a class="tag" href="#t5" title="Link to T5" data-title-it="Link a T5">T5</a>
         <div>
-          <h3 lang="en"><a href="https://github.com/dmeoli/optiml/blob/master/notebooks/optimization/tex/CM_report.pdf">Support Vector Machines: A Comparative Study of the Formulations from an Optimization Point of View</a></h3>
+          <h4 lang="en"><a href="https://github.com/dmeoli/optiml/blob/master/notebooks/optimization/tex/CM_report.pdf">Support Vector Machines: A Comparative Study of the Formulations from an Optimization Point of View</a></h4>
           <p class="authors"><b>D. Meoli</b></p>
           <p class="venue">Università di Pisa, 2021</p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/dmeoli/optiml/blob/master/notebooks/optimization/tex/CM_report.pdf"><span data-l="en">report</span><span data-l="it" lang="it">report</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/dmeoli/optiml"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span></span></p>
@@ -1531,7 +1534,7 @@ footer {
       <article class="pub" id="s1">
         <a class="tag" href="#s1" title="Link to S1" data-title-it="Link a S1">S1</a>
         <div>
-          <h3 lang="en"><a href="https://github.com/qpsolvers/qpsolvers">qpsolvers: Quadratic Programming Solvers in Python</a></h3>
+          <h4 lang="en"><a href="https://github.com/qpsolvers/qpsolvers">qpsolvers: Quadratic Programming Solvers in Python</a></h4>
           <p class="authors">S. Caron et al., incl. <b>D. Meoli</b></p>
           <p class="venue"><span data-l="en">Software reference (co-author of the citation); contributed the variable bounds</span><span data-l="it" lang="it">Riferimento software (co-autore della citazione); contributo dei limiti sulle variabili</span></p>
           <p class="meta"><span class="seps"><span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/qpsolvers/qpsolvers"><span data-l="en">code</span><span data-l="it" lang="it">codice</span></a></span> <span class="nw"><span class="sep" aria-hidden="true">&middot;</span><a href="https://github.com/qpsolvers/qpsolvers/blob/main/CITATION.cff"><span data-l="en">citation</span><span data-l="it" lang="it">citazione</span></a></span></span></p>
@@ -1676,6 +1679,7 @@ footer {
             <a class="go" href="https://dmeoli.github.io/optimization/lp/packing-mip/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        <a class="next" href="/ml" data-l="en" data-section="ml">Next: Machine Learning <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/ml" data-l="it" lang="it" data-section="ml">Avanti: Machine learning <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -1903,32 +1907,8 @@ footer {
             <a class="go" href="https://dmeoli.github.io/ml/bio/esn/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        <a class="next" href="/experts" data-l="en" data-section="experts">Next: Expert Systems <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/esperti" data-l="it" lang="it" data-section="experts">Avanti: Sistemi esperti <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="translate" class="translate">
-  <div class="grid">
-    <h2><a href="/translate" data-l="en" data-section="translate">Translate</a><a href="/traduci" data-l="it" lang="it" data-section="translate">Traduci</a></h2>
-    <div class="body">
-      <p data-l="en">A translator between Sicilian, Italian and English, i.e., a neural model for a low-resource language, which I built with Eryk Wdowiak and Arba Sicula (<a href="/papers/climbing-the-ladder/">Climbing the Ladder</a>), starting from the work of <a href="https://arxiv.org/abs/2110.01938">Tradutturi Sicilianu</a>.</p>
-      <p data-l="it" lang="it">Un traduttore fra siciliano, italiano e inglese, ossia un modello neurale per una lingua con poche risorse, che ho costruito con Eryk Wdowiak e Arba Sicula (<a href="/papers/climbing-the-ladder/">Climbing the Ladder</a>), a partire dal lavoro di <a href="https://arxiv.org/abs/2110.01938">Tradutturi Sicilianu</a>.</p>
-      <p data-l="en">The official translator, kept up to date, is <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl" rel="noopener">Napizia Translate</a>; the one below is my own demo of the model.</p>
-      <p data-l="it" lang="it">Il traduttore ufficiale, tenuto aggiornato, &egrave; <a href="https://translate.napizia.com/cgi-bin/nllb-sicula.pl" rel="noopener">Napizia Translate</a>; quello qui sotto &egrave; una mia demo del modello.</p>
-      <form id="tr-form">
-        <div class="bar">
-          <select id="tr-dir" aria-label="Direction" data-label-it="Direzione">
-            <option value="scn-it">Sicilianu &rarr; Italiano</option>
-            <option value="it-scn">Italiano &rarr; Sicilianu</option>
-            <option value="scn-en">Sicilianu &rarr; English</option>
-            <option value="en-scn">English &rarr; Sicilianu</option>
-          </select>
-          <button type="submit"><span data-l="en">Translate</span><span data-l="it" lang="it">Traduci</span></button>
-        </div>
-        <textarea id="tr-in" rows="4" aria-label="Text" data-label-it="Testo">Unni c&#39;è cori, c&#39;è spiranza.</textarea>
-        <output id="tr-out" for="tr-in"></output>
-      </form>
     </div>
   </div>
 </section>
@@ -2034,6 +2014,7 @@ Decomposition methods and solvers for large-scale
         <div class="chat-log" role="log" aria-live="polite"></div>
         <div class="chat-options" role="group" aria-label="Answers" data-label-it="Risposte"></div>
       </div>
+      <a class="next" href="/games" data-l="en" data-section="games">Next: Games <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/giochi" data-l="it" lang="it" data-section="games">Avanti: Giochi <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -2227,6 +2208,7 @@ Decomposition methods and solvers for large-scale
             <a class="go" href="https://dmeoli.github.io/games/adversarial/connect4/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        <a class="next" href="/sky" data-l="en" data-section="sky">Next: Sky <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/cielo" data-l="it" lang="it" data-section="sky">Avanti: Cielo <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -2316,6 +2298,7 @@ Decomposition methods and solvers for large-scale
             <a class="go" href="https://dmeoli.github.io/sky/astrology/chart/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        <a class="next" href="/forms" data-l="en" data-section="forms">Next: Forms <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/forme" data-l="it" lang="it" data-section="forms">Avanti: Forme <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -2908,6 +2891,7 @@ Decomposition methods and solvers for large-scale
             <a class="go" href="https://dmeoli.github.io/forms/creatures/biomorphs/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        <a class="next" href="/art" data-l="en" data-section="art">Next: Art <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/arte" data-l="it" lang="it" data-section="art">Avanti: Arte <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
       </div>
     </div>
@@ -3353,12 +3337,16 @@ Decomposition methods and solvers for large-scale
     <source srcset="photo-large.webp" type="image/webp">
     <img src="photo-large.jpg" width="1024" height="1024" alt="Donato, Maria Meoli" loading="lazy">
   </picture>
+  <p class="lb-bar"><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p>
 </dialog>
 <script>
   (function () {
     var link = document.querySelector('.portrait'), box = document.getElementById('photo');
     if (!link || !box || !box.showModal) return;
-    link.addEventListener('click', function (e) { e.preventDefault(); box.showModal(); });
+    link.addEventListener('click', function (e) {
+      e.preventDefault(); box.showModal();
+      box.querySelector('.close').focus();
+    });
     box.addEventListener('click', function () { box.close(); });
   })();
 </script>
@@ -3514,7 +3502,7 @@ Decomposition methods and solvers for large-scale
         photo = document.querySelector('.portrait'),
         labels = { en: 'Open the photo', it: 'Apri la foto' },
         theme = document.querySelector('.lang .theme'),
-        themeLabels = { en: 'Light or dark theme', it: 'Tema chiaro o scuro' };
+        themeLabels = { en: 'Dark theme', it: 'Tema scuro' };
     function show(l) {
       root.setAttribute('data-lang', l);
       root.lang = l;
@@ -3551,10 +3539,21 @@ Decomposition methods and solvers for large-scale
       var t = root.getAttribute('data-theme');
       return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     }
+    // the two buttons of the theme (the header and the bar of an open scene)
+    // say whether the dark one is on
+    function pressed() {
+      var d = String(dark()), bs = document.querySelectorAll('button.theme');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', d);
+    }
+    pressed();
+    document.addEventListener('DOMContentLoaded', pressed);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pressed);
+    window.addEventListener('storage', function (e) { if (e.key === 'theme' || e.key === null) setTimeout(pressed); });
     if (theme) theme.addEventListener('click', function () {
       var t = dark() ? 'light' : 'dark';
       root.setAttribute('data-theme', t);
       try { localStorage.setItem('theme', t); } catch (e) {}
+      pressed();
       var s = document.querySelectorAll('#software-cards source');
       for (var i = 0; i < s.length; i++) s[i].media = t === 'dark' ? 'all' : 'not all';
     });
@@ -3651,7 +3650,7 @@ Decomposition methods and solvers for large-scale
   (function () {
     var it = { research: 'ricerca', publications: 'pubblicazioni',
                software: 'software', optimization: 'ottimizzazione', ml: 'ml',
-               translate: 'traduci', experts: 'esperti', games: 'giochi',
+               experts: 'esperti', games: 'giochi',
                sky: 'cielo', forms: 'forme',
                art: 'arte', experience: 'esperienze',
                education: 'formazione', contact: 'contatti' },
@@ -3672,8 +3671,10 @@ Decomposition methods and solvers for large-scale
         links[i].setAttribute('aria-current',
                               links[i].getAttribute('data-section') === id);
       var p = path(id);
-      if (how === 'push')
+      if (how === 'push') {
+        save();
         history.pushState({ section: id }, '', p);
+      }
       else if (location.pathname !== p || location.search)
         history.replaceState(Object.assign({}, history.state, { section: id }), '', p + location.hash);
       lastPath = location.pathname;
@@ -3689,7 +3690,8 @@ Decomposition methods and solvers for large-scale
       // and the head says the address and the language of the section, as
       // the page of its path does: the sections of play are described by
       // their opening, the others by the line of the home
-      var url = 'https://dmeoli.github.io' + path(current),
+      // (with the slash, which GitHub Pages adds by a redirect)
+      var url = 'https://dmeoli.github.io' + path(current) + (home ? '' : '/'),
           intro = PLAY.test(current) && document.querySelector('#' + current + ' .body > p[data-l="' + l + '"]'),
           desc = intro ? intro.textContent.replace(/\s+/g, ' ').trim() : DESC[l];
       meta('link[rel="canonical"]', 'href', url);
@@ -3716,6 +3718,20 @@ Decomposition methods and solvers for large-scale
     }
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
+    // each entry of the history keeps where the reader was in its section,
+    // and the back and forward buttons bring the reader there again: the
+    // browser alone would restore an offset clipped to the height of the
+    // section being left
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    function save() {
+      history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), '');
+    }
+    var saving = 0;
+    window.addEventListener('scroll', function () {
+      clearTimeout(saving);
+      saving = setTimeout(save, 250);
+    }, { passive: true });
+    window.addEventListener('pagehide', save);
     // the title of each section takes the focus after a click of the menu,
     // so that the keyboard and the screen readers go on from there; the
     // title is hidden in this mode, and so are its links, which leave the
@@ -3775,6 +3791,14 @@ Decomposition methods and solvers for large-scale
     if (!home && !(nav0 && /reload|back_forward/.test(nav0.type))) {
       landed = land();
       window.addEventListener('load', window.dmeoliLand);
+    } else if (nav0 && /reload|back_forward/.test(nav0.type) && history.state &&
+               typeof history.state.y === 'number') {
+      // a reload, or a return from another site, goes back where it was
+      var y0 = history.state.y;
+      window.dmeoliJump = true; window.scrollTo(0, y0);
+      window.addEventListener('load', function () {
+        if (window.scrollY < y0) { window.dmeoliJump = true; window.scrollTo(0, y0); }
+      });
     }
 
     // the menu, and the name of each section
@@ -3791,7 +3815,7 @@ Decomposition methods and solvers for large-scale
       });
     window.addEventListener('popstate', function (e) {
       var id = e.state && e.state.section;
-      if (!e.state) {
+      if (!id) {
         // a move of the hash alone (#tab, #paragraph, written in the address
         // or in a link) keeps the section shown, and the tabs and the
         // paragraphs follow the hash on their own; an old #section on the
@@ -3799,16 +3823,25 @@ Decomposition methods and solvers for large-scale
         var h = location.hash.slice(1);
         if (location.pathname === '/' && en[h]) { id = en[h]; history.replaceState(null, '', '/'); }
         else if (location.pathname === lastPath && location.pathname !== '/') {
-          history.replaceState({ section: current }, '', location.pathname + location.hash);
+          history.replaceState(Object.assign({}, e.state, { section: current }), '', location.pathname + location.hash);
           if (anchor()) land();
+          else if (e.state && typeof e.state.y === 'number') { window.dmeoliJump = true; window.scrollTo(0, e.state.y); }
           return;
         }
       }
-      // the back button that closes a work or a scene leaves the section as it is
-      if ((id || 'research') === current && !id === home) return;
+      // the back button that closes a work or a scene leaves the section as it
+      // is; a move within the section goes back where the reader was
+      if ((id || 'research') === current && !id === home) {
+        if (e.state && typeof e.state.y === 'number' && Math.abs(e.state.y - window.scrollY) > 1) {
+          clearTimeout(saving); window.dmeoliJump = true; window.scrollTo(0, e.state.y);
+        }
+        return;
+      }
       home = !id;
       show(id || 'research');
-      top();
+      clearTimeout(saving);
+      if (e.state && typeof e.state.y === 'number') { window.dmeoliJump = true; window.scrollTo(0, e.state.y); }
+      else top();
       // the focus follows, as after a click of the menu, unless it is
       // still on something in sight
       var f = document.activeElement;
@@ -4064,57 +4097,6 @@ Decomposition methods and solvers for large-scale
     /* a click outside the work (on the backdrop) closes it */
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 
-    var API = 'https://tradutturi-372868569544.europe-west1.run.app/translate';
-    /* the service sleeps when nobody uses it and takes some seconds to wake:
-       it is woken as soon as the reader heads for the translator */
-    var warmed = false;
-    function warm() {
-      if (warmed) return;
-      warmed = true;
-      fetch(API.replace(/translate$/, ''), { mode: 'no-cors' }).catch(function () {});
-    }
-    if (/^\/(translate|traduci)/.test(location.pathname) ||
-        /section=(translate|traduci)/.test(location.search)) warm();
-    document.querySelectorAll('a[data-section="translate"]').forEach(function (a) {
-      a.addEventListener('pointerenter', warm);
-      a.addEventListener('focus', warm);
-      a.addEventListener('click', warm);
-    });
-    var f = document.getElementById('tr-form');
-    /* by default the page translates from its own language into Sicilian,
-       with a sample sentence, until the reader picks or types something */
-    var dir = document.getElementById('tr-dir'), txt = document.getElementById('tr-in'),
-        touched = false, samples = { en: 'Where there is heart, there is hope.',
-                                     it: 'Dove c\u2019\u00e8 cuore, c\u2019\u00e8 speranza.' };
-    function defaults() {
-      if (touched) return;
-      var l = document.documentElement.getAttribute('data-lang') === 'it' ? 'it' : 'en';
-      dir.value = l + '-scn'; txt.value = samples[l];
-      document.getElementById('tr-out').textContent = '';
-    }
-    dir.addEventListener('change', function () { touched = true; });
-    txt.addEventListener('input', function () { touched = true; });
-    txt.addEventListener('focus', warm);
-    defaults();
-    new MutationObserver(defaults).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var out = document.getElementById('tr-out'),
-          it = document.documentElement.getAttribute('data-lang') === 'it';
-      if (!API) {
-        out.textContent = it ? 'Il servizio di traduzione non è ancora in linea.'
-                             : 'The translation service is not online yet.';
-        return;
-      }
-      var d = document.getElementById('tr-dir').value.split('-');
-      out.textContent = '…';
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                   body: JSON.stringify({ text: document.getElementById('tr-in').value,
-                                          src: d[0], tgt: d[1] }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { out.textContent = j.translation; },
-              function () { out.textContent = it ? 'Il servizio non risponde.' : 'The service does not answer.'; });
-    });
   })();
 </script>
 <script>
@@ -4274,7 +4256,7 @@ Decomposition methods and solvers for large-scale
       <span aria-hidden="true">&middot;</span>
       <button type="button" data-set="it" aria-pressed="false" title="Italiano">IT</button>
       <span aria-hidden="true">&middot;</span>
-      <button type="button" class="sv-theme theme" aria-label="Light or dark theme" title="Light or dark theme" data-label-it="Tema chiaro o scuro" data-title-it="Tema chiaro o scuro">
+      <button type="button" class="sv-theme theme" aria-label="Dark theme" title="Dark theme" data-label-it="Tema scuro" data-title-it="Tema scuro" aria-pressed="false">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       </button>
@@ -4487,6 +4469,9 @@ Decomposition methods and solvers for large-scale
         }
         return m;
       }
+      /* a chip chosen from the keyboard leaves with its row: the focus goes
+         on to the first chip of the next one, as it goes to the slider */
+      var refocus = false;
       function showOptions(screen) {
         opts.classList.remove('leaving');
         opts.textContent = '';
@@ -4502,6 +4487,7 @@ Decomposition methods and solvers for large-scale
           b.style.setProperty('--i', i);
           b.addEventListener('click', function () {
             if (busy) return;
+            refocus = document.activeElement === b;
             if (o.value === null) { restart(); return; }
             b.classList.add('picked');
             opts.classList.add('leaving');
@@ -4509,6 +4495,8 @@ Decomposition methods and solvers for large-scale
           });
           opts.appendChild(b);
         });
+        if (refocus && opts.firstChild) opts.firstChild.focus({ preventScroll: true });
+        refocus = false;
       }
       /* how true a statement is, on a bar of five steps from "not at all"
          (a certain no) to "completely" (a certain yes) */

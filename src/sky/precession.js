@@ -10,9 +10,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as S from './core.js';
-import { $, css, el, clear, readState, writeState, clock, SIGN_GLYPH, SIGN_ABBR, signName, dateStr, yearStr, deg } from './ui.js';
-import { t, lang, onLang, onTheme } from '../i18n.js';
+import * as S from './core.js?v=e638aa6';
+import { $, css, el, clear, readState, writeState, clock, SIGN_GLYPH, SIGN_ABBR, signName, dateStr, yearStr, deg } from './ui.js?v=e638aa6';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=e638aa6';
 
 const Y0 = -13000, Y1 = 15000, NOW = 2026;
 const D = Math.PI / 180;

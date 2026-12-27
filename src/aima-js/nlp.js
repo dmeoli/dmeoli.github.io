@@ -2,8 +2,8 @@
 // characters, segmentation, information retrieval, ciphers, HITS, grammars and parsing.
 
 import { readFileSync, readdirSync } from 'node:fs';
-import { PriorityQueue } from './utils.js';
-import { CountingProbDist } from './learning.js';
+import { PriorityQueue } from './utils.js?v=e638aa6';
+import { CountingProbDist } from './learning.js?v=e638aa6';
 
 // ______________________________________________________________________________
 // Language models (section 23.1)

@@ -1,6 +1,6 @@
 // Games or adversarial search (Chapter 5).
 
-import { argmax } from './utils.js';
+import { argmax } from './utils.js?v=e638aa6';
 
 /** A seeded pseudo-random generator of numbers in [0, 1) (mulberry32), for reproducible runs. */
 export function mulberry32(seed) {

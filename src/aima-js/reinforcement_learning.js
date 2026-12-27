@@ -2,7 +2,7 @@
 // dynamic programming, temporal differences) and active ones (exploratory ADP,
 // Q-learning, SARSA). States and actions may be arrays: tables are keyed by String().
 
-import { alphaBetaCutoffSearch } from './games.js';
+import { alphaBetaCutoffSearch } from './games.js?v=e638aa6';
 
 const key = (s) => String(s);
 const saKey = (s, a) => `${s}|${a}`;

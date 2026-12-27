@@ -14,8 +14,8 @@
 // house, as pegs, and the one that does, risen with its name.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js';
-import { Marks } from './cells.js';
+import { stage3d, clear } from '../stage3d.js?v=e638aa6';
+import { Marks } from './cells.js?v=e638aa6';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RED = new THREE.Color('#c0281e');

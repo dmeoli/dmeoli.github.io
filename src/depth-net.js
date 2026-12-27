@@ -7,7 +7,7 @@
 // arrays; the first layer has no skip connection, since its input has 2
 // components and its output n.
 
-export { rng } from './nn.js';
+export { rng } from './nn.js?v=e638aa6';
 
 export const ACTS = {
   tanh: { f: x => Math.tanh(x), d: (x, y) => 1 - y * y },

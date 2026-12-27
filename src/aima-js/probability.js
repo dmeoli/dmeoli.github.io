@@ -2,7 +2,7 @@
 // temporal models, generative programs and decision networks.
 
 import { readFileSync } from 'node:fs';
-import { OneCNFWumpusAgent, wumpusModels, pit } from './logic.js';
+import { OneCNFWumpusAgent, wumpusModels, pit } from './logic.js?v=e638aa6';
 
 // ______________________________________________________________________________
 // Random numbers

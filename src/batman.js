@@ -4,10 +4,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { pieces, abscissae, boundary, piecePolylines, planar, solid, fileName, OVAL } from './batman-model.js';
-import { printPanel, save } from './print/index.js';
-import { t, onLang, onTheme } from './i18n.js';
-import { setTex } from './tex.js';
+import { pieces, abscissae, boundary, piecePolylines, planar, solid, fileName, OVAL } from './batman-model.js?v=e638aa6';
+import { printPanel, save } from './print/index.js?v=e638aa6';
+import { t, onLang, onTheme } from './i18n.js?v=e638aa6';
+import { setTex } from './tex.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -172,7 +172,11 @@ function legend() {
     const d = document.createElement('span'); s.appendChild(d);
     const m = document.createElement('span');
     f.append(s, m);
-    li.append(box, sw, f);
+    // the whole row is the label of its box, so that a tap anywhere on it
+    // turns the piece on or off
+    const lab = document.createElement('label');
+    lab.append(box, sw, f);
+    li.append(lab);
     li.addEventListener('pointerenter', () => hover(id));
     li.addEventListener('pointerleave', () => hover(null));
     ul.appendChild(li);

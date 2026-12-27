@@ -170,6 +170,14 @@
         : /^(index|components|benders|lp|lp3d|integer|polarity|packing-mip|simplex-path|lagrangian-dual)\.html$/.test(file) ? 'optimization'
         : 'ml',
       back = link(BACK[key], sub);
+  // the talk belongs to two sections, Optimization and Machine Learning: the
+  // way back goes to the one the reader came from, Optimization otherwise
+  if (seg === 'talk') {
+    var from = '';
+    try { var r = new URL(document.referrer); if (r.origin === location.origin) from = '/' + r.pathname.split('/')[1]; } catch (e) {}
+    for (var k in BACK)
+      if (k !== 'talk' && (BACK[k][0] === from || BACK[k][1] === from)) { back = link(BACK[k], ''); break; }
+  }
   function link(b, h) {
     h = h ? '#' + h : '';
     return '<a class="home" data-l="en" href="' + b[0] + h + '">&larr; ' + b[2] + '</a>' +
@@ -187,8 +195,9 @@
     document.body.prepend(bar);
     function mark() {
       var l = root.getAttribute('data-lang'), th = bar.querySelector('.theme'),
-          say = l === 'it' ? 'Tema chiaro o scuro' : 'Light or dark theme';
+          say = l === 'it' ? 'Tema scuro' : 'Dark theme';
       th.setAttribute('aria-label', say); th.title = say;
+      th.setAttribute('aria-pressed', dark());
       bar.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === l); });
     }
     bar.querySelectorAll('[data-set]').forEach(function (b) {
@@ -197,6 +206,9 @@
     bar.querySelector('.theme').addEventListener('click', function () {
       var t = dark() ? 'light' : 'dark'; write('theme', t); applyTheme(t);
     });
+    // the button says whether the dark theme is on, whoever changed it
+    window.addEventListener('themechange', mark);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', mark);
     window.addEventListener('langchange', mark); mark();
     // on a phone the index of the scenes shows the row of this one, and the
     // others on request

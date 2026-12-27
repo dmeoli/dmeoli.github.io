@@ -10,8 +10,8 @@
 // use as well).
 
 import * as THREE from 'three';
-import { PancakeView, TopSpinView } from './stacks.js';
-import { names, pathHint, pathReplay } from './play.js';
+import { PancakeView, TopSpinView } from './stacks.js?v=e638aa6';
+import { names, pathHint, pathReplay } from './play.js?v=e638aa6';
 
 const gaps = x => x.reduce((s, v, p) => s + (Math.abs(v - (p + 1 < x.length ? x[p + 1] : x.length)) !== 1 ? 1 : 0), 0);
 const same = (a, b) => a && b && a.length === b.length && a.every((v, i) => v === b[i]);

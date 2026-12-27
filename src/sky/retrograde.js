@@ -6,9 +6,9 @@
 // Astronomy Engine in the ecliptic of J2000; stations and the event on the
 // ecliptic of date, as in the ephemerides.
 
-import * as S from './core.js';
-import { $, el, clear, path, readState, writeState, clock, lonSign, dateStr } from './ui.js';
-import { t, lang, onLang, onTheme } from '../i18n.js';
+import * as S from './core.js?v=e638aa6';
+import { $, el, clear, path, readState, writeState, clock, lonSign, dateStr } from './ui.js?v=e638aa6';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=e638aa6';
 
 const HALF = { Mercury: 42, Venus: 75, Mars: 130, Jupiter: 140, Saturn: 150 };
 const STEP = { Mercury: 0.25, Venus: 0.5, Mars: 1, Jupiter: 1, Saturn: 1 };

@@ -3,8 +3,8 @@
 // of the softmax), the energy along the updates and the measured recall rates.
 // The colours are the tokens of style.css, read at every drawing.
 
-import { t as tx } from './i18n.js';
-import { SIDE } from './hopfield-model.js';
+import { t as tx } from './i18n.js?v=e638aa6';
+import { SIDE } from './hopfield-model.js?v=e638aa6';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function rgb(c) {

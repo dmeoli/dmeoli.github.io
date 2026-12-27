@@ -2,14 +2,14 @@
 // built in a worker at the resolution of the view, its formula and its
 // history, and the download panel, which builds the same solid finer.
 
-import { t } from '../../i18n.js';
-import { setTex, texClear, texSet } from '../../tex.js';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js';
-import { createView, workerBuilder, building } from '../mathematics/view.js';
-import { fileName, isTPMS } from './model.js';
+import { t } from '../../i18n.js?v=e638aa6';
+import { setTex, texClear, texSet } from '../../tex.js?v=e638aa6';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e638aa6';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=e638aa6';
+import { fileName, isTPMS } from './model.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js', import.meta.url).href;
+const MODEL = new URL('./model.js?v=e638aa6', import.meta.url).href;
 
 // the formula and a line of history of each surface
 const INFO = {

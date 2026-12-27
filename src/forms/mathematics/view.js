@@ -6,7 +6,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { onTheme, t } from '../../i18n.js';
+import { onTheme, t } from '../../i18n.js?v=e638aa6';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,7 +95,7 @@ export function createView(stage, { eye = [0.95, -1.5, 0.85], fov = 30, ratio = 
 export function workerBuilder(onProgress) {
   let worker = null, seq = 0, pending = null, sync = /[#&]sync\b/.test(location.hash);
   const direct = async (module, fn, args) => { sync = false; return (await import(module))[fn](...args); };
-  const make = () => new Worker(new URL('./mesher.js', import.meta.url), { type: 'module' });
+  const make = () => new Worker(new URL('./mesher.js?v=e638aa6', import.meta.url), { type: 'module' });
   return (module, fn, args) => {
     if (sync) return direct(module, fn, args);
     if (pending) { worker.terminate(); worker = null; pending.resolve(null); pending = null; }

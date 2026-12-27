@@ -9,8 +9,8 @@
 // into one closed solid. solid(o, progress) is what the page and the download
 // panel call, in a worker; project(o) gives the edges for the quick drawing.
 
-import { onBed, cylinder, translate } from '../../print/index.js';
-import { Field } from '../mathematics/field.js';
+import { onBed, cylinder, translate } from '../../print/index.js?v=e638aa6';
+import { Field } from '../mathematics/field.js?v=e638aa6';
 
 const PHI = (1 + Math.sqrt(5)) / 2, S5 = Math.sqrt(5);
 

@@ -1,6 +1,6 @@
 // Markov decision processes (Chapter 17): MDPs, value and policy iteration, POMDPs.
 
-import { solveZeroSumGame } from './game_theory.js';
+import { solveZeroSumGame } from './game_theory.js?v=e638aa6';
 
 /** Seeded pseudo-random generator in [0, 1) (mulberry32). */
 export function mulberry32(seed) {

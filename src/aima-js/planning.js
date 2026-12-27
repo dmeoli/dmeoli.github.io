@@ -5,7 +5,7 @@
 // literal carries the prefix 'Not', as in aima-python); an argument starting
 // with a lowercase letter is a variable. A state is an array of literals.
 
-import { PriorityQueue } from './utils.js';
+import { PriorityQueue } from './utils.js?v=e638aa6';
 
 // ______________________________________________________________________________
 // Literals

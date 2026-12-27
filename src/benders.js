@@ -5,7 +5,7 @@
 // maximum of one line per vertex, and every Benders cut is a vertex. Single cut
 // or multi-cut (int_BDSlv_CutType) and a trust region (dblTRRadius), as in SMS++.
 
-import { t, onLang } from './i18n.js';
+import { t, onLang } from './i18n.js?v=e638aa6';
 
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
