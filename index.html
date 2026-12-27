@@ -420,6 +420,22 @@ section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); sc
     content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 24px); transform: translateY(-50%);
   }
 }
+/* on paper: the section shown (the publications, say) under a short
+   masthead, without the controls of the screen, and with the addresses of
+   the DOI and arXiv links written out */
+@media print {
+  .skip, .lang, .sections, .links, .portrait, .mottos, .standfirst, .venture, .creed,
+  dialog, iframe, video, .subnav, footer .dm-link, body::before { display: none !important; }
+  :root { --ground: #fff; --surface: #fff; }
+  body { background: #fff; }
+  .page { padding-top: 0; }
+  .masthead { display: block; margin: 0 0 var(--f13); }
+  .sections + main, main > section { margin-top: 0; border-top: 0; }
+  .pub, .entry { break-inside: avoid; background: none !important; box-shadow: none !important; }
+  .meta a[href*="doi.org"]::after, .meta a[href*="arxiv.org"]::after {
+    content: " (" attr(href) ")"; font-size: .9em; word-break: break-all;
+  }
+}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .paged main > section > .grid > h2 {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
