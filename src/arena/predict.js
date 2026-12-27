@@ -123,7 +123,6 @@ export function arenaNote(tr) {
   if (id === 'highs') return ['no questions in this lane: the trace of HiGHS has only its bounds', 'nessuna domanda in questa corsia: la traccia di HiGHS ha solo i suoi bound'];
   if (h.solver.paradigm !== 'heuristic search') return null;
   if (h.workers > 1) return ['no questions in this lane: each worker pops from its own frontier, which the page does not show', 'nessuna domanda in questa corsia: ogni worker estrae dalla sua frontiera, che la pagina non mostra'];
-  if (h.game === 'romania' && /^(astar|ucs|greedy)$/.test(alg)) return null;
   if (alg === 'astar' && tr.events.some(e => e.frontier)) return null;
   return ['no questions in this lane: the page does not show what settles its next step', 'nessuna domanda in questa corsia: la pagina non mostra ciò che decide il suo prossimo passo'];
 }
@@ -219,7 +218,6 @@ function searchQ(L, e, game) {
   if (e.type !== 'expand') return null;
   const h = L.tr.header, rep = L.rep, alg = h.solver.config && h.solver.config.algorithm;
   if (h.workers > 1) return null;
-  if (game === 'romania') return romaniaQ(L, e, alg);
   if (alg !== 'astar' || !rep.frontier || !rep.last || rep.last.type !== 'expand') return null;
   if (e.n.expanded !== rep.last.n.expanded + 1) return null;
   const fs = [...new Set(rep.frontier.filter(([, c]) => c > 0).map(([f]) => f))].sort((a, b) => a - b);
@@ -229,41 +227,6 @@ function searchQ(L, e, game) {
     choices: ch.map(f => C(`f = ${f}`, `f = ${f}`, f === e.f)),
     why: [`f = ${e.f}: A* pops from the frontier a state of least f = g + h.`, `f = ${e.f}: A* estrae dalla frontiera uno stato di f = g + h minima.`] };
 }
-// the frontier of best-first graph search on the map, from the cities
-// expanded so far: g by the roads, h the straight-line distance (as
-// aima-python computes it from the coordinates), f by the algorithm
-function romaniaQ(L, e, alg) {
-  if (!/^(astar|ucs|greedy)$/.test(alg)) return null;
-  const inst = L.tr.header.instance, nodes = inst.nodes, goal = inst.goal;
-  const hOf = c => Math.trunc(Math.hypot(nodes[c][0] - nodes[goal][0], nodes[c][1] - nodes[goal][1]));
-  const adj = new Map();
-  for (const [a, b, w] of inst.edges) { (adj.get(a) || adj.set(a, []).get(a)).push([b, w]); (adj.get(b) || adj.set(b, []).get(b)).push([a, w]); }
-  const city = x => Object.entries(x.set || {}).find(([, v]) => v[0] === 'e');
-  const done = new Map(), front = new Map();
-  for (let i = 0; i < L.rep.pos; i++) {
-    const x = L.tr.events[i];
-    if (x.type !== 'expand') continue;
-    const c = city(x); if (!c) return null;
-    done.set(c[0], x.g); front.delete(c[0]);
-    for (const [d, w] of adj.get(c[0]) || []) if (!done.has(d)) { const g = x.g + w; if (!front.has(d) || g < front.get(d)) front.set(d, g); }
-  }
-  const c = city(e); if (!c || !front.has(c[0])) return null;
-  const key = (d, g) => (alg === 'ucs' ? g : alg === 'greedy' ? hOf(d) : g + hOf(d));
-  const all = [...front].map(([d, g]) => ({ d, g, h: hOf(d), f: key(d, g) })).sort((a, b) => a.f - b.f);
-  const ans = all.find(x => x.d === c[0]);
-  if (ans.f !== key(c[0], e.g) || all[0].d !== ans.d || (all[1] && all[1].f === ans.f)) return null;
-  const rest = all.filter(x => x.d !== ans.d).slice(0, 3);
-  if (!rest.length) return null;
-  const nm = { astar: 'A*', ucs: ['uniform-cost search', 'la ricerca a costo uniforme'], greedy: ['greedy best-first search', 'la ricerca greedy'] }[alg];
-  const N = Array.isArray(nm) ? nm : [nm, nm];
-  const lab = x => (alg === 'ucs' ? `${x.d}, g = ${x.g}` : alg === 'greedy' ? `${x.d}, h = ${x.h}` : `${x.d}, f = ${x.g} + ${x.h} = ${x.f}`);
-  const what = alg === 'ucs' ? ['least g, the length of road from Arad', 'g minima, la strada percorsa da Arad'] : alg === 'greedy' ? ['least h, the straight-line distance to Bucharest', 'h minima, la distanza in linea d\'aria da Bucarest']
-    : ['least f = g + h, road so far plus straight-line distance to Bucharest', 'f = g + h minima, strada percorsa più distanza in linea d\'aria da Bucarest'];
-  return { q: [`Which city of the frontier does ${N[0]} expand next?`, `Quale città della frontiera espande ora ${N[1]}?`],
-    choices: [ans, ...rest].map(x => C(lab(x), lab(x), x === ans)),
-    why: [`${ans.d}: it has the ${what[0]}.`, `${ans.d}: ha ${what[1]}.`] };
-}
-
 // ---------------------------------------------------------------- the two-player games
 const fmtv = v => (v === Infinity ? '+∞' : v === -Infinity ? '−∞' : v > 0 ? '+' + v : v < 0 ? '−' + -v : '0');
 // the question about event k of a replay R of aima.games, standing at k - 1

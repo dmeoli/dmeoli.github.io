@@ -102,7 +102,7 @@ function drawHist() {
   el('text', { class: 'bl', x: 2, y: y1 }, svg).textContent = 'β .3';
   el('text', { class: 'gl', x: x1 + 4, y: y0 + 8 }, svg).textContent = 'γ .06';
   el('text', { class: 'gl', x: x1 + 4, y: y1 }, svg).textContent = 'γ .00001';
-  el('text', { x: x0, y: 104 }, svg).textContent = t('centre', 'centro');
+  el('text', { x: x0, y: 104 }, svg).textContent = t('center', 'centro');
   el('text', { x: x1, y: 104, 'text-anchor': 'end' }, svg).textContent = t('tips of the arms', 'punte dei bracci');
 }
 

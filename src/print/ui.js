@@ -129,7 +129,7 @@ function requestPanel(cfg, fields, inputs, tr, st, id) {
       else lines.push(`${lab}: ${o[f.key]}`);
       if (f.type === 'check' && f.thick && o[f.key]) lines.push(`${t(f.thick.label.en, f.thick.label.it)}: ${o[f.thick.key]}`);
     }
-    lines.push('', t('Notes (colour, material, personalisation): ', 'Note (colore, materiale, personalizzazione): '), '');
+    lines.push('', t('Notes (color, material, personalization): ', 'Note (colore, materiale, personalizzazione): '), '');
     return `mailto:${MAIL}?subject=${encodeURIComponent('Stampa 3D: ' + title)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
   // the link is written again just before it is followed, so that it carries

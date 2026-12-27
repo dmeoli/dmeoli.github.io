@@ -170,7 +170,7 @@ function render() {
   const dirs = SH.dirs;
   $('pad').querySelectorAll('button').forEach((el, i) => el.classList.toggle('hint', i === hintDir));
   let msg;
-  if (over) msg = t(`Game over — no move left. Best tile ${Math.max(0, ...Object.values(state))}.`, `Fine partita. Tessera migliore ${Math.max(0, ...Object.values(state))}.`);
+  if (over) msg = t(`Game over: no move left. Best tile ${Math.max(0, ...Object.values(state))}.`, `Fine partita: nessuna mossa possibile. Tessera migliore ${Math.max(0, ...Object.values(state))}.`);
   else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per di più.`);
   else if (hintDir >= 0) msg = t(`Expectimax suggests ${dirs[hintDir].arrow}.`, `Expectimax suggerisce ${dirs[hintDir].arrow}.`);
   else msg = hex ? t(`Slide with Q W A D Z X or the pad. Reach the ${GOAL} tile.`, `Scorri con Q W A D Z X o il tastierino. Raggiungi la tessera ${GOAL}.`)

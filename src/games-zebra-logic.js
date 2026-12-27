@@ -208,7 +208,7 @@ function eliminate(c, v, h) {
   U[c][v].delete(h);
   structural(U);                 // the obvious bookkeeping is done for you
   renderPlay();
-  if (checkSolved()) banner('answer', t('Solved — you did it by logic.', 'Risolto — ce l’hai fatta per logica.'));
+  if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta per logica.'));
 }
 const uSolved = () => { for (const c in CATS) for (const v of CATS[c]) if (U[c][v].size !== 1) return false; return true; };
 function checkSolved() { if (!uSolved()) return false; for (const c in CATS) for (const v of CATS[c]) if (U[c][v][Symbol.iterator] && [...U[c][v]][0] !== SOLUTION[c][v][0]) return false; return true; }
@@ -226,7 +226,7 @@ function hint() {                // apply the next deduction the solver would ma
   for (const c of ORDER) for (const v of CATS[c]) { if (U[c][v].size <= 1) continue; for (const h of [...U[c][v]]) { const q = clone(U); q[c][v] = new Set([h]); if (!propagate(q)) { U[c][v].delete(h); structural(U); renderPlay(); drawTree({ v, h }); return; } } }
   renderPlay();
 }
-function renderPlayKeepClue(i) { drawGrid(snap(U), null, eliminate, null); drawClues(i); drawTree(null); if (checkSolved()) banner('answer', t('Solved — you did it by logic.', 'Risolto — ce l’hai fatta per logica.')); }
+function renderPlayKeepClue(i) { drawGrid(snap(U), null, eliminate, null); drawClues(i); drawTree(null); if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta per logica.')); }
 function check() {               // flag the cells where a solution value was ruled out
   const wrong = new Set();
   for (const c in CATS) for (let h = 0; h < 5; h++) {
@@ -236,7 +236,7 @@ function check() {               // flag the cells where a solution value was ru
   renderPlay(wrong);
   banner(wrong.size ? 'wrong' : 'ok',
     wrong.size ? t(`${wrong.size} cell(s) rule out a value that belongs there (in red).`, `${wrong.size} cella/e escludono un valore che invece ci sta (in rosso).`)
-               : t('No mistake so far — every move is sound.', 'Nessun errore finora — ogni mossa è corretta.'));
+               : t('No mistake so far: every move is sound.', 'Nessun errore finora: ogni mossa è corretta.'));
 }
 
 function banner(kind, html) {

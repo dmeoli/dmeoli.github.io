@@ -117,7 +117,7 @@ function short(l) {
 function table(H) {
   let html = `<tr><th>${t('house', 'casa')}</th>` + H.map(h => `<th>${name(h.s)}</th>`).join('') + '</tr>';
   for (let k = 1; k <= 12; k++)
-    html += `<tr><td class="num">${k}</td>` + H.map(h => `<td>${h.failed ? '—' : short(h.cusps[k])}</td>`).join('') + '</tr>';
+    html += `<tr><td class="num" data-h="${t('house', 'casa')}">${k}</td>` + H.map(h => `<td data-s="${name(h.s)}">${h.failed ? '—' : short(h.cusps[k])}</td>`).join('') + '</tr>';
   $('cusps').innerHTML = html;
 }
 

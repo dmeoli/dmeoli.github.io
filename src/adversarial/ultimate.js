@@ -115,13 +115,13 @@ function render() {
 }
 function status() {
   const el = $('ustatus');
-  if (S.winner === 'X') el.textContent = t('You win — three boards in a row.', 'Hai vinto — tre tavole in fila.');
-  else if (S.winner === 'O') el.textContent = t('The search wins — three boards in a row.', 'Vince la ricerca — tre tavole in fila.');
+  if (S.winner === 'X') el.textContent = t('You win: three boards in a row.', 'Hai vinto: tre tavole in fila.');
+  else if (S.winner === 'O') el.textContent = t('The search wins: three boards in a row.', 'Vince la ricerca: tre tavole in fila.');
   else if (S.winner === 'draw') el.textContent = t('A draw.', 'Pareggio.');
   else if (busy) el.textContent = t('The search is thinking…', 'La ricerca sta pensando…');
   else if (S.to === 'X') el.textContent = S.forced !== null && playable(G, S, S.forced)
-    ? t('Your move — in the highlighted board.', 'Tocca a te — nella tavola evidenziata.')
-    : t('Your move — any highlighted board (free).', 'Tocca a te — una tavola evidenziata (libera).');
+    ? t('Your move, in the highlighted board.', 'Tocca a te, nella tavola evidenziata.')
+    : t('Your move, in any highlighted board (free).', 'Tocca a te, in una tavola evidenziata (libera).');
   el.className = 'ustatus' + (S.winner === 'X' ? ' win' : S.winner === 'O' ? ' lose' : '');
 }
 

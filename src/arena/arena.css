@@ -187,7 +187,7 @@ body.predicting .pq { display: block; }
 .lane.play .rlist li.first { color: var(--tree-bad); }
 .lane.play .rlist li.first.now { outline: 1px solid var(--tree-bad); outline-offset: -1px; }
 /* The heuristic on the boards and the charts under the scoreboard
-   (main.js, search.js, graph.js, charts.js): one color per lane, by the
+   (main.js, search.js, charts.js): one color per lane, by the
    select it comes from, which marks the top of the lane, its name in the
    scoreboard and its marks in the charts; the ramps of h (the free cells of
    a grid) and of the bands of f (the cells expanded), each one hue from

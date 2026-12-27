@@ -272,25 +272,37 @@ function drawDial(year) {
 
 /* ------------------------------------------------------------- strip ---- */
 
+// the three conventions in rows along the years; where the page is narrow
+// (a phone) the span is cut in two halves, one above the other, drawn at
+// the width of the screen, so that the strip never scrolls sideways
 function drawStrip(year) {
   const svg = $('strip'); clear(svg);
-  const W = 1000, L = 112, Rr = 980, X = y => L + (y - Y0) / (Y1 - Y0) * (Rr - L), rows = [
-    ['iau', t('IAU', 'IAU')], ['lahiri', 'Lahiri'], ['fb', 'Fagan-Bradley']];
-  rows.forEach(([key, name], r) => {
-    const y = 14 + r * 34;
-    el('text', { x: 8, y: y + 17, class: 's-lab strong' }, svg, name);
-    AGES[key].forEach((a, i) => {
-      const x0 = X(a.from), x1 = X(a.to), on = year >= a.from && year < a.to;
-      el('rect', { x: x0, y, width: Math.max(0, x1 - x0), height: 26, class: 'd-con' + (i % 2 ? ' alt' : '') + (on ? ' on' : '') }, svg);
-      const nm = key === 'iau' ? (ECL.find(c => c.name === a.label)?.symbol || a.label.slice(0, 3)) : SIGN_ABBR[a.sign];
-      if (x1 - x0 > 26) el('text', { x: (x0 + x1) / 2, y: y + 17, class: 'd-clab' + (on ? ' on' : '') }, svg, nm);
+  const cw = svg.parentNode.clientWidth, narrow = cw > 0 && cw < 600;
+  const W = narrow ? cw : 1000, L = narrow ? 52 : 112, Rr = W - (narrow ? 8 : 20);
+  const names = narrow ? ['IAU', 'Lahiri', 'F-B'] : [t('IAU', 'IAU'), 'Lahiri', 'Fagan-Bradley'];
+  const mid = 1000, spans = narrow ? [[Y0, mid], [mid, Y1]] : [[Y0, Y1]], tick = narrow ? 4000 : 2000;
+  const H = 146;
+  spans.forEach(([a0, a1], h) => {
+    const top = h * H, X = y => L + (y - a0) / (a1 - a0) * (Rr - L);
+    ['iau', 'lahiri', 'fb'].forEach((key, r) => {
+      const y = top + 14 + r * 34;
+      el('text', { x: 8, y: y + 17, class: 's-lab strong' }, svg, names[r]);
+      AGES[key].forEach((a, i) => {
+        if (a.to <= a0 || a.from >= a1) return;
+        const x0 = X(Math.max(a.from, a0)), x1 = X(Math.min(a.to, a1)), on = year >= a.from && year < a.to;
+        el('rect', { x: x0, y, width: Math.max(0, x1 - x0), height: 26, class: 'd-con' + (i % 2 ? ' alt' : '') + (on ? ' on' : '') }, svg);
+        const nm = key === 'iau' ? (ECL.find(c => c.name === a.label)?.symbol || a.label.slice(0, 3)) : SIGN_ABBR[a.sign];
+        if (x1 - x0 > 26) el('text', { x: (x0 + x1) / 2, y: y + 17, class: 'd-clab' + (on ? ' on' : '') }, svg, nm);
+      });
     });
+    for (let y = Math.ceil(a0 / tick) * tick; y <= a1; y += tick) {
+      if (X(y) < L + 12 || X(y) > Rr - 12) continue;
+      el('line', { x1: X(y), y1: top + 116, x2: X(y), y2: top + 122, class: 's-axis' }, svg);
+      el('text', { x: X(y), y: top + 136, class: 's-lab mid' }, svg, y === 0 ? '0' : String(y));
+    }
+    if (year >= a0 && year < a1) el('line', { x1: X(year), y1: top + 6, x2: X(year), y2: top + 124, class: 'd-now' }, svg);
   });
-  for (let y = -12000; y <= 14000; y += 2000) {
-    el('line', { x1: X(y), y1: 116, x2: X(y), y2: 122, class: 's-axis' }, svg);
-    el('text', { x: X(y), y: 136, class: 's-lab mid' }, svg, y === 0 ? '0' : String(y));
-  }
-  el('line', { x1: X(year), y1: 6, x2: X(year), y2: 124, class: 'd-now' }, svg);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H * spans.length}`);
 }
 
 /* ------------------------------------------------------- stats, tables ---- */
@@ -330,7 +342,17 @@ function tables() {
 
 /* ------------------------------------------------------------- shell ---- */
 
-const sphere = makeSphere($('stage'));
+// without WebGL the sphere says so, and the rest of the scene works
+const sphere = (() => {
+  try { return makeSphere($('stage')); } catch (e) {
+    const p = document.createElement('p');
+    p.className = 'nogl';
+    p.innerHTML = '<span data-l="en">This browser cannot draw in 3D (WebGL), so the sphere is not shown; the dial, the strip of the ages and the tables below still follow the year.</span>' +
+      '<span data-l="it" lang="it">Questo browser non può disegnare in 3D (WebGL), quindi la sfera non è mostrata; il quadrante, la striscia delle ere e le tabelle qui sotto seguono comunque l\u2019anno.</span>';
+    $('stage').replaceChildren(p);
+    return { update() {}, colours() {} };
+  }
+})();
 let shown = null;
 function frame(u) {
   const year = Math.round(u2y(u));
@@ -345,3 +367,5 @@ tables();
 clk.set(y2u(state.year));
 onLang(() => { tables(); const y = shown; shown = null; clk.set(y2u(y)); });
 onTheme(() => { sphere.colours(); const y = shown; shown = null; clk.set(y2u(y)); });
+let stripW = $('strip').parentNode.clientWidth;
+window.addEventListener('resize', () => { const w = $('strip').parentNode.clientWidth; if (w !== stripW) { stripW = w; drawStrip(shown); } });

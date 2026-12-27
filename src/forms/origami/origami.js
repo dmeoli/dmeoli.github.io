@@ -164,7 +164,7 @@ function facts() {
   const { m, n, alpha, ratio } = state;
   let s;
   if (state.pattern === 'squares') {
-    s = t(`${m} × ${n} squares; each turns by ±θ about its centre, the sign alternating like the colors of a chessboard, and the sheet grows by the factor cos θ + sin θ in both directions, up to √2 = 1.41 at θ = 45°. Since it grows as much across as along, its Poisson's ratio is −1.`,
+    s = t(`${m} × ${n} squares; each turns by ±θ about its center, the sign alternating like the colors of a chessboard, and the sheet grows by the factor cos θ + sin θ in both directions, up to √2 = 1.41 at θ = 45°. Since it grows as much across as along, its Poisson's ratio is −1.`,
       `${m} × ${n} quadrati; ognuno ruota di ±θ attorno al suo centro, con il segno alternato come i colori di una scacchiera, e il foglio cresce del fattore cos θ + sin θ in entrambe le direzioni, fino a √2 = 1.41 a θ = 45°. Poiché cresce di traverso quanto per lungo, il suo coefficiente di Poisson è −1.`);
   } else {
     // the footprint of a cell, folded against flat: (S / b sin alpha) (L / a)

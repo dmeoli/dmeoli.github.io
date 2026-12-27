@@ -7,8 +7,6 @@
 // has no entry: its traces carry the fluents of a state but not the actions
 // of the problem, so a state cannot be matched to its predecessor.
 
-const SQ2 = Math.SQRT2;
-
 // the 18 moves of the cube on its 54 facelets (U1..U9, R1..R9, F1..F9,
 // D1..D9, L1..L9, B1..B9 of Kociemba), turning the stickers of a layer in
 // space as tools/pbefs_to_games.py does: R on +x, B on +y, U on +z, a
@@ -44,9 +42,6 @@ function cubeMoves() {
   return CUBE;
 }
 
-// the cell or city of a board of places that an event marks with a value
-// starting with c ('e' expanded, 'p' on the path)
-const placeOf = (e, c) => { for (const [a, v] of Object.entries(e.set || {})) if (v[0] === c) return a; return null; };
 const swap = (x, i, j) => { const y = x.slice(); y[i] = x[j]; y[j] = x[i]; return y; };
 
 // for a game and the header of a trace: key(e) of an expand event, pathKey(e)
@@ -102,26 +97,6 @@ export function domain(game, h) {
           for (let k = 0; k < 54; k++) out[dest[k]] = fl[k];
           return [out.join(''), 1];
         }) };
-    case 'grid': {
-      const W = inst.width, H = inst.height;
-      return { key: e => placeOf(e, 'e'), pathKey: e => placeOf(e, 'p'), state: e => placeOf(e, 'e'), succ: c => {
-        const x = +c % W, y = Math.floor(+c / W), out = [];
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-          if (!dx && !dy) continue;
-          const X = x + dx, Y = y + dy;
-          if (X >= 0 && Y >= 0 && X < W && Y < H && inst.rows[Y][X] !== '@') out.push([String(Y * W + X), dx && dy ? SQ2 : 1]);
-        }
-        return out;
-      } };
-    }
-    case 'romania': {
-      const adj = new Map();
-      for (const [a, b, d] of inst.edges) {
-        if (!adj.has(a)) adj.set(a, []); if (!adj.has(b)) adj.set(b, []);
-        adj.get(a).push([b, d]); adj.get(b).push([a, d]);
-      }
-      return { key: e => placeOf(e, 'e'), pathKey: e => placeOf(e, 'p'), state: e => placeOf(e, 'e'), succ: c => adj.get(c) || [] };
-    }
     default: return null;
   }
 }

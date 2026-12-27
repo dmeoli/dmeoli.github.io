@@ -14,12 +14,11 @@ import { openTrace, Replay, timed } from './trace.js';
 import { BoardView } from './view3d.js';
 import { drawTree } from './tree.js';
 import { makePanel } from './panels.js';
-import { SearchReplay, PuzzleView, GridView, drawStrip, WORKERS, heurOf, placesF, fAt, niceStep, tileTerms } from './search.js';
+import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js';
 import { drawCharts } from './charts.js';
 import { CubeView } from './cube.js';
 import { QueensView, SudokuView } from './cells.js';
 import { HanoiView } from './hanoi.js';
-import { GraphView } from './graph.js';
 import { PlanView } from './plan.js';
 import { CellGridView, ZebraView } from './puzzles.js';
 import { KnapsackView } from './knapsack.js';
@@ -43,10 +42,8 @@ const SAT = ['coloring', 'queens', 'sudoku', 'zebra', 'kakuro', 'crypto', 'cross
 const NARY = ['kakuro', 'crypto', 'crossword'].includes(GAME);
 // the instances offered are those of the traces, but for map colouring
 const LISTED = GAME !== 'coloring';
-// the games whose board is a set of places (cells, cities) marked by the trace
-const SETBOARD = new Set(['grid', 'romania']);
 // the games with no strip of the frontier under the board
-const NOSTRIP = new Set(['grid', 'romania', 'planning']);
+const NOSTRIP = new Set(['planning']);
 // one lane per search family, in its best version, in the order the picker and
 // the scoreboard list them: CaDiCaL (CDCL), the systematic CP search (GAC with
 // domain splitting where the constraints are n-ary, backtracking with MAC
@@ -62,14 +59,11 @@ const INSTNAMES = {
   '8puzzle-medium': ['8-puzzle, medium (60 random moves, seed 1)', 'gioco dell\'8, medio (60 mosse casuali, seme 1)'],
   '8puzzle-hard': ['8-puzzle, hard (fig. 3.28 of AIMA)', 'gioco dell\'8, difficile (fig. 3.28 di AIMA)'],
   '15puzzle-korf79': ['15-puzzle, instance 79 of Korf', 'gioco del 15, istanza 79 di Korf'],
-  'grid64-1': ['64 x 64 grid, a quarter blocked, seed 1', 'griglia 64 x 64, un quarto bloccato, seme 1'],
-  'grid64-2': ['64 x 64 grid, a quarter blocked, seed 2', 'griglia 64 x 64, un quarto bloccato, seme 2'],
   'cube-walk5': ['5 random moves, seed 1', '5 mosse casuali, seme 1'],
   'cube-walk10': ['10 random moves, seed 2', '10 mosse casuali, seme 2'],
   'cube-walk13': ['13 random moves, seed 3', '13 mosse casuali, seme 3'],
   'hanoi-8': ['8 disks, all from the first peg to the last', '8 dischi, tutti dal primo piolo all\'ultimo'],
   'hanoi-10': ['10 disks, all from the first peg to the last', '10 dischi, tutti dal primo piolo all\'ultimo'],
-  romania: ['from Arad to Bucharest', 'da Arad a Bucarest'],
   sussman: ['three blocks, the Sussman anomaly', 'tre blocchi, l\'anomalia di Sussman'],
   'spare-tire': ['the spare tire', 'la ruota di scorta'], 'have-cake': ['have the cake and eat it too', 'avere la torta e mangiarla'],
   'air-cargo': ['air cargo', 'trasporto aereo di merci'],
@@ -96,7 +90,7 @@ const PLAY = {
   knapsack: ['./play-knapsack.js', 'KnapsackPlay'],
   pancake: ['./play-stacks.js', 'PancakePlay'], topspin: ['./play-stacks.js', 'TopSpinPlay'],
   hanoi: ['./play-hanoi.js', 'HanoiPlay'], cube: ['./play-cube.js', 'CubePlay'],
-  puzzle: ['./play-search.js', 'PuzzlePlay'], grid: ['./play-search.js', 'GridPlay'], romania: ['./play-search.js', 'RomaniaPlay'],
+  puzzle: ['./play-search.js', 'PuzzlePlay'],
   planning: ['./play-plan.js', 'PlanningPlay'] };
 const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, game: GAME, lanes: () => lanes };
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
@@ -224,7 +218,7 @@ function describeSearch(rep, e) {
         // the place expanded, on the boards that are a set of places
         const at = Object.entries(e.set || {}).find(([, v]) => v[0] === 'e'), wd = rep.tr.header.instance.width;
         const what = !at ? [t('a state', 'uno stato'), t('uno stato', 'uno stato')]
-          : GAME === 'romania' ? [at[0], at[0]] : [`the cell (${+at[0] % wd}, ${Math.floor(+at[0] / wd)})`, `la cella (${+at[0] % wd}, ${Math.floor(+at[0] / wd)})`];
+          : [`the cell (${+at[0] % wd}, ${Math.floor(+at[0] / wd)})`, `la cella (${+at[0] % wd}, ${Math.floor(+at[0] / wd)})`];
         return t(`${W(e.w)} expands ${what[0]}, with g ${fmt(e.g)}, h ${fmt(e.h)}, f ${fmt(e.f)}.`,
           `${W(e.w)} espande ${what[1]}, con g ${fmt(e.g)}, h ${fmt(e.h)}, f ${fmt(e.f)}.`);
       }
@@ -270,7 +264,6 @@ function pathMove(rep, e) {
     const dir = to === from - 1 ? ['left', 'a sinistra'] : to === from + 1 ? ['right', 'a destra'] : to === from - side ? ['up', 'in su'] : ['down', 'in giù'];
     if (tile) return [`slide tile ${tile} ${dir[0]}`, `fai scorrere la tessera ${tile} ${dir[1]}`];
   }
-  if (GAME === 'romania' && e.set) { const c = Object.keys(e.set)[0]; return [`on to ${c}`, `si prosegue verso ${c}`]; }
   return null;
 }
 function describe(rep, e) {
@@ -312,7 +305,7 @@ function describe(rep, e) {
     case 'backtrack': {
       if (e.restart) return t('Restart: every decision is taken back.', 'Riavvio: ogni decisione viene ritirata.');
       const u = [...(rep.undone || [])].map(vname), us = u.slice(0, 5).join(', ') + (u.length > 5 ? t(` and ${u.length - 5} more`, ` e altri ${u.length - 5}`) : '');
-      return u.length ? t(`Backtrack to level ${e.level}: the values of ${us} are taken back (grey frame).`, `Ritorno al livello ${e.level}: si ritirano i valori di ${us} (cornice grigia).`)
+      return u.length ? t(`Backtrack to level ${e.level}: the values of ${us} are taken back (gray frame).`, `Ritorno al livello ${e.level}: si ritirano i valori di ${us} (cornice grigia).`)
         : t(`Backtrack to level ${e.level}.`, `Ritorno al livello ${e.level}.`);
     }
     case 'node': {
@@ -399,8 +392,7 @@ function buildSearchLane(file, tr) {
   art.classList.add('search');
   art.querySelector('.panel').innerHTML = `<figure class="stripbox"><figcaption></figcaption><canvas class="strip"></canvas></figure><p class="workers"></p>`;
   const box = art.querySelector('.board');
-  const view = h.game === 'grid' ? new GridView(box, h.instance) : h.game === 'romania' ? new GraphView(box, h.instance)
-    : h.game === 'cube' ? new CubeView(box, h.instance) : h.game === 'planning' ? new PlanView(box, h.instance)
+  const view = h.game === 'cube' ? new CubeView(box, h.instance) : h.game === 'planning' ? new PlanView(box, h.instance)
     : h.game === 'hanoi' ? new HanoiView(box, h.instance) : h.game === 'pancake' ? new PancakeView(box, h.instance)
     : h.game === 'topspin' ? new TopSpinView(box, h.instance) : new PuzzleView(box, h.instance);
   art.querySelector('.stripbox').hidden = NOSTRIP.has(h.game);
@@ -421,45 +413,26 @@ function heurOption(L) {
   const hd = L.art.querySelector('header');
   const p = document.createElement('p');
   p.className = 'hopt';
-  p.innerHTML = `<label><input type="checkbox"><span></span></label>${h.game === 'grid' ? ' <button type="button" class="htop" hidden></button>' : ''}`;
+  p.innerHTML = '<label><input type="checkbox"><span></span></label>';
   const cap = document.createElement('p');
   cap.className = 'hcap'; cap.hidden = true;
   hd.append(p, cap);
   L.hinfo = H;
-  if (SETBOARD.has(h.game)) {
-    L.hplaces = placesF(L.tr);
-    const fs = L.hplaces.map(x => x.f);
-    // the bands run up to the cost of the solution: A* expands no state of
-    // larger f, a parallel search a few, which fall in the last band
-    const C = L.tr.result && typeof L.tr.result.cost === 'number' ? L.tr.result.cost : Infinity;
-    L.hlo = fs.length ? Math.min(...fs) : 0; L.hhi = fs.length ? Math.min(C, Math.max(...fs)) : 1;
-    L.hstep = niceStep(L.hhi - L.hlo);
-  }
-  const top = p.querySelector('.htop');
-  p.querySelector('input').onchange = e => { L.hon = e.target.checked; cap.hidden = !L.hon; if (top) top.hidden = !L.hon; applyHeur(L); };
-  // the grid seen from straight above, where the bands of f read as a map
-  // (Reset view of the board goes back to the default camera)
-  if (top) top.onclick = () => { const S = L.view.S; S.camera.position.set(0, -0.08, 2.85); S.controls.target.set(0, 0, 0); S.controls.update(); };
+  p.querySelector('input').onchange = e => { L.hon = e.target.checked; cap.hidden = !L.hon; applyHeur(L); };
   heurTexts(L);
 }
 function heurTexts(L) {
   const sp = L.art.querySelector('.hopt span');
   if (sp) sp.textContent = t('show h / g / f', 'mostra h / g / f');
-  const top = L.art.querySelector('.htop');
-  if (top) top.textContent = t('view from above', 'vista dall\'alto');
 }
-const SQ = (a, b) => Math.trunc(Math.hypot(a[0] - b[0], a[1] - b[1]));
 function applyHeur(L) {
-  const h = L.tr.header, H = L.hinfo, I = h.instance;
+  const h = L.tr.header, H = L.hinfo;
   if (!H) return;
-  const fmap = L.hplaces ? fAt(L.hplaces, L.k) : null;
-  if (h.game === 'grid') L.view.setHeur(L.hon, { zero: H.zero, fmap, lo: L.hlo, hi: L.hhi, step: L.hstep });
-  else if (h.game === 'romania') L.view.setHeur(L.hon, H.zero ? null : c => SQ(I.nodes[c], I.nodes[I.goal]), fmap);
-  else if (h.game === 'puzzle') L.view.setHeur(L.hon ? (H.name === 'misplaced tiles' ? 'misplaced' : 'manhattan') : null);
-  if (L.hon) heurCaption(L, fmap);
+  if (h.game === 'puzzle') L.view.setHeur(L.hon ? (H.name === 'misplaced tiles' ? 'misplaced' : 'manhattan') : null);
+  if (L.hon) heurCaption(L);
 }
 // the caption of the option, for the state of the current event
-function heurCaption(L, fmap) {
+function heurCaption(L) {
   const h = L.tr.header, H = L.hinfo, e = L.rep.last, cap = L.art.querySelector('.hcap');
   const ex = e && e.type === 'expand' ? e : null;
   const ghf = ex ? t(` For the state of this event the trace gives g ${fmt(ex.g)}, h ${fmt(ex.h)}, f ${fmt(ex.f)}.`, ` Per lo stato di questo evento la traccia dà g ${fmt(ex.g)}, h ${fmt(ex.h)}, f ${fmt(ex.f)}.`) : '';
@@ -467,21 +440,7 @@ function heurCaption(L, fmap) {
   const zero = t(`This lane searches with ${named} (${esc(H.alg)} in its trace header): h = 0, so f = g.`, (H.zero ? `Questa corsia cerca senza euristica (${esc(H.alg)} nell'intestazione della sua traccia): h = 0, quindi f = g.` : `Questa corsia cerca con ${named} (${esc(H.alg)} nell'intestazione della sua traccia): h = 0, quindi f = g.`));
   const ramp = (a, b, lo, hi) => `<span class="hkey"><span>${lo}</span><span class="hbar" style="background:linear-gradient(90deg,var(${a}),var(${b}))"></span><span>${hi}</span></span>`;
   let s = '';
-  if (h.game === 'grid') {
-    const nb = Math.floor((L.hhi - L.hlo) / L.hstep) + 1, known = fmap ? fmap.size : 0;
-    const bands = t(`an expanded cell takes the band of its f = g + h, in steps of ${fmt(L.hstep)} ${ramp('--fband-lo', '--fband-hi', fmt(L.hlo), (L.hhi < Infinity ? '≥ ' : '') + fmt(L.hlo + (nb - 1) * L.hstep))}, the last band holding also any f beyond the cost of the solution, so that the bands draw the contours of f: A* stretches them from the start toward the goal, while uniform cost would spread them in circles.`,
-      `una cella espansa prende la fascia del suo f = g + h, a passi di ${fmt(L.hstep)} ${ramp('--fband-lo', '--fband-hi', fmt(L.hlo), '≥ ' + fmt(L.hlo + (nb - 1) * L.hstep))}, l'ultima fascia comprendendo anche ogni f oltre il costo della soluzione, così che le fasce disegnano le curve di livello di f: A* le allunga dalla partenza verso l'obiettivo, mentre il costo uniforme le allargherebbe in cerchi.`);
-    s = H.zero ? zero + ' ' + t('The free cells keep their color; ', 'Le celle libere restano del loro colore; ') + bands
-      : t(`The free cells not yet expanded are shaded by h, the octile distance to the goal that the lane uses ("${esc(H.name)}" in its trace header: max(dx, dy) + (√2 − 1) min(dx, dy)) ${ramp('--heur-lo', '--heur-hi', 0, L.view.hmax.toFixed(1))}; `,
-        `Le celle libere non ancora espanse sono sfumate secondo h, la distanza ottile dall'obiettivo che la corsia usa ("${esc(H.name)}" nell'intestazione della sua traccia: max(dx, dy) + (√2 − 1) min(dx, dy)) ${ramp('--heur-lo', '--heur-hi', 0, L.view.hmax.toFixed(1))}; `) + bands;
-    if (L.hplaces.length < (L.tr.result && L.tr.result.stats ? L.tr.result.stats.expanded : 0))
-      s += t(` The trace of this parallel search records the f of ${L.hplaces.length} of its ${L.tr.result.stats.expanded} expansions, so the expanded cells whose f it does not give are grey (${known} cells with their f at this event).`,
-        ` La traccia di questa ricerca parallela registra f per ${L.hplaces.length} delle sue ${L.tr.result.stats.expanded} espansioni, quindi le celle espanse di cui non dà f sono grigie (${known} celle con il loro f a questo evento).`);
-  } else if (h.game === 'romania') {
-    s = H.zero ? zero + ' ' + t('The card of each city expanded gives its f as the trace records it, the km driven from Arad.', 'La scheda di ogni città espansa dà il suo f come lo registra la traccia, i km percorsi da Arad.')
-      : t(`The card of every city gives h, the straight-line distance to Bucharest of the heuristic "${esc(H.name)}" of this lane, as aima-python computes it from the coordinates of the map (the Euclidean distance truncated to an integer, which differs from the table of the book), and for each city expanded its f as the trace records it${H.alg === 'greedy' ? ' (greedy best-first ranks by h alone, so its f is h)' : ', g + h'}.`,
-        `La scheda di ogni città dà h, la distanza in linea d'aria da Bucarest dell'euristica "${esc(H.name)}" di questa corsia, come la calcola aima-python dalle coordinate della mappa (la distanza euclidea troncata a un intero, che differisce dalla tabella del libro), e per ogni città espansa il suo f come lo registra la traccia${H.alg === 'greedy' ? ' (la ricerca golosa ordina per sola h, quindi il suo f è h)' : ', g + h'}.`);
-  } else if (h.game === 'puzzle') {
+  if (h.game === 'puzzle') {
     const x = L.rep.x || h.instance.board, I = h.instance;
     const man = tileTerms(x, I.goal, I.side, false).reduce((a, b) => a + b, 0), mis = tileTerms(x, I.goal, I.side, true).reduce((a, b) => a + b, 0);
     s = H.name === 'misplaced tiles' ? t(`On each tile a badge says 1 if the tile is out of its goal cell: the heuristic "misplaced tiles" of this lane counts them, the blank included when it is out of place, as aima-python does; here ${mis}.`,
@@ -501,12 +460,7 @@ function updateSearchLane(L, prev) {
   if (L.panel) L.panel.draw(L.k);
   const w = e && e.type === 'expand' && h.workers > 1 ? e.w : null;
   if (L.hon) applyHeur(L);
-  if (SETBOARD.has(h.game)) {
-    // the place being expanded at this event, marked on the board
-    const cur = e && e.type === 'expand' ? Object.entries(e.set || {}).find(([, v]) => v[0] === 'e') : null;
-    L.view.show(rep.set, cur ? cur[0] : null);
-  }
-  else if (h.game === 'cube') L.view.show(rep.x || h.instance.facelets, w, e && e.type === 'path' && L.k === prev + 1 ? e.move : null);
+  if (h.game === 'cube') L.view.show(rep.x || h.instance.facelets, w, e && e.type === 'path' && L.k === prev + 1 ? e.move : null);
   else L.view.show(rep.x || h.instance.board || h.instance.start || h.instance.initial, w);
   if (!NOSTRIP.has(h.game)) {
     const ida = h.solver.config && h.solver.config.algorithm === 'idastar';
@@ -531,9 +485,9 @@ function buildLane(file, tr) {
   if (h.sample) art.classList.add('sample');
   const hasTree = tr.events.some(e => e.type === 'node');
   const tcap = GAME === 'knapsack'
-    ? bi('The branch-and-bound tree: the root is the whole problem, a node a subproblem with one more item taken or left out than its parent; a node is filled in the color of the worker that branched it, gold when it is feasible, grey when pruned (its bound does not beat the incumbent) or infeasible; the ring marks the node of this event and ink its path from the root, the bound is written beside the nodes of that path (under every node of a small tree) and in the tooltip, and a big tree folds the subtrees off that path into a count.',
+    ? bi('The branch-and-bound tree: the root is the whole problem, a node a subproblem with one more item taken or left out than its parent; a node is filled in the color of the worker that branched it, gold when it is feasible, gray when pruned (its bound does not beat the incumbent) or infeasible; the ring marks the node of this event and ink its path from the root, the bound is written beside the nodes of that path (under every node of a small tree) and in the tooltip, and a big tree folds the subtrees off that path into a count.',
       'L\'albero del branch-and-bound: la radice è l\'intero problema, un nodo un sottoproblema con un oggetto in più preso o lasciato fuori rispetto al genitore; un nodo è pieno nel colore del worker che lo ha ramificato, in oro quando è ammissibile, grigio quando è potato (il suo bound non supera la miglior soluzione) o inammissibile; l\'anello segna il nodo di questo evento e il colore inchiostro il suo cammino dalla radice, il bound è scritto accanto ai nodi di quel cammino (sotto ogni nodo di un albero piccolo) e nel suggerimento, e un albero grande raccoglie i sottoalberi fuori da quel cammino in un numero.')
-    : bi('The branch-and-bound tree: a node is a subproblem, filled in the color of its worker when branched, gold when feasible, grey when pruned or infeasible; the ring marks the node of this event.',
+    : bi('The branch-and-bound tree: a node is a subproblem, filled in the color of its worker when branched, gold when feasible, gray when pruned or infeasible; the ring marks the node of this event.',
       'L\'albero del branch-and-bound: un nodo è un sottoproblema, pieno nel colore del suo worker quando è ramificato, in oro se ammissibile, grigio se potato o inammissibile; l\'anello segna il nodo di questo evento.');
   art.querySelector('.panel').innerHTML = hasTree
     ? `<figure class="spanel treebox"><figcaption class="scap">${tcap}</figcaption><div class="sbox tree"></div><p class="bounds"></p></figure>`
@@ -572,7 +526,7 @@ function updateLane(L, k) {
     : GAME === 'coloring' ? t('the pegs are the colors not yet ruled out', 'i pioli sono i colori non ancora esclusi')
     : t('the pegs are the values not yet ruled out', 'i pioli sono i valori non ancora esclusi');
   // the frames of the current event (Marks in cells.js)
-  if (!L.hasTree && pd !== 'local search') L.art.querySelector('.bounds').textContent += t('; a frame marks what the event acts on: gold the value tried, ink the values propagated, red a conflict, grey the values a backtrack takes back',
+  if (!L.hasTree && pd !== 'local search') L.art.querySelector('.bounds').textContent += t('; a frame marks what the event acts on: gold the value tried, ink the values propagated, red a conflict, gray the values a backtrack takes back',
     '; una cornice segna ciò su cui agisce l\'evento: dorata il valore provato, color inchiostro i valori propagati, rossa un conflitto, grigia i valori ritirati da un ritorno indietro');
   else if (pd === 'local search') L.art.querySelector('.bounds').textContent += t('; a gold frame marks the variable just changed', '; una cornice dorata segna la variabile appena cambiata');
 }

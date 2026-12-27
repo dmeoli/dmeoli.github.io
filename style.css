@@ -47,7 +47,7 @@ h1 { font-weight: 600; margin: 0 0 6px; color: var(--accent); }
 .transport { display: flex; flex-wrap: nowrap; gap: 8px; align-items: end; margin-left: auto; flex: none; }
 .transport #play { min-width: 5.2em; }
 /* on a phone the counter and the buttons wrap instead of widening the page */
-@media (max-width: 480px) { .transport { flex-wrap: wrap; margin-left: 0; } }
+@media (max-width: 480px) { .transport { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; margin-left: 0; } .stats { flex-wrap: wrap; row-gap: 6px; } }
 .counter { margin-right: 6px; }
 .counter output { font: 500 18px/1.2 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; min-width: 4ch; }
 .controls > .row { flex-basis: 100%; }
@@ -144,13 +144,25 @@ nav.pages { font: 12px 'IBM Plex Mono', monospace; color: var(--ink-soft); margi
 a { color: var(--accent); }
 nav.pages a { color: var(--ink-soft); text-decoration: none; }
 nav.pages a[aria-current] { color: var(--accent); border-bottom: 1px solid var(--accent); }
-nav.pages .group { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-right: 6px; }
+nav.pages .group { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 nav.pages { line-height: 1.8; }
+/* a row for each section of the site, its tabs named in it as on the home;
+   a name goes to the next line whole */
+nav.pages .row { overflow-x: clip; }
+nav.pages .in { margin-left: -1em; }
+nav.pages .it { white-space: nowrap; }
+nav.pages .d { display: inline-block; width: 1em; text-align: left; }
+nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); opacity: .75; }
+nav.pages .all { display: none; }
 /* inside the site the overlay bar already names the scene and closes it */
 .embedded nav.pages { display: none; }
-/* on a phone each group stays on one line that scrolls sideways */
+/* on a phone only the row of the scene, the others behind a button */
 @media (max-width: 46rem) {
-  nav.pages { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  nav.pages:not(.open) .row:not(.cur) { display: none; }
+  nav.pages .all {
+    display: inline-block; margin-top: 4px; min-height: 32px; padding: 0 12px; font: inherit; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; cursor: pointer;
+  }
 }
 main.single { grid-template-columns: 1fr; }
 .stage canvas { width: 100%; height: auto; display: block; cursor: grab; }
@@ -231,6 +243,8 @@ canvas.neuron { width: 34px; height: 34px; border-radius: 4px; border: 1px solid
 #bars { margin-top: 8px; }
 /* the formulas (MathJax) keep their letters inside the uppercase labels */
 mjx-container { text-transform: none; letter-spacing: normal; }
+/* the hidden MathML read by screen readers never widens the box of a formula */
+mjx-container mjx-assistive-mml { max-width: 100% !important; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .stats dt mjx-container, .controls span mjx-container, .side label span mjx-container { font-size: 125%; }
 
@@ -246,6 +260,15 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .scenebar button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .scenebar button:hover { color: var(--accent); }
 .scenebar .theme { font-size: 14px; margin-left: 6px; }
+/* on a touch screen the sliders are taller to grab, and the small links and
+   buttons of the bar take the touch in a band at least 32 px high and wide */
+@media (pointer: coarse) {
+  input[type=range] { height: 32px; }
+  .scenebar .home, .scenebar button { position: relative; }
+  .scenebar .home::after, .scenebar button::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 32px); height: max(100%, 32px); transform: translate(-50%, -50%);
+  }
+}
 /* bilingual text inside a button of the bar keeps the look of the button */
 .controls button span { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
 /* the print panel of a scene that is a form only when opened with ?print (theme.js) */

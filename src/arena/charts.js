@@ -62,9 +62,7 @@ const color = L => `var(--lane-${L.slot + 1})`;
 const key = ls => `<p class="ckey">${ls.map(L => `<span class="lchip" style="--lane:${color(L)}">${esc(L.name)}</span>`).join(' ')}</p>`;
 
 function searchCharts(lanes, game) {
-  const unit = game === 'grid' ? t('g, the cost from the start', 'g, il costo dalla partenza')
-    : game === 'romania' ? t('g, km from Arad', 'g, km da Arad')
-    : game === 'planning' ? t('g, actions', 'g, azioni') : t('g, moves from the start', 'g, mosse dalla partenza');
+  const unit = game === 'planning' ? t('g, actions', 'g, azioni') : t('g, moves from the start', 'g, mosse dalla partenza');
   const D = lanes.map(L => ({ L, ...depthCounts(L.tr) }));
   let html = key(lanes);
   // 1. the expansions by depth, one small multiple per lane on shared axes
