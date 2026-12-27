@@ -268,7 +268,14 @@ body::before {
 .lightbox .lb-bar a { font-family: var(--mono); font-size: var(--s-075); letter-spacing: .1em; text-transform: uppercase; color: #f4eefc; text-decoration: none; border: 1px solid rgb(244 238 252 / .45); border-radius: 999px; padding: var(--f3, .2rem) var(--f13); cursor: pointer; }
 .lightbox .lb-bar a:hover, .lightbox .lb-bar a:focus-visible { background: rgb(244 238 252 / .16); }
 .lightbox .lb-bar a[hidden] { display: none; }
-#artbox img { max-height: calc(90vh - 3.5rem); }
+#artbox img { max-height: calc(90vh - 6rem); }
+/* the short title of the open work, and the way to the works beside it */
+#artbox .lb-head { display: flex; align-items: center; justify-content: center; gap: var(--f13); margin: var(--f8) 0 0; }
+#artbox .lb-title { text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--s0); color: #f4eefc; }
+#artbox.flipped .lb-title { visibility: hidden; }
+#artbox .lb-head button { flex: none; width: 2rem; height: 2rem; padding: 0 0 .15em; font: inherit; font-size: 1.4rem; line-height: 1; color: #f4eefc; background: none; border: 1px solid rgb(244 238 252 / .45); border-radius: 50%; cursor: pointer; }
+#artbox .lb-head button:hover, #artbox .lb-head button:focus-visible { background: rgb(244 238 252 / .16); }
+#artbox .lb-head button:disabled { visibility: hidden; }
 /* the back of an opened work: the card turns over on a click of the image or
    of the button; with reduced motion the back is shown under the image */
 #artbox { cursor: default; }
@@ -3243,7 +3250,7 @@ Decomposition methods and solvers for large-scale
 
 </div>
 <p class="sr" id="say" aria-live="polite"></p>
-<dialog class="lightbox" id="artbox" aria-label="Artwork" data-label-it="Opera"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
+<dialog class="lightbox" id="artbox" aria-label="Artwork" data-label-it="Opera"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-head"><button type="button" class="lb-prev" aria-label="Previous work" title="Previous work" data-label-it="Opera precedente" data-title-it="Opera precedente">&lsaquo;</button><span class="lb-title"></span><button type="button" class="lb-next" aria-label="Next work" title="Next work" data-label-it="Opera successiva" data-title-it="Opera successiva">&rsaquo;</button></p><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
 <dialog class="agegate" id="agegate" aria-labelledby="agegate-t">
   <h3 id="agegate-t"><span data-l="en">Artistic nudity</span><span data-l="it" lang="it">Nudo artistico</span></h3>
   <p data-l="en">Some works in this exhibition show nude adult figures. To see them, confirm that you are at least 18 years old. The confirmation lasts while you stay on this page and is not stored: when you reload or come back, the works are covered again.</p>
@@ -3714,6 +3721,18 @@ Decomposition methods and solvers for large-scale
     var bs = document.querySelectorAll('.gallery button'), gate = document.getElementById('agegate'),
         root = document.documentElement, pending = null;
     var hd = box.querySelector('.hd'), buy = box.querySelector('.buy');
+    var title = box.querySelector('.lb-title'), prev = box.querySelector('.lb-prev'), next = box.querySelector('.lb-next');
+    /* the works of the same gallery, in their order; the veiled ones only
+       once the age has been confirmed */
+    function near(b, d) {
+      var all = Array.prototype.filter.call(b.closest('.gallery').querySelectorAll(':scope > figure > button[data-full]'),
+        function (x) { return x === b || !x.closest('figure.explicit') || root.classList.contains('adult-ok'); });
+      return all[all.indexOf(b) + d] || null;
+    }
+    function step(d) {
+      var n = current && near(current, d);
+      if (n) open(n);
+    }
     function open(b) {
       img.src = b.getAttribute('data-full');
       img.alt = b.querySelector('img').alt;
@@ -3735,7 +3754,16 @@ Decomposition methods and solvers for large-scale
       turn(false, true);
       current = b;
       back.textContent = '';
-      box.showModal();
+      var f = b.parentNode.querySelector('figcaption');
+      title.textContent = '';
+      if (f) for (var k = 0; k < f.children.length; k++) title.appendChild(f.children[k].cloneNode(true));
+      prev.disabled = !near(b, -1); next.disabled = !near(b, 1);
+      if (document.activeElement && document.activeElement.disabled) (prev.disabled ? next : prev).focus();
+      /* the back button closes the work, as it does a scene */
+      if (!box.open) {
+        box.showModal();
+        history.pushState(Object.assign({}, history.state, { art: true }), '');
+      }
       fill();
     }
     /* the back of the work: who it is after, the series and its story, from
@@ -3812,7 +3840,30 @@ Decomposition methods and solvers for large-scale
     box.addEventListener('cancel', function (e) {
       if (box.classList.contains('flipped')) { e.preventDefault(); turn(false); }
     });
-    box.addEventListener('close', function () { turn(false, true); current = null; });
+    box.addEventListener('close', function () {
+      turn(false, true); current = null;
+      if (history.state && history.state.art) history.back();
+    });
+    window.addEventListener('popstate', function () {
+      if (box.open && !(history.state && history.state.art)) box.close();
+    });
+    prev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+    next.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+    box.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      if (d && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); step(d); }
+    });
+    /* a swipe across the work goes to the one beside it */
+    var x0 = null, y0 = 0;
+    card.addEventListener('touchstart', function (e) {
+      x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = x0 === null ? 0 : e.touches[0].clientY;
+    }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+      if (x0 === null || box.classList.contains('flipped')) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { e.preventDefault(); step(dx < 0 ? 1 : -1); }
+    });
     hd.addEventListener('click', function (e) { e.stopPropagation(); });
     buy.addEventListener('click', function (e) { e.stopPropagation(); });
     for (var i = 0; i < bs.length; i++)
