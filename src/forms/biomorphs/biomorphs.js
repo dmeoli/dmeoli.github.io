@@ -223,7 +223,7 @@ function init() {
   readHash(); setup();
   const gal = $('gallery');
   const galNames = () => {
-    gal.replaceChildren(new Option('—', ''));
+    gal.replaceChildren(new Option(t('choose…', 'scegli…'), ''));
     GALLERY.forEach((x, i) => gal.appendChild(new Option(t(x.en, x.it), String(i))));
     const i = GALLERY.findIndex(x => x.code === encode(state.g)); gal.value = i >= 0 ? String(i) : '';
   };

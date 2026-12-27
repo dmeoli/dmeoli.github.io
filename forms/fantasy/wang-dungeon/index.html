@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -57,13 +57,13 @@
     <label><span data-l="en">seed</span><span data-l="it" lang="it">seme</span>
       <span class="inline"><input id="seed" type="number" min="1" max="99999" step="1" value="1"><button id="random" type="button"><span data-l="en">Random</span><span data-l="it" lang="it">A caso</span></button></span></label>
     <label><span data-l="en">tile set</span><span data-l="it" lang="it">set di tessere</span><select id="set">
-      <option value="cohen8">8 · Cohen et al.</option><option value="full16">16 · completo / complete</option></select></label>
+      <option value="cohen8">8 · Cohen et al.</option><option value="full16" data-it="16 (completo)">16 (complete)</option></select></label>
     <label><span data-l="en">inside</span><span data-l="it" lang="it">interno</span><select id="fill">
-      <option value="caves">caves · grotte (CA)</option><option value="wfc">rooms · stanze (WFC)</option></select></label>
+      <option value="caves" data-it="grotte (CA)">caves (CA)</option><option value="wfc" data-it="stanze (WFC)">rooms (WFC)</option></select></label>
     <label><span data-l="en">columns</span><span data-l="it" lang="it">colonne</span><input id="cols" type="range" min="2" max="10" step="1" value="6"><output id="colsout">6</output></label>
     <label><span data-l="en">rows</span><span data-l="it" lang="it">righe</span><input id="rows" type="range" min="2" max="8" step="1" value="4"><output id="rowsout">4</output></label>
     <label><span data-l="en">in 3D</span><span data-l="it" lang="it">in 3D</span><select id="what">
-      <option value="set">tile set · set di tessere</option><option value="dungeon">dungeon</option></select></label>
+      <option value="set" data-it="set di tessere">tile set</option><option value="dungeon">dungeon</option></select></label>
     <label class="check"><span data-l="en">spin</span><span data-l="it" lang="it">rotazione</span><input id="spin" type="checkbox"></label>
   </div>
 </section>

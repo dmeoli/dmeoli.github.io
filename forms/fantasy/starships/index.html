@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -55,8 +55,8 @@
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">target outline</span><span data-l="it" lang="it">sagoma obiettivo</span><select id="target">
-      <option value="dart">dart · dardo</option><option value="arrow">arrow · freccia</option><option value="cross">cross · croce</option>
-      <option value="hammer">hammer · martello</option><option value="saucer">saucer · disco</option></select></label>
+      <option value="dart" data-it="dardo">dart</option><option value="arrow" data-it="freccia">arrow</option><option value="cross" data-it="croce">cross</option>
+      <option value="hammer" data-it="martello">hammer</option><option value="saucer" data-it="disco">saucer</option></select></label>
     <label><span data-l="en">target bulk</span><span data-l="it" lang="it">massa obiettivo</span><input id="bulk" type="range" min="0.1" max="0.6" step="0.01" value="0.3"><output id="bulkout">0.3</output></label>
     <label><span data-l="en">target fore-aft symmetry</span><span data-l="it" lang="it">simmetria prua-poppa obiettivo</span><input id="sym" type="range" min="0" max="1" step="0.05" value="0.4"><output id="symout">0.4</output></label>
     <label><span data-l="en">population</span><span data-l="it" lang="it">popolazione</span><input id="pop" type="range" min="8" max="24" step="4" value="12"><output id="popout">12</output></label>
@@ -100,7 +100,7 @@
     rispecchia ogni parte fuori dall'asse.</p>
     <p data-l="en">Every part is a superquadric of <a href="https://doi.org/10.1109/MCG.1981.1673799">Barr (1981)</a>,
     the solid between a box, a cylinder and an ellipsoid set by two exponents, evaluated by the same code as the
-    <a href="/forms/anime/robots/">giant robots</a>; here it is only turned about the vertical axis and centred on the plane of
+    <a href="/forms/anime/robots/">giant robots</a>; here it is only turned about the vertical axis and centered on the plane of
     the back, so that each part rises from that plane as a dome of height
     c (1 − G<sup>e₂/e₁</sup>)<sup>e₁/2</sup> over the region where G = |u/a|<sup>2/e₂</sup> + |v/b|<sup>2/e₂</sup> &lt; 1.
     The ship, as the union of the parts, is then a height field over its top view: it has a flat back and no overhang,

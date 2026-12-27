@@ -113,14 +113,6 @@ export function dateStr(ms, withYear = true) {
 }
 export const yearStr = y => (y < 1 ? t(`${1 - Math.floor(y)} BC`, `${1 - Math.floor(y)} a.C.`) : String(Math.floor(y)));
 
-// the options written <option data-it="..."> follow the language
-export function relangOptions(lang) {
-  for (const o of document.querySelectorAll('option[data-it]')) {
-    if (!o.dataset.en) o.dataset.en = o.textContent;
-    o.textContent = lang === 'it' ? o.dataset.it : o.dataset.en;
-  }
-}
-
 // the labels for screen readers written aria-label="..." data-aria-it="..."
 // follow the language
 export function relangAria() {

@@ -110,7 +110,7 @@ const NOTES = {
     'Una lenta rampa fino a 8 non fa scaricare il neurone, mentre una rampa veloce fino a soli 4 sì: \\(u\\) è lenta (\\(a = 0.02\\)) ma abbastanza veloce da seguire la rampa lenta e tenere il neurone sotto soglia, che è l\'accomodazione, e troppo lenta per seguire quella veloce. Qui, come nel codice di Izhikevich, \\(u\' = a b (v + 65)\\) non ha decadimento, così la sua isoclina è la retta verticale \\(v = -65\\).'],
   S: ['The neuron rests at \\(I = 80\\) and fires tonically while the current is lowered to 75: with \\(a < 0\\) and \\(b < 0\\) the roles of excitation and inhibition are swapped, and the rest, a stable fixed point at the high current, becomes unstable at the low one, as the type of the fixed points under the phase plane shows when the current changes.',
     'Il neurone riposa a \\(I = 80\\) e scarica in modo tonico mentre la corrente è abbassata a 75: con \\(a < 0\\) e \\(b < 0\\) i ruoli di eccitazione e inibizione si scambiano, e il riposo, un punto fisso stabile alla corrente alta, diventa instabile a quella bassa, come mostra il tipo dei punti fissi sotto il piano delle fasi quando la corrente cambia.'],
-  T: ['The same swapped neuron with \\(c = -45\\) and \\(d = -2\\) fires two bursts while the current is lowered: the reset above the threshold and the negative \\(d\\) make each spike call the next, until the slow \\(u\\) closes the burst. Of the twenty behaviours this is the one that depends most on the step of the lab, \\(\\tau = 0.5\\): with a smaller step the bursts merge into a fast tonic discharge.',
+  T: ['The same swapped neuron with \\(c = -45\\) and \\(d = -2\\) fires two bursts while the current is lowered: the reset above the threshold and the negative \\(d\\) make each spike call the next, until the slow \\(u\\) closes the burst. Of the twenty behaviors this is the one that depends most on the step of the lab, \\(\\tau = 0.5\\): with a smaller step the bursts merge into a fast tonic discharge.',
     'Lo stesso neurone scambiato con \\(c = -45\\) e \\(d = -2\\) emette due burst mentre la corrente è abbassata: il reset sopra la soglia e il \\(d\\) negativo fanno sì che ogni impulso chiami il successivo, finché la lenta \\(u\\) chiude il burst. Dei venti comportamenti è quello che dipende di più dal passo del laboratorio, \\(\\tau = 0.5\\): con un passo più piccolo i burst si fondono in una scarica tonica veloce.'],
 };
 
@@ -193,7 +193,7 @@ function drawScope() {
 }
 
 // ------------------------------------------------------------------ the phase plane
-const TYPE_IT = { 'stable node': 'nodo stabile', 'unstable node': 'nodo instabile', 'stable focus': 'fuoco stabile', 'unstable focus': 'fuoco instabile', saddle: 'sella', centre: 'centro' };
+const TYPE_IT = { 'stable node': 'nodo stabile', 'unstable node': 'nodo instabile', 'stable focus': 'fuoco stabile', 'unstable focus': 'fuoco instabile', saddle: 'sella', center: 'centro' };
 const nowI = () => (run.k ? run.I[run.k - 1] : input(bh, p.P, 0));
 function drawPhase() {
   const cv = $('phase'), side = Math.min(520, cv.parentNode.clientWidth || 420), H = Math.round(side * 0.82);

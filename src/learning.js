@@ -583,8 +583,8 @@ texts();
 async function init() {
   const q = new URLSearchParams(location.hash.slice(1));
   useFunction(functions[q.get('f')] ? q.get('f') : Fname);
-  const tr = q.get('tr');
-  if (tr && [...$('traceSel').options].some(o => o.value === tr)) { traceSrc = tr; $('traceSel').value = tr; await loadTrace(tr, true); }
+  const trParam = q.get('tr');
+  if (trParam && [...$('traceSel').options].some(o => o.value === trParam)) { traceSrc = trParam; $('traceSel').value = trParam; await loadTrace(trParam, true); }
   if (q.has('lr') && +q.get('lr') > 0) { params.lr = +q.get('lr'); $('lr').value = params.lr; $('lrOut').textContent = params.lr; }
   if (q.has('t') && +q.get('t') > 0) { params.t = +q.get('t'); $('t').value = params.t; $('tOut').textContent = params.t; }
   if (q.has('s') && !traceSrc) { const s = q.get('s').split(',').map(Number); if (s.length === 2 && s.every(isFinite)) start = s; }

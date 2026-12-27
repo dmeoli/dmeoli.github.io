@@ -97,10 +97,10 @@ function rebuild3d() {
 /* ----------------------------------------------------------- everything -- */
 
 const GROUPS = {
-  p6m: { en: 'rotations by 60° about the lattice points, by 120° about the centres of the triangles, by 180° about the midpoints of the edges, and mirrors through all of them', it: 'rotazioni di 60° attorno ai punti del reticolo, di 120° attorno ai centri dei triangoli, di 180° attorno ai punti medi dei lati, e specchi per tutti questi punti' },
-  p4m: { en: 'rotations by 90° about the lattice points and the centres of the squares, by 180° about the midpoints of the sides, and mirrors along the sides and the diagonals', it: 'rotazioni di 90° attorno ai punti del reticolo e ai centri dei quadrati, di 180° attorno ai punti medi dei lati, e specchi lungo i lati e le diagonali' },
+  p6m: { en: 'rotations by 60° about the lattice points, by 120° about the centers of the triangles, by 180° about the midpoints of the edges, and mirrors through all of them', it: 'rotazioni di 60° attorno ai punti del reticolo, di 120° attorno ai centri dei triangoli, di 180° attorno ai punti medi dei lati, e specchi per tutti questi punti' },
+  p4m: { en: 'rotations by 90° about the lattice points and the centers of the squares, by 180° about the midpoints of the sides, and mirrors along the sides and the diagonals', it: 'rotazioni di 90° attorno ai punti del reticolo e ai centri dei quadrati, di 180° attorno ai punti medi dei lati, e specchi lungo i lati e le diagonali' },
   pmg: { en: 'parallel mirrors along the middle of each column, half turns on the lines between the columns, and glide reflections perpendicular to the mirrors', it: 'specchi paralleli lungo il mezzo di ogni colonna, mezzi giri sulle linee fra le colonne e glissoriflessioni perpendicolari a esse' },
-  cm: { en: 'mirrors through the centres of the fans, and glide reflections halfway between them; no rotation, since each fan hides the one above it', it: 'specchi per i centri dei ventagli e glissoriflessioni a metà fra l\'uno e l\'altro; nessuna rotazione, perché ogni ventaglio nasconde quello sopra' },
+  cm: { en: 'mirrors through the centers of the fans, and glide reflections halfway between them; no rotation, since each fan hides the one above it', it: 'specchi per i centri dei ventagli e glissoriflessioni a metà fra l\'uno e l\'altro; nessuna rotazione, perché ogni ventaglio nasconde quello sopra' },
 };
 function facts() {
   const P = PATTERNS[state.pattern], g = GROUPS[P.group];

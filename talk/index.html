@@ -5,13 +5,13 @@
 <script>(function(){var P=history.pushState,R=history.replaceState;function f(u){if(typeof u!=='string'||u===''||u[0]==='/'||/^[a-z][a-z0-9+.-]*:/i.test(u))return u;if(u[0]==='#')return location.pathname+location.search+u;if(u[0]==='?')return location.pathname+u;return location.pathname.replace(/[^/]*$/,'')+u;}history.pushState=function(s,t,u){return arguments.length>2?P.call(this,s,t,f(u)):P.call(this,s,t);};history.replaceState=function(s,t,u){return arguments.length>2?R.call(this,s,t,f(u)):R.call(this,s,t);};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground talk</title>
+<title>Optimization and learning in 32 scenes: a talk</title>
 <!-- scene-meta (tools/scene_meta.py) -->
-<meta name="description" content="Playground talk">
+<meta name="description" content="A talk in 32 scenes, from the Lagrangian dual, bundle methods and the solvers of SMS++ to the simplex, branch and bound, and the networks that learn by optimization.">
 <link rel="canonical" href="https://dmeoli.github.io/talk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Playground talk">
-<meta property="og:description" content="Playground talk">
+<meta property="og:title" content="Optimization and learning in 32 scenes: a talk">
+<meta property="og:description" content="A talk in 32 scenes, from the Lagrangian dual, bundle methods and the solvers of SMS++ to the simplex, branch and bound, and the networks that learn by optimization.">
 <meta property="og:url" content="https://dmeoli.github.io/talk/">
 <meta property="og:image" content="https://dmeoli.github.io/assets/play/present.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -116,7 +116,7 @@
     { t: 'Mixture of experts', n: 'The router carves the plane into regions, one expert each; without the balancing loss it collapses onto few of them.',
       ti: 'Mixture of experts', ni: 'Il router divide il piano in regioni, una per esperto; senza il termine di bilanciamento nella funzione di perdita si concentra su pochi di essi.',
       u: '/ml/networks/moe/' },
-    { t: 'Representations', n: 'What each layer has learnt, projected in the plane layer by layer.',
+    { t: 'Representations', n: 'What each layer has learned, projected in the plane layer by layer.',
       ti: 'Rappresentazioni', ni: 'Ciò che ogni strato ha imparato, proiettato nel piano strato per strato.',
       u: '/ml/generative/representations/' },
     { t: 'Latent space', n: 'An autoencoder and a variational one arrange the data in the plane of their code.',
@@ -154,7 +154,7 @@
   }
   // the texts of the deck in the language of the site (the scene follows it by itself)
   function labels() {
-    document.title = t('Playground talk', 'Presentazione del playground');
+    document.title = t('Optimization and learning in 32 scenes: a talk', 'Ottimizzazione e apprendimento in 32 scene: una presentazione');
     $('full').textContent = t('Full screen (F)', 'Schermo intero (F)');
     $('scene').title = t('scene', 'scena');
   }

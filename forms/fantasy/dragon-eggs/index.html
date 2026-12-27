@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -53,18 +53,18 @@
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">shape</span><span data-l="it" lang="it">forma</span><select id="shape">
-      <option value="">—</option><option value="hen">hen · gallina</option><option value="round">owl · gufo</option>
-      <option value="pear">guillemot · uria</option><option value="dragon">dragon · drago</option></select></label>
+      <option value="" data-it="scegli…">choose…</option><option value="hen" data-it="gallina">hen</option><option value="round" data-it="gufo">owl</option>
+      <option value="pear" data-it="uria">guillemot</option><option value="dragon" data-it="drago">dragon</option></select></label>
     <label><span>B / L</span><input id="B" type="range" min="0.5" max="0.95" step="0.01" value="0.64"><output id="Bout">0.64</output></label>
     <label><span>w / L</span><input id="w" type="range" min="0" max="0.16" step="0.005" value="0.07"><output id="wout">0.07</output></label>
     <label><span>D / L</span><input id="D" type="range" min="0.3" max="0.85" step="0.01" value="0.5"><output id="Dout">0.5</output></label>
     <label><span data-l="en">scales</span><span data-l="it" lang="it">squame</span><select id="pattern">
-      <option value="phyllotaxis">phyllotaxis · fillotassi</option><option value="voronoi">random · a caso</option><option value="smooth">none · nessuna</option></select></label>
+      <option value="phyllotaxis" data-it="fillotassi">phyllotaxis</option><option value="voronoi" data-it="a caso">random</option><option value="smooth" data-it="nessuna">none</option></select></label>
     <label><span data-l="en">number</span><span data-l="it" lang="it">numero</span><input id="scales" type="range" min="40" max="600" step="10" value="240"><output id="scalesout">240</output></label>
     <label><span data-l="en">seed</span><span data-l="it" lang="it">seme</span>
       <span class="inline"><input id="seed" type="number" min="1" max="99999" step="1" value="1"><button id="random" type="button"><span data-l="en">Random</span><span data-l="it" lang="it">A caso</span></button></span></label>
     <label><span data-l="en">base</span><span data-l="it" lang="it">base</span><select id="cut">
-      <option value="45">cut at 45° · taglio a 45°</option><option value="small">small cut · taglio piccolo</option></select></label>
+      <option value="45" data-it="taglio a 45°">cut at 45°</option><option value="small" data-it="taglio piccolo">small cut</option></select></label>
     <label class="check"><span data-l="en">spin</span><span data-l="it" lang="it">rotazione</span><input id="spin" type="checkbox"></label>
   </div>
 </section>

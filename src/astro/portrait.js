@@ -13,11 +13,14 @@ import { factors, transits } from './factors.js';
 let RULES = null;
 const TEXTS = {};
 const url = p => new URL(p, import.meta.url);
+// the texts of a language are fetched the first time that language is asked
+// for: the page loads only the one it shows
+const asked = {};
+export const texts = lang => (asked[lang] ??= fetch(url(`./texts/${lang}.json`)).then(r => r.json()).then(x => (TEXTS[lang] = x)));
 export const ready = Promise.all([
   fetch(url('./rules.json')).then(r => r.json()),
-  fetch(url('./texts/en.json')).then(r => r.json()),
-  fetch(url('./texts/it.json')).then(r => r.json())
-]).then(([r, en, it]) => { RULES = r; TEXTS.en = en; TEXTS.it = it; return { rules: r, texts: TEXTS }; });
+  texts(document.documentElement.getAttribute('data-lang') === 'it' ? 'it' : 'en')
+]).then(([r]) => { RULES = r; return { rules: r, texts: TEXTS }; });
 
 /* ---------------------------------------------------------- labels ---- */
 

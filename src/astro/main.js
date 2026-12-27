@@ -74,7 +74,7 @@ function suggestBox() {
     if (ev.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); show(); ev.preventDefault(); }
     else if (ev.key === 'ArrowUp') { sel = Math.max(0, sel - 1); show(); ev.preventDefault(); }
     else if (ev.key === 'Enter') { if (items.length) pick(items[Math.max(0, sel)]); ev.preventDefault(); }
-    else if (ev.key === 'Escape') { close(); inp.value = state.place; }
+    else if (ev.key === 'Escape') { close(); inp.value = state.place; ev.preventDefault(); }
   });
   inp.addEventListener('blur', () => { close(); inp.value = state.place; });
 }
@@ -212,10 +212,6 @@ function play() {
 /* ------------------------------------------------------------- start ---- */
 
 function relang() {
-  for (const o of document.querySelectorAll('option[data-it]')) {
-    if (!o.dataset.en) o.dataset.en = o.textContent;
-    o.textContent = lang() === 'it' ? o.dataset.it : o.dataset.en;
-  }
   sphere.relabel(lang());
   if (ch) { drawWheel($('wheel'), ch); drawKey($('aspkey')); info(); tables(); hoverLinks(); }
 }

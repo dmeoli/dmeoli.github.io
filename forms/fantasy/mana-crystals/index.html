@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -57,16 +57,16 @@
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">habit</span><span data-l="it" lang="it">abito</span><select id="preset">
-      <option value="">—</option><option value="cube">cube · cubo</option><option value="octahedron">octahedron · ottaedro</option>
-      <option value="cubocta">cuboctahedron · cubottaedro</option><option value="truncoct">truncated octahedron · ottaedro troncato</option>
-      <option value="dodeca">rhombic dodecahedron · rombododecaedro</option><option value="mixed">mixed · misto</option></select></label>
+      <option value="" data-it="scegli…">choose…</option><option value="cube" data-it="cubo">cube</option><option value="octahedron" data-it="ottaedro">octahedron</option>
+      <option value="cubocta" data-it="cubottaedro">cuboctahedron</option><option value="truncoct" data-it="ottaedro troncato">truncated octahedron</option>
+      <option value="dodeca" data-it="rombododecaedro">rhombic dodecahedron</option><option value="mixed" data-it="misto">mixed</option></select></label>
     <label><span style="text-transform:none">γ{100}</span><input id="g100" type="range" min="0.6" max="2" step="0.01" value="1"><output id="g100out">1</output></label>
     <label><span style="text-transform:none">γ{111}</span><input id="g111" type="range" min="0.6" max="2" step="0.01" value="1.1"><output id="g111out">1.1</output></label>
     <label><span style="text-transform:none">γ{110}</span><input id="g110" type="range" min="0.6" max="2" step="0.01" value="1.25"><output id="g110out">1.25</output></label>
     <label><span data-l="en">stretch</span><span data-l="it" lang="it">allungamento</span><input id="stretch" type="range" min="1" max="3.5" step="0.05" value="1.8"><output id="stretchout">1.8</output></label>
     <label><span data-l="en">long axis</span><span data-l="it" lang="it">asse lungo</span><select id="axis"><option value="001">[001]</option><option value="111">[111]</option></select></label>
     <label class="check"><span data-l="en">spinel twin</span><span data-l="it" lang="it">geminato spinello</span><input id="twin" type="checkbox"></label>
-    <label><span data-l="en">print</span><span data-l="it" lang="it">stampa</span><select id="mode"><option value="cluster">cluster · grappolo</option><option value="single">one crystal · un cristallo</option></select></label>
+    <label><span data-l="en">print</span><span data-l="it" lang="it">stampa</span><select id="mode"><option value="cluster" data-it="grappolo">cluster</option><option value="single" data-it="un cristallo">one crystal</option></select></label>
     <label><span data-l="en">crystals</span><span data-l="it" lang="it">cristalli</span><input id="count" type="range" min="3" max="12" step="1" value="7"><output id="countout">7</output></label>
     <label><span data-l="en">seed</span><span data-l="it" lang="it">seme</span>
       <span class="inline"><input id="seed" type="number" min="1" max="99999" step="1" value="1"><button id="random" type="button"><span data-l="en">Random</span><span data-l="it" lang="it">A caso</span></button></span></label>

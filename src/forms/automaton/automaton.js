@@ -60,7 +60,7 @@ function stats() {
   const grashof = L[0] + L[3] <= L[1] + L[2] && L[0] === r1;
   $('stats').innerHTML = `<span>${t('crank', 'manovella')} <b>${r1.toFixed(1)}</b></span><span>${t('coupler', 'biella')} <b>${r2.toFixed(1)}</b></span>` +
     `<span>${t('rocker', 'bilanciere')} <b>${r3.toFixed(1)}</b></span><span>O<sub>A</sub>O<sub>B</sub> <b>${g.toFixed(1)}</b> mm</span>` +
-    `<span>${t('RMS distance', 'distanza RMS')} <b>${Number.isFinite(C.fit) ? Math.sqrt(C.fit).toFixed(2) + ' mm' : '—'}</b></span>` +
+    `<span>${t('RMS distance', 'distanza RMS')} <b>${Number.isFinite(C.fit) ? Math.sqrt(C.fit).toFixed(2) + ' mm' : '–'}</b></span>` +
     `<span>Grashof <b>${grashof ? t('crank-rocker', 'manovella-bilanciere') : t('no', 'no')}</b></span>`;
 }
 
@@ -87,7 +87,7 @@ function optimise() {
     const [x, fx] = nm.best;
     if (fx < best[1]) best = [x.slice(), fx];
     shown = x; C = cost(shown, T);
-    $('progress').textContent = `${t('start', 'partenza')} ${k + 1}/6 · ${t('iteration', 'iterazione')} ${it} · ${t('best', 'migliore')} ${Number.isFinite(best[1]) && best[1] < 1e4 ? Math.sqrt(best[1]).toFixed(2) + ' mm' : '—'}`;
+    $('progress').textContent = `${t('start', 'partenza')} ${k + 1}/6 · ${t('iteration', 'iterazione')} ${it} · ${t('best', 'migliore')} ${Number.isFinite(best[1]) && best[1] < 1e4 ? Math.sqrt(best[1]).toFixed(2) + ' mm' : '–'}`;
     if (it >= 800 || nm.spread < 1e-9) {
       k++; it = 0;
       if (k >= S.length) return finish(best[0]);

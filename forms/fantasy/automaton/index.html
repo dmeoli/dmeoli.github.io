@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -54,21 +54,21 @@
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">target curve of the foot</span><span data-l="it" lang="it">curva obiettivo del piede</span><select id="curve">
-      <option value="step">step · passo</option><option value="ellipse">ellipse · ellisse</option><option value="drop">drop · goccia</option>
-      <option value="eight">figure eight · otto</option><option value="draw">drawn by hand · disegnata a mano</option></select></label>
+      <option value="step" data-it="passo">step</option><option value="ellipse" data-it="ellisse">ellipse</option><option value="drop" data-it="goccia">drop</option>
+      <option value="eight" data-it="otto">figure eight</option><option value="draw" data-it="disegnata a mano">drawn by hand</option></select></label>
     <label class="check"><span data-l="en">second leg</span><span data-l="it" lang="it">seconda gamba</span><input id="pair" type="checkbox" checked></label>
   </div>
   <div class="transport">
     <button id="reset" type="button">Reset</button>
     <button id="play" type="button">Play</button>
-    <button id="opt" type="button"><span data-l="en">Optimise</span><span data-l="it" lang="it">Ottimizza</span></button>
+    <button id="opt" type="button"><span data-l="en">Optimize</span><span data-l="it" lang="it">Ottimizza</span></button>
   </div>
 </section>
 <main class="form">
   <figure>
     <figcaption><span data-l="en">The target in dashed gold, the curve of the foot in violet, the crank in violet at O<sub>A</sub>, the rocker turning about O<sub>B</sub>.</span><span data-l="it" lang="it">L'obiettivo
     tratteggiato in oro, la curva del piede in viola, la manovella in viola in O<sub>A</sub>, il bilanciere che ruota attorno a O<sub>B</sub>.</span>
-    <span id="hint" hidden><span data-l="en">Draw a closed curve with the mouse or a finger: the optimisation starts when you lift it.</span><span data-l="it" lang="it">Disegna
+    <span id="hint" hidden><span data-l="en">Draw a closed curve with the mouse or a finger: the optimization starts when you lift it.</span><span data-l="it" lang="it">Disegna
     una curva chiusa con il mouse o con un dito: l'ottimizzazione parte quando lo sollevi.</span></span></figcaption>
     <svg id="mech" class="plane" viewBox="-40 -110 180 144" role="img" aria-label="four-bar linkage"></svg>
     <p id="progress"></p>
@@ -96,14 +96,14 @@
     piede (una distanza di chamfer simmetrica, che non chiede al piede di trovarsi in un punto dato a un angolo dato), a
     cui si aggiungono penalità dove le due circonferenze non si incontrano (il meccanismo non si chiude), dove una barra è
     più corta di 12 mm o più lunga di 100 mm, e dove una barra di uno strato urta un perno di un altro (più sotto).</p>
-    <p data-l="en">The minimiser is the simplex method of <a href="https://doi.org/10.1093/comjnl/7.4.308">Nelder and
+    <p data-l="en">The minimizer is the simplex method of <a href="https://doi.org/10.1093/comjnl/7.4.308">Nelder and
     Mead (1965)</a>, which needs no derivatives, from six starting linkages that close in every position (crank-rockers
     in the sense of Grashof: the crank is the shortest bar, and the shortest plus the longest of the four lengths, the
     ground O<sub>A</sub>O<sub>B</sub> included, do not exceed the sum of the other two), with the foot placed at the
     center of the target; each start runs 800 iterations, 25 per frame, and the best linkage of all is kept. The cost is
     not convex and has many local minima, so that two runs from different starts may end on different linkages; the
     figure eight, which a four-bar can trace only with a coupler point far from its bars, is the hardest of the
-    list. Coros et al. fit the curves by a continuous optimisation of the same kind, after a search over a catalogue of
+    list. Coros et al. fit the curves by a continuous optimization of the same kind, after a search over a catalogue of
     mechanism types; here the type is fixed.</p>
     <p data-l="it" lang="it">Il minimizzatore è il metodo del simplesso di <a href="https://doi.org/10.1093/comjnl/7.4.308">Nelder
     e Mead (1965)</a>, che non usa derivate, da sei meccanismi di partenza che si chiudono in ogni posizione

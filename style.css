@@ -152,12 +152,13 @@ nav.pages .row { overflow-x: clip; }
 nav.pages .in { margin-left: -1em; }
 nav.pages .it { white-space: nowrap; }
 nav.pages .d { display: inline-block; width: 1em; text-align: left; }
-nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); opacity: .75; }
+nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 nav.pages .all { display: none; }
 /* inside the site the overlay bar already names the scene and closes it */
 .embedded nav.pages { display: none; }
-/* on a phone only the row of the scene, the others behind a button */
-@media (max-width: 46rem) {
+/* on a phone, and on a touch tablet, only the row of the scene, the others
+   behind a button */
+@media (max-width: 46rem), (pointer: coarse) and (max-width: 64rem) {
   nav.pages:not(.open) .row:not(.cur) { display: none; }
   nav.pages .all {
     display: inline-block; margin-top: 4px; min-height: 32px; padding: 0 12px; font: inherit; letter-spacing: .08em;
@@ -268,10 +269,16 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
   .scenebar .home::after, .scenebar button::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 32px); height: max(100%, 32px); transform: translate(-50%, -50%);
   }
+  /* the links of the index of the scenes, on rows tall enough to touch */
+  nav.pages { line-height: 2.2; }
+  nav.pages a { position: relative; }
+  nav.pages a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 28px); transform: translateY(-50%); }
 }
 /* bilingual text inside a button of the bar keeps the look of the button */
 .controls button span { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
 /* the print panel of a scene that is a form only when opened with ?print (theme.js) */
 html:not(.print-mode) .print-only { display: none !important; }
+/* the line of theme.js when a 3D scene finds no WebGL */
+.nogl { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); background: var(--panel); }
 html.print-mode .scene-only { display: none !important; }
 .formlink { color: var(--ink-soft); }

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -68,7 +68,7 @@ main.form figcaption { min-height: 0; }
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">surface</span><span data-l="it" lang="it">superficie</span><select id="surface">
-      <option value="gyroid">Gyroid · Giroide</option>
+      <option value="gyroid" data-it="Giroide">Gyroid</option>
       <option value="schwarz-p">Schwarz P</option>
       <option value="schwarz-d">Schwarz D</option>
       <option value="neovius">Neovius</option>
@@ -76,9 +76,9 @@ main.form figcaption { min-height: 0; }
       <option value="enneper">Enneper</option>
     </select></label>
     <label><span data-l="en">container</span><span data-l="it" lang="it">contenitore</span><select id="container">
-      <option value="cube">cube · cubo</option>
-      <option value="sphere">sphere · sfera</option>
-      <option value="cylinder">cylinder · cilindro</option>
+      <option value="cube" data-it="cubo">cube</option>
+      <option value="sphere" data-it="sfera">sphere</option>
+      <option value="cylinder" data-it="cilindro">cylinder</option>
     </select></label>
     <label id="cellsbox"><span data-l="en">periods across</span><span data-l="it" lang="it">periodi per lato</span><input id="cells" type="range" min="1" max="4" step="1" value="2"><output id="cellsout">2</output></label>
     <label id="reachbox" hidden><span data-l="en">radius of the patch</span><span data-l="it" lang="it">raggio della porzione</span><input id="reach" type="range" min="0.8" max="2.2" step="0.05" value="1.4"><output id="reachout">1.40</output></label>

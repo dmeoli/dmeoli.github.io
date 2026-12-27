@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -70,20 +70,20 @@ main.form figcaption { min-height: 0; }
 <section class="controls">
   <div class="settings">
     <label><span data-l="en">polytope</span><span data-l="it" lang="it">politopo</span><select id="shape">
-      <option value="5-cell">5-cell · 5-celle</option>
-      <option value="tesseract">tesseract · tesseratto</option>
-      <option value="16-cell">16-cell · 16-celle</option>
-      <option value="24-cell">24-cell · 24-celle</option>
-      <option value="120-cell">120-cell · 120-celle</option>
-      <option value="600-cell">600-cell · 600-celle</option>
+      <option value="5-cell" data-it="5-celle">5-cell</option>
+      <option value="tesseract" data-it="tesseratto">tesseract</option>
+      <option value="16-cell" data-it="16-celle">16-cell</option>
+      <option value="24-cell" data-it="24-celle">24-cell</option>
+      <option value="120-cell" data-it="120-celle">120-cell</option>
+      <option value="600-cell" data-it="600-celle">600-cell</option>
     </select></label>
     <label><span data-l="en">projection</span><span data-l="it" lang="it">proiezione</span><select id="proj">
-      <option value="stereographic">stereographic · stereografica</option>
-      <option value="perspective">perspective · prospettiva</option>
+      <option value="stereographic" data-it="stereografica">stereographic</option>
+      <option value="perspective" data-it="prospettiva">perspective</option>
     </select></label>
     <label><span data-l="en">towards the eye</span><span data-l="it" lang="it">verso l'occhio</span><select id="first">
-      <option value="cell">a cell · una cella</option>
-      <option value="vertex">a vertex · un vertice</option>
+      <option value="cell" data-it="una cella">a cell</option>
+      <option value="vertex" data-it="un vertice">a vertex</option>
     </select></label>
     <label id="eyebox"><span data-l="en">eye beyond the cell</span><span data-l="it" lang="it">occhio oltre la cella</span><input id="eye" type="range" min="0.02" max="2" step="0.01" value="0.25"><output id="eyeout">0.25</output></label>
     <label><span><span data-l="en">turn</span><span data-l="it" lang="it">rotazione</span> xw</span><input id="xw" type="range" min="-180" max="180" step="1" value="0"><output id="xwout">0°</output></label>

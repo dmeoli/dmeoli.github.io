@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -95,7 +95,7 @@
     removable along one direction and blocked in the others by the pieces already made, so that the property holds
     by construction on grids of hundreds of cubes. The scene uses a simpler search that suits grids of 70 or 84
     cubes: the pieces are first grown at random from the seed, each made of columns of cubes that run out of the
-    remaining chest along its direction; then simulated annealing moves one cube at a time to a neighbouring piece,
+    remaining chest along its direction; then simulated annealing moves one cube at a time to a neighboring piece,
     keeping every piece connected and of 3 cubes at least, and lowers a score that counts, at every stage of the best
     order found, the pieces left out of a closure and a key that cannot slide out. A split is shown as interlocked only
     when the score is 0, i.e., when the test above passes at every stage. The search is deterministic given the seed;

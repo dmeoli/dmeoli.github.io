@@ -7,7 +7,7 @@
 // ecliptic of date, as in the ephemerides.
 
 import * as S from './core.js';
-import { $, el, clear, path, readState, writeState, clock, lonSign, dateStr, relangOptions } from './ui.js';
+import { $, el, clear, path, readState, writeState, clock, lonSign, dateStr } from './ui.js';
 import { t, lang, onLang, onTheme } from '../i18n.js';
 
 const HALF = { Mercury: 42, Venus: 75, Mars: 130, Jupiter: 140, Saturn: 150 };
@@ -228,8 +228,7 @@ function init() {
   clk.set(0.5);
   $('planet').addEventListener('change', () => { state.planet = $('planet').value; state.event = 0; clk.pause(); listEvents(); recompute(); clk.set(0.5); });
   $('event').addEventListener('change', () => { state.event = +$('event').value; clk.pause(); recompute(); clk.set(0.5); });
-  relangOptions(lang());
-  onLang(() => { relangOptions(lang()); const v = $('event').value; listEvents(); $('event').value = v; tables(); frame(clk.u); });
+  onLang(() => { const v = $('event').value; listEvents(); $('event').value = v; tables(); frame(clk.u); });
   onTheme(() => frame(clk.u));
 }
 init();

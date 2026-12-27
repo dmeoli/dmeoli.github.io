@@ -152,7 +152,7 @@ ul.scenes p { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
 .pl.past { background: var(--pc-past); }
 .pl.on { background: var(--pc-on); border-left-color: var(--gold); }
 .pl.bad { background: color-mix(in srgb, var(--tree-bad) 18%, transparent); border-left-color: var(--tree-bad); }
-.predictopt { display: inline-flex; flex-direction: row !important; align-items: center; gap: 5px; cursor: pointer; }
+.controls label.predictopt, .predictopt { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; cursor: pointer; }
 .predictopt input { margin: 0; accent-color: var(--accent); }
 .pq { display: none; min-width: 0; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
 body.predicting .pq { display: block; }

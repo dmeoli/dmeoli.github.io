@@ -31,6 +31,18 @@
   // path in the other language (/publications, /pubblicazioni) may have set
   // for the visit only
   function outer() { try { return window.parent !== window && window.parent.document.documentElement.getAttribute('data-lang'); } catch (e) { return null; } }
+  // the options of a select are written <option data-it="...">English</option>
+  // and follow the language
+  function relangOptions() {
+    var it = root.getAttribute('data-lang') === 'it', os = document.querySelectorAll('option[data-it]');
+    for (var i = 0; i < os.length; i++) {
+      var o = os[i];
+      if (!o.hasAttribute('data-en')) o.setAttribute('data-en', o.textContent);
+      o.textContent = it ? o.getAttribute('data-it') : o.getAttribute('data-en');
+    }
+  }
+  window.addEventListener('langchange', relangOptions);
+  document.addEventListener('DOMContentLoaded', relangOptions);
   applyTheme(read('theme')); applyLang(outer() || read('lang'));
   window.addEventListener('storage', function (e) {
     if (e.key === 'theme' || e.key === null) applyTheme(read('theme'));
@@ -89,6 +101,25 @@
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { window.dispatchEvent(new Event('themechange')); });
 
+  // a scene drawn in 3D stops at its start when the browser has no WebGL
+  // (a blocklisted GPU, an old phone): instead of a blank page, one line says
+  // why, under the title
+  var gl;
+  function noGL() {
+    if (gl === undefined) {
+      try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { gl = false; }
+    }
+    var map = document.querySelector('script[type="importmap"]');
+    if (gl || !map || !/"three"/.test(map.textContent) || document.querySelector('.nogl')) return;
+    var p = document.createElement('p'), h = document.querySelector('h1');
+    p.className = 'nogl'; p.setAttribute('role', 'alert');
+    p.innerHTML = '<span data-l="en">This scene needs WebGL, which this browser does not offer.</span>' +
+                  '<span data-l="it" lang="it">Questa scena richiede WebGL, che questo browser non offre.</span>';
+    if (h && h.parentNode) h.parentNode.insertBefore(p, h.nextSibling); else if (document.body) document.body.prepend(p);
+  }
+  window.addEventListener('error', noGL);
+  window.addEventListener('unhandledrejection', noGL);
+
   // the bar, only when the scene is not shown inside the site
   // a scene of Optimization that is also a form (<meta name="forms-mode"
   // content="print">) is the form, with its print panel (.print-only) and the
@@ -98,7 +129,16 @@
   if (printOnly && printing) root.classList.add('print-mode');
   var inside = false;
   try { inside = window.top !== window; } catch (e) { inside = true; }
-  if (inside) { root.classList.add('embedded'); return; }
+  // inside the site Esc closes the scene: the key reaches this document, not
+  // the dialog around it, so an Esc that the scene does not use itself (it
+  // calls preventDefault when it does) is passed to the page
+  if (inside) {
+    root.classList.add('embedded');
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !e.defaultPrevented) try { window.parent.postMessage('scene:escape', '*'); } catch (x) {}
+    });
+    return;
+  }
   function dark() {
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -107,13 +147,16 @@
   // by the first segment of its path (/games/csp/sudoku/ -> Games); in this
   // repository, where the scenes are files at the top, by the prefix of the
   // file; a form says its group in <meta name="forms-group" content="nature">
+  // the path of the section is in the language of the link, since the home
+  // reads a path whose name differs between the languages as the language of
+  // the visit
   var BACK = {
-        games: ['/games', 'Games', 'Giochi'],
-        optimization: ['/optimization', 'Optimization', 'Ottimizzazione'],
-        ml: ['/ml', 'Machine Learning', 'Machine learning'],
-        sky: ['/sky', 'Sky', 'Cielo'],
-        forms: ['/forms', 'Forms', 'Forme'],
-        talk: ['/optimization', 'Optimization', 'Ottimizzazione']
+        games: ['/games', '/giochi', 'Games', 'Giochi'],
+        optimization: ['/optimization', '/ottimizzazione', 'Optimization', 'Ottimizzazione'],
+        ml: ['/ml', '/ml', 'Machine Learning', 'Machine learning'],
+        sky: ['/sky', '/cielo', 'Sky', 'Cielo'],
+        forms: ['/forms', '/forme', 'Forms', 'Forme'],
+        talk: ['/optimization', '/ottimizzazione', 'Optimization', 'Ottimizzazione']
       },
       parts = location.pathname.split('/'),
       seg = parts[1] || '',
@@ -126,13 +169,17 @@
         : /^(astro|sky)(-[a-z]+)?\.html$/.test(file) ? 'sky'
         : /^(index|components|benders|lp|lp3d|integer|polarity|packing-mip|simplex-path|lagrangian-dual)\.html$/.test(file) ? 'optimization'
         : 'ml',
-      back = '<a class="home" href="' + BACK[key][0] + (sub ? '#' + sub : '') + '"><span data-l="en">&larr; ' + BACK[key][1] +
-             '</span><span data-l="it" lang="it">&larr; ' + BACK[key][2] + '</span></a>';
+      back = link(BACK[key], sub);
+  function link(b, h) {
+    h = h ? '#' + h : '';
+    return '<a class="home" data-l="en" href="' + b[0] + h + '">&larr; ' + b[2] + '</a>' +
+           '<a class="home" data-l="it" lang="it" href="' + b[1] + h + '">&larr; ' + b[3] + '</a>';
+  }
   document.addEventListener('DOMContentLoaded', function () {
     var bar = document.createElement('div');
     bar.className = 'scenebar';
     var form = document.querySelector('meta[name="forms-group"]');
-    if (form && (!printOnly || printing)) back = '<a class="home" href="/forms#' + form.content + '"><span data-l="en">&larr; Forms</span><span data-l="it" lang="it">&larr; Forme</span></a>';
+    if (form && (!printOnly || printing)) back = link(BACK.forms, form.content);
     bar.innerHTML = back +
       '<button type="button" data-set="en">EN</button><span aria-hidden="true">&middot;</span>' +
       '<button type="button" data-set="it">IT</button>' +

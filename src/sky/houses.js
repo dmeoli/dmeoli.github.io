@@ -6,7 +6,7 @@
 // latitude, where Placidus and Koch end at the polar circle.
 
 import * as S from './core.js';
-import { $, el, clear, readState, writeState, clock, lonSign, SIGN_GLYPH, SIGN_ABBR, relangOptions } from './ui.js';
+import { $, el, clear, readState, writeState, clock, lonSign, SIGN_GLYPH, SIGN_ABBR } from './ui.js';
 import { t, lang, onLang, onTheme } from '../i18n.js';
 
 const EPS = 23.4392911, LMAX = 85, POLAR = 90 - EPS;
@@ -117,7 +117,7 @@ function short(l) {
 function table(H) {
   let html = `<tr><th>${t('house', 'casa')}</th>` + H.map(h => `<th>${name(h.s)}</th>`).join('') + '</tr>';
   for (let k = 1; k <= 12; k++)
-    html += `<tr><td class="num" data-h="${t('house', 'casa')}">${k}</td>` + H.map(h => `<td data-s="${name(h.s)}">${h.failed ? '—' : short(h.cusps[k])}</td>`).join('') + '</tr>';
+    html += `<tr><td class="num" data-h="${t('house', 'casa')}">${k}</td>` + H.map(h => `<td data-s="${name(h.s)}">${h.failed ? '–' : short(h.cusps[k])}</td>`).join('') + '</tr>';
   $('cusps').innerHTML = html;
 }
 
@@ -141,6 +141,5 @@ const clk = clock({ seconds: 16, step: 5 / LMAX, onFrame: u => { state.lat = u *
 $('lat').addEventListener('input', () => { clk.pause(); clk.set(+$('lat').value / LMAX); });
 $('lst').addEventListener('input', () => { state.lst = +$('lst').value; draw(); });
 clk.set(state.lat / LMAX);
-relangOptions(lang());
-onLang(() => { relangOptions(lang()); draw(); });
+onLang(() => { draw(); });
 onTheme(draw);

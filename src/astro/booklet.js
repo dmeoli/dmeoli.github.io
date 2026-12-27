@@ -10,7 +10,7 @@ import { chart, civilToUtc, HOUSE_SYSTEMS, GLYPH, ASPECTS } from './core.js';
 import { drawWheel } from './wheel.js';
 import { positionsTable, cuspsTable, aspectsTable } from './tables.js';
 import { EXAMPLE, readHash, toHash } from './state.js';
-import { portrait, ready, label, fmtDate } from './portrait.js';
+import { portrait, ready, texts, label, fmtDate } from './portrait.js';
 import { t, lang, onLang } from '../i18n.js';
 
 const $ = id => document.getElementById(id);
@@ -141,6 +141,6 @@ $('print').addEventListener('click', () => window.print());
 compute();
 await ready;
 render();
-onLang(render);
+onLang(() => texts(lang()).then(render));
 // for the checks in headless Chrome
 window.__booklet = { get booklet() { return B; }, get chart() { return ch; }, state, render, rendered: true };

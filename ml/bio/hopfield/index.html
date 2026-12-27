@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=ab2972d">
-<link rel="stylesheet" href="stage3d.css?v=ab2972d">
+<link rel="stylesheet" href="style.css?v=3ada852">
+<link rel="stylesheet" href="stage3d.css?v=3ada852">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -183,7 +183,7 @@ overlap. Krotov and Hopfield (2016) replaced the square by a function \(F\) that
 near a pattern its own term dominates the crosstalk of the others, and for \(F(x) = x^n\) the number of
 patterns that can be stored grows as \(N^{n-1}\); Ramsauer et al. (2020) took the exponential, with a
 log-sum-exp that also admits continuous states \(\xi \in \mathbb{R}^N\),
-\[E(\xi) = -\beta^{-1} \log \sum_{\mu=1}^p \exp(\beta\, \xi^{\mu\top}\xi) + \tfrac12\, \xi^\top \xi + \beta^{-1} \log p + \tfrac12 M^2,\]
+\[\begin{aligned} E(\xi) = {} & -\beta^{-1} \log \sum_{\mu=1}^p \exp(\beta\, \xi^{\mu\top}\xi) \\ & + \tfrac12\, \xi^\top \xi + \beta^{-1} \log p + \tfrac12 M^2, \end{aligned}\]
 with \(M\) the largest norm of a pattern. The concave-convex procedure applied to this energy, which
 linearizes the concave log-sum-exp at the current state and minimizes the convex rest exactly, gives the
 update \(\xi^{\text{new}} = X \operatorname{softmax}(\beta X^\top \xi)\), and the energy never goes up
@@ -200,7 +200,7 @@ sovrapposizione. Krotov e Hopfield (2016) hanno sostituito il quadrato con una f
 più in fretta, così che vicino a un pattern il suo termine domina l'interferenza degli altri, e per
 \(F(x) = x^n\) il numero di pattern memorizzabili cresce come \(N^{n-1}\); Ramsauer et al. (2020) hanno
 preso l'esponenziale, con una log-sum-exp che ammette anche stati continui \(\xi \in \mathbb{R}^N\),
-\[E(\xi) = -\beta^{-1} \log \sum_{\mu=1}^p \exp(\beta\, \xi^{\mu\top}\xi) + \tfrac12\, \xi^\top \xi + \beta^{-1} \log p + \tfrac12 M^2,\]
+\[\begin{aligned} E(\xi) = {} & -\beta^{-1} \log \sum_{\mu=1}^p \exp(\beta\, \xi^{\mu\top}\xi) \\ & + \tfrac12\, \xi^\top \xi + \beta^{-1} \log p + \tfrac12 M^2, \end{aligned}\]
 con \(M\) la norma più grande di un pattern. La procedura concava-convessa applicata a questa energia, che
 linearizza la log-sum-exp concava nello stato corrente e minimizza esattamente il resto convesso, dà
 l'aggiornamento \(\xi^{\text{new}} = X \operatorname{softmax}(\beta X^\top \xi)\), lungo il quale l'energia

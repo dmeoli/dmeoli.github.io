@@ -6,7 +6,7 @@
 // their ratio. Positions from Astronomy Engine in the ecliptic of J2000.
 
 import * as S from './core.js';
-import { $, el, clear, path, readState, writeState, clock, dateStr, relangOptions } from './ui.js';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js';
 import { t, lang, onLang, onTheme } from '../i18n.js';
 
 const W = 400, C = W / 2;
@@ -123,8 +123,7 @@ function init() {
   $('planet').addEventListener('change', () => { state.planet = $('planet').value; state.years = defaultYears(state.planet); clk.pause(); recompute(); clk.set(1); });
   $('years').addEventListener('change', () => { state.years = +$('years').value; clk.pause(); recompute(); clk.set(1); });
   $('years').addEventListener('input', () => { $('yearsout').value = $('years').value; });
-  relangOptions(lang());
-  onLang(() => { relangOptions(lang()); tables(); frame(clk.u); });
+  onLang(() => { tables(); frame(clk.u); });
   onTheme(() => frame(clk.u));
 }
 init();

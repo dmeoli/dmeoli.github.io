@@ -7,7 +7,7 @@
 // Espenak (NASA), checked in tests/sky.html.
 
 import * as S from './core.js';
-import { $, el, clear, path, readState, writeState, clock, dateStr, relangOptions } from './ui.js';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js';
 import { t, lang, onLang, onTheme } from '../i18n.js';
 
 const A = () => globalThis.Astronomy;
@@ -133,13 +133,13 @@ function info(cut) {
   const past = list.filter(e => e.ms <= cut), next = list.find(e => e.ms > cut);
   $('info').innerHTML = `<div><dt>${t('date', 'data')}</dt><dd>${dateStr(cut)}</dd></div>
     <div><dt>${t('eclipses so far', 'eclissi finora')}</dt><dd>${past.length} / ${list.length}</dd></div>
-    <div><dt>${t('next', 'prossima')}</dt><dd>${next ? `${dateStr(next.ms)}, ${kname(next.kind)}, Saros ${next.saros}` : '—'}</dd></div>`;
+    <div><dt>${t('next', 'prossima')}</dt><dd>${next ? `${dateStr(next.ms)}, ${kname(next.kind)}, Saros ${next.saros}` : '–'}</dd></div>`;
 }
 
 function tables() {
   const inRange = life.filter(e => e.ms >= MS0 && e.ms < MS1);
   $('members').innerHTML = `<tr><th>${t('date, UT', 'data, UT')}</th><th>${t('type', 'tipo')}</th><th class="num">${t('Moon lat.', 'lat. Luna')}</th><th class="num">${t('map lat.', 'lat. mappa')}</th><th class="num">${t('map lon.', 'lon. mappa')}</th></tr>` +
-    inRange.map(e => `<tr><td>${S.ymdhm(e.ms)}</td><td>${kname(e.kind)}</td><td class="num">${e.mlat.toFixed(3)}°</td><td class="num">${Number.isFinite(e.my) ? e.my.toFixed(1) + '°' : '—'}</td><td class="num">${Number.isFinite(e.mx) ? e.mx.toFixed(1) + '°' : '—'}</td></tr>`).join('');
+    inRange.map(e => `<tr><td>${S.ymdhm(e.ms)}</td><td>${kname(e.kind)}</td><td class="num">${e.mlat.toFixed(3)}°</td><td class="num">${Number.isFinite(e.my) ? e.my.toFixed(1) + '°' : '–'}</td><td class="num">${Number.isFinite(e.mx) ? e.mx.toFixed(1) + '°' : '–'}</td></tr>`).join('');
   const count = {};
   for (const e of life) count[e.kind] = (count[e.kind] || 0) + 1;
   const y = ms => { const v = new Date(ms).getUTCFullYear(); return v < 1 ? t(`${1 - v} BC`, `${1 - v} a.C.`) : v; };
@@ -173,6 +173,5 @@ select(); tables();
 clk.set((Date.UTC(2026, 10, 18) - MS0) / (MS1 - MS0));
 $('kind').addEventListener('change', () => { state.kind = $('kind').value; state.series = 0; recompute(); });
 $('series').addEventListener('change', () => { state.series = +$('series').value; recompute(); });
-relangOptions(lang());
-onLang(() => { relangOptions(lang()); tables(); frame(clk.u); });
+onLang(() => { tables(); frame(clk.u); });
 onTheme(() => frame(clk.u));

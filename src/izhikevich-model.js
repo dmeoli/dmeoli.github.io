@@ -145,7 +145,7 @@ export function classify(J) {
   const eig = disc >= 0 ? [(tr - Math.sqrt(disc)) / 2, (tr + Math.sqrt(disc)) / 2] : [{ re: tr / 2, im: Math.sqrt(-disc) / 2 }];
   let type;
   if (det < 0) type = 'saddle';
-  else if (disc < 0) type = Math.abs(tr) < 1e-12 ? 'centre' : tr < 0 ? 'stable focus' : 'unstable focus';
+  else if (disc < 0) type = Math.abs(tr) < 1e-12 ? 'center' : tr < 0 ? 'stable focus' : 'unstable focus';
   else type = tr < 0 ? 'stable node' : 'unstable node';
   return { tr, det, disc, eig, type, stable: det > 0 && tr < 0 };
 }
