@@ -3576,6 +3576,15 @@ Decomposition methods and solvers for large-scale
         history.pushState({ section: id }, '', p);
       else if (location.pathname !== p || location.search)
         history.replaceState({ section: id }, '', p + location.hash);
+      retitle();
+    }
+    // the title of the tab names the section, in the language of the page,
+    // as the page of its path does
+    function retitle() {
+      var l = root.getAttribute('data-lang') === 'it' ? 'it' : 'en',
+          a = document.querySelector('.sections a[data-section="' + current + '"][data-l="' + l + '"]') ||
+              document.querySelector('#' + current + ' h2 a[data-l="' + l + '"]');
+      document.title = home || !a ? NAME : a.textContent.trim() + ' \u00b7 ' + NAME;
     }
     // the new section starts right under the menu, if the page was
     // scrolled past it
@@ -3585,6 +3594,7 @@ Decomposition methods and solvers for large-scale
               window.scrollY - nav.offsetHeight;
       if (window.scrollY > y) window.scrollTo(0, y);
     }
+    var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
     window.dmeoliSection = null;
 
