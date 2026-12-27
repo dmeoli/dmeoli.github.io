@@ -6,9 +6,9 @@
 // Eclipses from Astronomy Engine; series numbered as in the catalogues of
 // Espenak (NASA), checked in tests/sky.html.
 
-import * as S from './core.js?v=3062c84';
-import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=3062c84';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=3062c84';
+import * as S from './core.js?v=e46ee9f';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=e46ee9f';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=e46ee9f';
 
 const A = () => globalThis.Astronomy;
 const MS0 = Date.UTC(1901, 0, 1), MS1 = Date.UTC(2101, 0, 1);

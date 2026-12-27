@@ -6,9 +6,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=3062c84';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3062c84';
-import { inst, cuts, L, bundle, cutsAt, dualOpt, primalOpt, Lmin, solid, fileName } from './model.js?v=3062c84';
+import { t, onLang, onTheme } from '../../i18n.js?v=e46ee9f';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e46ee9f';
+import { inst, cuts, L, bundle, cutsAt, dualOpt, primalOpt, Lmin, solid, fileName } from './model.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 // #...&frame=1 makes the view as tall as the window (for the thumbnails)
@@ -288,7 +288,7 @@ function init() {
       { key: 'path', type: 'check', label: { en: 'engrave the path', it: 'incidi il cammino' }, value: true },
       { key: 'base', label: { en: 'base, mm', it: 'base, mm' }, value: 3, min: 1, max: 10, step: 0.5 },
     ],
-    worker: { module: new URL('./model.js?v=3062c84', import.meta.url).href, fn: 'solid',
+    worker: { module: new URL('./model.js?v=e46ee9f', import.meta.url).href, fn: 'solid',
       args: o => [{ algo: state.algo, t: state.t, gamma: state.gamma, k: state.k, ...o }] },
     name: o => fileName({ algo: state.algo, ...o }),
     head: 'binary STL, millimetres, a Lagrangian dual function',

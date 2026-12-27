@@ -2,14 +2,14 @@
 // the resolution of the view, its formula and its history, and the download
 // panel, which builds the same solid finer.
 
-import { t } from '../../i18n.js?v=3062c84';
-import { setTex, texClear, texSet } from '../../tex.js?v=3062c84';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3062c84';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=3062c84';
-import { fileName, isKnot, OBJECTS } from './model.js?v=3062c84';
+import { t } from '../../i18n.js?v=e46ee9f';
+import { setTex, texClear, texSet } from '../../tex.js?v=e46ee9f';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e46ee9f';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=e46ee9f';
+import { fileName, isKnot, OBJECTS } from './model.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=3062c84', import.meta.url).href;
+const MODEL = new URL('./model.js?v=e46ee9f', import.meta.url).href;
 // every parameter of the scene, kept in the address
 const SPEC = {
   object: { def: 'klein', values: OBJECTS },
@@ -42,17 +42,17 @@ const INFO = {
     it: 'Trovato indipendentemente da Listing e da Möbius nel 1858: un nastro chiuso con mezzo giro ha una sola faccia e un solo bordo. Con un numero dispari k di mezzi giri il nastro ha una faccia sola, con un numero pari ne ha due; tagliato lungo la mezzeria, il nastro con mezzo giro non si divide ma diventa un solo nastro più lungo con due giri interi.',
   },
   klein: {
-    tex: 'z = \\tfrac{2}{15}\\,(3 + 5\\cos u\\sin u)\\sin v,\\quad x = -\\tfrac{2}{15}\\cos u\\,(3\\cos v - 30\\sin u + 90\\cos^4 u\\sin u - 60\\cos^6 u\\sin u + 5\\cos u\\cos v\\sin u)',
+    tex: '\\begin{aligned} x &= -\\tfrac{2}{15}\\cos u\\,(3\\cos v - 30\\sin u + 90\\cos^4 u\\sin u \\\\ &\\qquad - 60\\cos^6 u\\sin u + 5\\cos u\\cos v\\sin u) \\\\ z &= \\tfrac{2}{15}\\,(3 + 5\\cos u\\sin u)\\sin v \\end{aligned}',
     en: 'Described by Felix Klein in 1882: a closed surface with one side, which cannot be built in space without crossing itself, here where the neck passes through the wall; the name of bottle probably comes from reading his Fläche (surface) as Flasche (bottle). Cut along its plane of symmetry it falls into two Möbius bands, mirror images of each other, as the half shows.',
     it: 'Descritta da Felix Klein nel 1882: una superficie chiusa con una sola faccia, che nello spazio non si può costruire senza che attraversi se stessa, qui dove il collo passa attraverso la parete; il nome di bottiglia viene probabilmente dall\'aver letto la sua Fläche (superficie) come Flasche (bottiglia). Tagliata lungo il piano di simmetria si divide in due nastri di Möbius, l\'uno speculare dell\'altro, come mostra la metà.',
   },
   klein8: {
-    tex: '\\big(r\\cos u,\\; r\\sin u,\\; \\sin\\tfrac u2 \\sin v + \\cos\\tfrac u2 \\sin 2v\\big),\\quad r = 2 + \\cos\\tfrac u2 \\sin v - \\sin\\tfrac u2 \\sin 2v',
+    tex: '\\begin{aligned} (x, y, z) &= \\big(r\\cos u,\\; r\\sin u,\\; \\sin\\tfrac u2 \\sin v + \\cos\\tfrac u2 \\sin 2v\\big) \\\\ r &= 2 + \\cos\\tfrac u2 \\sin v - \\sin\\tfrac u2 \\sin 2v \\end{aligned}',
     en: 'Another Klein bottle: a figure eight carried around a circle while it turns by half a revolution, so that it comes back upside down and closes into a one-sided surface; it crosses itself along a circle.',
     it: 'Un\'altra bottiglia di Klein: un otto portato lungo un cerchio mentre ruota di mezzo giro, sicché torna capovolto e si chiude in una superficie con una sola faccia; attraversa se stessa lungo un cerchio.',
   },
   boy: {
-    tex: 'g_1 = -\\tfrac32\\,\\mathrm{Im}\\frac{w(1 - w^4)}{w^6 + \\sqrt5\\,w^3 - 1},\\; g_2 = -\\tfrac32\\,\\mathrm{Re}\\frac{w(1 + w^4)}{w^6 + \\sqrt5\\,w^3 - 1},\\; g_3 = \\mathrm{Im}\\frac{1 + w^6}{w^6 + \\sqrt5\\,w^3 - 1} - \\tfrac12,\\; (x, y, z) = \\frac{(g_1, g_2, g_3)}{g_1^2 + g_2^2 + g_3^2}',
+    tex: '\\begin{aligned} g_1 &= -\\tfrac32\\,\\mathrm{Im}\\frac{w(1 - w^4)}{w^6 + \\sqrt5\\,w^3 - 1} \\\\ g_2 &= -\\tfrac32\\,\\mathrm{Re}\\frac{w(1 + w^4)}{w^6 + \\sqrt5\\,w^3 - 1} \\\\ g_3 &= \\mathrm{Im}\\frac{1 + w^6}{w^6 + \\sqrt5\\,w^3 - 1} - \\tfrac12 \\\\ (x, y, z) &= \\frac{(g_1, g_2, g_3)}{g_1^2 + g_2^2 + g_3^2} \\end{aligned}',
     en: 'The projective plane, the surface of the lines through a point, in space: Hilbert asked his student Werner Boy to prove that it cannot be built without folds, and Boy found in 1901 that it can, crossing itself along three loops that meet at one triple point. The formula, of the disc |w| ≤ 1 with its opposite boundary points glued, is that of Robert Bryant and Rob Kusner (1987).',
     it: 'Il piano proiettivo, la superficie delle rette per un punto, nello spazio: Hilbert chiese al suo allievo Werner Boy di dimostrare che non si può costruire senza pieghe, e Boy trovò nel 1901 che invece si può, attraversando se stesso lungo tre anelli che si incontrano in un punto triplo. La formula, del disco |w| ≤ 1 con i punti opposti del bordo incollati, è quella di Robert Bryant e Rob Kusner (1987).',
   },

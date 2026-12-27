@@ -10,7 +10,7 @@
 // The coefficient of x^2 in f is (3 sqrt 33 - 7) / 112, as in the equation
 // of 2011: with it f(4) = s(4) and the outline closes.
 
-import { Layers } from './print/index.js?v=3062c84';
+import { Layers } from './print/index.js?v=e46ee9f';
 
 const S10 = Math.sqrt(10), S33 = Math.sqrt(33);
 
@@ -28,7 +28,7 @@ export function pieces(den = 112) {
     { id: 'g', side: 'upper', a: 0.75, b: 1, straight: true, y: x => 9 - 8 * x,
       tex: 'g(x) = 9\\, t\\big(-(|x| - 1)(|x| - 0.75)\\big) - 8|x|', en: 'outer side of the ears', it: 'lato esterno delle orecchie' },
     { id: 'q', side: 'upper', a: 1, b: 3, y: x => 6 * S10 / 7 + 1.5 - 0.5 * x - 3 * S10 / 7 * Math.sqrt(Math.max(0, 4 - (x - 1) ** 2)),
-      tex: 'q(x) = \\tfrac{6\\sqrt{10}}{7} + (1.5 - 0.5|x|)\\, t(|x| - 1) - \\tfrac{6\\sqrt{10}}{14} \\sqrt{4 - (|x| - 1)^2}', en: 'shoulders', it: 'spalle' },
+      tex: '\\begin{aligned} q(x) = {} & \\tfrac{6\\sqrt{10}}{7} + (1.5 - 0.5|x|)\\, t(|x| - 1) \\\\ & - \\tfrac{6\\sqrt{10}}{14} \\sqrt{4 - (|x| - 1)^2} \\end{aligned}', en: 'shoulders', it: 'spalle' },
     { id: 'r', side: 'upper', a: 3, b: 7, y: x => 3 * Math.sqrt(Math.max(0, 1 - (x / 7) ** 2)),
       tex: 'r(x) = 3 \\sqrt{1 - (x/7)^2}\\; t(|x| - 3)', en: 'top of the wings', it: 'bordo superiore delle ali' },
     { id: 's', side: 'lower', a: 4, b: 7, y: x => -3 * Math.sqrt(Math.max(0, 1 - (x / 7) ** 2)),

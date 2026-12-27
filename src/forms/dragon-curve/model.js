@@ -14,7 +14,7 @@
 // right-angle tilt puts it on the cubic lattice). The solid is the union of the rectangles of the strip, each a
 // thin box, as one implicit function; no DOM here (solid runs in a worker).
 
-import { implicitSolid, onBed } from '../../print/index.js?v=3062c84';
+import { implicitSolid, onBed } from '../../print/index.js?v=e46ee9f';
 
 export const CURVES = {
   heighway: { en: 'Heighway dragon', it: 'drago di Heighway', angle: 90, max: 12, def: 10 },

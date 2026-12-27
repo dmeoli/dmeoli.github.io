@@ -1,10 +1,10 @@
 // Dragon eggs: the four measures of the egg, its outline drawn with the
 // measures marked, the scaled egg in 3D and the print panel.
 
-import { t, onLang } from '../../i18n.js?v=3062c84';
-import { setTex } from '../../tex.js?v=3062c84';
-import { fantasyScene } from '../fantasy/scene.js?v=3062c84';
-import { eggRadius, SHAPES, profile, cutHeight } from './model.js?v=3062c84';
+import { t, onLang } from '../../i18n.js?v=e46ee9f';
+import { setTex } from '../../tex.js?v=e46ee9f';
+import { fantasyScene } from '../fantasy/scene.js?v=e46ee9f';
+import { eggRadius, SHAPES, profile, cutHeight } from './model.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -44,7 +44,7 @@ function outline(st) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=3062c84', import.meta.url).href,
+  model: new URL('./model.js?v=e46ee9f', import.meta.url).href,
   eye: [1, -1.6, 0.55],
   onChange: outline,
   panel: {
@@ -66,4 +66,4 @@ $('shape').addEventListener('change', e => {
   Object.assign(s.state, p); s.sync(); s.rebuild();
 });
 onLang(() => outline(s.state));
-setTex($('formula'), String.raw`\(y = \pm\frac{B}{2}\sqrt{\frac{L^2-4x^2}{L^2+8wx+4w^2}}\left(1-c\left(1-\sqrt{\frac{L(L^2+8wx+4w^2)}{2(L-2w)x^2+(L^2+8Lw-4w^2)x+2Lw^2+L^2w+L^3}}\right)\right),\) \(\;c = \frac{\sqrt{5.5L^2+11Lw+4w^2}\,\bigl(\sqrt3BL-2D_{L/4}\sqrt{L^2+2wL+4w^2}\bigr)}{\sqrt3BL\bigl(\sqrt{5.5L^2+11Lw+4w^2}-2\sqrt{L^2+2wL+4w^2}\bigr)}\)`);
+setTex($('formula'), String.raw`\(\begin{aligned} y &= \pm\frac{B}{2}\sqrt{\frac{L^2-4x^2}{\alpha}}\left(1-c\left(1-\sqrt{\frac{L\alpha}{\beta}}\right)\right) \\ c &= \frac{\gamma\,\bigl(\sqrt3BL-2D_{L/4}\,\delta\bigr)}{\sqrt3BL\,(\gamma-2\delta)} \\ \alpha &= L^2+8wx+4w^2 \\ \beta &= 2(L-2w)x^2+(L^2+8Lw-4w^2)x \\ &\quad+2Lw^2+L^2w+L^3 \\ \gamma &= \sqrt{5.5L^2+11Lw+4w^2} \\ \delta &= \sqrt{L^2+2wL+4w^2} \end{aligned}\)`);

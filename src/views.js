@@ -1,8 +1,8 @@
 // The views: each draws the problem and the trace up to the current step into
 // an SVG, and they are linked through the step under the pointer.
 
-import { hull, primalPoint } from './problems/lagrangian1d.js?v=3062c84';
-import { t } from './i18n.js?v=3062c84';
+import { hull, primalPoint } from './problems/lagrangian1d.js?v=e46ee9f';
+import { t } from './i18n.js?v=e46ee9f';
 
 const NS = 'http://www.w3.org/2000/svg';
 export function el(tag, attrs = {}, parent) {

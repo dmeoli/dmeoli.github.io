@@ -8,7 +8,7 @@
 // lines parallel to a direction — so one engine and one search serve every
 // combination; only the cells, the directions and the drawing differ by shape.
 
-import { t, onLang } from './i18n.js?v=3062c84';
+import { t, onLang } from './i18n.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 
@@ -163,7 +163,11 @@ function render() {
       cell.style.top = (((c[1] + SIZE) * rowH + vOff) * 100) + '%';
       cell.style.width = (span * 100) + '%';
     }
-    if (v) { cell.textContent = v; const sz = v >= 1000 ? 1.2 : v >= 100 ? 1.5 : 1.8; cell.setAttribute('style', (cell.getAttribute('style') || '') + ';' + tileCol(v) + `;font-size:clamp(.6rem, ${sz / SIZE * 3.5}vw + .25rem, ${sz}rem)`); }
+    // the digits are a share of the tile, not of the screen (the board is a
+    // size container): 40% of its width for one or two digits, less for more
+    if (v) { cell.textContent = v; const n = String(v).length, share = n <= 2 ? 0.4 : n === 3 ? 0.32 : n === 4 ? 0.26 : 0.21;
+      const tileShare = hex ? 1 / (2 * SIZE + 1) : 1 / SIZE;
+      cell.setAttribute('style', (cell.getAttribute('style') || '') + ';' + tileCol(v) + `;font-size:${(share * tileShare * 100).toFixed(2)}cqi`); }
     b.appendChild(cell);
   }
   $('score').textContent = score; $('best').textContent = best;

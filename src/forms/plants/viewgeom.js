@@ -5,8 +5,8 @@
 // model.js, and the leaves, the polygons of the rules or, for the plants
 // without them, a small blade at every tip.
 
-import { plant, extent, overhang } from './model.js?v=3062c84';
-import { radii } from './lsystem.js?v=3062c84';
+import { plant, extent, overhang } from './model.js?v=e46ee9f';
+import { radii } from './lsystem.js?v=e46ee9f';
 
 export function build(o) {
   const p = plant(o);

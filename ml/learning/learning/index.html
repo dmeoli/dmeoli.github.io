@@ -20,9 +20,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
-<script src="theme.js?v=3062c84"></script>
-<link rel="stylesheet" href="style.css?v=3062c84">
-<link rel="stylesheet" href="stage3d.css?v=3062c84">
+<script src="theme.js?v=e46ee9f"></script>
+<link rel="stylesheet" href="style.css?v=e46ee9f">
+<link rel="stylesheet" href="stage3d.css?v=e46ee9f">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -39,7 +39,7 @@
   #readout { font-variant-numeric: tabular-nums; white-space: pre; }
   .fiter { margin-left: auto; font-variant-numeric: tabular-nums; }
   .fiter b { font-weight: 500; color: var(--ink); }
-  .figbar button { font-size: 11px; padding: 3px 7px; }
+  .figbar button { font-size: 12px; padding: 3px 8px; }   /* as the buttons of .bar3d (stage3d.css) */
   .figbar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--panel); }
   .mapwrap, .stage3d { width: 100%; aspect-ratio: 1; overflow: hidden; }
   .mapwrap { display: flex; justify-content: center; }
@@ -103,11 +103,11 @@
 </section>
 <main class="land">
   <figure id="figMap" class="fig">
-    <div class="figbar"><span class="figname"><span data-l="en">level map</span><span data-l="it" lang="it">curve di livello</span></span><output id="readout"></output><span class="fiter"><span data-l="en">iteration</span><span data-l="it" lang="it">iterazione</span> <b>0</b></span><button type="button" data-fs="figMap">full screen</button></div>
+    <div class="figbar"><span class="figname"><span data-l="en">level map</span><span data-l="it" lang="it">curve di livello</span></span><output id="readout"></output><span class="fiter"><span data-l="en">iteration</span><span data-l="it" lang="it">iterazione</span> <b>0</b></span><button type="button" data-fs="figMap">Full screen</button></div>
     <div id="mapwrap" class="mapwrap"><canvas id="map"></canvas></div>
   </figure>
   <figure id="fig3d" class="fig">
-    <div class="figbar"><span class="figname"><span data-l="en">surface</span><span data-l="it" lang="it">superficie</span></span><span class="fiter"><span data-l="en">iteration</span><span data-l="it" lang="it">iterazione</span> <b>0</b></span><button type="button" id="rotate" aria-pressed="false"><span data-l="en">auto-rotate</span><span data-l="it" lang="it">rotazione automatica</span></button><button type="button" id="home"><span data-l="en">reset camera</span><span data-l="it" lang="it">ripristina la vista</span></button><button type="button" data-fs="fig3d">full screen</button></div>
+    <div class="figbar"><span class="figname"><span data-l="en">surface</span><span data-l="it" lang="it">superficie</span></span><span class="fiter"><span data-l="en">iteration</span><span data-l="it" lang="it">iterazione</span> <b>0</b></span><button type="button" id="rotate" aria-pressed="false"><span data-l="en">Rotate</span><span data-l="it" lang="it">Ruota</span></button><button type="button" id="home"><span data-l="en">Reset view</span><span data-l="it" lang="it">Ripristina vista</span></button><button type="button" data-fs="fig3d">Full screen</button></div>
     <div id="surface" class="stage3d"></div>
   </figure>
   <figure class="curvesfig">
@@ -128,6 +128,6 @@
 real runs of optiml, recorded and replayed.</span><span data-l="it" lang="it">Scena E; gli algoritmi sono quelli di optiml (github.com/dmeoli/optiml),
 riscritti nel browser; i percorsi tratteggiati sono esecuzioni reali di optiml,
 registrate e riprodotte.</span></footer>
-<script type="module" src="src/learning.js?v=3062c84"></script>
+<script type="module" src="src/learning.js?v=e46ee9f"></script>
 </body>
 </html>

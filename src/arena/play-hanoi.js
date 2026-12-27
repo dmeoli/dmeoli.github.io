@@ -7,9 +7,9 @@
 // the searches proved.
 
 import * as THREE from 'three';
-import { HanoiView } from './hanoi.js?v=3062c84';
-import { optimum, against } from './play-stacks.js?v=3062c84';
-import { pathHint, pathReplay } from './play.js?v=3062c84';
+import { HanoiView } from './hanoi.js?v=e46ee9f';
+import { optimum, against } from './play-stacks.js?v=e46ee9f';
+import { pathHint, pathReplay } from './play.js?v=e46ee9f';
 
 const plural = (k, one, many) => (k === 1 ? one : many);
 

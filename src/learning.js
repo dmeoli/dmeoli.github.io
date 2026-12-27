@@ -4,9 +4,9 @@
 // side, as the contour and the 3D plots of optiml; one iteration index drives
 // both, and a click on the map moves the start.
 
-import { proxMax } from './problems/lagrangian2d.js?v=3062c84';
-import { createSurface, niceTicks, fmt } from './learning3d.js?v=3062c84';
-import { t as tr, onLang } from './i18n.js?v=3062c84';
+import { proxMax } from './problems/lagrangian2d.js?v=e46ee9f';
+import { createSurface, niceTicks, fmt } from './learning3d.js?v=e46ee9f';
+import { t as tr, onLang } from './i18n.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 
@@ -567,10 +567,10 @@ for (const b of document.querySelectorAll('[data-fs]')) {
   b.addEventListener('click', () => (document.fullscreenElement === fig ? document.exitFullscreen() : fig.requestFullscreen()));
 }
 function fsTexts() {
-  for (const b of document.querySelectorAll('[data-fs]')) b.textContent = document.fullscreenElement === $(b.dataset.fs) ? tr('exit full screen', 'esci dallo schermo intero') : tr('full screen', 'schermo intero');
+  for (const b of document.querySelectorAll('[data-fs]')) b.textContent = document.fullscreenElement === $(b.dataset.fs) ? tr('Exit full screen', 'Esci da schermo intero') : tr('Full screen', 'Schermo intero');
 }
 document.addEventListener('fullscreenchange', fsTexts);
-$('rotate').addEventListener('click', e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); surf?.setAutoRotate(on); });
+$('rotate').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); surf?.setAutoRotate(on); });
 $('home').addEventListener('click', () => surf?.resetCamera());
 new ResizeObserver(() => { drawMap(); drawCurves(); }).observe($('mapwrap'));
 

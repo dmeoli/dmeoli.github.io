@@ -5,10 +5,10 @@
 // the cost of the solutions that the searches proved optimal.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=3062c84';
-import { PuzzleView } from './search.js?v=3062c84';
-import { Marks } from './cells.js?v=3062c84';
-import { names, pathHint, pathReplay } from './play.js?v=3062c84';
+import { label } from '../stage3d.js?v=e46ee9f';
+import { PuzzleView } from './search.js?v=e46ee9f';
+import { Marks } from './cells.js?v=e46ee9f';
+import { names, pathHint, pathReplay } from './play.js?v=e46ee9f';
 
 const plural = (k, one, many) => (k === 1 ? one : many);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

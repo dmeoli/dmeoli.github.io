@@ -10,8 +10,8 @@
 // fitness compares the top view with a target outline, the bulk with a
 // target, and the fore and aft halves with a target symmetry.
 
-import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=3062c84';
-import { rng, field } from '../robots/model.js?v=3062c84';
+import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=e46ee9f';
+import { rng, field } from '../robots/model.js?v=e46ee9f';
 
 export const GENES = 40;
 

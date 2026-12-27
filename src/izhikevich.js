@@ -6,9 +6,9 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=3062c84';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=3062c84';
-import { texClear, texSet, setTex } from './tex.js?v=3062c84';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=e46ee9f';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=e46ee9f';
+import { texClear, texSet, setTex } from './tex.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };
@@ -324,7 +324,7 @@ function equations() {
   $('equ').insertAdjacentHTML('beforeend', `<small>${bh.acc ? bi('the recovery, without decay, as in the code of Izhikevich for accommodation', 'il recupero, senza decadimento, come nel codice di Izhikevich per l\'accomodazione')
     : bi('the recovery: \\(a\\) its speed, \\(b\\) its sensitivity to \\(v\\)', 'il recupero: \\(a\\) la sua velocità, \\(b\\) la sua sensibilità a \\(v\\)')}</small>`);
   const uS = bh.acc ? 'u_k + \\tau\\, a b\\,(v_{k+1} + 65)' : 'u_k + \\tau\\, a\\,(b\\, v_{k+1} - u_k)';
-  setTex($('eqstep'), `\\(v_{k+1} = v_k + \\tau\\, v'(v_k, u_k), \\quad u_{k+1} = ${uS}, \\quad \\tau = ${num(bh.tau)}\\)`);
+  setTex($('eqstep'), `\\(\\begin{aligned} v_{k+1} &= v_k + \\tau\\, v'(v_k, u_k), \\quad \\tau = ${num(bh.tau)} \\\\ u_{k+1} &= ${uS} \\end{aligned}\\)`);
   $('eqstep').insertAdjacentHTML('beforeend', `<small>${bi(`the step of the lab: \\(u\\) moves with the new \\(v\\), then the reset; from \\(v_0 = ${num(bh.v0)}\\), \\(u_0 = ${bh.u0 === null ? 'b v_0' : num(bh.u0)}\\), up to ${bh.T} ms; \\(c = ${num(p.c)}\\), \\(d = ${num(p.d)}\\)`,
     `il passo del laboratorio: \\(u\\) si muove con la nuova \\(v\\), poi il reset; da \\(v_0 = ${num(bh.v0)}\\), \\(u_0 = ${bh.u0 === null ? 'b v_0' : num(bh.u0)}\\), fino a ${bh.T} ms; \\(c = ${num(p.c)}\\), \\(d = ${num(p.d)}\\)`)}</small>`);
   setTex($('eqnull'), `\\(u = ${num(bh.j)}\\, v^2 + ${num(bh.k)}\\, v + ${num(bh.l)} + I, \\qquad ${bh.acc ? 'v = -65' : 'u = b\\, v'}\\)`);

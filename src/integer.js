@@ -4,8 +4,8 @@
 // polygon, the tree is linked to the plane. Cuts: the facets of the integer
 // hull that separate the current continuous optimum, i.e., the best cuts.
 
-import { hull } from './problems/lagrangian1d.js?v=3062c84';
-import { t, onLang } from './i18n.js?v=3062c84';
+import { hull } from './problems/lagrangian1d.js?v=e46ee9f';
+import { t, onLang } from './i18n.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];

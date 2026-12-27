@@ -9,11 +9,11 @@
 // show its attention matrices, the lines from each prediction to the tokens
 // it reads, and q, k, v and the scores of one query.
 
-import { createModel } from './attention-model.js?v=3062c84';
-import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=3062c84';
-import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=3062c84';
-import { rng } from './nn.js?v=3062c84';
-import { t, onLang, onTheme } from './i18n.js?v=3062c84';
+import { createModel } from './attention-model.js?v=e46ee9f';
+import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=e46ee9f';
+import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=e46ee9f';
+import { rng } from './nn.js?v=e46ee9f';
+import { t, onLang, onTheme } from './i18n.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 const D = 24, MAXSTEPS = 4000;

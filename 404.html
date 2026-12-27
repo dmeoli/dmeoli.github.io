@@ -12,10 +12,13 @@
      of their own, which gives the preview of a shared link and sends to
      index.html with ?section= [see the end of index.html]; this one catches
      a section path with a trailing name (/publications/foo, /games/csp/),
-     which goes to the section and to the tab named, the folder /papers,
-     and shows the message below for any other path. */
+     which goes to the section and to the tab named, the folders of the
+     tabs of Forms, the talk and the folder /papers, and shows the message
+     below for any other path. */
   (function () {
     var SECTIONS = /^(research|ricerca|publications|pubblicazioni|software|optimization|ottimizzazione|ml|experts|esperti|games|giochi|sky|cielo|forms|forme|art|arte|experience|esperienze|education|formazione|contact|contatti)$/,
+        TABS = { mathematics: 'mathematics', matematica: 'mathematics', nature: 'nature', natura: 'nature',
+                 creatures: 'creatures', creature: 'creatures', nerd: 'nerd', anime: 'anime', fantasy: 'fantasy' },
         seg = location.pathname.replace(/^\/+/, '').split('/'), p = seg[0],
         // a scene path cut short (/games/csp/) names the tab of its section
         hash = location.hash || (seg[1] ? '#' + seg[1] : '');
@@ -26,6 +29,11 @@
       location.replace('/?section=' + (l === 'it' || (!l && /^it/i.test(navigator.language || '')) ? 'pubblicazioni' : 'publications') + location.hash);
     }
     else if (SECTIONS.test(p)) location.replace('/?section=' + p + hash);
+    // the folders of the tabs of Forms (/nature/coral, /matematica/...) go to
+    // their tab, the Italian ones on the Italian page
+    else if (TABS[p]) location.replace('/?section=' + (/^(creature|matematica|natura)$/.test(p) ? 'forme' : 'forms') + (location.hash || '#' + TABS[p]));
+    // a slide asked for as a path (/talk/3) is a slide of the talk
+    else if (p === 'talk') location.replace('/talk/' + (location.hash || (seg[1] ? '#' + seg[1] : '')));
   })();
 </script>
 <style>

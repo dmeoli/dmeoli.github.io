@@ -11,7 +11,7 @@
 // grows a different flake with the six arms alike. The printable solid is
 // the crystal as a plate with a ring to hang it, the older parts thicker.
 
-import { implicitSolid } from '../../print/index.js?v=3062c84';
+import { implicitSolid } from '../../print/index.js?v=e46ee9f';
 
 const S3 = Math.sqrt(3);
 

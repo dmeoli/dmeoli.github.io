@@ -94,6 +94,27 @@
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<script>
+  /* a link to a section (/games, /pubblicazioni) is drawn on that section
+     from the first paint, while the rest of the page is still arriving,
+     instead of on Research; the script of the sections (after the main element) takes
+     over with the same choice, and drops this sheet */
+  (function () {
+    var it = { research: 'ricerca', publications: 'pubblicazioni', software: 'software',
+               optimization: 'ottimizzazione', ml: 'ml', experts: 'esperti', games: 'giochi',
+               sky: 'cielo', forms: 'forme', art: 'arte', experience: 'esperienze',
+               education: 'formazione', contact: 'contatti' },
+        name = new URLSearchParams(location.search).get('section') || location.hash.slice(1), id = null;
+    for (var k in it) if (name === k || name === it[k]) id = k;
+    if (id === 'optimization' && location.hash === '#arena') id = 'games';
+    if (!id || id === 'research') return;
+    var s = document.createElement('style');
+    s.id = 'sec-first';
+    s.textContent = 'main > section:not(#' + id + ') { display: none; } main > section#' + id + ' { display: block !important; }';
+    document.head.appendChild(s);
+    document.documentElement.classList.add('paged');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- the fonts do not hold the first paint back: the page is drawn in the
@@ -446,6 +467,7 @@ section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); sc
 .paged main > section:not(.on) { display: none; }
 /* the section that comes in fades in, as the tabs inside it do */
 .paged main > section.on { animation: sec-in .3s ease-out; }
+.sec-first main > section.on { animation: none; }
 @keyframes sec-in { from { opacity: 0; } }
 /* and then the menu already names the section: its title leaves the left
    column, kept only for screen readers, and the body takes the whole width */
@@ -820,7 +842,7 @@ footer {
 }
 /* the subsections of play and art: a row of tabs, one subsection shown at a time
    (all of them without scripts) */
-.subnav { display: flex; flex-wrap: wrap; gap: var(--f8); margin: var(--f13) 0 var(--f21); }
+.subnav { display: flex; flex-wrap: wrap; gap: var(--f8); margin: var(--f13) 0 var(--f21); scroll-margin-top: calc(var(--nav-h, var(--f21)) + .75rem); }
 .subnav button {
   font-family: var(--mono); font-size: var(--s-075); letter-spacing: .12em; text-transform: uppercase;
   color: var(--heading); background: var(--tone-3); border: 1px solid transparent;
@@ -897,6 +919,7 @@ footer {
 .subnav button[data-empty] { opacity: .6; }
 .reveal .scene { opacity: 0; transform: translateY(28px); transition: opacity .7s ease-out, transform .7s ease-out; }
 .reveal .scene.seen { opacity: 1; transform: none; }
+.reveal .scene.now { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal .scene { opacity: 1; transform: none; transition: none; }
   .tabs > .sub.on { animation: none; }
@@ -3666,8 +3689,13 @@ Decomposition methods and solvers for large-scale
       if (home) return '/';
       return '/' + (root.getAttribute('data-lang') === 'it' ? it[id] : id);
     }
+    var early = document.getElementById('sec-first');
     function show(id, how) {
       current = id;
+      // the section drawn by the script of the head does not fade in again
+      // when the page is ready; the next one does
+      if (early) { early.remove(); early = null; root.classList.add('sec-first'); }
+      else root.classList.remove('sec-first');
       ids.forEach(function (s) {
         document.getElementById(s).classList.toggle('on', s === id);
       });
@@ -4166,8 +4194,11 @@ Decomposition methods and solvers for large-scale
       }
       // by default the first tab with something in it
       var first = nav.querySelector('button:not([data-empty])') || bs[0];
-      var want = keyOf(location.hash.slice(1));
-      pick(want || first.getAttribute('data-sub'), true);
+      var want = keyOf(decodeURIComponent(location.hash.slice(1)));
+      // a tab reached in the other language (/natura -> #nature) is named in
+      // the language of the page, as a click on it would write it
+      pick(want || first.getAttribute('data-sub'),
+           !(want && nav.closest('main > section').classList.contains('on') && hashOf(want) !== decodeURIComponent(location.hash.slice(1))));
       for (var i = 0; i < bs.length; i++)
         bs[i].addEventListener('click', function () { pick(this.getAttribute('data-sub')); });
       nav.addEventListener('keydown', function (e) {
@@ -4185,7 +4216,10 @@ Decomposition methods and solvers for large-scale
           // the button leaves with its panel: the focus goes to the new tab
           var on = nav.querySelector('[aria-selected="true"]');
           if (on) on.focus({ preventScroll: true });
-          nav.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+          // at once, so that the new panel does not stream past during a long
+          // scroll: its own fade is the only motion
+          window.dmeoliJump = true;
+          nav.scrollIntoView({ behavior: 'auto', block: 'start' });
         });
       // a hash moved by hand or by a link (#tab) picks its tab
       window.addEventListener('hashchange', function () {
@@ -4250,12 +4284,45 @@ Decomposition methods and solvers for large-scale
     }, { threshold: 0.15 });
     var sc = document.querySelectorAll('.scene');
     for (var k = 0; k < sc.length; k++) ro.observe(sc[k]);
+    // the scenes already on screen when a section or a tab is shown come in
+    // with it, at once, instead of fading in after it; the others still rise
+    // as they reach the screen
+    function now() {
+      var got = [];
+      for (var k = 0; k < sc.length; k++) {
+        var s = sc[k];
+        if (s.classList.contains('seen') || !s.offsetParent) continue;
+        var r = s.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { s.classList.add('now', 'seen'); ro.unobserve(s); got.push(s); }
+      }
+      if (got.length) requestAnimationFrame(function () { requestAnimationFrame(function () {
+        got.forEach(function (s) { s.classList.remove('now'); });
+      }); });
+    }
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++)
+        if (ms[i].target.matches('main > section, .tabs > .sub')) { now(); return; }
+    }).observe(document.querySelector('main'), { attributes: true, attributeFilter: ['class'], subtree: true });
+  })();
+</script>
+<script>
+  /* every "Open the scene" of the cards is read aloud with the name of its
+     scene (the visible text stays the same) */
+  (function () {
+    var gs = document.querySelectorAll('.scene a.go');
+    for (var i = 0; i < gs.length; i++) {
+      var h = gs[i].closest('.scene').querySelector('h3');
+      if (!h) continue;
+      if (!h.id) h.id = 'scene-h-' + i;
+      if (!gs[i].id) gs[i].id = 'scene-go-' + i;
+      gs[i].setAttribute('aria-labelledby', gs[i].id + ' ' + h.id);
+    }
   })();
 </script>
 <dialog id="sceneview" aria-labelledby="sv-title">
   <div class="sv-bar">
     <span class="sv-title" id="sv-title"></span>
-    <a class="sv-tab" href="#" target="_blank" rel="noopener" title="Open in a new tab" data-title-it="Apri in una nuova scheda"><span class="sv-word"><span data-l="en">new tab</span><span data-l="it" lang="it">nuova scheda</span></span> &#8599;</a>
+    <a class="sv-tab" href="#" target="_blank" rel="noopener" title="Open in a new tab" data-title-it="Apri in una nuova scheda" aria-label="Open in a new tab" data-label-it="Apri in una nuova scheda"><span class="sv-word"><span data-l="en">new tab</span><span data-l="it" lang="it">nuova scheda</span></span> <span aria-hidden="true">&#8599;</span></a>
     <div class="lang sv-lang" role="group" aria-label="Language" data-label-it="Lingua">
       <button type="button" data-set="en" aria-pressed="false" title="English">EN</button>
       <span aria-hidden="true">&middot;</span>
@@ -4283,7 +4350,22 @@ Decomposition methods and solvers for large-scale
     var SCENES = new RegExp('^' + location.origin.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') +
                             '/(games|optimization|ml|sky|forms|talk)/'),
         still = matchMedia('(prefers-reduced-motion: reduce)');
+    // the scene keeps the heading of the card it was opened from; the title
+    // of its page names it only after a link inside it has led elsewhere
+    var opened = '', card = null;
+    function cardOf(href) {
+      var as = document.querySelectorAll('.scene a.go');
+      for (var i = 0; i < as.length; i++) if (as[i].href === href) return as[i].closest('.scene');
+      return null;
+    }
     function name() {
+      var at = '';
+      try { at = frame.contentWindow.location.href.split('#')[0]; } catch (e) {}
+      var h = card && (!at || at === 'about:blank' || at === opened.split('#')[0]) && card.querySelector('h3');
+      if (h) {
+        var sp = h.querySelector('[data-l="' + document.documentElement.getAttribute('data-lang') + '"]');
+        return (sp || h).textContent.replace(/\s+/g, ' ').trim();
+      }
       try { return frame.contentDocument.title || ''; } catch (e) { return ''; }
     }
     function loaded() {
@@ -4306,6 +4388,7 @@ Decomposition methods and solvers for large-scale
       var f = frame.cloneNode(false);
       f.src = href;
       frame.replaceWith(f); frame = f; frame.addEventListener('load', loaded);
+      opened = href; card = cardOf(href);
       title.textContent = label || ''; frame.title = label || ''; tab.href = href;
       document.querySelectorAll('video').forEach(function (v) { v.pause(); });
       dlg.showModal(); document.documentElement.style.overflow = 'hidden';
@@ -4595,8 +4678,11 @@ Decomposition methods and solvers for large-scale
         opts.textContent = '';
         var b = el('button', null, T[lang()].retry);
         b.type = 'button';
-        b.addEventListener('click', function () { step(list, cert, n); });
+        // pressed from the keyboard, the focus stays on Retry if it fails
+        // again, and goes to the first answer if it works
+        b.addEventListener('click', function () { refocus = document.activeElement === b; step(list, cert, n); });
         opts.appendChild(b);
+        if (refocus) { b.focus({ preventScroll: true }); refocus = false; }
         setStatus('online'); busy = false;
       }
       function step(list, cert, n) {

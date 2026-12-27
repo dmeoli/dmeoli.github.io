@@ -2,8 +2,8 @@
 // same seed, trained with Adam on the same minibatches of fresh sequences, and
 // measured on a fixed set of test sequences. Shared by the page and its test.
 
-import { makeNet, forward, backward, adam, rng, argmax } from './lstm-net.js?v=3062c84';
-import { TASKS, sample } from './lstm-tasks.js?v=3062c84';
+import { makeNet, forward, backward, adam, rng, argmax } from './lstm-net.js?v=e46ee9f';
+import { TASKS, sample } from './lstm-tasks.js?v=e46ee9f';
 
 export const BATCH = 16, PER_EPOCH = 10, NTEST = 200, NGRAD = 32;
 

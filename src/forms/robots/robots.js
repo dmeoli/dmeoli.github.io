@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=3062c84';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3062c84';
-import { screenMesh, RULES, fileName } from './model.js?v=3062c84';
+import { t, onLang, onTheme } from '../../i18n.js?v=e46ee9f';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e46ee9f';
+import { screenMesh, RULES, fileName } from './model.js?v=e46ee9f';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -165,7 +165,7 @@ function init() {
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: true },
     ],
-    worker: { module: new URL('./model.js?v=3062c84', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed }] },
+    worker: { module: new URL('./model.js?v=e46ee9f', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed }] },
     name: o => fileName({ ...o, seed: state.seed }),
     head: 'binary STL, millimetres, a robot from a shape grammar',
     object: 'robot',

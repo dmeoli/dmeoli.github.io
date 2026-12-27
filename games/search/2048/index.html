@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
-<script src="theme.js?v=3062c84"></script>
-<link rel="stylesheet" href="style.css?v=3062c84">
+<script src="theme.js?v=e46ee9f"></script>
+<link rel="stylesheet" href="style.css?v=e46ee9f">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -36,7 +36,7 @@
 .scorebox .lbl { font: .66rem 'IBM Plex Mono', monospace; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
 .scorebox b { font: 700 1.35rem 'IBM Plex Mono', monospace; color: var(--ink); }
 /* the board */
-.board2048 { --n: 4; width: min(400px, 92vw); aspect-ratio: 1; margin: 0 auto; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; background: var(--rule); padding: 8px; border-radius: 14px; }
+.board2048 { --n: 4; width: min(400px, 92vw); aspect-ratio: 1; container-type: inline-size; margin: 0 auto; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), minmax(0, 1fr)); gap: 8px; background: var(--rule); padding: 8px; border-radius: 14px; }
 .tile { border-radius: 8px; display: grid; place-items: center; font: 700 2rem 'IBM Plex Mono', monospace; background: color-mix(in srgb, var(--accent) 5%, var(--ground)); transition: background .1s; }
 .tile.on { box-shadow: 0 1px 3px rgba(0,0,0,.14); }
 /* the direction pad */
@@ -106,6 +106,6 @@ extended with chance nodes for the random tile. The search looks a few moves ahe
 by its empty cells, its monotone gradient and the largest tile kept in a corner.</span><span data-l="it" lang="it">Scena: 2048 con un giocatore automatico expectimax, il minimax esteso con nodi di caso per la
 tessera casuale. La ricerca guarda qualche mossa avanti e valuta una posizione dalle celle vuote, dal
 gradiente monotono e dalla tessera pi&ugrave; grande tenuta in un angolo.</span></footer>
-<script type="module" src="src/games-2048.js?v=3062c84"></script>
+<script type="module" src="src/games-2048.js?v=e46ee9f"></script>
 </body>
 </html>

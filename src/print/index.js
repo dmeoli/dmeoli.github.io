@@ -3,12 +3,12 @@
 // curves, extrusions of plane regions, height fields), helpers on meshes, the
 // writers of STL, 3MF and zip, and the download panel. See forms/TEMPLATE.md.
 
-export * from './mesh.js?v=3062c84';
-export * from './implicit.js?v=3062c84';
-export * from './sweep.js?v=3062c84';
-export * from './extrude.js?v=3062c84';
-export * from './heightfield.js?v=3062c84';
-export { save } from './save.js?v=3062c84';
-export * from './state.js?v=3062c84';
-export { OWNER } from './mode.js?v=3062c84';
-export { printPanel } from './ui.js?v=3062c84';
+export * from './mesh.js?v=e46ee9f';
+export * from './implicit.js?v=e46ee9f';
+export * from './sweep.js?v=e46ee9f';
+export * from './extrude.js?v=e46ee9f';
+export * from './heightfield.js?v=e46ee9f';
+export { save } from './save.js?v=e46ee9f';
+export * from './state.js?v=e46ee9f';
+export { OWNER } from './mode.js?v=e46ee9f';
+export { printPanel } from './ui.js?v=e46ee9f';

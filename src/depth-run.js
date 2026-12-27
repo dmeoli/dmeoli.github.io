@@ -2,8 +2,8 @@
 // in halves for training and test, the deep network and its optimizer, the
 // epochs on shuffled minibatches, and the measures drawn by the page.
 
-import { dataset, rng } from './nn.js?v=3062c84';
-import { makeNet, forward, backward, lossOf, setStats, makeOpt, weightGrads } from './depth-net.js?v=3062c84';
+import { dataset, rng } from './nn.js?v=e46ee9f';
+import { makeNet, forward, backward, lossOf, setStats, makeOpt, weightGrads } from './depth-net.js?v=e46ee9f';
 
 export const DATA = { circle: 'Circle', xor: 'Exclusive or', gauss: 'Gaussians', spiral: 'Spiral' };
 export const SCALE = 3;   // the coordinates in [-6, 6] are divided by it

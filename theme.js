@@ -51,7 +51,9 @@
   document.addEventListener('DOMContentLoaded', retitle);
 
   // on a narrow screen a formula wider than its box is drawn smaller until it
-  // fits, instead of scrolling sideways inside the box
+  // fits, instead of scrolling sideways inside the box, but never below three
+  // quarters of its size (about 10px): a longer formula is written on more
+  // lines in its scene
   var fitting = false;
   function fit() {
     if (fitting) return; fitting = true;
@@ -74,7 +76,7 @@
           for (var d = 0; d < ds.length; d++) { var db = ds[d].getBoundingClientRect(); if (db.width) { l = Math.min(l, db.left); rr = Math.max(rr, db.right); } }
           if (rr <= right + 1 || rr - l < 1) break;
           var cur = parseFloat(m.style.fontSize) || base,
-              next = Math.max(base / 2, Math.floor(cur * (right - l) / (rr - l)));
+              next = Math.max(base * 0.75, Math.floor(cur * (right - l) / (rr - l)));
           if (next >= cur) break;
           if (!m.hasAttribute('data-fit')) m.setAttribute('data-fit', own);
           m.style.fontSize = next + '%';
