@@ -3,24 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donato, Maria Meoli</title>
+<title>Page not found &middot; Donato, Maria Meoli</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="robots" content="noindex">
 <script>
   /* The paths of the sections (/software, /pubblicazioni, ...) have a page
-     of their own, which gives the preview of a shared link and sends here
-     with ?section= [see the end of index.html]; this one catches what is
-     left, a section path with a trailing name, and sends any other path home. */
+     of their own, which gives the preview of a shared link and sends to
+     index.html with ?section= [see the end of index.html]; this one catches
+     a section path with a trailing name (/publications/foo), which goes to
+     the section, and shows the message below for any other path. */
   (function () {
-    var p = location.pathname.replace(/^\/+|\/+$/g, '');
-    location.replace('/' + (/^[a-z]+$/.test(p) ? '?section=' + p : '') +
-                     location.hash);
+    var SECTIONS = /^(research|ricerca|publications|pubblicazioni|software|optimization|ottimizzazione|ml|experts|esperti|games|giochi|sky|cielo|forms|forme|art|arte|experience|esperienze|education|formazione|contact|contatti)$/,
+        p = location.pathname.replace(/^\/+/, '').split('/')[0];
+    if (SECTIONS.test(p)) location.replace('/?section=' + p + location.hash);
   })();
 </script>
+<style>
+  body { margin: 0; padding: 3rem 1.5rem; font: 1.1rem/1.6 Georgia, serif; color: #2b2340; background: #f6f3fb; }
+  main { max-width: 34rem; margin: 0 auto; }
+  a { color: #7338a8; }
+  @media (prefers-color-scheme: dark) { body { color: #e9e3f5; background: #1d1a28; } a { color: #c7a6ea; } }
+</style>
 </head>
 <body>
-<p>This page does not exist: go to the <a href="/">home page</a> of Donato, Maria Meoli.</p>
-<p lang="it">Questa pagina non esiste: vai alla <a href="/">pagina principale</a> di Donato, Maria Meoli.</p>
+<main>
+<p>This page does not exist: go to the <a href="/">home page</a> of Donato, Maria Meoli, or to the <a href="/publications">publications</a>.</p>
+<p lang="it">Questa pagina non esiste: vai alla <a href="/">pagina principale</a> di Donato, Maria Meoli o alle <a href="/pubblicazioni">pubblicazioni</a>.</p>
+</main>
 </body>
 </html>
