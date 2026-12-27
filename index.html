@@ -410,6 +410,16 @@ section { border-top: 1px solid var(--rule); padding: var(--f21) 0 var(--f5); sc
 /* and then the menu already names the section: its title leaves the left
    column, kept only for screen readers, and the body takes the whole width */
 .paged main > section > .grid { grid-template-columns: minmax(0, 1fr); }
+/* on a phone every small link and button is a target at least 24 px high:
+   an invisible band around it takes the touch, and the underlines and the
+   rows of the menu stay where they are */
+@media (max-width: 46rem) {
+  .sections a, .lang button, .meta a, .lightbox .lb-bar a, .lightbox .lb-bar button { position: relative; }
+  .sections a::after, .lang button::after, .meta a::after,
+  .lightbox .lb-bar a::after, .lightbox .lb-bar button::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 24px); transform: translateY(-50%);
+  }
+}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .paged main > section > .grid > h2 {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
