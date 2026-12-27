@@ -3588,23 +3588,9 @@ Decomposition methods and solvers for large-scale
     root.classList.add('paged');
     window.dmeoliSection = null;
 
-    // the path asked for (or an old #anchor of a section); the old sections
-    // Shells and Batman are now tabs of Forms, and every group of Forms has
-    // a path of its own, in English and in Italian
+    // the path asked for (or an old #anchor of a section)
     var asked = new URLSearchParams(location.search).get('section'),
-        name = asked || location.hash.slice(1),
-        moved = { shells: ['forms', 'nature'], conchiglie: ['forme', 'nature'],
-                  batman: ['forms', 'mathematics'],
-                  nature: ['forms', 'nature'], natura: ['forme', 'nature'],
-                  mathematics: ['forms', 'mathematics'], matematica: ['forme', 'mathematics'],
-                  creatures: ['forms', 'creatures'], creature: ['forme', 'creatures'],
-                  anime: ['forms', 'anime'], fantasy: ['forms', 'fantasy'],
-                  nerd: ['forms', 'nerd'] }[name];
-    if (moved) {
-      name = moved[0];
-      history.replaceState(null, '', location.pathname + '?section=' + name + '#' +
-                           (asked && location.hash.length > 1 ? location.hash.slice(1) : moved[1]));
-    }
+        name = asked || location.hash.slice(1);
     // the old tab Solver arena of Optimization is now the section Games
     if (/^(optimization|ottimizzazione)$/.test(name) && location.hash === '#arena') {
       name = name === 'ottimizzazione' ? 'giochi' : 'games';
