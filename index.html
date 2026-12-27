@@ -3661,8 +3661,6 @@ Decomposition methods and solvers for large-scale
     var box = document.getElementById('artbox'), img = box.querySelector('img');
     var bs = document.querySelectorAll('.gallery button'), gate = document.getElementById('agegate'),
         root = document.documentElement, pending = null;
-    /* the old remembered confirmation is dropped: it now lasts for this page only */
-    try { localStorage.removeItem('adult-ok'); } catch (e) {}
     var hd = box.querySelector('.hd'), buy = box.querySelector('.buy');
     function open(b) {
       img.src = b.getAttribute('data-full');
