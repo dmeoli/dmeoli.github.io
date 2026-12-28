@@ -420,6 +420,23 @@ h1 {
   font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint);
   letter-spacing: .01em; margin-top: var(--f3);
 }
+.r-quotes {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--f8) var(--f34);
+  max-width: 33em; margin: var(--f13) 0 0; align-items: start;
+}
+.r-quotes figure { margin: 0; }
+.r-quotes figure + figure { text-align: right; }
+.r-quotes blockquote {
+  margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--s0);
+  color: var(--ink); line-height: 1.236;
+}
+.r-quotes a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+.r-quotes a:hover { color: var(--link); border-bottom-color: var(--link); }
+.r-quotes figcaption {
+  font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint);
+  letter-spacing: .01em; margin-top: var(--f3);
+}
+@media (max-width: 700px) { .r-quotes { grid-template-columns: minmax(0, 1fr); } .r-quotes figure + figure { text-align: left; } }
 .standfirst {
   margin: 0; max-width: 33em; font-size: var(--s025); color: var(--ink-soft);
   font-weight: 300;
@@ -1481,6 +1498,16 @@ footer {
       <p data-l="it" lang="it" id="r-nlp-it">
         <b class="r-topic">Elaborazione del linguaggio naturale e potenza espressiva dei linguaggi.</b> Sono arrivato al linguaggio molto prima che all&rsquo;informatica, attraverso l&rsquo;amore per i classici italiani e, con loro, per la storia d&rsquo;Italia, i suoi usi e costumi, i suoi dialetti e il suo folklore (che è, in parte, una letteratura mai messa per iscritto). Nei classici la stessa parola può portare, a seconda del verso che la contiene, un significato, il suo contrario e un&rsquo;emozione che nessuno dei due dice. È la polisemia, ed è (a mio avviso) la differenza più profonda fra una lingua naturale e un linguaggio di programmazione. Entrambi trovano posto nella gerarchia di Chomsky, che è l&rsquo;ossatura della teoria dei linguaggi formali: le sue quattro classi (linguaggi regolari, liberi dal contesto, dipendenti dal contesto e ricorsivamente enumerabili) sono quelle riconosciute, rispettivamente, dagli automi finiti, dagli automi a pila, dagli automi linearmente limitati e dalle <a href="/games/automata/turing/">macchine di Turing</a>. I linguaggi di programmazione sono tenuti, per progetto, vicino alla classe dei linguaggi liberi dal contesto, perché lì ciascuna frase ha una sola analisi che un compilatore trova in modo efficiente; le lingue naturali la eccedono (almeno in alcune costruzioni, per esempio le dipendenze incrociate dello svizzero tedesco), e il loro significato eccede qualunque grammatica. Per questo una lingua naturale è più espressiva proprio dove è ambigua, e un linguaggio di programmazione è espressivo proprio perché non lo è. Lo stesso contrasto si ritrova fra i modelli dell&rsquo;intelligenza artificiale. Infatti, un modello simbolico rappresenta la conoscenza in un linguaggio dotato di una semantica; quindi può ragionare, ossia ricavare una conclusione e anche dire perché vale, mostrando i fatti e le regole da cui segue. Un modello numerico calcola una funzione, spesso (ma non sempre) molto più accurata sul tipo di dati su cui è stata addestrata, ma la sua risposta non porta con sé una giustificazione che si possa ispezionare. La potenza espressiva di una lingua naturale, che può commuovere chi la legge, e quella di un linguaggio formale, che può essere verificata da chi lo esegue, sono quindi due poteri diversi, e buona parte dell&rsquo;intelligenza artificiale è (a mio avviso) il tentativo di averli entrambi. Applico tutto questo alla traduzione automatica neurale delle lingue e dei dialetti d&rsquo;Italia, con <a href="https://vernacvla-italiae.github.io">Vernacvla Itali&aelig;</a>: alcune decine di varietà, per lo più scritte senza uno standard e con pochi testi paralleli, per le quali un modello deve imparare, anche dai dizionari, che cosa vuol dire una parola in un paese (e perché pochi chilometri più in là può non voler dire la stessa cosa).
       </p>
+      <div class="r-quotes">
+        <figure>
+          <blockquote lang="de"><a data-l="en" href="https://en.wikipedia.org/wiki/Tractatus_Logico-Philosophicus">Die Grenzen meiner Sprache</a><a data-l="it" href="https://it.wikipedia.org/wiki/Tractatus_logico-philosophicus">Die Grenzen meiner Sprache</a> bedeuten die Grenzen meiner Welt.</blockquote>
+          <figcaption>Ludwig Wittgenstein, <i>Tractatus</i> 5.6</figcaption>
+        </figure>
+        <figure>
+          <blockquote lang="en">Words are, in my not-so-humble opinion, <a data-l="en" href="https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2">our most inexhaustible source of magic</a><a data-l="it" href="https://it.wikipedia.org/wiki/Harry_Potter_e_i_Doni_della_Morte_-_Parte_2">our most inexhaustible source of magic</a>, capable of both inflicting injury and remedying it.</blockquote>
+          <figcaption><span data-l="en">Albus Dumbledore, <i>Harry Potter and the Deathly Hallows, Part 2</i></span><span data-l="it" lang="it">Albus Silente, <i>Harry Potter e i Doni della Morte, parte 2</i></span></figcaption>
+        </figure>
+      </div>
       <a class="next" href="/publications" data-l="en" data-section="publications">Next: Publications <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="next" href="/pubblicazioni" data-l="it" lang="it" data-section="publications">Avanti: Pubblicazioni <span class="arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
