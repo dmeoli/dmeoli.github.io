@@ -5,8 +5,9 @@
 // maximum of one line per vertex, and every Benders cut is a vertex. Single cut
 // or multi-cut (int_BDSlv_CutType) and a trust region (dblTRRadius), as in SMS++.
 
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -201,9 +202,9 @@ function draw() {
 $('cut').onchange = reset; $('tr').oninput = e => { $('trOut').textContent = e.target.value; reset(); };
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const tg = e.target;
-  if (tg.tagName === 'SELECT' || (tg.tagName === 'INPUT' && tg.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && tg.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

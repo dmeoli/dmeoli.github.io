@@ -6,12 +6,13 @@
 // are trained together, with Adam on the same minibatches, on toy tasks generated in the page; the chain
 // of cells, the heat maps and the gradients are drawn from the real values.
 
-import { forward, rng, argmax } from './lstm-net.js?v=ffc082e';
-import { createRun } from './lstm-run.js?v=ffc082e';
-import { TASKS, sample } from './lstm-tasks.js?v=ffc082e';
-import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=ffc082e';
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { forward, rng, argmax } from './lstm-net.js?v=d646608';
+import { createRun } from './lstm-run.js?v=d646608';
+import { TASKS, sample } from './lstm-tasks.js?v=d646608';
+import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=d646608';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { task: 'first', T: 20, H: 6, lr: 0.005, show: 'lstm', seed: 2, seq: 1, t: 20 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -93,7 +94,7 @@ $('prev').onclick = () => setT(S.t - 1);
 $('next').onclick = () => setT(S.t + 1);
 $('seq').onclick = () => { S.seq++; newSeq(); save(); draw(); };
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); stopTrain(); step(); }
   if (e.key === ' ') { e.preventDefault(); train(); }
 });

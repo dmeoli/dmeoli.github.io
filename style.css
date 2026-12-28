@@ -289,27 +289,32 @@ canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offse
   nav.pages a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 28px); transform: translateY(-50%); }
   /* the buttons inside the figures, and the options next to Step and Play */
   figure .row button, .controls .row button, .stepper button, .knobs button { min-height: 36px; min-width: 36px; }
+  /* the + and - of layers and neurons and the switch of a view (network) */
+  .pm button, .switch button { min-height: 36px; min-width: 36px; }
+  .pm { gap: 8px; }
   .predictopt, .algo { min-height: 32px; }
   /* the links of the sources in the footers, and the way back of a booklet */
   footer a, a.back { position: relative; }
   footer a::after, a.back::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 32px); transform: translateY(-50%); }
 }
-/* on a phone, upright or held sideways, a long intro shows its first lines
-   and the button More (theme.js marks the header intro-cut and opens it with
-   intro-open) */
+/* a long intro, one that would push the first control below the first
+   screen, shows its first lines and the button More (theme.js marks the
+   header intro-cut and opens it with intro-open): 3 lines on a phone, upright
+   or held sideways, 5 on a larger screen */
 .intro-more { display: none; }
-@media (max-width: 699.98px), (max-height: 500px) {
-  header.intro-cut:not(.intro-open) .intro-first {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-bottom: 6px;
-  }
-  header.intro-cut:not(.intro-open) .intro-rest { display: none; }
-  header.intro-cut .intro-more {
-    display: inline-block; margin: 0 0 14px; min-height: 32px; padding: 0 12px; font: 12px 'IBM Plex Mono', monospace;
-    letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px;
-  }
-  .intro-more .less, header.intro-open .intro-more .more { display: none; }
-  header.intro-open .intro-more .less { display: inline; }
+header.intro-cut:not(.intro-open) .intro-first {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; margin-bottom: 6px;
 }
+@media (max-width: 699.98px), (max-height: 500px) {
+  header.intro-cut:not(.intro-open) .intro-first { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+header.intro-cut:not(.intro-open) .intro-rest { display: none; }
+header.intro-cut .intro-more {
+  display: inline-block; margin: 0 0 14px; min-height: 32px; padding: 0 12px; font: 12px 'IBM Plex Mono', monospace;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px;
+}
+.intro-more .less, header.intro-open .intro-more .more { display: none; }
+header.intro-open .intro-more .less { display: inline; }
 /* the labels of an SVG figure at least 9 px tall on the screen, however
    small the figure is drawn (theme.js sets --k and --fs0) */
 @media screen { svg[data-kfit] text[data-fs0] { font-size: max(var(--fs0), calc(9px / var(--k, 1))) !important; } }

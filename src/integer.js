@@ -4,9 +4,10 @@
 // polygon, the tree is linked to the plane. Cuts: the facets of the integer
 // hull that separate the current continuous optimum, i.e., the best cuts.
 
-import { hull } from './problems/lagrangian1d.js?v=ffc082e';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { hull } from './problems/lagrangian1d.js?v=d646608';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -341,9 +342,9 @@ $('mode').onchange = e => { mode = e.target.value; $('rule').parentElement.hidde
 $('rule').onchange = e => { rule = e.target.value; reset(); };
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

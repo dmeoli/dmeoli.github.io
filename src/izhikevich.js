@@ -6,10 +6,11 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=ffc082e';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=ffc082e';
-import { texClear, texSet, setTex } from './tex.js?v=ffc082e';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=d646608';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=d646608';
+import { texClear, texSet, setTex } from './tex.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };
 let p = null;   // a, b, c, d, P of the neuron on the screen
@@ -421,7 +422,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { stop(); if (run.k >= run.n) reset(); advance(); drawAll(); };
 $('play').onclick = play;
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); $('step').onclick(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

@@ -7,11 +7,12 @@
 // four planes: the forward process at the time t of the slider, the learnt
 // field at that time, the sampling with its trails, and the loss.
 
-import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=ffc082e';
-import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
-import { t as tt, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=d646608';
+import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
+import { t as tt, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { data: 'spirals', sched: 'linear', T: 100, depth: 3, width: 64, lr: 0.003, sampler: 'ddpm', seed: 1, t: 30 };
 const NUM = new Set(['T', 'depth', 'width', 'lr', 'seed', 't']);
@@ -306,7 +307,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { const was = running; running = false; $('train').textContent = tt('Play', 'Avvia'); trainSome(50); draw(); if (was) startSampling(); };
 $('train').onclick = () => running ? stop() : start();
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('select, input, textarea')) return;
+  if (!sceneKey(e)) return;
   if (e.key === ' ') { e.preventDefault(); $('train').click(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); $('step').click(); }
 });

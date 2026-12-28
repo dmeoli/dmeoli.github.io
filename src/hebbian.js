@@ -7,11 +7,12 @@
 // second rule can race on the same stream of points. The plane of the data,
 // the curves over the epochs and the averaged dynamics on the plane of w.
 
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
+import { sceneKey } from './keys.js?v=d646608';
 import {
   dataset, RULES, ORDER, makeRun, apply, meanField, objective, angle, norm, initialW, stream,
-} from './hebbian-model.js?v=ffc082e';
+} from './hebbian-model.js?v=d646608';
 
 const $ = id => document.getElementById(id);
 const S = { rule: 'hebb', race: '', leta: Math.log10(RULES.hebb.eta), alpha: 1, cloud: 'lab', center: 0, speed: 'e1', seed: 1 };
@@ -404,7 +405,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { stop(); if (done) reset(); else { advance(); draw(); } };
 $('play').onclick = play;
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); $('step').onclick(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

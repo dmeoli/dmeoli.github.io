@@ -11,12 +11,13 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=ffc082e';
-import { makeSet } from './convdata.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=d646608';
+import { makeSet } from './convdata.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S && Number.isFinite(+v)) S[k] = +v; });
@@ -440,7 +441,7 @@ $('useadv').onclick = () => { if (!adv) return; x = Float64Array.from(adv.xa); t
 $('step').onclick = () => { if (!data) return; stop(); step(); kick(); refresh(); };
 $('train').onclick = () => running ? stop() : start();
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('select, input, textarea')) return;
+  if (!sceneKey(e)) return;
   if (e.key === ' ') { e.preventDefault(); $('train').click(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); $('step').click(); }
 });

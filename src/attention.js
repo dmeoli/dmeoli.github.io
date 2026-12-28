@@ -9,13 +9,14 @@
 // show its attention matrices, the lines from each prediction to the tokens
 // it reads, and q, k, v and the scores of one query.
 
-import { createModel } from './attention-model.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
-import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=ffc082e';
-import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { createModel } from './attention-model.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
+import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=d646608';
+import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const D = 24, MAXSTEPS = 4000;
 const S = { task: 'reverse', n: 6, layers: 1, heads: 2, causal: 1, ln: 1, lr: 0.003, seed: 1, x: '' };
@@ -126,7 +127,7 @@ $('prompt').oninput = e => {
 };
 $('prompt').onblur = () => draw();
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); step(); }
   if (e.key === ' ') { e.preventDefault(); train(); }
 });

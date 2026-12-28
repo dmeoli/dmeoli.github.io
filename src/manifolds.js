@@ -11,12 +11,13 @@
 // laid in space (z = 0) and the disc can be lifted out of the ring, after which
 // a plane separates them.
 
-import { forward, rng } from './nn.js?v=ffc082e';
-import * as M from './manifolds-model.js?v=ffc082e';
-import { THREE, stage3d, axes, tok, onTheme } from './stage3d-b.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { forward, rng } from './nn.js?v=d646608';
+import * as M from './manifolds-model.js?v=d646608';
+import { THREE, stage3d, axes, tok, onTheme } from './stage3d-b.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { data: 'curves', width: 2, layers: 2, act: 'tanh', seed: 3, T: 0 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -217,9 +218,9 @@ $('morph').onclick = () => {
   }, 40);
 };
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') $('step').click();
   if (e.key === ' ') { e.preventDefault(); $('play').click(); }
 });

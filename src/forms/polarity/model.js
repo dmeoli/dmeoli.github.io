@@ -6,7 +6,7 @@
 
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
 import { Vector3 } from 'three';
-import { onBed, merge } from '../../print/index.js?v=ffc082e';
+import { onBed, merge } from '../../print/index.js?v=d646608';
 
 // the facets of the hull of points, coplanar triangles merged: { n, d, tris }
 export function facets(points) {

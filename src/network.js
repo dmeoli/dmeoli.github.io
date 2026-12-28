@@ -5,12 +5,13 @@
 // chosen among those of optiml, dropout during training, and a race of two
 // networks from the same weights.
 
-import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=ffc082e';
-import { texClear, texSet } from './tex.js?v=ffc082e';
-import { getV, landscape, project, at } from './landscape.js?v=ffc082e';
-import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=ffc082e';
-import { t as tr, onLang } from './i18n.js?v=ffc082e';
+import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=d646608';
+import { texClear, texSet } from './tex.js?v=d646608';
+import { getV, landscape, project, at } from './landscape.js?v=d646608';
+import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=d646608';
+import { t as tr, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const oname = o => tr(o.name, o.it ?? o.name);
 
 const $ = id => document.getElementById(id);
@@ -384,9 +385,9 @@ document.querySelectorAll('#landView button').forEach(b => { b.onclick = () => {
 onTheme(() => { drawLand(true); draw(); });
 $('regen').onclick = () => { S.seed = Math.floor(Math.random() * 1e6); reset(); };
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

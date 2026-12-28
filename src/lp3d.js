@@ -5,11 +5,12 @@
 // lp3-core.js, checked against vertex enumeration by tests/lp3d.html.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=ffc082e';
-import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=d646608';
+import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(3));
 const vec = x => `(${x.map(fmt).join(', ')})`;
@@ -280,7 +281,7 @@ $('level').onchange = placeLevel;
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

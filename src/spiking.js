@@ -6,11 +6,12 @@
 // raster of a chosen point, the loss and the firing rate. The colours are the
 // tokens of style.css, read at every drawing.
 
-import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=ffc082e';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=ffc082e';
-import { texClear, texSet } from './tex.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
+import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=d646608';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=d646608';
+import { texClear, texSet } from './tex.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', code: 'rate', T: 50, H: 16, read: 'count', lam: 0, lr: 0.01, seed: 1, k: 5,
   beta: 0.9, theta: 1, I: 0.25, sigma: 0.1, px: NaN, py: NaN };
@@ -376,7 +377,7 @@ keyCanvas($('plane'), 'The plane: the arrows move the point that is coded as spi
     save(); drawPlane(); drawRaster(); return true;
   });
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); stop(); stepOnce(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

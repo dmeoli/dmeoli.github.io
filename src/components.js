@@ -8,9 +8,10 @@
 // of after all of them. The cost of every method is counted in calls to the
 // oracle of one component.
 
-import { maxOfMin } from './problems/lagrangian1d.js?v=ffc082e';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { maxOfMin } from './problems/lagrangian1d.js?v=d646608';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -260,9 +261,9 @@ $('inst').onchange = reset;
 $('s0').oninput = () => { $('s0v').textContent = (+$('s0').value).toFixed(2); reset(); };
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const tg = e.target;
-  if (tg.tagName === 'SELECT' || (tg.tagName === 'INPUT' && tg.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && tg.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

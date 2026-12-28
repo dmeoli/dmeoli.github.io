@@ -10,8 +10,8 @@
 // Units: millimetres, x along the sword from the pommel to the tip, y across,
 // z up. No DOM: the model runs in workers.
 
-import { implicitSolid } from '../../print/index.js?v=ffc082e';
-import { rng } from '../fantasy/util.js?v=ffc082e';
+import { implicitSolid } from '../../print/index.js?v=d646608';
+import { rng } from '../fantasy/util.js?v=d646608';
 
 export const GENES = [
   ['len', 'blade length', 'lunghezza lama'], ['width', 'blade width', 'larghezza lama'], ['taper', 'point', 'punta'],

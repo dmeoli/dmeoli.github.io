@@ -10,14 +10,15 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=ffc082e';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=ffc082e';
-import { makeNormSet, normalize } from './latent-data.js?v=ffc082e';
-import { N } from './convnet.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=d646608';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=d646608';
+import { makeNormSet, normalize } from './latent-data.js?v=d646608';
+import { N } from './convnet.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
@@ -383,7 +384,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { if (!data) return; stop(); step(); kick(); refresh(); };
 $('train').onclick = () => running ? stop() : start();
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('select, input, textarea')) return;
+  if (!sceneKey(e)) return;
   if (e.key === ' ') { e.preventDefault(); $('train').click(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); $('step').click(); }
 });

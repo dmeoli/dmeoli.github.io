@@ -2,16 +2,16 @@
 // plate with its ridges in 3D (built in a worker), the formula, a tone at a
 // pitch proportional to the frequency of the mode, and the download panel.
 
-import { t, onTheme } from '../../i18n.js?v=ffc082e';
-import { setTex } from '../../tex.js?v=ffc082e';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=ffc082e';
+import { t, onTheme } from '../../i18n.js?v=d646608';
+import { setTex } from '../../tex.js?v=d646608';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=d646608';
 import * as THREE from 'three';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=ffc082e';
-import { fileName, sand, mode, degenerate } from './model.js?v=ffc082e';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=d646608';
+import { fileName, sand, mode, degenerate } from './model.js?v=d646608';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const MODEL = new URL('./model.js?v=ffc082e', import.meta.url).href;
+const MODEL = new URL('./model.js?v=d646608', import.meta.url).href;
 // every parameter of the scene, kept in the address (src/print/state.js)
 const SPEC = {
   shape: { def: 'square', values: ['square', 'circle'] },

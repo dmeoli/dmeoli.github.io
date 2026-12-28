@@ -3,16 +3,17 @@
 // state lives in the address. In a race two algorithms run on the same
 // instance from the same start, each with its primal and its dual.
 
-import * as p1 from './problems/lagrangian1d.js?v=ffc082e';
-import * as p2 from './problems/lagrangian2d.js?v=ffc082e';
-import { algorithms as a1 } from './algorithms/dual1d.js?v=ffc082e';
-import { algorithms as a2 } from './algorithms/dual2d.js?v=ffc082e';
-import { primal, dual, curve } from './views.js?v=ffc082e';
-import { primal2, dualMap, curve2 } from './views2d.js?v=ffc082e';
-import { dual3d, dispose3d } from './views3d.js?v=ffc082e';
-import { texClear, texSet } from './tex.js?v=ffc082e';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import * as p1 from './problems/lagrangian1d.js?v=d646608';
+import * as p2 from './problems/lagrangian2d.js?v=d646608';
+import { algorithms as a1 } from './algorithms/dual1d.js?v=d646608';
+import { algorithms as a2 } from './algorithms/dual2d.js?v=d646608';
+import { primal, dual, curve } from './views.js?v=d646608';
+import { primal2, dualMap, curve2 } from './views2d.js?v=d646608';
+import { dual3d, dispose3d } from './views3d.js?v=d646608';
+import { texClear, texSet } from './tex.js?v=d646608';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 
 function svgIn(box, cls, viewBox) {
@@ -245,9 +246,9 @@ $('traceSel').addEventListener('change', e => { if (e.target.value) fetchTrace(e
 $('play').addEventListener('click', play);
 $('reset').addEventListener('click', reset);
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const tg = e.target;
-  if (tg.tagName === 'SELECT' || (tg.tagName === 'INPUT' && tg.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && tg.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

@@ -4,7 +4,7 @@
 // angle of Vogel 1979) or at random, each scale the Voronoi cell of its
 // center, and cut flat at the blunt end to stand on the bed.
 
-import { rng } from '../fantasy/util.js?v=ffc082e';
+import { rng } from '../fantasy/util.js?v=d646608';
 
 // the radius of the egg at abscissa x in [-L/2, L/2] (the blunt end at
 // -L/2, the pointed end at L/2): L the length, B the largest breadth, w the

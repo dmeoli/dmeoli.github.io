@@ -1,6 +1,6 @@
 // Builds the data of a card off the main thread: the invariants of the
 // figurine and the face of the card (see model.js).
-import { cardData } from './model.js?v=ffc082e';
+import { cardData } from './model.js?v=d646608';
 
 onmessage = ({ data }) => {
   try {

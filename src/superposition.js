@@ -10,11 +10,12 @@
 // m = 3 the columns of W are arrows in a ball, and the packings are solids:
 // antipodal pairs along three orthogonal axes make an octahedron.
 
-import * as SM from './superposition-model.js?v=ffc082e';
-import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=ffc082e';
+import * as SM from './superposition-model.js?v=d646608';
+import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=d646608';
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { n: 5, m: 2, sparsity: 0, decay: 0.9, out: 'relu', seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -193,9 +194,9 @@ $('play').onclick = () => {
   timer = setInterval(() => { trainSteps(10); draw(); if (steps >= 4000) stop(); }, 40);
 };
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') $('step').click();
   if (e.key === ' ') { e.preventDefault(); $('play').click(); }
 });

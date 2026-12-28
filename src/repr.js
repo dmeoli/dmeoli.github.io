@@ -11,13 +11,14 @@
 // probe from its previous weights, so that the picture moves continuously.
 // All the work is done in slices, within a time budget per animation frame.
 
-import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=ffc082e';
-import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=ffc082e';
-import { makeSet } from './convdata.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { N } from './convnet.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=d646608';
+import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=d646608';
+import { makeSet } from './convdata.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { N } from './convnet.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { view: 'tsne', perp: 30, hid: '64-32', lr: 0.003, seed: 1, marks: 'dots' };
 const CHOICES = { view: ['tsne', 'pca', 'probe'], hid: ['32-16', '64-32', '128-64'], marks: ['dots', 'digits'] };
@@ -129,6 +130,10 @@ function trainSlice(t0) {
 }
 
 const MAXIT = L => (L.fresh ? 1000 : 500);
+// with reduced motion the points do not drift: each map shows the last layout
+// that has converged, and a new one only once it has (coords)
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const done = L => L.tsne && L.tsne.iter >= MAXIT(L);
 function embedSlice(t1) {
   if (job) {
     while (performance.now() < t1) if (job.next().done) { job = null; if (again) { again = false; job = snapshot(); } break; }
@@ -143,6 +148,7 @@ function embedSlice(t1) {
       const opts = L.fresh ? { exag: T.iter < 100 ? 12 : 1, mom: T.iter < 250 ? 0.5 : 0.8, lr: 100 } : { exag: 1, mom: T.iter < 20 ? 0.5 : 0.8, lr: 100 };
       T.step(L.P, opts); any = true; dirty = true;
       if (T.iter % 50 === 0 || T.iter === MAXIT(L)) L.kl = klDivergence(L.P, T.Y, NS);
+      if (T.iter === MAXIT(L)) L.shown = T.Y.slice();
       if (performance.now() >= t1) break;
     }
   }
@@ -218,7 +224,7 @@ function buildMaps() {
 function coords(l) {
   const L = layers[l];
   if (!L.X) return null;
-  if (S.view === 'tsne') return L.tsne ? L.tsne.Y : null;
+  if (S.view === 'tsne') return !L.tsne ? null : still.matches ? L.shown || null : L.tsne.Y;
   if (S.view === 'pca') return L.pcaY;
   return L.probe.coords(L.X, NS);
 }
@@ -392,7 +398,8 @@ function draw() {
       `Epoca ${epoch}: la rete classifica ${netAcc === null ? '…' : (100 * netAcc).toFixed(1) + '%'} delle 500 cifre tenute da parte`) +
       (lossAvg === null ? '' : t(` (training loss ${lossAvg.toFixed(3)})`, ` (loss di addestramento ${lossAvg.toFixed(3)})`)) +
       t(`; the maps show the activations of epoch ${layers[1].epoch ?? 0}`, `; le mappe mostrano le attivazioni dell'epoca ${layers[1].epoch ?? 0}`);
-    if (S.view === 'tsne' && T) msg += t(`, t-SNE at iteration ${T.iter}`, `, t-SNE all'iterazione ${T.iter}`) + (layers[2].kl === null ? '' : t(` with KL ${layers[2].kl.toFixed(3)} in hidden 2`, ` con KL ${layers[2].kl.toFixed(3)} nello strato nascosto 2`));
+    if (S.view === 'tsne' && T && still.matches && !done(layers[2])) msg += t(', t-SNE being computed', ', t-SNE in calcolo');
+    else if (S.view === 'tsne' && T) msg += t(`, t-SNE at iteration ${T.iter}`, `, t-SNE all'iterazione ${T.iter}`) + (layers[2].kl === null ? '' : t(` with KL ${layers[2].kl.toFixed(3)} in hidden 2`, ` con KL ${layers[2].kl.toFixed(3)} nello strato nascosto 2`));
     if (S.view === 'probe') msg += t(', the probe classifying in 2D ', ', la sonda che classifica in 2D ') + `${layers.map((L2, l) => `${NAMES[l]} ${!(L2.pAcc >= 0) ? '…' : (100 * L2.pAcc).toFixed(0) + '%'}`).join(', ')}` + t(' of the 500', ' dei 500');
     if (S.view === 'pca') msg += t(`, ${what} keeping ${layers.map(L2 => L2.pca ? (100 * (L2.pca.lambda[0] + L2.pca.lambda[1]) / L2.pca.tr).toFixed(0) + '%' : '…').join(', ')} of the variance`,
       `, con ${what} che conserva ${layers.map(L2 => L2.pca ? (100 * (L2.pca.lambda[0] + L2.pca.lambda[1]) / L2.pca.tr).toFixed(0) + '%' : '…').join(', ')} della varianza`);
@@ -448,7 +455,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { if ($('step').disabled) return; running = false; stepTo = epoch + 1; refreshButtons(); };
 $('train').onclick = () => { if ($('train').disabled) return; running = !running; stepTo = null; refreshButtons(); };
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('select, input, textarea')) return;
+  if (!sceneKey(e)) return;
   if (e.key === ' ') { e.preventDefault(); $('train').click(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); $('step').click(); }
 });

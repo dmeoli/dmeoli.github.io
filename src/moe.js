@@ -5,11 +5,12 @@
 // experts over the epochs. The colours are the tokens of style.css and the
 // --x0 ... --x7 of the page, read at every draw so that both themes work.
 
-import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { texClear, texSet } from './tex.js?v=ffc082e';
+import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
+import { texClear, texSet } from './tex.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 
 // the presets: data sets on which the mixture has something to show
@@ -318,7 +319,7 @@ cvR.onmousemove = e => {
 cvR.onmouseleave = () => { probe = null; if (!playing) draw(); };
 document.addEventListener('keydown', e => {
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') { stop(); stepOnce(); draw(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

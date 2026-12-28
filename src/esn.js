@@ -8,10 +8,11 @@
 // the page with Adam on the same set.
 
 import { BENCH, DESIGN, makeTask, makeReservoir, runReservoir, echoDistance, gram, cholesky, cholSolve, predict, errors,
-  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=ffc082e';
-import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=ffc082e';
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
+  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=d646608';
+import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=d646608';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 // the hyperparameters the lab selected (esn_*_hyperparams_immse.txt and the
 // files of LAB3_1), and the test MSE it reports; the full NARMA10 has no lab run
@@ -189,7 +190,7 @@ $('series').onclick = e => {
   if (overview && y < 56) { const s = overview(e.clientX - r.left); if (s !== null) { stopPlay(); setT(s); } }
 };
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); setT(S.t + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); setT(S.t - 1); }
   if (e.key === ' ') { e.preventDefault(); play(); }

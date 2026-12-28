@@ -5,7 +5,7 @@
 // page can spread it over the frames. The points of a layer are a flat n x d
 // Float64Array.
 
-import { rng } from './nn.js?v=ffc082e';
+import { rng } from './nn.js?v=d646608';
 
 // ------------------------------------------------------------------ distances
 // rows i0..i1-1 of the matrix of squared distances (both halves are written)

@@ -3,7 +3,7 @@
 // replaced this worker meanwhile (the page terminates it). It also sends the
 // outer lattice for the map of the cells.
 
-import { viewMesh, stats } from './model.js?v=ffc082e';
+import { viewMesh, stats } from './model.js?v=d646608';
 
 onmessage = ({ data: { o, steps } }) => {
   steps.forEach((h, i) => {

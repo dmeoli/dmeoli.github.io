@@ -3,11 +3,12 @@
 // [0, C], with sum alpha_i y_i = 0. SMO (Platt) optimizes two multipliers at a
 // time: every step lights the pair it moves, in the dual and in the primal.
 
-import { rng } from './nn.js?v=ffc082e';
+import { rng } from './nn.js?v=d646608';
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=ffc082e';
-import { t as tr, onLang } from './i18n.js?v=ffc082e';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=d646608';
+import { t as tr, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { kernel: 'linear', C: 1, gamma: 0.5, data: 'blobs', seed: 3 };
 let pts = [], alpha = [], b = 0, iter = 0, last = null, timer = null, kkt = false;
@@ -219,9 +220,9 @@ $('gamma').oninput = e => { S.gamma = +e.target.value; $('gammaOut').textContent
 $('regen').onclick = () => { S.seed = Math.floor(Math.random() * 1e6); reset(); };
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

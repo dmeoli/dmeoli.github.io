@@ -7,14 +7,15 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=ffc082e';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=ffc082e';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=ffc082e';
-import { rng } from './nn.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { keyCanvas } from './keycanvas.js?v=ffc082e';
+import { createModel, forward, incoming } from './gnn-model.js?v=d646608';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=d646608';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=d646608';
+import { rng } from './nn.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
+import { keyCanvas } from './keycanvas.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -246,7 +247,7 @@ $('k').oninput = e => setK(+e.target.value);
 $('prev').onclick = () => setK(S.k - 1);
 $('next').onclick = () => setK(S.k + 1);
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range') return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && e.target.type !== 'range') { e.preventDefault(); step(); }
   if (e.key === ' ') { e.preventDefault(); train(); }
 });

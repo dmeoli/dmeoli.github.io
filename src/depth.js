@@ -5,12 +5,13 @@
 // is trained in the page on a data set of the TensorFlow Playground, and for
 // every layer the page draws its activations and the gradient of its weights.
 
-import { createRun, DATA } from './depth-run.js?v=ffc082e';
+import { createRun, DATA } from './depth-run.js?v=d646608';
 const DATA_IT = { circle: 'Cerchio', xor: 'XOR', gauss: 'Gaussiane', spiral: 'Spirale' };
-import { INITS } from './depth-net.js?v=ffc082e';
-import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=ffc082e';
-import { t as tr, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { INITS } from './depth-net.js?v=d646608';
+import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=d646608';
+import { t as tr, onLang, onTheme } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', depth: 20, width: 12, act: 'tanh', init: 'naive', norm: 'none', res: 0, opt: 'adam', lr: 0.01, seed: 1 };
 const S = { ...DEF };
@@ -128,7 +129,7 @@ $('reset').onclick = reset;
 $('step').onclick = () => { stop(); step(); };
 $('train').onclick = play;
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'checkbox') return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); stop(); step(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

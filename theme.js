@@ -122,14 +122,12 @@
   window.addEventListener('error', noGL);
   window.addEventListener('unhandledrejection', noGL);
 
-  // on a phone (held upright, or sideways: a screen at most 500 px tall) an
-  // intro that would push the first control of the scene below the first
-  // screen shows its first lines and a button More that opens the rest in
-  // place (the page grows, nothing scrolls inside a box); on a larger
-  // screen, or with a short intro, the intro is whole. The paragraphs of each
-  // language are cut by themselves, so the button of the language not shown is
-  // hidden with its text
-  var PHONE = 700;
+  // an intro that would push the first control of the scene below the first
+  // screen (on a phone, and on a laptop or a tablet held sideways too) shows
+  // its first lines and a button More that opens the rest in place (the page
+  // grows, nothing scrolls inside a box); a short intro is whole. The
+  // paragraphs of each language are cut by themselves, so the button of the
+  // language not shown is hidden with its text
   function cutIntro() {
     var head = document.querySelector('header'), h1 = head && head.querySelector('h1');
     if (!h1) return;
@@ -188,14 +186,22 @@
       head.querySelectorAll('.intro-more').forEach(function (b) { b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     }
     head.classList.remove('intro-cut');
-    if (innerWidth >= PHONE && innerHeight > 500) return;
-    // the first control comes right after the intro: cut when the intro ends
-    // past the first screen, less the line of the control itself
-    if (head.getBoundingClientRect().bottom + scrollY + 40 > innerHeight) head.classList.add('intro-cut');
+    // cut when the first control after the intro (or, if none is drawn yet,
+    // a line of 40 px right after it) would end past the first screen
+    var end = head.getBoundingClientRect().bottom + 40,
+        cs = document.querySelectorAll('button, select, input, textarea, canvas, svg, [tabindex]');
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (!(head.compareDocumentPosition(c) & 4) || head.contains(c) || c.closest('nav, .scenebar, footer, dialog') || !c.getClientRects().length) continue;
+      end = Math.max(end, c.getBoundingClientRect().top + Math.min(c.getBoundingClientRect().height, 32));
+      break;
+    }
+    if (end + scrollY > innerHeight) head.classList.add('intro-cut');
   }
   var cutT = null;
   function cutLater() { clearTimeout(cutT); cutT = setTimeout(cutIntro, 100); }
   document.addEventListener('DOMContentLoaded', cutIntro);
+  window.addEventListener('load', cutLater);     // (controls drawn by the modules)
   window.addEventListener('resize', cutLater);
   window.addEventListener('langchange', cutLater);
 
@@ -273,6 +279,11 @@
     });
     return;
   }
+  // a scene reloaded while it was open in the dialog of the home is that
+  // home's entry of the history: Back leads to the section, whose page is
+  // the home, so another path loads its own page
+  var own = location.pathname;
+  window.addEventListener('popstate', function () { if (location.pathname !== own) location.reload(); });
   function dark() {
     var t = root.getAttribute('data-theme');
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;

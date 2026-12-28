@@ -6,8 +6,9 @@
 // outside the dual region until the basis is optimal. The interior point method
 // follows the central path, in both regions at once.
 
-import { t, onLang } from './i18n.js?v=ffc082e';
+import { t, onLang } from './i18n.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const solve2 = (M, r) => { const d = M[0][0] * M[1][1] - M[0][1] * M[1][0]; return Math.abs(d) < 1e-12 ? null : [(r[0] * M[1][1] - M[0][1] * r[1]) / d, (M[0][0] * r[1] - r[0] * M[1][0]) / d]; };
@@ -221,9 +222,9 @@ $('inst').onchange = reset;
 $('mode').onchange = e => { mode = e.target.value; reset(); };
 $('step').onclick = step; $('play').onclick = play; $('reset').onclick = reset;
 document.addEventListener('keydown', e => {
-  // not while typing or choosing; on a slider the arrows move the slider
+  // a key of the focused control stays with it (src/keys.js)
   const t = e.target;
-  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'range')) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight' && t.type !== 'range') step();
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

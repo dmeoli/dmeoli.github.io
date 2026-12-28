@@ -6,7 +6,7 @@
 // index of the event that creates it, so that the panel shows, at any point
 // of the timeline, what the solver had built up to that event.
 
-import { domain } from './states.js?v=ffc082e';
+import { domain } from './states.js?v=d646608';
 
 const EPS = 1e-6;
 

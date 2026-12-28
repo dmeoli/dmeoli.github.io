@@ -4,10 +4,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { pieces, abscissae, boundary, piecePolylines, planar, solid, fileName, OVAL } from './batman-model.js?v=ffc082e';
-import { printPanel, save } from './print/index.js?v=ffc082e';
-import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { setTex } from './tex.js?v=ffc082e';
+import { pieces, abscissae, boundary, piecePolylines, planar, solid, fileName, OVAL } from './batman-model.js?v=d646608';
+import { printPanel, save } from './print/index.js?v=d646608';
+import { t, onLang, onTheme } from './i18n.js?v=d646608';
+import { setTex } from './tex.js?v=d646608';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

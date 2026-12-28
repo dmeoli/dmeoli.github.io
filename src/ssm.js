@@ -4,10 +4,10 @@
 // as a convolution, the HiPPO-LegS memory, and a selective SSM trained in the
 // page against a time-invariant one.
 
-import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=ffc082e';
-import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=ffc082e';
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
+import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=d646608';
+import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=d646608';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
 
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : v.toFixed(4));

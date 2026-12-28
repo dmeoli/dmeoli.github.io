@@ -8,15 +8,16 @@
 // capacity is measured on random patterns, adding them one at a time.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=ffc082e';
-import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
-import { t as tx, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=d646608';
+import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
+import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
 import {
   N, KEYS, glyph, rng, corrupt, randomPattern, hebbian, projection, energy, update, permutation,
   overlaps, denseUpdate, denseEnergy, recallClassical, recallDense, plane, dot,
-} from './hopfield-model.js?v=ffc082e';
-import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=ffc082e';
+} from './hopfield-model.js?v=d646608';
+import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=d646608';
 
+import { sceneKey } from './keys.js?v=d646608';
 const $ = id => document.getElementById(id);
 const GLYPHS = Object.fromEntries(KEYS.map(k => [k, glyph(k)]));
 const S = { net: 'hebb', noise: 0.1, lb: -0.7, stored: 'IQVXZ', cue: 'Q', seed: 1 };
@@ -270,7 +271,7 @@ $('capadd').onclick = () => { capStop(); capStep(); };
 $('capplay').onclick = capPlay;
 $('capreset').onclick = capReset;
 document.addEventListener('keydown', e => {
-  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (!sceneKey(e)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); $('step').onclick(); }
   if (e.key === ' ') { e.preventDefault(); play(); }
 });

@@ -4,8 +4,8 @@
 // stretched along one axis and twinned by the spinel law, as one crystal
 // lying on a face or as a cluster sunk into a rock.
 
-import { merge, transform, flip, onBed, bounds } from '../../print/index.js?v=ffc082e';
-import { rng, polytope, nrm, rotateOnto, rotateAxis } from '../fantasy/util.js?v=ffc082e';
+import { merge, transform, flip, onBed, bounds } from '../../print/index.js?v=d646608';
+import { rng, polytope, nrm, rotateOnto, rotateAxis } from '../fantasy/util.js?v=d646608';
 
 // the normals of the three families, each of length 1
 const perms = v => {
