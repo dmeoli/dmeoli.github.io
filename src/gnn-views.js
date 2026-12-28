@@ -4,8 +4,8 @@
 // vector before and after the update, and the training curves. The colours
 // are the tokens of style.css, read at every draw so that both themes work.
 
-import { rng } from './nn.js?v=2d26570';
-import { t } from './i18n.js?v=2d26570';
+import { rng } from './nn.js?v=5309770';
+import { t } from './i18n.js?v=5309770';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));

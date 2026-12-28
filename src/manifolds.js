@@ -11,11 +11,11 @@
 // laid in space (z = 0) and the disc can be lifted out of the ring, after which
 // a plane separates them.
 
-import { forward, rng } from './nn.js?v=2d26570';
-import * as M from './manifolds-model.js?v=2d26570';
-import { THREE, stage3d, axes, tok, onTheme } from './stage3d-b.js?v=2d26570';
-import { setTex } from './tex.js?v=2d26570';
-import { t, onLang } from './i18n.js?v=2d26570';
+import { forward, rng } from './nn.js?v=5309770';
+import * as M from './manifolds-model.js?v=5309770';
+import { THREE, stage3d, axes, tok, onTheme } from './stage3d-b.js?v=5309770';
+import { setTex } from './tex.js?v=5309770';
+import { t, onLang } from './i18n.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const S = { data: 'curves', width: 2, layers: 2, act: 'tanh', seed: 3, T: 0 };

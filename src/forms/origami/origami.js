@@ -3,9 +3,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
-import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js?v=2d26570';
+import { t, onLang, onTheme } from '../../i18n.js?v=5309770';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=5309770';
+import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -16,7 +16,8 @@ const SPEC = {
   alpha: { def: 70, min: 45, max: 85, int: true },
   ratio: { def: 1, min: 0.5, max: 2 },
   fold: { def: 0.5, min: 0, max: 1 },
-  play: { def: true },
+  // still, as its sister scenes, for a reader who asks for reduced motion
+  play: { def: !matchMedia('(prefers-reduced-motion: reduce)').matches },
   print: { def: false },
 };
 const state = readState(SPEC);

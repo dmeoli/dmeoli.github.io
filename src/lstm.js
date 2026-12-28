@@ -6,11 +6,11 @@
 // are trained together, with Adam on the same minibatches, on toy tasks generated in the page; the chain
 // of cells, the heat maps and the gradients are drawn from the real values.
 
-import { forward, rng, argmax } from './lstm-net.js?v=2d26570';
-import { createRun } from './lstm-run.js?v=2d26570';
-import { TASKS, sample } from './lstm-tasks.js?v=2d26570';
-import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=2d26570';
-import { t as tx, onLang, onTheme } from './i18n.js?v=2d26570';
+import { forward, rng, argmax } from './lstm-net.js?v=5309770';
+import { createRun } from './lstm-run.js?v=5309770';
+import { TASKS, sample } from './lstm-tasks.js?v=5309770';
+import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=5309770';
+import { t as tx, onLang, onTheme } from './i18n.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const S = { task: 'first', T: 20, H: 6, lr: 0.005, show: 'lstm', seed: 2, seq: 1, t: 20 };

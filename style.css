@@ -158,6 +158,8 @@ nav.pages a.group:hover, nav.pages a.tab:hover, nav.pages a.group:focus-visible,
 .embedded nav.pages { display: none; }
 /* on every screen only the row of the scene, the others behind a button */
 nav.pages:not(.open) .row:not(.cur) { display: none; }
+/* and on a phone, in that row, only the tab of the scene */
+@media (max-width: 699.98px) { nav.pages:not(.open) .row.cur .it.o { display: none; } }
 nav.pages .all {
   display: inline-block; margin-top: 4px; min-height: 32px; padding: 0 12px; font: inherit; letter-spacing: .08em;
   text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; cursor: pointer;
@@ -304,3 +306,10 @@ html:not(.print-mode) .print-only { display: none !important; }
 .nogl { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); background: var(--panel); }
 html.print-mode .scene-only { display: none !important; }
 .formlink { color: var(--ink-soft); }
+/* on a touch screen a 3D view (OrbitControls, which sets touch-action: none)
+   lets a vertical swipe scroll the page, a horizontal drag still turns it, two
+   fingers zoom and pan; in full screen every gesture is the view's again */
+@media (pointer: coarse) {
+  canvas[data-engine^="three"] { touch-action: pan-y !important; }
+  :fullscreen canvas[data-engine^="three"] { touch-action: none !important; }
+}

@@ -15,7 +15,8 @@
 // column or box of a Sudoku, the groups and clues of Zebra(), the runs of
 // Kakuro and of the crossword, the columns of a cryptarithm.
 
-import { t } from '../i18n.js?v=2d26570';
+import { t } from '../i18n.js?v=5309770';
+import { maps } from './ownrun.js?v=5309770';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
@@ -26,7 +27,7 @@ const setPref = v => { try { localStorage.setItem(PREF, v); } catch (e) { /* no 
 
 // the maps of the colouring (assets/arena/maps.json): the label point of each region
 let MAPS = null;
-const mapsReady = () => MAPS || (MAPS = fetch('assets/arena/maps.json').then(r => r.json()).then(m => m.maps).catch(() => ({})));
+const mapsReady = () => MAPS || (MAPS = maps().catch(() => ({})));
 
 // ---------------------------------------------------------------- the constraints
 // the clues of Zebra() of aima.csp, with the relation each one states

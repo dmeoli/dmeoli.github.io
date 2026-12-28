@@ -7,7 +7,7 @@
 // instance" have been retired from the scenes (see init below); what remains
 // here serves the model panel and a possible return of a drawn instance.
 
-import { t } from '../i18n.js?v=2d26570';
+import { t } from '../i18n.js?v=5309770';
 
 // ---------------------------------------------------------------- the worker
 let W = null, seq = 0;
@@ -15,7 +15,7 @@ const waiting = new Map();
 // the one worker of the page, shared with the model of main.js
 export function worker() {
   if (W) return W;
-  W = new Worker('src/arena/pyworker.js?v=2d26570');
+  W = new Worker('src/arena/pyworker.js?v=5309770');
   W.addEventListener('message', e => {
     const m = e.data, w = m && waiting.get(m.id);
     if (!w) return;
@@ -62,6 +62,7 @@ export function encodeGrid(g) {
   const n = g.width * g.height, bits = Array.from({ length: n }, (_, c) => (g.walls.has(c) ? 1 : 0));
   return 'mygrid-' + b64(bitsOut(bits, [g.width, g.height, g.start & 255, g.start >> 8, g.goal & 255, g.goal >> 8]));
 }
+// the one loader of maps.json, shared by every module of the arena
 let MAPSJSON = null;
 export const maps = () => (MAPSJSON || (MAPSJSON = fetch('assets/arena/maps.json').then(r => r.json()).then(m => m.maps)));
 const decoded = new Map();

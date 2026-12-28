@@ -3776,12 +3776,14 @@ Decomposition methods and solvers for large-scale
       retitle();
     }
     // the title of the tab names the section, in the language of the page,
-    // as the page of its path does
+    // as the page of its path does, or the scene open over it
     function retitle() {
       var l = root.getAttribute('data-lang') === 'it' ? 'it' : 'en',
           a = document.querySelector('.sections a[data-section="' + current + '"][data-l="' + l + '"]') ||
-              document.querySelector('#' + current + ' h2 a[data-l="' + l + '"]');
-      document.title = home || !a ? NAME : a.textContent.trim() + ' \u00b7 ' + NAME;
+              document.querySelector('#' + current + ' h2 a[data-l="' + l + '"]'),
+          sv = document.getElementById('sceneview'),
+          sn = sv && sv.open && sv.querySelector('.sv-title').textContent.trim();
+      document.title = sn ? sn + ' \u00b7 ' + NAME : home || !a ? NAME : a.textContent.trim() + ' \u00b7 ' + NAME;
       // and the head says the address and the language of the section, as
       // the page of its path does: the sections of play are described by
       // their opening, the others by the line of the home
@@ -3798,6 +3800,7 @@ Decomposition methods and solvers for large-scale
       meta('meta[property="og:locale:alternate"]', 'content', l === 'it' ? 'en_US' : 'it_IT');
     }
     function meta(sel, at, v) { var e = document.querySelector(sel); if (e) e.setAttribute(at, v); }
+    window.dmeoliRetitle = retitle;     // (the scene dialog calls it when it opens, renames and closes)
     var PLAY = /^(optimization|ml|games|sky|forms|art)$/,
         DESC = { en: document.querySelector('meta[name="description"]').getAttribute('content').replace(/^Donato, Maria Meoli, /, ''),
                  it: 'Borsista di ricerca al Dipartimento di Informatica, Universit\u00e0 di Pisa: ottimizzazione matematica, IA simbolica e machine learning.' };
@@ -4289,6 +4292,7 @@ Decomposition methods and solvers for large-scale
       function keyOf(h) {                       // a hash back to a tab key, in either language
         h = (h || '').split('/')[0];
         if (!h) return null;
+        if (slugs.hasOwnProperty(h)) return h;  // a key (#anime), rewritten to its slug
         for (var k in slugs) if (slugs[k].en === h || slugs[k].it === h) return k;
         return null;
       }
@@ -4434,12 +4438,15 @@ Decomposition methods and solvers for large-scale
 </script>
 <script>
   /* every "Open the scene" of the cards is read aloud with the name of its
-     scene (the visible text stays the same) */
+     scene (the visible text stays the same), and is the one stop of its card
+     for the Tab key: the link of the title stays for the mouse */
   (function () {
     var gs = document.querySelectorAll('.scene a.go');
     for (var i = 0; i < gs.length; i++) {
       var h = gs[i].closest('.scene').querySelector('h3');
       if (!h) continue;
+      var ha = h.querySelector('a[href]');
+      if (ha && ha.href === gs[i].href) ha.tabIndex = -1;
       if (!h.id) h.id = 'scene-h-' + i;
       if (!gs[i].id) gs[i].id = 'scene-go-' + i;
       gs[i].setAttribute('aria-labelledby', gs[i].id + ' ' + h.id);
@@ -4500,6 +4507,7 @@ Decomposition methods and solvers for large-scale
     }
     function loaded() {
       var n = name(); if (n) { title.textContent = n; frame.title = n; }
+      retitle();
       try {
         var at = frame.contentWindow.location.href;
         tab.href = at;
@@ -4525,6 +4533,7 @@ Decomposition methods and solvers for large-scale
       title.textContent = label || ''; frame.title = label || ''; tab.href = href;
       document.querySelectorAll('video').forEach(function (v) { v.pause(); });
       dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+      retitle();
       // the keyboard goes straight into the scene; Esc and the close button stay
       frame.focus();
       // the address names the scene while it is open (a scene is a page of
@@ -4532,6 +4541,8 @@ Decomposition methods and solvers for large-scale
       var st = Object.assign({}, history.state, { scene: href, label: label || '', card: from || null });
       if (quiet) history.replaceState(st, '', href); else history.pushState(st, '', href);
     }
+    // the title of the browser tab names the scene while it is open
+    function retitle() { if (window.dmeoliRetitle) window.dmeoliRetitle(); }
     function shut() {
       if (!dlg.open) return;
       dlg.close();
@@ -4542,6 +4553,7 @@ Decomposition methods and solvers for large-scale
       // the scene stays while the dialog fades out (0.2s), and is unloaded then
       if (still.matches) blank(); else setTimeout(blank, 220);
       document.documentElement.style.overflow = '';
+      retitle();
       if (history.state && history.state.scene) history.back();
     });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
@@ -4571,6 +4583,7 @@ Decomposition methods and solvers for large-scale
       var l = document.documentElement.getAttribute('data-lang');
       dlg.querySelectorAll('.sv-lang [data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === l); });
       var n = name(); if (n) { title.textContent = n; frame.title = n; }
+      if (dlg.open) retitle();
     }
     new MutationObserver(function () { setTimeout(mark, 400); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
     mark();

@@ -7,8 +7,8 @@
 // here: the node is that of the trace (Replay.board()).
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=2d26570';
-import { Marks } from './cells.js?v=2d26570';
+import { stage3d, clear } from '../stage3d.js?v=5309770';
+import { Marks } from './cells.js?v=5309770';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -10,10 +10,11 @@
 // box holds is refused.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=2d26570';
-import { QueensView, SudokuView, Marks } from './cells.js?v=2d26570';
-import { BoardView } from './view3d.js?v=2d26570';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=2d26570';
+import { label } from '../stage3d.js?v=5309770';
+import { QueensView, SudokuView, Marks } from './cells.js?v=5309770';
+import { BoardView } from './view3d.js?v=5309770';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=5309770';
+import { maps } from './ownrun.js?v=5309770';
 
 // QueensView with the names of the columns (on the far side) and of the rows,
 // so that the event line can be read on it
@@ -261,8 +262,8 @@ export class ColoringPlay {
     // view starts empty and builds again once the map is here
     const isMap = !inst.xy;
     this.view = new PlayBoardView(box, inst, isMap ? { regions: {} } : null);
-    this.ready = !isMap ? Promise.resolve() : fetch('assets/arena/maps.json').then(r => r.json()).then(m => {
-      const map = m.maps[inst.id];
+    this.ready = !isMap ? Promise.resolve() : maps().then(all => {
+      const map = all[inst.id];
       if (!map) return;
       map.id = inst.id;
       this.view.map = map;

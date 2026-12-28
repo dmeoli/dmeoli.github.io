@@ -9,9 +9,9 @@
 // into luminance and into a plate by src/forms/lithophane/model.js. No DOM:
 // cardData and solid run in workers.
 
-import { implicitSolid, volume } from '../../print/index.js?v=2d26570';
-import { lineup, TYPE, beats, names, number } from '../monsters/model.js?v=2d26570';
-import { solid as lithophane, linear } from '../lithophane/model.js?v=2d26570';
+import { implicitSolid, volume } from '../../print/index.js?v=5309770';
+import { lineup, TYPE, beats, names, number } from '../monsters/model.js?v=5309770';
+import { solid as lithophane, linear } from '../lithophane/model.js?v=5309770';
 
 export const REF = 60;        // the height of the figurine measured, mm
 

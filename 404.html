@@ -26,8 +26,9 @@
                  bio: 'bio-inspired', csp: 'constraints-and-sat', search: 'search-and-planning',
                  adversarial: 'adversarial', astronomy: 'astronomy', astrology: 'astrology' },
         seg = location.pathname.replace(/^\/+/, '').split('/'), p = seg[0],
-        // a scene path cut short (/games/csp/) names the tab of its section
-        hash = location.hash || (SUBS[seg[1]] ? '#' + SUBS[seg[1]] : '');
+        // a scene path cut short (/games/csp/, /forms/anime/) names the tab of its section
+        hash = location.hash || (SUBS[seg[1]] ? '#' + SUBS[seg[1]] :
+                               /^(forms|forme)$/.test(p) && TABS[seg[1]] ? '#' + TABS[seg[1]] : '');
     // the folder of the pages of the papers belongs to the publications
     if (p === 'papers') {
       var l = null;

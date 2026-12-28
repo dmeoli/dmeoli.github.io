@@ -2,9 +2,9 @@
 // step, the den in 3D (built in a worker from the same seed and number of
 // steps) and the print panel.
 
-import { t, onTheme, onLang } from '../../i18n.js?v=2d26570';
-import { fantasyScene } from '../fantasy/scene.js?v=2d26570';
-import { Physarum, network } from './model.js?v=2d26570';
+import { t, onTheme, onLang } from '../../i18n.js?v=5309770';
+import { fantasyScene } from '../fantasy/scene.js?v=5309770';
+import { Physarum, network } from './model.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -56,7 +56,7 @@ function draw() {
 
 fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=2d26570', import.meta.url).href,
+  model: new URL('./model.js?v=5309770', import.meta.url).href,
   eye: [0.8, -1.4, 1.1],
   onChange: restart,
   panel: {

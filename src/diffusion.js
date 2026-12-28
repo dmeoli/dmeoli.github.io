@@ -7,10 +7,10 @@
 // four planes: the forward process at the time t of the slider, the learnt
 // field at that time, the sampling with its trails, and the loss.
 
-import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=2d26570';
-import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=2d26570';
-import { setTex } from './tex.js?v=2d26570';
-import { t as tt, onLang, onTheme } from './i18n.js?v=2d26570';
+import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=5309770';
+import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=5309770';
+import { setTex } from './tex.js?v=5309770';
+import { t as tt, onLang, onTheme } from './i18n.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const S = { data: 'spirals', sched: 'linear', T: 100, depth: 3, width: 64, lr: 0.003, sampler: 'ddpm', seed: 1, t: 30 };

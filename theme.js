@@ -145,12 +145,27 @@
         if (pi === groups.length) groups.push({ k: k, box: p.parentNode, ps: [] });
         groups[pi].ps.push(p);
       });
+      // a paragraph of no language (a line of formulas) is part of the rest of
+      // each language of its box, so that it is cut with them and has no
+      // button of its own
+      groups = groups.filter(function (gr) {
+        if (gr.k !== '*') return true;
+        var langs = groups.filter(function (o) { return o.k !== '*' && o.box === gr.box; });
+        langs.forEach(function (o) {
+          o.ps = o.ps.concat(gr.ps).sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+          o.rest = (o.rest || []).concat(gr.ps);
+        });
+        return !langs.length;
+      });
       groups.forEach(function (gr, gi) {
-        var k = gr.k, g = gr.ps, ids = [];
+        var k = gr.k, g = gr.ps, ids = [], rest = gr.rest || [], firstDone = false;
         g.forEach(function (p, i) {
           if (!p.id) p.id = 'intro-' + gi + '-' + i;
           ids.push(p.id);
-          p.classList.add(i ? 'intro-rest' : 'intro-first');
+          // the first paragraph of the language is the one shown
+          var first = !firstDone && rest.indexOf(p) < 0;
+          if (first) firstDone = true;
+          p.classList.add(first ? 'intro-first' : 'intro-rest');
         });
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'intro-more';

@@ -3,9 +3,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
-import { design, solid, fileName, gcd } from './model.js?v=2d26570';
+import { t, onLang, onTheme } from '../../i18n.js?v=5309770';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=5309770';
+import { design, solid, fileName, gcd } from './model.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -15,7 +15,8 @@ const SPEC = {
   k: { def: 2, min: 1, max: 5, int: true },
   curve: { def: 'hypo', values: ['hypo', 'epi', 'none'] },
   glyphs: { def: true },
-  spin: { def: true },
+  // still, as its sister scenes, for a reader who asks for reduced motion
+  spin: { def: !matchMedia('(prefers-reduced-motion: reduce)').matches },
 };
 const state = readState(SPEC);
 let lines = [];
@@ -132,7 +133,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=2d26570', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
+    worker: { module: new URL('./model.js?v=5309770', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a magic circle medallion',
     object: 'magic circle',

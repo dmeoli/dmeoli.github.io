@@ -2,8 +2,8 @@
 // one frame (the same square of the plane, the same ticks), so that a region
 // of the codes and what the decoder makes of it sit at the same place.
 
-import { N } from './convnet.js?v=2d26570';
-import { t } from './i18n.js?v=2d26570';
+import { N } from './convnet.js?v=5309770';
+import { t } from './i18n.js?v=5309770';
 
 // ------------------------------------------------------------------ colours
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();

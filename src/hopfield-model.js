@@ -5,7 +5,7 @@
 // (2020), whose update is one step of softmax attention; the measures of
 // recall used by the scene and by tests/hopfield.html.
 
-import { rng } from './nn.js?v=2d26570';
+import { rng } from './nn.js?v=5309770';
 export { rng };
 
 export const SIDE = 12, N = SIDE * SIDE;

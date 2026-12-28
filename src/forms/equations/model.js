@@ -7,8 +7,8 @@
 // on a disc. solid(o, progress) is what the page and the download panel call,
 // in a worker.
 
-import { implicitSolid, onBed, cylinder, translate, smoothUnion, intersect, slab } from '../../print/index.js?v=2d26570';
-import { Field } from '../mathematics/field.js?v=2d26570';
+import { implicitSolid, onBed, cylinder, translate, smoothUnion, intersect, slab } from '../../print/index.js?v=5309770';
+import { Field } from '../mathematics/field.js?v=5309770';
 
 export const EQUATIONS = ['heart', 'butterfly', 'lissajous'];
 

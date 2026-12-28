@@ -8,14 +8,14 @@
 // capacity is measured on random patterns, adding them one at a time.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=2d26570';
-import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
-import { t as tx, onLang, onTheme } from './i18n.js?v=2d26570';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=5309770';
+import { keyCanvas, arrow } from './keycanvas.js?v=5309770';
+import { t as tx, onLang, onTheme } from './i18n.js?v=5309770';
 import {
   N, KEYS, glyph, rng, corrupt, randomPattern, hebbian, projection, energy, update, permutation,
   overlaps, denseUpdate, denseEnergy, recallClassical, recallDense, plane, dot,
-} from './hopfield-model.js?v=2d26570';
-import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=2d26570';
+} from './hopfield-model.js?v=5309770';
+import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=5309770';
 
 const $ = id => document.getElementById(id);
 const GLYPHS = Object.fromEntries(KEYS.map(k => [k, glyph(k)]));
