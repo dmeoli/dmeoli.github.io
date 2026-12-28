@@ -10,15 +10,15 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=1f1075b';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=1f1075b';
-import { makeNormSet, normalize } from './latent-data.js?v=1f1075b';
-import { N } from './convnet.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=3b9fbc1';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=3b9fbc1';
+import { makeNormSet, normalize } from './latent-data.js?v=3b9fbc1';
+import { N } from './convnet.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
@@ -207,8 +207,8 @@ function refresh() {
   const v = st.view, cell = 2 * v.R / G, nb = nearest(st.probe);
   $('probenote').innerHTML = `z = (<b>${st.probe[0].toFixed(2)}</b>, <b>${st.probe[1].toFixed(2)}</b>)` +
     (m.vae ? t(`<br>density of the prior there: ${(Math.exp(-(st.probe[0] ** 2 + st.probe[1] ** 2) / 2) / (2 * Math.PI)).toFixed(3)} (at the origin 0.159)`,
-      `<br>densità della prior in quel punto: ${(Math.exp(-(st.probe[0] ** 2 + st.probe[1] ** 2) / 2) / (2 * Math.PI)).toFixed(3)} (nell'origine 0.159)`) : '') +
-    (nb ? t(`<br>nearest held-out code: a ${nb.y}, at distance ${nb.d.toFixed(2)}`, `<br>codice tenuto da parte più vicino: un ${nb.y}, a distanza ${nb.d.toFixed(2)}`) : '');
+      `<br>densità della prior in quel punto: ${String((Math.exp(-(st.probe[0] ** 2 + st.probe[1] ** 2) / 2) / (2 * Math.PI)).toFixed(3)).replace('.', ',')} (nell'origine 0,159)`) : '') +
+    (nb ? t(`<br>nearest held-out code: a ${nb.y}, at distance ${nb.d.toFixed(2)}`, `<br>codice tenuto da parte più vicino: un ${nb.y}, a distanza ${String(nb.d.toFixed(2)).replace('.', ',')}`) : '');
   const dist = st.path ? (Math.hypot(st.path[0][0] - st.path[1][0], st.path[0][1] - st.path[1][1])).toFixed(2) : '';
   $('pathnote').textContent = st.sel.length === 0 ? t('Click a digit on the plane to choose A, then another to choose B.', 'Clicca una cifra del piano per scegliere A, poi un\'altra per scegliere B.')
     : st.sel.length === 1 ? t(`A is a held-out ${test.Y[st.sel[0]]}; now click B.`, `A è un ${test.Y[st.sel[0]]} tenuto da parte; ora scegli B.`)
@@ -224,22 +224,22 @@ function refresh() {
     }
     for (const f of full) if (!f) empty++;
     $('gridnote').textContent = t(`${empty} of the ${G * G} cells contain no held-out code; each cell is ${cell.toFixed(2)} wide.`,
-      `${empty} delle ${G * G} celle non contengono alcun codice tenuto da parte; ogni cella è larga ${cell.toFixed(2)}.`);
+      `${empty} delle ${G * G} celle non contengono alcun codice tenuto da parte; ogni cella è larga ${String(cell.toFixed(2)).replace('.', ',')}.`);
   } else $('gridnote').textContent = '';
   if (st.drawn) {
     const c = forward(m, padN, [0, 0]), L = losses(m, c);
     $('padnote').innerHTML = t(`code (<b>${st.drawn[0].toFixed(2)}</b>, <b>${st.drawn[1].toFixed(2)}</b>); reconstruction error ${L.rec.toFixed(1)} nats`,
-      `codice (<b>${st.drawn[0].toFixed(2)}</b>, <b>${st.drawn[1].toFixed(2)}</b>); errore di ricostruzione ${L.rec.toFixed(1)} nat`) +
+      `codice (<b>${String(st.drawn[0].toFixed(2)).replace('.', ',')}</b>; <b>${String(st.drawn[1].toFixed(2)).replace('.', ',')}</b>); errore di ricostruzione ${String(L.rec.toFixed(1)).replace('.', ',')} nat`) +
       (m.vae ? `, KL ${L.kl.toFixed(2)}, σ = (${Math.exp(c.lv[0] / 2).toFixed(2)}, ${Math.exp(c.lv[1] / 2).toFixed(2)})` : '');
   } else $('padnote').textContent = t('The pad is empty.', 'Il riquadro è vuoto.');
   if (!data) return;
   const last = hist.length ? hist[hist.length - 1] : null;
   $('lossnote').textContent = last ? t(`On the last ${every} batches of ${B}: reconstruction ${last.rec.toFixed(1)} nats per digit`,
-    `Sugli ultimi ${every} batch da ${B}: ricostruzione ${last.rec.toFixed(1)} nat per cifra`) +
-    (m.vae ? t(`, KL ${last.kl.toFixed(2)}, so a loss of ${(last.rec + S.beta * last.kl).toFixed(1)} with β = ${S.beta}.`, `, KL ${last.kl.toFixed(2)}, quindi una loss di ${(last.rec + S.beta * last.kl).toFixed(1)} con β = ${S.beta}.`) : '.') : '';
+    `Sugli ultimi ${every} batch da ${B}: ricostruzione ${String(last.rec.toFixed(1)).replace('.', ',')} nat per cifra`) +
+    (m.vae ? t(`, KL ${last.kl.toFixed(2)}, so a loss of ${(last.rec + S.beta * last.kl).toFixed(1)} with β = ${S.beta}.`, `, KL ${String(last.kl.toFixed(2)).replace('.', ',')}, quindi una loss di ${String((last.rec + S.beta * last.kl).toFixed(1)).replace('.', ',')} con β = ${S.beta}.`) : '.') : '';
   $('explain').textContent = (m.vae ? t(`VAE with β = ${S.beta}`, `VAE con β = ${S.beta}`) : 'Autoencoder') + t(`, ${S.H} hidden units per side. `, `, ${S.H} unità nascoste per lato. `) +
     (held ? t(`On the ${NTEST} held-out digits (at the mean code${held.step === steps ? '' : `, as of step ${held.step}`}): reconstruction error ${held.rec.toFixed(1)} nats per digit`,
-      `Sulle ${NTEST} cifre tenute da parte (nel codice medio${held.step === steps ? '' : `, al passo ${held.step}`}): errore di ricostruzione ${held.rec.toFixed(1)} nat per cifra`) +
+      `Sulle ${NTEST} cifre tenute da parte (nel codice medio${held.step === steps ? '' : `, al passo ${held.step}`}): errore di ricostruzione ${String(held.rec.toFixed(1)).replace('.', ',')} nat per cifra`) +
       (m.vae ? `, KL ${held.kl.toFixed(2)}` : '') + '.' : t('Coding the held-out digits…', 'Codifica delle cifre tenute da parte…')) +
     (data.X.length < NTRAIN ? t(` Training digits written so far: ${data.X.length} of ${NTRAIN}.`, ` Cifre di addestramento scritte finora: ${data.X.length} su ${NTRAIN}.`) : '');
 }
@@ -394,7 +394,6 @@ onTheme(() => { palette_(); refresh(); });
 
 // the texts that are not in the page twice: title, buttons, options
 function labels() {
-  document.title = t('Latent space playground', 'Laboratorio dello spazio latente');
   $('step').textContent = t('Step', 'Passo'); $('reset').textContent = t('Reset', 'Ricomincia');
   $('train').textContent = running ? t('Pause', 'Pausa') : t('Play', 'Avvia');
   $('clear').textContent = t('Clear', 'Cancella');

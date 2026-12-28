@@ -7,15 +7,16 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=1f1075b';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=1f1075b';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { setTex } from './tex.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { keyCanvas } from './keycanvas.js?v=1f1075b';
+import { createModel, forward, incoming } from './gnn-model.js?v=3b9fbc1';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=3b9fbc1';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { setTex } from './tex.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { keyCanvas } from './keycanvas.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -119,9 +120,8 @@ function draw() {
     const sc = Math.max(0.05, ...rows.flatMap(rw => Array.from(rw.vec, Math.abs)));
     for (const rw of rows) rw.scale = sc;
   }
-  // the strips and the curves are drawn at the size they are shown, so that
-  // their labels stay readable on a phone
-  for (const id of ['strips', 'curves3']) { const w = Math.round($(id).clientWidth) || 560; if ($(id).width !== w) $(id).width = w; }
+  // the strips and the curves are drawn at the size they are shown (hidpi
+  // below), so that their labels stay readable on a phone
   const st = $('strips'), sh = rows.length ? stripsHeight(rows.length) : 120;
   if (st.height !== sh) st.height = sh;
   drawStrips(st, rows, lit, pal);
@@ -144,7 +144,7 @@ function texts(R, up) {
     st = t(`Accuracy ${pct(last.acc)} on the ${g.test.length} unlabeled nodes of the graph drawn, ${time}; the graph drawn is never trained on, only its ${g.lab.length} labels are used.`,
       `Accuratezza ${pct(last.acc)} sui ${g.test.length} nodi non etichettati del grafo disegnato, ${time}; la rete non è mai addestrata sul grafo disegnato, se ne usano solo le ${g.lab.length} etichette.`);
     cap = t(`A graph of a stochastic block model (${S.comm} communities of ${S.comm === 2 ? 16 : 14} nodes, an edge with probability 0.25 inside a community and 0.02 across); only the framed nodes have a feature, their label (A, B${S.comm === 3 ? ', C' : ''}), the others start from zero. The network is trained on fresh graphs of the same model to guess the unlabeled nodes; a dashed ring marks a wrong guess. Scrub the rounds to see the labels spread; drag a node to move it.`,
-      `Un grafo di uno stochastic block model (${S.comm} comunità di ${S.comm === 2 ? 16 : 14} nodi, un arco con probabilità 0.25 dentro una comunità e 0.02 fra comunità diverse); solo i nodi incorniciati hanno una feature, la loro etichetta (A, B${S.comm === 3 ? ', C' : ''}), gli altri partono da zero. La rete è addestrata su grafi sempre nuovi dello stesso modello a indovinare i nodi non etichettati; un anello tratteggiato segna una risposta sbagliata. Scorrendo i turni si vedono le etichette diffondersi; un nodo si sposta trascinandolo.`);
+      `Un grafo di uno stochastic block model (${S.comm} comunità di ${S.comm === 2 ? 16 : 14} nodi, un arco con probabilità 0,25 dentro una comunità e 0,02 fra comunità diverse); solo i nodi incorniciati hanno una feature, la loro etichetta (A, B${S.comm === 3 ? ', C' : ''}), gli altri partono da zero. La rete è addestrata su grafi sempre nuovi dello stesso modello a indovinare i nodi non etichettati; un anello tratteggiato segna una risposta sbagliata. Scorrendo i turni si vedono le etichette diffondersi; un nodo si sposta trascinandolo.`);
     ccap = t('Accuracy (violet) on the unlabeled nodes of the graph drawn and cross-entropy on the same nodes (gold, log scale), against the steps of Adam (4 fresh graphs per step).',
       'Accuratezza (viola) sui nodi non etichettati del grafo disegnato ed entropia incrociata sugli stessi nodi (oro, scala logaritmica), in funzione dei passi di Adam (4 grafi nuovi per passo).');
   } else if (S.task === 'clauses') {
@@ -159,7 +159,7 @@ function texts(R, up) {
   } else {
     const pp = vw.parts, same = Math.abs(pp[0].p - pp[1].p) < 1e-9;
     st = t(`Accuracy ${pct(last.acc)} on 200 held-out random graphs, ${time}; on the pair drawn the network answers p = ${pp[0].p.toFixed(3)} and ${pp[1].p.toFixed(3)}${same ? ', the same number, and therefore one of the two is wrong whatever the weights' : ''}.`,
-      `Accuratezza ${pct(last.acc)} su 200 grafi casuali tenuti da parte, ${time}; sulla coppia disegnata la rete risponde p = ${pp[0].p.toFixed(3)} e ${pp[1].p.toFixed(3)}${same ? ', lo stesso numero, e quindi una delle due risposte è sbagliata quali che siano i pesi' : ''}.`) +
+      `Accuratezza ${pct(last.acc)} su 200 grafi casuali tenuti da parte, ${time}; sulla coppia disegnata la rete risponde p = ${String(pp[0].p.toFixed(3)).replace('.', ',')} e ${String(pp[1].p.toFixed(3)).replace('.', ',')}${same ? ', lo stesso numero, e quindi una delle due risposte è sbagliata quali che siano i pesi' : ''}.`) +
       (S.agg === 'gcn' ? t(' With the GCN normalization the coefficients of a node sum to nearly 1 whatever its degree, and therefore on nodes without features the network sees almost nothing; the sum of GIN counts the neighbors.',
         ' Con la normalizzazione GCN i coefficienti di un nodo sommano quasi a 1 qualunque sia il suo grado, e quindi su nodi senza feature la rete non vede quasi nulla; la somma di GIN conta i vicini.') : '');
     cap = t(`Two graphs of 6 nodes, each node of degree ${S.pair === 'ring' ? 2 : 3}, side by side: all nodes start from the same vector and receive, in each round, the same multiset of messages, and therefore the states are identical at each round (the 1-WL test of Xu et al., which bounds all the networks of this kind), although only one of the two has a triangle. The network is trained to say whether a random graph of 6 to 9 nodes contains a triangle, and reads the mean of the last states.`,
@@ -300,7 +300,6 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(dra
 
 // the texts that are not in the page twice: title, buttons, options
 function labels() {
-  document.title = t('Graph networks playground', 'Laboratorio delle reti su grafi');
   $('step').textContent = t('Step', 'Passo'); $('reset').textContent = t('Reset', 'Ricomincia');
   $('train').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');
   $('regen').textContent = t('New graph', 'Nuovo grafo');
@@ -318,3 +317,7 @@ onLang(() => { labels(); draw(); });
 labels();
 reset();
 save();
+// the canvases at the resolution of the screen, the charts laid out at the
+// width they are shown (src/hidpi.js)
+for (const id of ['strips', 'curves3']) hidpi($(id), draw, { grow: true });
+hidpi($('graph'), draw, { mode: 'sharp' });

@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 export function palette() {
@@ -82,14 +82,31 @@ export const lookAt = dir => (matchMedia('(pointer: coarse)').matches ? [0, -0.2
 
 // box: an empty element; opts: { camera, target, aspect (height / width),
 // onTheme (redraws the figure), onFrame (dt, called before every render) }
+// in a lane of an arena, a browser that cannot draw in 3D gets a note in
+// place of the board and a renderer that draws nothing, so that the timeline,
+// the counters and the events of the lane still work
+function noGL() {
+  const el = document.createElement('p');
+  el.className = 'nogl';
+  el.innerHTML = '<span data-l="en">This browser cannot draw in 3D (WebGL), so the board is not shown; the timeline, the counters and the lines of the events still follow the run.</span>' +
+    '<span data-l="it" lang="it">Questo browser non può disegnare in 3D (WebGL), quindi la tavola non è mostrata; la linea del tempo, i contatori e le righe degli eventi seguono comunque l\u2019esecuzione.</span>';
+  const no = () => {};
+  return { domElement: el, stub: true, setPixelRatio: no, setSize: no, render: no, dispose: no, forceContextLoss: no };
+}
+
 export function stage3d(box, opts = {}) {
   box.classList.add('stage3d');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) {
+    if (!box.closest('.lane')) throw e;
+    renderer = noGL();
+  }
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   const bar = document.createElement('div');
   bar.className = 'bar3d';
   bar.innerHTML = '<label><input type="checkbox"> <span></span></label><button type="button"></button><button type="button"></button>';
   box.replaceChildren(renderer.domElement, bar);
+  bar.hidden = !!renderer.stub;
   const [spin, resetB, fullB] = [bar.querySelector('input'), ...bar.querySelectorAll('button')];
   const words = () => {
     bar.querySelector('span').textContent = t('rotate', 'ruota');
@@ -192,7 +209,7 @@ export function stage3d(box, opts = {}) {
     }
     const h = Math.round(w / A);
     renderer.setSize(w, h, false);
-    renderer.domElement.style.height = h + 'px';
+    if (!renderer.stub) renderer.domElement.style.height = h + 'px';
     camera.aspect = w / h; camera.updateProjectionMatrix();
     S.aim(c.clone().addScaledVector(dir, d).toArray(), c.toArray());
     return true;
@@ -208,7 +225,7 @@ export function stage3d(box, opts = {}) {
     }
     const h = full ? Math.max(200, window.innerHeight - bar.offsetHeight - 24) : Math.round(w * (opts.aspect || 0.9));
     renderer.setSize(w, h, false);
-    renderer.domElement.style.height = h + 'px';
+    if (!renderer.stub) renderer.domElement.style.height = h + 'px';
     camera.aspect = w / h; camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(box);

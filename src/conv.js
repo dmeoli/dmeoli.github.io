@@ -11,13 +11,14 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=1f1075b';
-import { makeSet } from './convdata.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=3b9fbc1';
+import { makeSet } from './convdata.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S && Number.isFinite(+v)) S[k] = +v; });
@@ -451,7 +452,6 @@ onTheme(() => { palette(); refresh(); });
 // the texts of the language: the title, the buttons, the first option of the
 // class and of the target
 function words() {
-  document.title = t('Convolution playground', 'Laboratorio della convoluzione');
   $('reset').textContent = t('Reset', 'Ricomincia'); $('step').textContent = t('Step', 'Passo');
   $('train').textContent = running ? t('Pause', 'Pausa') : t('Play', 'Avvia');
   $('clear').textContent = t('Clear', 'Cancella'); $('sample').textContent = t('Held-out digit', 'Cifra tenuta da parte');
@@ -467,3 +467,7 @@ makeData(() => {
   x = Float64Array.from(test.X[3]); truth = test.Y[3]; adv = null;
   kick(); refresh();
 });
+// the canvases at the resolution of the screen, the charts laid out at the
+// width they are shown (src/hidpi.js)
+for (const id of ['prob', 'advprob']) hidpi($(id), () => { if (net) refresh(); });
+for (const id of ['slide', 'adv']) hidpi($(id), () => { if (net) refresh(); }, { mode: 'sharp' });

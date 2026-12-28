@@ -7,12 +7,12 @@
 // second rule can race on the same stream of points. The plane of the data,
 // the curves over the epochs and the averaged dynamics on the plane of w.
 
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { setTex } from './tex.js?v=1f1075b';
-import { sceneKey } from './keys.js?v=1f1075b';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { setTex } from './tex.js?v=3b9fbc1';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 import {
   dataset, RULES, ORDER, makeRun, apply, meanField, objective, angle, norm, initialW, stream,
-} from './hebbian-model.js?v=1f1075b';
+} from './hebbian-model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const S = { rule: 'hebb', race: '', leta: Math.log10(RULES.hebb.eta), alpha: 1, cloud: 'lab', center: 0, speed: 'e1', seed: 1 };
@@ -331,26 +331,26 @@ function report() {
   let s;
   if (!src.t) {
     s = tx(`${name(A.rule)} with η = ${fmt(eta())}${vs}: w₀ = (${f3(A.w[0])}, ${f3(A.w[1])}) is at ${aA.toFixed(1)}° from the line of e₁ = (${f3(E.e1[0])}, ${f3(E.e1[1])}), with λ₁ = ${f3(E.l1)} and λ₂ = ${f3(E.l2)}. Step presents ${unit}, Play keeps going up to the ${epochs()} epochs of the lab.`,
-      `${name(A.rule)} con η = ${fmt(eta())}${vs}: w₀ = (${f3(A.w[0])}, ${f3(A.w[1])}) sta a ${aA.toFixed(1)}° dalla retta di e₁ = (${f3(E.e1[0])}, ${f3(E.e1[1])}), con λ₁ = ${f3(E.l1)} e λ₂ = ${f3(E.l2)}. Passo presenta ${unit}, Avvia prosegue fino alle ${epochs()} epoche del laboratorio.`);
+      `${name(A.rule)} con η = ${fmt(eta())}${vs}: w₀ = (${f3(A.w[0])}, ${f3(A.w[1])}) sta a ${String(aA.toFixed(1)).replace('.', ',')}° dalla retta di e₁ = (${f3(E.e1[0])}, ${f3(E.e1[1])}), con λ₁ = ${f3(E.l1)} e λ₂ = ${f3(E.l2)}. Passo presenta ${unit}, Avvia prosegue fino alle ${epochs()} epoche del laboratorio.`);
   } else if (done === 'diverged') {
     s = tx(`At epoch ${ep.toFixed(2)} a norm has passed 1e200 and the run stops: the ascent has no maximum, and the angle of ${name(A.rule)} to e₁ is ${aA.toFixed(3)}°.`,
-      `All'epoca ${ep.toFixed(2)} una norma ha superato 1e200 e l'esecuzione si ferma: la salita non ha un massimo, e l'angolo di ${name(A.rule)} con e₁ è ${aA.toFixed(3)}°.`);
+      `All'epoca ${String(ep.toFixed(2)).replace('.', ',')} una norma ha superato 1e200 e l'esecuzione si ferma: la salita non ha un massimo, e l'angolo di ${name(A.rule)} con e₁ è ${String(aA.toFixed(3)).replace('.', ',')}°.`);
   } else if ((S.speed === '1' || S.speed === '10') && last) {
     const u = last.u;
     s = tx(`Point ${last.k + 1} of the cloud, u = (${f3(u[0])}, ${f3(u[1])}): the output is v = w·u = ${fmt(A.v)} and the update Δw = (${fmt(A.dw[0])}, ${fmt(A.dw[1])})${A.rule === 'bcm' ? `, with θ = ${fmt(A.theta)} (Δw is along u when v > θ, against it when 0 < v < θ)` : ''}.`,
       `Punto ${last.k + 1} della nuvola, u = (${f3(u[0])}, ${f3(u[1])}): l'uscita è v = w·u = ${fmt(A.v)} e l'aggiornamento Δw = (${fmt(A.dw[0])}, ${fmt(A.dw[1])})${A.rule === 'bcm' ? `, con θ = ${fmt(A.theta)} (Δw è nel verso di u quando v > θ, opposto quando 0 < v < θ)` : ''}.`);
   } else {
-    const head = tx(`After ${+ep.toFixed(2)} epochs |w| = ${fmt(nA)} and w is at ${aA.toFixed(3)}° from the line of e₁`, `Dopo ${+ep.toFixed(2)} epoche |w| = ${fmt(nA)} e w sta a ${aA.toFixed(3)}° dalla retta di e₁`);
+    const head = tx(`After ${+ep.toFixed(2)} epochs |w| = ${fmt(nA)} and w is at ${aA.toFixed(3)}° from the line of e₁`, `Dopo ${String(+ep.toFixed(2)).replace('.', ',')} epoche |w| = ${fmt(nA)} e w sta a ${String(aA.toFixed(3)).replace('.', ',')}° dalla retta di e₁`);
     const g = epochNorm[0] > 0 ? epochNorm[1] / epochNorm[0] : 1, pred = Math.exp(A.eta * E.l1 * D.n);
     const what = {
-      hebb: tx(`; in the last epoch |w| grew by a factor ${g.toFixed(4)}, against exp(η λ₁ n) = ${pred.toFixed(4)} of the averaged dynamics`, `; nell'ultima epoca |w| è cresciuta di un fattore ${g.toFixed(4)}, contro exp(η λ₁ n) = ${pred.toFixed(4)} della dinamica media`),
-      oja: tx(`; the norm tends to 1/√α = ${(1 / Math.sqrt(S.alpha)).toFixed(2)}`, `; la norma tende a 1/√α = ${(1 / Math.sqrt(S.alpha)).toFixed(2)}`),
+      hebb: tx(`; in the last epoch |w| grew by a factor ${g.toFixed(4)}, against exp(η λ₁ n) = ${pred.toFixed(4)} of the averaged dynamics`, `; nell'ultima epoca |w| è cresciuta di un fattore ${String(g.toFixed(4)).replace('.', ',')}, contro exp(η λ₁ n) = ${String(pred.toFixed(4)).replace('.', ',')} della dinamica media`),
+      oja: tx(`; the norm tends to 1/√α = ${(1 / Math.sqrt(S.alpha)).toFixed(2)}`, `; la norma tende a 1/√α = ${String((1 / Math.sqrt(S.alpha)).toFixed(2)).replace('.', ',')}`),
       sub: tx(`; the sum of the weights n·w = ${fmt(A.w[0] + A.w[1])} has not moved from its initial value, while the component orthogonal to n grows`, `; la somma dei pesi n·w = ${fmt(A.w[0] + A.w[1])} non si è mossa dal suo valore iniziale, mentre cresce la componente ortogonale a n`),
       bcm: (() => { const vv = D.pts.map(u => A.w[0] * u[0] + A.w[1] * u[1]); return tx(`; θ = ${fmt(A.theta)} follows ⟨v²⟩ = ${fmt(v2(A.w))}, and the outputs on the cloud go from ${fmt(Math.min(...vv))} to ${fmt(Math.max(...vv))}`, `; θ = ${fmt(A.theta)} segue ⟨v²⟩ = ${fmt(v2(A.w))}, e le uscite sulla nuvola vanno da ${fmt(Math.min(...vv))} a ${fmt(Math.max(...vv))}`); })(),
       cov: D.center ? tx('; on centered data the rule is Hebb\'s', '; su dati centrati la regola è quella di Hebb')
-        : tx(`; the rule follows e₁ of C, at ${angle(A.w, D.eigC.e1).toFixed(2)}°, not that of Q`, `; la regola segue e₁ di C, a ${angle(A.w, D.eigC.e1).toFixed(2)}°, non quello di Q`),
+        : tx(`; the rule follows e₁ of C, at ${angle(A.w, D.eigC.e1).toFixed(2)}°, not that of Q`, `; la regola segue e₁ di C, a ${String(angle(A.w, D.eigC.e1).toFixed(2)).replace('.', ',')}°, non quello di Q`),
     }[A.rule];
-    const rb = B ? tx(`; ${name(B.rule)}: |w| = ${fmt(norm(B.w))}, ${angle(B.w, E.e1).toFixed(3)}°`, `; ${name(B.rule)}: |w| = ${fmt(norm(B.w))}, ${angle(B.w, E.e1).toFixed(3)}°`) : '';
+    const rb = B ? tx(`; ${name(B.rule)}: |w| = ${fmt(norm(B.w))}, ${angle(B.w, E.e1).toFixed(3)}°`, `; ${name(B.rule)}: |w| = ${fmt(norm(B.w))}, ${String(angle(B.w, E.e1).toFixed(3)).replace('.', ',')}°`) : '';
     s = head + what + rb + (done === 'epochs' ? tx(`, at the end of the ${epochs()} epochs of the lab.`, `, alla fine delle ${epochs()} epoche del laboratorio.`) : '.');
   }
   $('rep').textContent = s;
@@ -383,7 +383,6 @@ const OPTS = {
   speed: { 1: ['1 point', '1 punto'], 10: ['10 points', '10 punti'], e1: ['1 epoch', '1 epoca'], e10: ['10 epochs', '10 epoche'] },
 };
 function words() {
-  document.title = tx('Hebbian Learning', 'Apprendimento hebbiano');
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = timer ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

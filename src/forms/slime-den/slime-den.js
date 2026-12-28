@@ -2,9 +2,9 @@
 // step, the den in 3D (built in a worker from the same seed and number of
 // steps) and the print panel.
 
-import { t, onTheme, onLang } from '../../i18n.js?v=1f1075b';
-import { fantasyScene } from '../fantasy/scene.js?v=1f1075b';
-import { Physarum, network } from './model.js?v=1f1075b';
+import { t, onTheme, onLang } from '../../i18n.js?v=3b9fbc1';
+import { fantasyScene } from '../fantasy/scene.js?v=3b9fbc1';
+import { Physarum, network } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 // under reduced motion the network is drawn grown, in one frame, as with #sync
@@ -58,7 +58,7 @@ function draw() {
 
 fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=1f1075b', import.meta.url).href,
+  model: new URL('./model.js?v=3b9fbc1', import.meta.url).href,
   eye: [0.8, -1.4, 1.1],
   onChange: restart,
   panel: {

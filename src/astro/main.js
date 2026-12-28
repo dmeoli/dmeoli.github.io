@@ -4,12 +4,12 @@
 // core.js drawn as the wheel, the sphere and three tables. Nothing leaves the
 // page, and the data enter the address only through Copy link.
 
-import { chart, civilToUtc, HOUSE_SYSTEMS } from './core.js?v=1f1075b';
-import { drawWheel, drawKey } from './wheel.js?v=1f1075b';
-import { makeSphere } from './sphere.js?v=1f1075b';
-import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=1f1075b';
-import { EXAMPLE, readHash, toHash } from './state.js?v=1f1075b';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=1f1075b';
+import { chart, civilToUtc, HOUSE_SYSTEMS } from './core.js?v=3b9fbc1';
+import { drawWheel, drawKey } from './wheel.js?v=3b9fbc1';
+import { makeSphere } from './sphere.js?v=3b9fbc1';
+import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=3b9fbc1';
+import { EXAMPLE, readHash, toHash } from './state.js?v=3b9fbc1';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -143,7 +143,7 @@ function info() {
   if (ch.houses.failed) {
     const name = HOUSE_SYSTEMS[ch.houses.failed], lim = (90 - ch.eps).toFixed(2);
     w.push(t(`The ${name} houses do not exist at latitude ${ch.lat.toFixed(2)}\u00B0: beyond the polar circles (|latitude| \u2265 90\u00B0 \u2212 \u03B5 = ${lim}\u00B0) some degrees of the ecliptic never rise or never set, so that the semi-arcs which ${name} divides in three are not defined there; the equal houses are drawn instead.`,
-      `Le case ${name} non esistono alla latitudine ${ch.lat.toFixed(2)}\u00B0: oltre i circoli polari (|latitudine| \u2265 90\u00B0 \u2212 \u03B5 = ${lim}\u00B0) alcuni gradi dell'eclittica non sorgono o non tramontano mai, sicché i semiarchi che ${name} divide in tre lì non sono definiti; al loro posto sono disegnate le case uguali.`));
+      `Le case ${name} non esistono alla latitudine ${String(ch.lat.toFixed(2)).replace('.', ',')}\u00B0: oltre i circoli polari (|latitudine| \u2265 90\u00B0 \u2212 \u03B5 = ${lim}\u00B0) alcuni gradi dell'eclittica non sorgono o non tramontano mai, sicché i semiarchi che ${name} divide in tre lì non sono definiti; al loro posto sono disegnate le case uguali.`));
   }
   $('warn').hidden = !w.length;
   $('warn').textContent = w.join(' ');

@@ -3,9 +3,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
-import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js?v=1f1075b';
+import { t, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3b9fbc1';
+import { miuraFlat, miuraFolded, squaresAt, solid, fileName } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -166,14 +166,14 @@ function facts() {
   let s;
   if (state.pattern === 'squares') {
     s = t(`${m} × ${n} squares; each turns by ±θ about its center, the sign alternating like the colors of a chessboard, and the sheet grows by the factor cos θ + sin θ in both directions, up to √2 = 1.41 at θ = 45°. Since it grows as much across as along, its Poisson's ratio is −1.`,
-      `${m} × ${n} quadrati; ognuno ruota di ±θ attorno al suo centro, con il segno alternato come i colori di una scacchiera, e il foglio cresce del fattore cos θ + sin θ in entrambe le direzioni, fino a √2 = 1.41 a θ = 45°. Poiché cresce di traverso quanto per lungo, il suo coefficiente di Poisson è −1.`);
+      `${m} × ${n} quadrati; ognuno ruota di ±θ attorno al suo centro, con il segno alternato come i colori di una scacchiera, e il foglio cresce del fattore cos θ + sin θ in entrambe le direzioni, fino a √2 = 1,41 a θ = 45°. Poiché cresce di traverso quanto per lungo, il suo coefficiente di Poisson è −1.`);
   } else {
     // the footprint of a cell, folded against flat: (S / b sin alpha) (L / a)
     const f = Math.min(0.999, state.fold > 1 ? 2 - state.fold : state.fold), sa = Math.sin(alpha * Math.PI / 180);
     const Hh = f * ratio * sa, L = Math.sqrt(ratio * ratio - Hh * Hh), V = ratio * Math.cos(alpha * Math.PI / 180) / L, S = Math.sqrt(Math.max(0, 1 - V * V));
     const area = 100 * (S / sa) * (L / ratio);
     s = t(`${m} × ${n} parallelograms with sides ${ratio.toFixed(2)} and 1 and angle α = ${alpha}°; four creases meet at every inner vertex, three of one kind and one of the other, and the angles opposite each other add up to 180° (Kawasaki), so that the vertex folds flat. One number, the fold, sets the whole shape: the sheet shrinks in both directions at once, at the fold shown it covers ${area.toFixed(0)}% of its flat area, and its Poisson's ratio in the plane is negative.`,
-      `${m} × ${n} parallelogrammi di lati ${ratio.toFixed(2)} e 1 e angolo α = ${alpha}°; in ogni vertice interno si incontrano quattro pieghe, tre di un tipo e una dell'altro, e gli angoli opposti sommano a 180° (Kawasaki), così che il vertice si piega in piano. Un solo numero, la piegatura, fissa tutta la forma: il foglio si restringe in entrambe le direzioni insieme, alla piegatura mostrata copre il ${area.toFixed(0)}% della sua area distesa, e il suo coefficiente di Poisson nel piano è negativo.`);
+      `${m} × ${n} parallelogrammi di lati ${String(ratio.toFixed(2)).replace('.', ',')} e 1 e angolo α = ${alpha}°; in ogni vertice interno si incontrano quattro pieghe, tre di un tipo e una dell'altro, e gli angoli opposti sommano a 180° (Kawasaki), così che il vertice si piega in piano. Un solo numero, la piegatura, fissa tutta la forma: il foglio si restringe in entrambe le direzioni insieme, alla piegatura mostrata copre il ${area.toFixed(0)}% della sua area distesa, e il suo coefficiente di Poisson nel piano è negativo.`);
   }
   $('facts').textContent = s;
   for (const op of $('pattern').options) op.textContent = op.value === 'miura' ? 'Miura-ori' : t('rotating squares (kirigami)', 'quadrati rotanti (kirigami)');

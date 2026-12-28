@@ -3,12 +3,12 @@
 // [0, C], with sum alpha_i y_i = 0. SMO (Platt) optimizes two multipliers at a
 // time: every step lights the pair it moves, in the dual and in the primal.
 
-import { rng } from './nn.js?v=1f1075b';
+import { rng } from './nn.js?v=3b9fbc1';
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=1f1075b';
-import { t as tr, onLang } from './i18n.js?v=1f1075b';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=3b9fbc1';
+import { t as tr, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { kernel: 'linear', C: 1, gamma: 0.5, data: 'blobs', seed: 3 };
 let pts = [], alpha = [], b = 0, iter = 0, last = null, timer = null, kkt = false;
@@ -178,7 +178,7 @@ function drawLift() {
   lift.setAxes({ origin: [-1, -1, FL], ends: [[1.25, -1, FL], [-1, 1.25, FL], [-1, -1, 1.35]], names: ['x1', 'x2', '⟨w,φ(x)⟩/‖w‖'], size: 0.09 });
   $('liftinfo').textContent = nw > 1e-9
     ? tr(`‖w‖ = ${nw.toFixed(3)}: the margins are ${(1 / nw).toFixed(3)} from the plane, ${(2 / nw).toFixed(3)} apart, in the space of the kernel.`,
-      `‖w‖ = ${nw.toFixed(3)}: i margini distano ${(1 / nw).toFixed(3)} dal piano, ${(2 / nw).toFixed(3)} fra loro, nello spazio del kernel.`)
+      `‖w‖ = ${String(nw.toFixed(3)).replace('.', ',')}: i margini distano ${String((1 / nw).toFixed(3)).replace('.', ',')} dal piano, ${String((2 / nw).toFixed(3)).replace('.', ',')} fra loro, nello spazio del kernel.`)
     : tr('All the multipliers are zero, so w = 0: the first SMO step starts the lift.', 'Tutti i moltiplicatori sono nulli, quindi w = 0: il primo passo di SMO avvia il sollevamento.');
 }
 
@@ -202,7 +202,6 @@ function texts() {
   $('play').textContent = timer ? tr('Pause', 'Pausa') : tr('Play', 'Avvia');
   $('step').textContent = tr('Step', 'Passo'); $('regen').textContent = tr('Regenerate', 'Rigenera');
   $('reset').textContent = tr('Reset', 'Ricomincia');
-  document.title = tr('SVM playground', 'Laboratorio SVM');
 }
 texts();
 onLang(() => { texts(); draw(); });

@@ -7,12 +7,13 @@
 // four planes: the forward process at the time t of the slider, the learnt
 // field at that time, the sampling with its trails, and the loss.
 
-import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=1f1075b';
-import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=1f1075b';
-import { setTex } from './tex.js?v=1f1075b';
-import { t as tt, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=3b9fbc1';
+import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=3b9fbc1';
+import { setTex } from './tex.js?v=3b9fbc1';
+import { t as tt, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { data: 'spirals', sched: 'linear', T: 100, depth: 3, width: 64, lr: 0.003, sampler: 'ddpm', seed: 1, t: 30 };
 const NUM = new Set(['T', 'depth', 'width', 'lr', 'seed', 't']);
@@ -263,9 +264,9 @@ function draw() {
   $('eqDDPM').hidden = S.sampler !== 'ddpm'; $('eqDDIM').hidden = S.sampler === 'ddpm';
   drawForward(); drawCoef(); drawField(); drawReverse(); drawLoss();
   const last = ema.length ? ema.at(-1) : null;
-  $('lossNote').innerHTML = (last === null ? tt('No step yet.', 'Ancora nessun passo.') : tt(`moving average of the loss <b>${last.toFixed(3)}</b> after <b>${steps}</b> steps.`, `media mobile della loss <b>${last.toFixed(3)}</b> dopo <b>${steps}</b> passi.`))
-    + tt(` Sliced Wasserstein distance from the data: noise <b>${swNoise.toFixed(3)}</b>`, ` Distanza sliced Wasserstein dai dati: rumore <b>${swNoise.toFixed(3)}</b>`)
-    + (swLast === null ? '' : tt(`, last samples <b>${swLast.toFixed(3)}</b>`, `, ultimi campioni <b>${swLast.toFixed(3)}</b>`)) + '.';
+  $('lossNote').innerHTML = (last === null ? tt('No step yet.', 'Ancora nessun passo.') : tt(`moving average of the loss <b>${last.toFixed(3)}</b> after <b>${steps}</b> steps.`, `media mobile della loss <b>${String(last.toFixed(3)).replace('.', ',')}</b> dopo <b>${steps}</b> passi.`))
+    + tt(` Sliced Wasserstein distance from the data: noise <b>${swNoise.toFixed(3)}</b>`, ` Distanza sliced Wasserstein dai dati: rumore <b>${String(swNoise.toFixed(3)).replace('.', ',')}</b>`)
+    + (swLast === null ? '' : tt(`, last samples <b>${swLast.toFixed(3)}</b>`, `, ultimi campioni <b>${String(swLast.toFixed(3)).replace('.', ',')}</b>`)) + '.';
 }
 
 // ------------------------------------------------------------------ the formulas, part by part
@@ -316,7 +317,6 @@ onTheme(() => { palette(); draw(); });
 
 // the texts that are not in the page twice: title, buttons, options
 function labels() {
-  document.title = tt('Diffusion playground', 'Laboratorio della diffusione');
   $('step').textContent = tt('Step', 'Passo'); $('reset').textContent = tt('Reset', 'Ricomincia');
   $('train').textContent = running ? tt('Pause', 'Pausa') : tt('Play', 'Avvia');
   $('sample').textContent = sampling ? tt('Stop', 'Ferma') : tt('Sample', 'Campiona');
@@ -330,3 +330,7 @@ onLang(() => { labels(); draw(); });
 palette();
 labels();
 reset();
+// the canvases at the resolution of the screen, the charts laid out at the
+// width they are shown (src/hidpi.js)
+for (const id of ['coef', 'lossc']) hidpi($(id), draw);
+for (const id of ['fwd', 'field', 'rev']) hidpi($(id), draw, { mode: 'sharp' });

@@ -5,12 +5,12 @@
 // lp3-core.js, checked against vertex enumeration by tests/lp3d.html.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=1f1075b';
-import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=1f1075b';
-import { setTex } from './tex.js?v=1f1075b';
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=3b9fbc1';
+import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=3b9fbc1';
+import { setTex } from './tex.js?v=3b9fbc1';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(3));
 const vec = x => `(${x.map(fmt).join(', ')})`;
@@ -241,7 +241,7 @@ function show() {
     $('info').textContent = k === 0
       ? t('The analytic center: the maximum of the sum of the logarithms of the slacks, where μ is infinite.', 'Il centro analitico: il massimo della somma dei logaritmi degli scarti, dove μ è infinito.')
       : t(`μ = ${p.mu.toExponential(2)}, x = ${vec(p.x.map(v => +v.toFixed(4)))}; each iteration multiplies μ by 0.6 and recenters with Newton's method.`,
-        `μ = ${p.mu.toExponential(2)}, x = ${vec(p.x.map(v => +v.toFixed(4)))}; ogni iterazione moltiplica μ per 0.6 e ricentra con il metodo di Newton.`);
+        `μ = ${p.mu.toExponential(2)}, x = ${vec(p.x.map(v => +v.toFixed(4)))}; ogni iterazione moltiplica μ per 0,6 e ricentra con il metodo di Newton.`);
     $('dual').textContent = k === 0 ? '' : t(`Dual estimate y = ${vec(p.y.map(v => +v.toFixed(4)))}; it is feasible all along and reaches the optimal dual as μ goes to 0.`,
       `Stima duale y = ${vec(p.y.map(v => +v.toFixed(4)))}; è ammissibile lungo tutto il cammino e raggiunge il duale ottimo quando μ tende a 0.`);
     $('pval').textContent = p.z.toFixed(4);
@@ -259,7 +259,6 @@ for (const [key, v] of Object.entries(instances)) $('inst').append(new Option(v.
 const optWords = { simplex: ['Simplex', 'Simplesso'], ipm: ['Interior point (barrier)', 'Punto interno (barriera)'],
   dantzig: ['Dantzig (largest reduced cost)', 'Dantzig (costo ridotto più grande)'], bland: ['Bland (smallest index)', 'Bland (indice più piccolo)'] };
 function words() {
-  document.title = t('LP in 3D', 'PL in 3D');
   for (const o of $('inst').options) o.textContent = t(instances[o.value].label, instances[o.value].it);
   for (const o of [...$('mode').options, ...$('rule').options]) o.textContent = t(...optWords[o.value]);
   $('play').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');

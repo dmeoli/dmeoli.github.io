@@ -4,7 +4,7 @@
 // numeral as a signed distance (engraved numbers). No DOM: the models run in
 // workers.
 
-import { Grow, mesh } from '../../print/index.js?v=1f1075b';
+import { Grow, mesh } from '../../print/index.js?v=3b9fbc1';
 
 // mulberry32: the same seed gives the same sequence on every browser
 export function rng(seed) {

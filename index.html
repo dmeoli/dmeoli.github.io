@@ -707,6 +707,7 @@ footer {
   content: ""; position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%;
   background: var(--gold); box-shadow: 0 0 0 2px var(--tone-2);
 }
+.chat-down .chat-avatar::after { background: var(--ink-soft); opacity: .5; }
 .chat-who { display: grid; gap: 1px; margin-right: auto; min-width: 0; }
 .chat-who b { font-weight: 500; color: var(--title); }
 .chat-status { font-family: var(--mono); font-size: var(--s-075); letter-spacing: .08em; color: var(--ink-soft); }
@@ -1932,7 +1933,7 @@ footer {
           <div class="text">
             <p class="num">02 / 05</p>
             <h3><a href="/ml/bio/hopfield/"><span data-l="en">Hopfield Networks</span><span data-l="it" lang="it">Reti di Hopfield</span></a></h3>
-            <p class="desc"><span data-l="en">Glyphs stored by the rule of Hebb and recalled from a corrupted cue, each update lowering the energy on a landscape drawn in three dimensions; the capacity breaking near 0.138 N; and the dense memory of Ramsauer and others, whose update is the attention of a transformer.</span><span data-l="it" lang="it">Glifi memorizzati con la regola di Hebb e richiamati da un indizio corrotto, con ogni aggiornamento che abbassa l'energia su un paesaggio disegnato in tre dimensioni; la capacità che crolla vicino a 0.138 N; e la memoria densa di Ramsauer e altri, il cui aggiornamento è l'attention di un transformer.</span></p>
+            <p class="desc"><span data-l="en">Glyphs stored by the rule of Hebb and recalled from a corrupted cue, each update lowering the energy on a landscape drawn in three dimensions; the capacity breaking near 0.138 N; and the dense memory of Ramsauer and others, whose update is the attention of a transformer.</span><span data-l="it" lang="it">Glifi memorizzati con la regola di Hebb e richiamati da un indizio corrotto, con ogni aggiornamento che abbassa l'energia su un paesaggio disegnato in tre dimensioni; la capacità che crolla vicino a 0,138 N; e la memoria densa di Ramsauer e altri, il cui aggiornamento è l'attention di un transformer.</span></p>
             <ul class="tags"><li><span data-l="en">Energy</span><span data-l="it" lang="it">Energia</span></li><li><span data-l="en">Capacity</span><span data-l="it" lang="it">Capacità</span></li><li><span data-l="en">Attention</span><span data-l="it" lang="it">Attention</span></li></ul>
             <a class="go" href="/ml/bio/hopfield/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
@@ -2853,7 +2854,7 @@ Decomposition methods and solvers for large-scale
           <div class="text">
             <p class="num">08 / 15</p>
             <h3><a href="/forms/fantasy/slime-den/"><span data-l="en">A Slime Den</span><span data-l="it" lang="it">La tana degli slime</span></a></h3>
-            <p class="desc"><span data-l="en">The transport network of the slime mold grown by the agents of Jones (2010) between crystals, raised as a relief at least 1.5 mm wide, with slimes made of metaballs (Blinn 1982) sitting on it; the agents run in the browser and the den is printed in one piece.</span><span data-l="it" lang="it">La rete di trasporto della muffa mucillaginosa cresciuta dagli agenti di Jones (2010) fra cristalli, in rilievo largo almeno 1.5 mm, con slime fatti di metaball (Blinn 1982) sopra; gli agenti girano nel browser e la tana si stampa in un pezzo.</span></p>
+            <p class="desc"><span data-l="en">The transport network of the slime mold grown by the agents of Jones (2010) between crystals, raised as a relief at least 1.5 mm wide, with slimes made of metaballs (Blinn 1982) sitting on it; the agents run in the browser and the den is printed in one piece.</span><span data-l="it" lang="it">La rete di trasporto della muffa mucillaginosa cresciuta dagli agenti di Jones (2010) fra cristalli, in rilievo largo almeno 1,5 mm, con slime fatti di metaball (Blinn 1982) sopra; gli agenti girano nel browser e la tana si stampa in un pezzo.</span></p>
             <ul class="tags"><li>Physarum</li><li><span data-l="en">Agents</span><span data-l="it" lang="it">Agenti</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
             <a class="go" href="/forms/fantasy/slime-den/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -3677,6 +3678,8 @@ Decomposition methods and solvers for large-scale
     // scene where they are seen at work
     var RUN = {
       'SMSpp-Project': { section: 'optimization' },
+      'vernacvla-italiae': { scene: 'https://vernacvla-italiae.github.io' },
+      aimacode: { section: 'games' },
       PBeFS: { section: 'games', tab: 'search' },
       BeerEX: { section: 'experts', tab: 'beerex' },
       PESAD: { section: 'experts', tab: 'pesad' },
@@ -3689,7 +3692,8 @@ Decomposition methods and solvers for large-scale
         var a = el('a', '', l === 'it' ? 'Guardalo girare' : 'See it run');
         a.setAttribute('data-l', l);
         if (l === 'it') a.lang = 'it';
-        if (r.scene) { a.href = r.scene; a.setAttribute('data-scene', name); }
+        if (/^https:/.test(r.scene)) a.href = r.scene;
+        else if (r.scene) { a.href = r.scene; a.setAttribute('data-scene', name); }
         else {
           // the tab by its slug in the language of the link, as the tabs
           // write it (the label of its button)
@@ -4684,12 +4688,12 @@ Decomposition methods and solvers for large-scale
                it: 'Ciao, sono PESAD. Ti chiedo di ci\u00f2 che provi e da quando, seguendo i criteri del DSM-5-TR, una domanda alla volta: disturbi del neurosviluppo, d\u2019ansia, ossessivo-compulsivi e correlati a traumi.' }
     };
     var T = {
-      en: { online: 'online', typing: 'thinking…', why: 'Why do you ask?', again: 'Start again',
+      en: { online: 'online', offline: 'not reachable', typing: 'thinking…', why: 'Why do you ask?', again: 'Start again',
             down: 'The service is waking up or not reachable: try again in a moment.', retry: 'Retry',
             done: 'consultation complete', step: 'question ', reasons: 'Why these?',
             scale: ['not at all', 'a little', 'partly', 'mostly', 'completely'],
             how: 'How true is it?', send: 'Answer' },
-      it: { online: 'in linea', typing: 'sta pensando…', why: 'Perché me lo chiedi?', again: 'Ricomincia',
+      it: { online: 'in linea', offline: 'non raggiungibile', typing: 'sta pensando…', why: 'Perché me lo chiedi?', again: 'Ricomincia',
             down: 'Il servizio si sta svegliando o non risponde: riprova fra un momento.', retry: 'Riprova',
             done: 'consultazione conclusa', step: 'domanda ', reasons: 'Perch\u00e9 queste?',
             scale: ['per niente', 'poco', 'in parte', 'abbastanza', 'del tutto'],
@@ -4716,7 +4720,10 @@ Decomposition methods and solvers for large-scale
           bar = box.querySelector('.chat-progress i'), backend = box.querySelector('.backend'),
           undo = box.querySelector('.undo'), answers = [], groups = [], seed = null, busy = false, started = false, maxStep = 1;
 
-      function setStatus(k) { status.textContent = T[lang()][k]; }
+      function setStatus(k) {
+        status.textContent = T[lang()][k];
+        box.classList.toggle('chat-down', k === 'offline');
+      }
       /* once the reader has answered, the page scrolls just enough to show
          the options under the newest message, never past the top of it */
       var touched = false;
@@ -4877,7 +4884,7 @@ Decomposition methods and solvers for large-scale
         b.addEventListener('click', function () { refocus = document.activeElement === b; step(list, cert, n); });
         opts.appendChild(b);
         if (refocus) { b.focus({ preventScroll: true }); refocus = false; }
-        setStatus('online'); busy = false;
+        setStatus('offline'); busy = false;
       }
       function step(list, cert, n) {
         busy = true;

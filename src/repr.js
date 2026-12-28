@@ -11,14 +11,15 @@
 // probe from its previous weights, so that the picture moves continuously.
 // All the work is done in slices, within a time budget per animation frame.
 
-import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=1f1075b';
-import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=1f1075b';
-import { makeSet } from './convdata.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { N } from './convnet.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=3b9fbc1';
+import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=3b9fbc1';
+import { makeSet } from './convdata.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { N } from './convnet.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { view: 'tsne', perp: 30, hid: '64-32', lr: 0.003, seed: 1, marks: 'dots' };
 const CHOICES = { view: ['tsne', 'pca', 'probe'], hid: ['32-16', '64-32', '128-64'], marks: ['dots', 'digits'] };
@@ -358,7 +359,7 @@ function drawBars() {
   });
   if (netAcc !== null) {
     ctx.strokeStyle = P.ink; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(left, y(netAcc)); ctx.lineTo(W, y(netAcc)); ctx.stroke(); ctx.setLineDash([]);
-    const lab = t(`network itself ${(100 * netAcc).toFixed(1)}%`, `la rete stessa ${(100 * netAcc).toFixed(1)}%`);
+    const lab = t(`network itself ${(100 * netAcc).toFixed(1)}%`, `la rete stessa ${String((100 * netAcc).toFixed(1)).replace('.', ',')}%`);
     ctx.textAlign = 'end'; ctx.fillStyle = P.ink; ctx.fillText(lab, W - 2, 10);
     ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(W - 2 - ctx.measureText(lab).width - 34, 6); ctx.lineTo(W - 2 - ctx.measureText(lab).width - 8, 6); ctx.stroke(); ctx.setLineDash([]);
   }
@@ -376,7 +377,7 @@ function drawPad() {
   const top = [...f.prob.keys()].sort((a, b) => f.prob[b] - f.prob[a]).slice(0, 3);
   $('padnote').textContent = (truth === null ? '' : t(`A held-out ${truth}. `, `Un ${truth} tenuto da parte. `)) +
     t(`The network of epoch ${layers[1].epoch ?? 0} reads it as ${top[0]} (probability ${f.prob[top[0]].toFixed(2)}), then ${top[1]} (${f.prob[top[1]].toFixed(2)}) and ${top[2]} (${f.prob[top[2]].toFixed(2)}).`,
-      `La rete dell'epoca ${layers[1].epoch ?? 0} la legge come ${top[0]} (probabilità ${f.prob[top[0]].toFixed(2)}), poi ${top[1]} (${f.prob[top[1]].toFixed(2)}) e ${top[2]} (${f.prob[top[2]].toFixed(2)}).`);
+      `La rete dell'epoca ${layers[1].epoch ?? 0} la legge come ${top[0]} (probabilità ${String(f.prob[top[0]].toFixed(2)).replace('.', ',')}), poi ${top[1]} (${String(f.prob[top[1]].toFixed(2)).replace('.', ',')}) e ${top[2]} (${String(f.prob[top[2]].toFixed(2)).replace('.', ',')}).`);
 }
 
 // ------------------------------------------------------------------ everything
@@ -396,10 +397,10 @@ function draw() {
   else {
     msg = t(`Epoch ${epoch}: the network classifies ${netAcc === null ? '…' : (100 * netAcc).toFixed(1) + '%'} of the 500 held-out digits`,
       `Epoca ${epoch}: la rete classifica ${netAcc === null ? '…' : (100 * netAcc).toFixed(1) + '%'} delle 500 cifre tenute da parte`) +
-      (lossAvg === null ? '' : t(` (training loss ${lossAvg.toFixed(3)})`, ` (loss di addestramento ${lossAvg.toFixed(3)})`)) +
+      (lossAvg === null ? '' : t(` (training loss ${lossAvg.toFixed(3)})`, ` (loss di addestramento ${String(lossAvg.toFixed(3)).replace('.', ',')})`)) +
       t(`; the maps show the activations of epoch ${layers[1].epoch ?? 0}`, `; le mappe mostrano le attivazioni dell'epoca ${layers[1].epoch ?? 0}`);
     if (S.view === 'tsne' && T && still.matches && !done(layers[2])) msg += t(', t-SNE being computed', ', t-SNE in calcolo');
-    else if (S.view === 'tsne' && T) msg += t(`, t-SNE at iteration ${T.iter}`, `, t-SNE all'iterazione ${T.iter}`) + (layers[2].kl === null ? '' : t(` with KL ${layers[2].kl.toFixed(3)} in hidden 2`, ` con KL ${layers[2].kl.toFixed(3)} nello strato nascosto 2`));
+    else if (S.view === 'tsne' && T) msg += t(`, t-SNE at iteration ${T.iter}`, `, t-SNE all'iterazione ${T.iter}`) + (layers[2].kl === null ? '' : t(` with KL ${layers[2].kl.toFixed(3)} in hidden 2`, ` con KL ${String(layers[2].kl.toFixed(3)).replace('.', ',')} nello strato nascosto 2`));
     if (S.view === 'probe') msg += t(', the probe classifying in 2D ', ', la sonda che classifica in 2D ') + `${layers.map((L2, l) => `${NAMES[l]} ${!(L2.pAcc >= 0) ? '…' : (100 * L2.pAcc).toFixed(0) + '%'}`).join(', ')}` + t(' of the 500', ' dei 500');
     if (S.view === 'pca') msg += t(`, ${what} keeping ${layers.map(L2 => L2.pca ? (100 * (L2.pca.lambda[0] + L2.pca.lambda[1]) / L2.pca.tr).toFixed(0) + '%' : '…').join(', ')} of the variance`,
       `, con ${what} che conserva ${layers.map(L2 => L2.pca ? (100 * (L2.pca.lambda[0] + L2.pca.lambda[1]) / L2.pca.tr).toFixed(0) + '%' : '…').join(', ')} della varianza`);
@@ -466,7 +467,6 @@ for (let k = 0; k < 10; k++) { const li = document.createElement('li'), i = docu
 
 // the texts that are not in the page twice: title, buttons, options
 function labels() {
-  document.title = t('Representations playground', 'Laboratorio delle rappresentazioni');
   $('step').textContent = t('Step', 'Passo'); $('reset').textContent = t('Reset', 'Ricomincia');
   $('clear').textContent = t('Clear', 'Cancella');
   $('sample').textContent = t('Held-out digit', 'Cifra tenuta da parte');
@@ -478,4 +478,8 @@ onLang(() => { names(); labels(); maps.length = 0; dirty = true; });
 
 labels();
 reset();
+// the canvases at the resolution of the screen, the bars laid out at the
+// width they are shown (src/hidpi.js)
+hidpi($('bars'), () => { dirty = true; });
+hidpi($('nb'), () => { dirty = true; }, { mode: 'sharp' });
 requestAnimationFrame(frame);

@@ -6,11 +6,11 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=1f1075b';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=1f1075b';
-import { texClear, texSet, setTex } from './tex.js?v=1f1075b';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=3b9fbc1';
+import { texClear, texSet, setTex } from './tex.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };
 let p = null;   // a, b, c, d, P of the neuron on the screen
@@ -428,7 +428,6 @@ document.addEventListener('keydown', e => {
 });
 
 function words() {
-  document.title = tx('Izhikevich Neurons', 'Neuroni di Izhikevich');
   $('field').options[0].textContent = tx('shown', 'mostrato'); $('field').options[1].textContent = tx('hidden', 'nascosto');
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = playing ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

@@ -6,13 +6,13 @@
 // are trained together, with Adam on the same minibatches, on toy tasks generated in the page; the chain
 // of cells, the heat maps and the gradients are drawn from the real values.
 
-import { forward, rng, argmax } from './lstm-net.js?v=1f1075b';
-import { createRun } from './lstm-run.js?v=1f1075b';
-import { TASKS, sample } from './lstm-tasks.js?v=1f1075b';
-import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=1f1075b';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { forward, rng, argmax } from './lstm-net.js?v=3b9fbc1';
+import { createRun } from './lstm-run.js?v=3b9fbc1';
+import { TASKS, sample } from './lstm-tasks.js?v=3b9fbc1';
+import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { task: 'first', T: 20, H: 6, lr: 0.005, show: 'lstm', seed: 2, seq: 1, t: 20 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -117,7 +117,6 @@ const OPTS = {
   show: { lstm: ['LSTM', 'LSTM'], gru: ['GRU', 'GRU'], rnn: ['plain RNN', 'RNN semplice'] },
 };
 function words() {
-  document.title = tx('LSTM playground', 'Laboratorio LSTM');
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('train').textContent = timer ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

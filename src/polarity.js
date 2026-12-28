@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
-import { setTex } from './tex.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { setTex } from './tex.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const phi = (1 + Math.sqrt(5)) / 2;
@@ -194,7 +194,6 @@ for (const [k, s] of Object.entries(shapes)) $('shape').append(new Option(s.labe
 }
 // the words that depend on the language: title and options
 function words() {
-  document.title = t('Polarity playground', 'Laboratorio di polarità');
   for (const o of $('shape').options) o.textContent = t(shapes[o.value].label, shapes[o.value].it);
   for (const o of $('outer').options) o.textContent = o.value === 'P' ? t('P (the primal)', 'P (il primale)') : t('P° (the polar)', 'P° (il polare)');
 }

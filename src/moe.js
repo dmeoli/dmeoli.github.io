@@ -5,12 +5,12 @@
 // experts over the epochs. The colours are the tokens of style.css and the
 // --x0 ... --x7 of the page, read at every draw so that both themes work.
 
-import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { texClear, texSet } from './tex.js?v=1f1075b';
+import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { texClear, texSet } from './tex.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 
 // the presets: data sets on which the mixture has something to show
@@ -247,9 +247,9 @@ function report() {
   const h = hist.at(-1), f = h.f, K = M.K, eff = effective(f), big = f.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
   const used = f.filter(v => v >= 0.05).length, pc = v => `${(100 * v).toFixed(0)}%`;
   const lead = tx(`Epoch ${ep}: test loss ${h.test.toFixed(4)}${h.acc !== null ? `, test accuracy ${pc(h.acc)}` : ''}. `,
-                  `Epoca ${ep}: loss di test ${h.test.toFixed(4)}${h.acc !== null ? `, accuratezza di test ${pc(h.acc)}` : ''}. `);
+                  `Epoca ${ep}: loss di test ${String(h.test.toFixed(4)).replace('.', ',')}${h.acc !== null ? `, accuratezza di test ${pc(h.acc)}` : ''}. `);
   const load = tx(`The router sends the largest share of the training points, ${pc(big[0][0])}, to expert ${big[0][1] + 1}; ${used} of the ${K} experts receive at least 5% of them, and the effective number of experts \\(e^{H(f)}\\) is ${eff.toFixed(2)} of ${K}.`,
-                  `Il router manda la quota più grande dei punti di addestramento, ${pc(big[0][0])}, all'esperto ${big[0][1] + 1}; ${used} dei ${K} esperti ne ricevono almeno il 5%, e il numero effettivo di esperti \\(e^{H(f)}\\) è ${eff.toFixed(2)} su ${K}.`);
+                  `Il router manda la quota più grande dei punti di addestramento, ${pc(big[0][0])}, all'esperto ${big[0][1] + 1}; ${used} dei ${K} esperti ne ricevono almeno il 5%, e il numero effettivo di esperti \\(e^{H(f)}\\) è ${String(eff.toFixed(2)).replace('.', ',')} su ${K}.`);
   const el = $('rep'), s = lead + load;
   if (el.dataset.s === s) return;
   texClear(el); el.textContent = s; el.dataset.s = s; texSet(el);
@@ -326,7 +326,6 @@ document.addEventListener('keydown', e => {
 
 // the texts that the page cannot hold twice
 function words() {
-  document.title = tx('Mixture of Experts', 'Mixture of experts');
   const O = {
     expert: { linear: ['linear', 'lineare'], mlp: ['MLP, 4 tanh units', 'MLP, 4 unità tanh'] },
     router: { linear: ['linear', 'lineare'], mlp: ['MLP, 8 tanh units', 'MLP, 8 unità tanh'] },

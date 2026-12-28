@@ -11,7 +11,7 @@
 // Tile(sqrt 3, 1) the turtle, Tile(1, 1) with curved edges the Spectre.
 // The substitution follows the reference code of C. S. Kaplan (2023).
 
-import { extrudePolygon, merge, transform, circle, signedArea, Layers, triangulate } from '../../print/index.js?v=1f1075b';
+import { extrudePolygon, merge, transform, circle, signedArea, Layers, triangulate } from '../../print/index.js?v=3b9fbc1';
 
 /* ----------------------------------------- exact points of Z[zeta] -- */
 

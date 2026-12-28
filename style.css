@@ -270,6 +270,12 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 :root:not([data-lang="it"]) [data-l="it"], :root[data-lang="it"] [data-l="en"] { display: none !important; }
 /* a canvas used from the keyboard (src/keycanvas.js) shows the focus */
 canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the way past the bar and the index to the scene, seen when focused */
+.skip { position: absolute; left: 16px; top: 8px; z-index: 5; transform: translateY(-300%);
+  padding: 4px 12px; background: var(--panel); color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; font: 12px 'IBM Plex Mono', monospace; letter-spacing: .06em; text-decoration: none; }
+.skip:focus { transform: none; }
+.skip-to:focus { outline: none; }
 /* the bar of a scene opened on its own: back to the site, language, theme */
 .scenebar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -8px 0 8px;
   font: 12px 'IBM Plex Mono', monospace; color: var(--ink-soft); }

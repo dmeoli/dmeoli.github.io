@@ -8,10 +8,10 @@
 // of after all of them. The cost of every method is counted in calls to the
 // oracle of one component.
 
-import { maxOfMin } from './problems/lagrangian1d.js?v=1f1075b';
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { maxOfMin } from './problems/lagrangian1d.js?v=3b9fbc1';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -249,7 +249,6 @@ function draw() {
 for (const [k, v] of Object.entries(instances)) $('inst').append(new Option(v.label, k));
 // the language: the title, the names of the instances, the buttons, the drawings
 function texts() {
-  document.title = t('Components playground', 'Laboratorio delle componenti');
   for (const o of $('inst').options) o.textContent = instances[o.value].label;
   $('play').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');
   $('step').textContent = t('Step', 'Passo');

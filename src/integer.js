@@ -4,10 +4,10 @@
 // polygon, the tree is linked to the plane. Cuts: the facets of the integer
 // hull that separate the current continuous optimum, i.e., the best cuts.
 
-import { hull } from './problems/lagrangian1d.js?v=1f1075b';
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { hull } from './problems/lagrangian1d.js?v=3b9fbc1';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -261,7 +261,7 @@ function drawTree() {
     g.setAttribute('role', 'button');
     g.setAttribute('aria-pressed', n.id === selected ? 'true' : 'false');
     g.setAttribute('aria-label', `${nodeName(n)}: ${t(n.status, statusWords[n.status] || n.status)}`
-      + (n.sol ? t(`, bound ${n.sol.value.toFixed(1)}`, `, bound ${n.sol.value.toFixed(1)}`) : t(', empty', ', vuoto')));
+      + (n.sol ? t(`, bound ${n.sol.value.toFixed(1)}`, `, bound ${String(n.sol.value.toFixed(1)).replace('.', ',')}`) : t(', empty', ', vuoto')));
     g.dataset.node = n.id;
     g.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -313,7 +313,7 @@ function eventText() {
 function draw() {
   drawPlane(); drawTree();
   const n = nodes[selected];
-  $('node').textContent = mode === 'bb' ? `${nodeName(n)}: ${t(n.status, statusWords[n.status])}` + (n.sol ? t(`, bound ${n.sol.value.toFixed(3)} at (${n.sol.x.map(v => v.toFixed(2))})`, `, bound ${n.sol.value.toFixed(3)} in (${n.sol.x.map(v => v.toFixed(2))})`) : '') : '';
+  $('node').textContent = mode === 'bb' ? `${nodeName(n)}: ${t(n.status, statusWords[n.status])}` + (n.sol ? t(`, bound ${n.sol.value.toFixed(3)} at (${n.sol.x.map(v => v.toFixed(2))})`, `, bound ${String(n.sol.value.toFixed(3)).replace('.', ',')} in (${n.sol.x.map(v => v.toFixed(2))})`) : '') : '';
   $('event').textContent = eventText();
   $('inc').textContent = incumbent ? incumbent.value.toFixed(3) : '–';
   $('zlp').textContent = lp(I.poly, I.c).value.toFixed(3);
@@ -328,7 +328,6 @@ const optWords = { bb: ['Branch and bound', 'Branch and bound'], gomory: ['Gomor
   cuts: ['Cutting planes (hull facets)', 'Piani di taglio (faccette dell\'inviluppo)'], cover: ['Cover cuts (binary)', 'Tagli di copertura (binari)'],
   best: ['best bound', 'miglior bound'], depth: ['depth first', 'in profondità'] };
 function words() {
-  document.title = t('Integer playground', 'Laboratorio di programmazione intera');
   for (const o of $('inst').options) o.textContent = t(instances[o.value].label, instances[o.value].it);
   for (const o of [...$('mode').options, ...$('rule').options]) o.textContent = t(...optWords[o.value]);
   $('play').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');

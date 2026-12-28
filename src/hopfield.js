@@ -8,16 +8,16 @@
 // capacity is measured on random patterns, adding them one at a time.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 import {
   N, KEYS, glyph, rng, corrupt, randomPattern, hebbian, projection, energy, update, permutation,
   overlaps, denseUpdate, denseEnergy, recallClassical, recallDense, plane, dot,
-} from './hopfield-model.js?v=1f1075b';
-import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=1f1075b';
+} from './hopfield-model.js?v=3b9fbc1';
+import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const GLYPHS = Object.fromEntries(KEYS.map(k => [k, glyph(k)]));
 const S = { net: 'hebb', noise: 0.1, lb: -0.7, stored: 'IQVXZ', cue: 'Q', seed: 1 };
@@ -106,9 +106,9 @@ function report(w) {
     const L = run.last, r = Math.floor(L.i / 12) + 1, c = (L.i % 12) + 1;
     s = L.flipped
       ? tx(`Update ${run.t}: the neuron in row ${r}, column ${c} has local field h = ${L.h.toFixed(3)} and flips from ${L.old} to ${L.v}, so the energy drops by 2|h| = ${(-L.dE).toFixed(3)}.`,
-        `Aggiornamento ${run.t}: il neurone di riga ${r}, colonna ${c} ha campo locale h = ${L.h.toFixed(3)} e passa da ${L.old} a ${L.v}, così l'energia scende di 2|h| = ${(-L.dE).toFixed(3)}.`)
+        `Aggiornamento ${run.t}: il neurone di riga ${r}, colonna ${c} ha campo locale h = ${String(L.h.toFixed(3)).replace('.', ',')} e passa da ${L.old} a ${L.v}, così l'energia scende di 2|h| = ${String((-L.dE).toFixed(3)).replace('.', ',')}.`)
       : tx(`Update ${run.t}: the neuron in row ${r}, column ${c} has local field h = ${L.h.toFixed(3)}, of the same sign as its state, and stays; the energy does not change.`,
-        `Aggiornamento ${run.t}: il neurone di riga ${r}, colonna ${c} ha campo locale h = ${L.h.toFixed(3)}, dello stesso segno del suo stato, e non cambia; l'energia non cambia.`);
+        `Aggiornamento ${run.t}: il neurone di riga ${r}, colonna ${c} ha campo locale h = ${String(L.h.toFixed(3)).replace('.', ',')}, dello stesso segno del suo stato, e non cambia; l'energia non cambia.`);
   } else if (!run.done) {
     s = tx(`Update ${run.t}: the softmax puts ${f(Math.max(...run.last.p))} of its weight on ${keys[best]}, and the new state is the average of the stored glyphs with these weights.`,
       `Aggiornamento ${run.t}: la softmax mette ${f(Math.max(...run.last.p))} del suo peso su ${keys[best]}, e il nuovo stato è la media dei glifi memorizzati con questi pesi.`);
@@ -326,7 +326,6 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 onTheme(() => { if (run) { draw(); drawCap(); } });
 const OPTS = { net: { hebb: ['classical, Hebbian rule', 'classica, regola di Hebb'], proj: ['classical, projection rule', 'classica, regola di proiezione'], dense: ['dense (modern)', 'densa (moderna)'] } };
 function words() {
-  document.title = tx('Hopfield Networks', 'Reti di Hopfield');
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = timer ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

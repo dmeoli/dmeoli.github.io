@@ -15,8 +15,8 @@
 // column or box of a Sudoku, the groups and clues of Zebra(), the runs of
 // Kakuro and of the crossword, the columns of a cryptarithm.
 
-import { t } from '../i18n.js?v=1f1075b';
-import { maps } from './ownrun.js?v=1f1075b';
+import { t } from '../i18n.js?v=3b9fbc1';
+import { maps } from './ownrun.js?v=3b9fbc1';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };

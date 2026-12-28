@@ -5,9 +5,9 @@
 // near commensurabilities of the periods come from the continued fraction of
 // their ratio. Positions from Astronomy Engine in the ecliptic of J2000.
 
-import * as S from './core.js?v=1f1075b';
-import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=1f1075b';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=1f1075b';
+import * as S from './core.js?v=3b9fbc1';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=3b9fbc1';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=3b9fbc1';
 
 const W = 400, C = W / 2;
 const START = Date.UTC(2020, 0, 1);
@@ -55,7 +55,7 @@ function drawGeo(u) {
   if (j >= 0) el('circle', { cx: ev[j][0], cy: ev[j][1], r: 9, class: 's-gold-l' }, svg);
   el('circle', { cx: C, cy: C, r: 5, class: 's-earth' }, svg);
   el('circle', { cx: X(sm[k]), cy: Y(sm[k]), r: 4.5, class: 's-planet' }, svg);
-  el('text', { x: 8, y: W - 10, class: 's-lab' }, svg, t(`rings every ${(rmax / 4).toFixed(2)} AU`, `anelli ogni ${(rmax / 4).toFixed(2)} UA`));
+  el('text', { x: 8, y: W - 10, class: 's-lab' }, svg, t(`rings every ${(rmax / 4).toFixed(2)} AU`, `anelli ogni ${String((rmax / 4).toFixed(2)).replace('.', ',')} UA`));
 }
 
 function drawHelio(u) {

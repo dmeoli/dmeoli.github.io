@@ -4,10 +4,10 @@
 // every stage, and the print panel.
 
 import * as THREE from 'three';
-import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
-import { createView, workerBuilder } from '../mathematics/view.js?v=1f1075b';
-import { pieceFaces, DIRS, DIRNAMES, fileName } from './model.js?v=1f1075b';
+import { t, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3b9fbc1';
+import { createView, workerBuilder } from '../mathematics/view.js?v=3b9fbc1';
+import { pieceFaces, DIRS, DIRNAMES, fileName } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -17,7 +17,7 @@ const SPEC = {
   seed: { def: 1, min: 1, max: 99999, int: true },
 };
 const state = readState(SPEC);
-const MODEL = new URL('./model.js?v=1f1075b', import.meta.url).href;
+const MODEL = new URL('./model.js?v=3b9fbc1', import.meta.url).href;
 
 const view = createView($('stage'), { eye: [1.1, -1.5, 1.0] });
 const build = workerBuilder(() => view.status(t('searching', 'ricerca')));

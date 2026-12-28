@@ -4,10 +4,10 @@
 // side, as the contour and the 3D plots of optiml; one iteration index drives
 // both, and a click on the map moves the start.
 
-import { proxMax } from './problems/lagrangian2d.js?v=1f1075b';
-import { createSurface, niceTicks, fmt } from './learning3d.js?v=1f1075b';
-import { t as tr, onLang } from './i18n.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
+import { proxMax } from './problems/lagrangian2d.js?v=3b9fbc1';
+import { createSurface, niceTicks, fmt } from './learning3d.js?v=3b9fbc1';
+import { t as tr, onLang } from './i18n.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 
@@ -514,7 +514,6 @@ function texts() {
   $('play').textContent = playing ? tr('Pause', 'Pausa') : tr('Play', 'Avvia');
   $('step').textContent = tr('Step', 'Passo'); $('reset').textContent = tr('Reset', 'Ricomincia');
   fsTexts();
-  document.title = tr('Learning playground', 'Laboratorio di apprendimento');
 }
 for (const [key, f] of Object.entries(functions)) $('fn').append(new Option(label(f), key, false, key === Fname));
 function useLr() { params.lr = F.lr; $('lr').value = F.lr; $('lrOut').textContent = F.lr; }

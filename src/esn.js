@@ -8,11 +8,11 @@
 // the page with Adam on the same set.
 
 import { BENCH, DESIGN, makeTask, makeReservoir, runReservoir, echoDistance, gram, cholesky, cholSolve, predict, errors,
-  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=1f1075b';
-import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=1f1075b';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
+  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=3b9fbc1';
+import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 // the hyperparameters the lab selected (esn_*_hyperparams_immse.txt and the
 // files of LAB3_1), and the test MSE it reports; the full NARMA10 has no lab run
@@ -89,7 +89,7 @@ function memory() {
   const id = ++mcId;
   if (mcWorker === null) {
     try {
-      mcWorker = new Worker(new URL('./esn-mc-worker.js?v=1f1075b', import.meta.url), { type: 'module' });
+      mcWorker = new Worker(new URL('./esn-mc-worker.js?v=3b9fbc1', import.meta.url), { type: 'module' });
       mcWorker.onmessage = e => { if (e.data.id === mcId) { mc = e.data.mc; mcKey = ''; drawMemory(); } };
       mcWorker.onerror = () => { mcWorker = false; mcKey = ''; if (!mc) memory(); };
     } catch (e) { mcWorker = false; }
@@ -161,7 +161,7 @@ function drawMemory() {
   drawMC($('mc'), mc);
   const tot = mc.reduce((s, v) => s + v, 0);
   $('mctxt').textContent = tx(`Total memory capacity ${tot.toFixed(1)} over ${mc.length - 1} delays, against the bound N = ${S.N}.`,
-    `Capacità di memoria totale ${tot.toFixed(1)} su ${mc.length - 1} ritardi, contro il limite N = ${S.N}.`);
+    `Capacità di memoria totale ${String(tot.toFixed(1)).replace('.', ',')} su ${mc.length - 1} ritardi, contro il limite N = ${S.N}.`);
 }
 function drawComparison() {
   if (!err) return;
@@ -234,7 +234,6 @@ document.addEventListener('keydown', e => {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 100); });
 onTheme(() => draw());
 function words() {
-  document.title = tx('Echo State Networks', 'Echo state network');
   for (const op of $('bench').options) op.textContent = tx(...BENCH[op.value].name);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = playing ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

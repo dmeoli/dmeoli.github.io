@@ -5,7 +5,7 @@
 // gradients of a layer-2 channel (feature visualization), of a class score
 // (saliency) and of the loss (adversarial examples) are also given.
 
-import { rng } from './nn.js?v=1f1075b';
+import { rng } from './nn.js?v=3b9fbc1';
 
 export const N = 20, P1 = N / 2, P2 = N / 4, NC = 10;
 export const PARAMS = ['w1', 'b1', 'w2', 'b2', 'wd', 'bd'];

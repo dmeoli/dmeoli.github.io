@@ -9,14 +9,15 @@
 // show its attention matrices, the lines from each prediction to the tokens
 // it reads, and q, k, v and the scores of one query.
 
-import { createModel } from './attention-model.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
-import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=1f1075b';
-import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=1f1075b';
-import { rng } from './nn.js?v=1f1075b';
-import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { createModel } from './attention-model.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
+import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=3b9fbc1';
+import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=3b9fbc1';
+import { rng } from './nn.js?v=3b9fbc1';
+import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const D = 24, MAXSTEPS = 4000;
 const S = { task: 'reverse', n: 6, layers: 1, heads: 2, causal: 1, ln: 1, lr: 0.003, seed: 1, x: '' };
@@ -76,7 +77,7 @@ function draw() {
   drawCurves($('curves2'), hist, pal);
   const last = hist.at(-1), ok = gen.preds.every(p => p.token === p.target);
   $('status').textContent = t(`Token accuracy ${(100 * last.acc).toFixed(1)}% on 200 held-out examples (teacher forcing), loss ${last.loss.toFixed(3)}, after ${steps} steps of Adam`,
-    `Accuratezza sui token ${(100 * last.acc).toFixed(1)}% su 200 esempi tenuti da parte (teacher forcing), loss ${last.loss.toFixed(3)}, dopo ${steps} passi di Adam`) +
+    `Accuratezza sui token ${String((100 * last.acc).toFixed(1)).replace('.', ',')}% su 200 esempi tenuti da parte (teacher forcing), loss ${String(last.loss.toFixed(3)).replace('.', ',')}, dopo ${steps} passi di Adam`) +
     (S.task === 'recall' && S.layers === 1 ? t('; with one layer the query cannot reach the token after its earlier copy.', '; con uno strato la query non può raggiungere il token che segue la sua copia precedente.') : '.');
   $('steps').textContent = steps;
   const pred = gen.preds.map(p => p.token === p.target ? label(p.token) : `<span class="bad">${label(p.token)}</span>`).join(' ');
@@ -168,7 +169,6 @@ onTheme(() => draw());
 
 // the texts that are not in the page twice: title, buttons, options
 function texts() {
-  document.title = t('Attention playground', "Laboratorio dell'attention");
   $('step').textContent = t('Step', 'Passo'); $('reset').textContent = t('Reset', 'Ricomincia');
   $('train').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');
   $('random').textContent = t('Random', 'Casuale');
@@ -183,3 +183,7 @@ onLang(() => { texts(); draw(); });
 texts();
 reset();
 save();
+// the canvases at the resolution of the screen, the charts laid out at the
+// width they are shown (src/hidpi.js)
+for (const id of ['example', 'qkv', 'thumbs', 'curves2']) hidpi($(id), draw);
+hidpi($('big'), draw, { ratio: true });

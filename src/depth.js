@@ -5,13 +5,13 @@
 // is trained in the page on a data set of the TensorFlow Playground, and for
 // every layer the page draws its activations and the gradient of its weights.
 
-import { createRun, DATA } from './depth-run.js?v=1f1075b';
+import { createRun, DATA } from './depth-run.js?v=3b9fbc1';
 const DATA_IT = { circle: 'Cerchio', xor: 'XOR', gauss: 'Gaussiane', spiral: 'Spirale' };
-import { INITS } from './depth-net.js?v=1f1075b';
-import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=1f1075b';
-import { t as tr, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { INITS } from './depth-net.js?v=3b9fbc1';
+import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=3b9fbc1';
+import { t as tr, onLang, onTheme } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', depth: 20, width: 12, act: 'tanh', init: 'naive', norm: 'none', res: 0, opt: 'adam', lr: 0.01, seed: 1 };
 const S = { ...DEF };
@@ -88,7 +88,7 @@ function explain(m) {
   else if (Math.abs(e) < 1) ratio = tr('is of the same order as that of the last layer', "è dello stesso ordine di quello dell'ultimo strato");
   else ratio = tr(`is 10^${e.toFixed(0)} times that of layer ${d}`, `è 10^${e.toFixed(0)} volte quello dello strato ${d}`);
   let sat = '';
-  if (!S.res && S.act === 'tanh') sat = tr(`${pct(h, v => Math.abs(v) > 0.99)} of the units of layer ${d} are saturated (|h| > 0.99)`, `il ${pct(h, v => Math.abs(v) > 0.99)} delle unità dello strato ${d} è saturo (|h| > 0.99)`);
+  if (!S.res && S.act === 'tanh') sat = tr(`${pct(h, v => Math.abs(v) > 0.99)} of the units of layer ${d} are saturated (|h| > 0.99)`, `il ${pct(h, v => Math.abs(v) > 0.99)} delle unità dello strato ${d} è saturo (|h| > 0,99)`);
   else if (!S.res && S.act === 'sigmoid') sat = tr(`${pct(h, v => v < 0.01 || v > 0.99)} of the units of layer ${d} are saturated`, `il ${pct(h, v => v < 0.01 || v > 0.99)} delle unità dello strato ${d} è saturo`);
   else if (!S.res && S.act === 'relu') sat = tr(`${pct(h, v => v === 0)} of the outputs of layer ${d} are zero`, `il ${pct(h, v => v === 0)} delle uscite dello strato ${d} è nullo`);
   const sd = Math.sqrt(h.reduce((s, v) => s + v * v, 0) / h.length - (h.reduce((s, v) => s + v, 0) / h.length) ** 2);
@@ -144,7 +144,6 @@ function texts() {
   for (const b of document.querySelectorAll('.presets button')) b.textContent = tr(PRESETS[+b.dataset.k][0], PRESETS[+b.dataset.k][2]);
   $('train').textContent = timer ? tr('Pause', 'Pausa') : tr('Play', 'Avvia');
   $('step').textContent = tr('Step', 'Passo'); $('reset').textContent = tr('Reset', 'Ricomincia');
-  document.title = tr('Depth playground', 'Laboratorio della profondità');
 }
 texts();
 onLang(() => { texts(); draw(); });

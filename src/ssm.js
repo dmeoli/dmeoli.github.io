@@ -4,10 +4,10 @@
 // as a convolution, the HiPPO-LegS memory, and a selective SSM trained in the
 // page against a time-invariant one.
 
-import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=1f1075b';
-import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=1f1075b';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
+import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=3b9fbc1';
+import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : v.toFixed(4));
@@ -113,7 +113,7 @@ function draw2() {
   drawBasis($('basis'), { t, N: S2.N });
   $('herr').innerHTML = tx(
     `${S2.N} numbers hold the ${k} samples read up to t = ${t.toFixed(2)}; the error of the reconstruction is <b>${(100 * Math.sqrt(e / Math.max(s, 1e-12))).toFixed(1)}%</b> of the norm of the input.`,
-    `${S2.N} numeri tengono i ${k} campioni letti fino a t = ${t.toFixed(2)}; l'errore della ricostruzione è il <b>${(100 * Math.sqrt(e / Math.max(s, 1e-12))).toFixed(1)}%</b> della norma dell'ingresso.`);
+    `${S2.N} numeri tengono i ${k} campioni letti fino a t = ${String(t.toFixed(2)).replace('.', ',')}; l'errore della ricostruzione è il <b>${String((100 * Math.sqrt(e / Math.max(s, 1e-12))).toFixed(1)).replace('.', ',')}%</b> della norma dell'ingresso.`);
   $('tt').textContent = t.toFixed(2);
   $('Nv').textContent = S2.N;
 }
@@ -195,7 +195,6 @@ const OPTS = {
   hkind: { smooth: ['smooth', 'liscio'], steps: ['steps', 'a gradini'] },
 };
 function words() {
-  document.title = tx('State-Space Models', 'Modelli a spazio di stato');
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   for (const n of ['1', '2', '3']) { $('reset' + n).textContent = tx('Reset', 'Ricomincia'); $('step' + n).textContent = tx('Step', 'Passo'); }
   $('play1').textContent = timer1 ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

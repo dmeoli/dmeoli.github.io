@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onTheme, onLang } from '../../i18n.js?v=1f1075b';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
-import { KINDS, layout, numbering, solid, fileName, stableFaces } from './model.js?v=1f1075b';
+import { t, onTheme, onLang } from '../../i18n.js?v=3b9fbc1';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3b9fbc1';
+import { KINDS, layout, numbering, solid, fileName, stableFaces } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -154,7 +154,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'normal', it: 'normale' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=1f1075b', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
+    worker: { module: new URL('./model.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
     name: o => fileName({ ...opts(), ...o }),
     head: 'binary STL, millimetres, a fair die',
     object: 'fair die',

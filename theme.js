@@ -409,6 +409,22 @@
       '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' +
       '</button>';
     document.body.prepend(bar);
+    // for the keyboard: past the bar and the index of the scenes to the scene
+    // itself (its <main>, else what follows its heading), seen when focused;
+    // the hash is left alone, since it holds the state of the scene
+    var skip = document.createElement('a');
+    skip.className = 'skip'; skip.href = '#';
+    skip.innerHTML = '<span data-l="en">Skip to the scene</span><span data-l="it" lang="it">Vai alla scena</span>';
+    skip.addEventListener('click', function (e) {
+      var h = document.querySelector('body > header'),
+          t = document.querySelector('main') || (h && h.nextElementSibling);
+      e.preventDefault();
+      if (!t) return;
+      if (!t.hasAttribute('tabindex')) { t.setAttribute('tabindex', '-1'); t.classList.add('skip-to'); }
+      t.focus({ preventScroll: true });
+      t.scrollIntoView({ block: 'start' });
+    });
+    document.body.prepend(skip);
     function mark() {
       var l = root.getAttribute('data-lang'), th = bar.querySelector('.theme'),
           say = l === 'it' ? 'Tema scuro' : 'Dark theme';

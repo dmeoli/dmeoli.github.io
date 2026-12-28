@@ -6,12 +6,12 @@
 // raster of a chosen point, the loss and the firing rate. The colours are the
 // tokens of style.css, read at every drawing.
 
-import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=1f1075b';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=1f1075b';
-import { texClear, texSet } from './tex.js?v=1f1075b';
-import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
+import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=3b9fbc1';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=3b9fbc1';
+import { texClear, texSet } from './tex.js?v=3b9fbc1';
+import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', code: 'rate', T: 50, H: 16, read: 'count', lam: 0, lr: 0.01, seed: 1, k: 5,
   beta: 0.9, theta: 1, I: 0.25, sigma: 0.1, px: NaN, py: NaN };
@@ -395,7 +395,6 @@ const OPTS = {
   read: { count: ['spike count', 'conteggio degli impulsi'], membrane: ['membrane', 'membrana'] },
 };
 function words() {
-  document.title = tx('Spiking Networks', 'Reti a impulsi');
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = playing ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');

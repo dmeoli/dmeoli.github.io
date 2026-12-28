@@ -5,13 +5,13 @@
 // chosen among those of optiml, dropout during training, and a race of two
 // networks from the same weights.
 
-import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=1f1075b';
-import { texClear, texSet } from './tex.js?v=1f1075b';
-import { getV, landscape, project, at } from './landscape.js?v=1f1075b';
-import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=1f1075b';
-import { t as tr, onLang } from './i18n.js?v=1f1075b';
+import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=3b9fbc1';
+import { texClear, texSet } from './tex.js?v=3b9fbc1';
+import { getV, landscape, project, at } from './landscape.js?v=3b9fbc1';
+import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=3b9fbc1';
+import { t as tr, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const oname = o => tr(o.name, o.it ?? o.name);
 
 const $ = id => document.getElementById(id);
@@ -123,12 +123,12 @@ function drawNet(net, svgId, k) {
     // a wide transparent twin of the link, to click on it and edit its weight
     const hit = el('path', { d: dpath, fill: 'none', stroke: 'transparent', 'stroke-width': 10, class: 'linkhit' });
     hit.addEventListener('click', e => editWeight(lk, e));
-    hit.appendChild(document.createElementNS(NS, 'title')).textContent = tr(`weight ${w.toFixed(3)} (click to edit)`, `peso ${w.toFixed(3)} (clic per modificarlo)`);
+    hit.appendChild(document.createElementNS(NS, 'title')).textContent = tr(`weight ${w.toFixed(3)} (click to edit)`, `peso ${String(w.toFixed(3)).replace('.', ',')} (clic per modificarlo)`);
     // from the keyboard: Tab reaches the link, Enter or Space edits its weight
     const [la, ia] = at.get(lk.src), [, ib] = at.get(n), id = `${svgId}-${la}-${ia}-${ib}`;
     hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.dataset.link = id;
     hit.setAttribute('aria-label', tr(`weight ${w.toFixed(3)} from unit ${ia} of layer ${la} to unit ${ib} of layer ${la + 1}, Enter to edit`,
-      `peso ${w.toFixed(3)} dall'unità ${ia} dello strato ${la} all'unità ${ib} dello strato ${la + 1}, Invio per modificarlo`));
+      `peso ${String(w.toFixed(3)).replace('.', ',')} dall'unità ${ia} dello strato ${la} all'unità ${ib} dello strato ${la + 1}, Invio per modificarlo`));
     hit.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault(); e.stopPropagation();
@@ -373,7 +373,6 @@ function texts() {
   $('wedit').querySelector('input').setAttribute('aria-label', tr('weight', 'peso'));
   $('play').textContent = timer ? tr('Pause', 'Pausa') : tr('Play', 'Avvia');
   $('step').textContent = tr('Step', 'Passo'); $('reset').textContent = tr('Reset', 'Ricomincia');
-  document.title = tr('Network playground', 'Laboratorio di reti neurali');
 }
 texts();
 onLang(() => { texts(); buildControls(); draw(); });

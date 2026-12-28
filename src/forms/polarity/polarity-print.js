@@ -3,8 +3,8 @@
 // as two solids, built from the vertices that the scene draws
 // (window.__polarity, set by src/polarity.js at every change).
 
-import { printPanel } from '../../print/index.js?v=1f1075b';
-import { solid, fileName } from './model.js?v=1f1075b';
+import { printPanel } from '../../print/index.js?v=3b9fbc1';
+import { solid, fileName } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 

@@ -3,10 +3,10 @@
 // view of the walk facing the eye, and the print panel.
 
 import * as THREE from 'three';
-import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
-import { fantasyScene } from '../fantasy/scene.js?v=1f1075b';
-import { writeState } from '../../print/index.js?v=1f1075b';
-import { DEFAULTS, castle, eye, warp, walkZ, solveBeta } from './model.js?v=1f1075b';
+import { t, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
+import { fantasyScene } from '../fantasy/scene.js?v=3b9fbc1';
+import { writeState } from '../../print/index.js?v=3b9fbc1';
+import { DEFAULTS, castle, eye, warp, walkZ, solveBeta } from './model.js?v=3b9fbc1';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -63,7 +63,7 @@ function stats(m) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=1f1075b', import.meta.url).href,
+  model: new URL('./model.js?v=3b9fbc1', import.meta.url).href,
   eye: [0.9, -1.5, 1.1],
   onChange: side,
   onMesh: m => { mesh = m; stats(m); side(s.state, m.beta); place(); },

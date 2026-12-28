@@ -6,9 +6,9 @@
 // outside the dual region until the basis is optimal. The interior point method
 // follows the central path, in both regions at once.
 
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const solve2 = (M, r) => { const d = M[0][0] * M[1][1] - M[0][1] * M[1][0]; return Math.abs(d) < 1e-12 ? null : [(r[0] * M[1][1] - M[0][1] * r[1]) / d, (M[0][0] * r[1] - r[0] * M[1][0]) / d]; };
@@ -202,13 +202,12 @@ function eventText(C, xp, yp) {
     return t(`Pivot: the multiplier of ${C[last.leave].name} is negative (${f(last.u)}), so it leaves the basis; the simplex walks along ${C[last.keep].name} until ${C[last.enter].name} becomes tight (gold line, the ratio test), from ${pt(last.from)} to ${pt(last.to)}; c·x rises from ${f(dot(P.c, last.from))} to ${f(dot(P.c, last.to))}, and the dual point jumps to ${pt(last.dto)}.`,
       `Pivot: il moltiplicatore di ${C[last.leave].name} è negativo (${f(last.u)}), quindi esce dalla base; il simplesso cammina lungo ${C[last.keep].name} finché ${C[last.enter].name} diventa attivo (linea dorata, il test del rapporto), da ${pt(last.from)} a ${pt(last.to)}; c·x sale da ${f(dot(P.c, last.from))} a ${f(dot(P.c, last.to))}, e il punto duale salta in ${pt(last.dto)}.`);
   return t(`Barrier step: with μ = ${last.mu.toExponential(1)}, Newton steps move x from ${pt(last.from)} to ${pt(last.to)}, the point of the central path for this μ, and y = μ / slack to ${pt(last.dto)}; then μ shrinks to ${mu.toExponential(1)}, and the gap b·y − c·x is ${(dot(P.b, yp) - dot(P.c, xp)).toFixed(3)}.`,
-    `Passo di barriera: con μ = ${last.mu.toExponential(1)}, i passi di Newton portano x da ${pt(last.from)} a ${pt(last.to)}, il punto del cammino centrale per questo μ, e y = μ / scarto in ${pt(last.dto)}; poi μ scende a ${mu.toExponential(1)}, e lo scarto b·y − c·x vale ${(dot(P.b, yp) - dot(P.c, xp)).toFixed(3)}.`);
+    `Passo di barriera: con μ = ${last.mu.toExponential(1)}, i passi di Newton portano x da ${pt(last.from)} a ${pt(last.to)}, il punto del cammino centrale per questo μ, e y = μ / scarto in ${pt(last.dto)}; poi μ scende a ${mu.toExponential(1)}, e lo scarto b·y − c·x vale ${String((dot(P.b, yp) - dot(P.c, xp)).toFixed(3)).replace('.', ',')}.`);
 }
 function dualFeasible(y) { return y.every(v => v >= -1e-9) && [0, 1].every(j => P.A[0][j] * y[0] + P.A[1][j] * y[1] >= P.c[j] - 1e-9); }
 
 // the words that depend on the language: title, options, the Play button
 function words() {
-  document.title = t('LP playground', 'Laboratorio di PL');
   for (const o of $('inst').options) o.textContent = t(instances[o.value].label, instances[o.value].it);
   for (const o of $('mode').options) o.textContent = o.value === 'simplex' ? t('Simplex', 'Simplesso') : t('Interior point (barrier)', 'Punto interno (barriera)');
   $('play').textContent = timer ? t('Pause', 'Pausa') : t('Play', 'Avvia');

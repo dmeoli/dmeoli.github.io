@@ -4,9 +4,9 @@
 // it are the colours still possible, and the regions of a conflict flash.
 
 import * as THREE from 'three';
-import { stage3d, rod, clear, label } from '../stage3d.js?v=1f1075b';
-import { t, onLang } from '../i18n.js?v=1f1075b';
-import { Marks } from './cells.js?v=1f1075b';
+import { stage3d, rod, clear, label } from '../stage3d.js?v=3b9fbc1';
+import { t, onLang } from '../i18n.js?v=3b9fbc1';
+import { Marks } from './cells.js?v=3b9fbc1';
 
 export const HUES = { R: '#c2453d', G: '#4f9a5a', B: '#3f6fb5', Y: '#d9b23a' };
 const LOW = 0.05, HIGH = 0.15;

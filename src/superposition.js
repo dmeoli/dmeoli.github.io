@@ -10,12 +10,13 @@
 // m = 3 the columns of W are arrows in a ball, and the packings are solids:
 // antipodal pairs along three orthogonal axes make an octahedron.
 
-import * as SM from './superposition-model.js?v=1f1075b';
-import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=1f1075b';
+import * as SM from './superposition-model.js?v=3b9fbc1';
+import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=3b9fbc1';
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
-import { t, onLang } from './i18n.js?v=1f1075b';
+import { t, onLang } from './i18n.js?v=3b9fbc1';
 
-import { sceneKey } from './keys.js?v=1f1075b';
+import { sceneKey } from './keys.js?v=3b9fbc1';
+import { hidpi } from './hidpi.js?v=3b9fbc1';
 const $ = id => document.getElementById(id);
 const S = { n: 5, m: 2, sparsity: 0, decay: 0.9, out: 'relu', seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });
@@ -202,7 +203,6 @@ document.addEventListener('keydown', e => {
 });
 // the texts of the language: the title, the options of the read-out, the buttons
 function words() {
-  document.title = t('Superposition playground', 'Laboratorio della sovrapposizione');
   const o = { relu: ['ReLU', 'ReLU'], linear: ['linear', 'lineare'] };
   for (const op of $('out').options) op.textContent = t(...o[op.value]);
   $('seed').textContent = t('New weights', 'Nuovi pesi');
@@ -213,3 +213,5 @@ function words() {
 onLang(() => { words(); draw(); });
 words();
 reset();
+// the canvases at the resolution of the screen (src/hidpi.js)
+for (const id of ['arrows', 'gram', 'bars']) hidpi($(id), draw, { mode: 'sharp' });
