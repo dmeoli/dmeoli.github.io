@@ -4,8 +4,8 @@
 // scene keeps its own state in the address, so the link of a request
 // restores it.
 
-import { printPanel } from '../../print/index.js?v=4ca5b0f';
-import { layout, fileName } from './model.js?v=4ca5b0f';
+import { printPanel } from '../../print/index.js?v=07a173d';
+import { layout, fileName } from './model.js?v=07a173d';
 
 const $ = id => document.getElementById(id);
 const seed = () => +(new URLSearchParams(location.hash.slice(1)).get('seed') || 7);
@@ -21,7 +21,7 @@ printPanel($('print'), {
     { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: false,
       thick: { key: 'baseThick', label: { en: 'base, mm', it: 'base, mm' }, value: 2, min: 1, max: 6, step: 0.2 } },
   ],
-  worker: { module: new URL('./model.js?v=4ca5b0f', import.meta.url).href, fn: 'solid',
+  worker: { module: new URL('./model.js?v=07a173d', import.meta.url).href, fn: 'solid',
     args: o => { const s = now(); return [layout(s), { ...o, style: o.style === 'auto' ? undefined : o.style }]; } },
   name: o => { const s = now(); return fileName({ ...s, ...o, style: o.style === 'auto' ? (s.mode === 'ipm' ? 'struts' : 'solid') : o.style }); },
   head: 'binary STL, millimetres, a polytope with the path of the simplex or of the barrier method',

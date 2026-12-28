@@ -5,12 +5,12 @@
 // experts over the epochs. The colours are the tokens of style.css and the
 // --x0 ... --x7 of the page, read at every draw so that both themes work.
 
-import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=4ca5b0f';
-import { rng } from './nn.js?v=4ca5b0f';
-import { t as tx, onLang, onTheme } from './i18n.js?v=4ca5b0f';
-import { texClear, texSet } from './tex.js?v=4ca5b0f';
+import { createModel, batch, epoch, effective, grid, makeData, DATA, cache, forward } from './moe-model.js?v=07a173d';
+import { rng } from './nn.js?v=07a173d';
+import { t as tx, onLang, onTheme } from './i18n.js?v=07a173d';
+import { texClear, texSet } from './tex.js?v=07a173d';
 
-import { sceneKey } from './keys.js?v=4ca5b0f';
+import { sceneKey } from './keys.js?v=07a173d';
 const $ = id => document.getElementById(id);
 
 // the presets: data sets on which the mixture has something to show

@@ -11,14 +11,14 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=4ca5b0f';
-import { makeSet } from './convdata.js?v=4ca5b0f';
-import { rng } from './nn.js?v=4ca5b0f';
-import { t, onLang, onTheme } from './i18n.js?v=4ca5b0f';
-import { keyCanvas, arrow } from './keycanvas.js?v=4ca5b0f';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=07a173d';
+import { makeSet } from './convdata.js?v=07a173d';
+import { rng } from './nn.js?v=07a173d';
+import { t, onLang, onTheme } from './i18n.js?v=07a173d';
+import { keyCanvas, arrow } from './keycanvas.js?v=07a173d';
 
-import { sceneKey } from './keys.js?v=4ca5b0f';
-import { hidpi } from './hidpi.js?v=4ca5b0f';
+import { sceneKey } from './keys.js?v=07a173d';
+import { hidpi } from './hidpi.js?v=07a173d';
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S && Number.isFinite(+v)) S[k] = +v; });

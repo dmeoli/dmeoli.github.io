@@ -5,12 +5,12 @@
 // lp3-core.js, checked against vertex enumeration by tests/lp3d.html.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=4ca5b0f';
-import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=4ca5b0f';
-import { setTex } from './tex.js?v=4ca5b0f';
-import { t, onLang } from './i18n.js?v=4ca5b0f';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=07a173d';
+import { instances, randomInstance, geometry, simplex, barrier, bruteOpt, dot, varName, cons } from './lp3-core.js?v=07a173d';
+import { setTex } from './tex.js?v=07a173d';
+import { t, onLang } from './i18n.js?v=07a173d';
 
-import { sceneKey } from './keys.js?v=4ca5b0f';
+import { sceneKey } from './keys.js?v=07a173d';
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(3));
 const vec = x => `(${x.map(fmt).join(', ')})`;

@@ -4,8 +4,8 @@
 // point gives a plane (a cut), and the space of the multipliers splits into the
 // regions where each point is the lowest, a polyhedral complex.
 
-import { hull } from './lagrangian1d.js?v=4ca5b0f';
-import { t } from '../i18n.js?v=4ca5b0f';
+import { hull } from './lagrangian1d.js?v=07a173d';
+import { t } from '../i18n.js?v=07a173d';
 
 const ngon = (n, r, cx, cy, rot = 0.13) =>
   Array.from({ length: n }, (_, i) => {

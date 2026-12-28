@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=4ca5b0f';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=4ca5b0f';
-import { CURVES, turns, strip, extent, fileName } from './model.js?v=4ca5b0f';
+import { t, onLang, onTheme } from '../../i18n.js?v=07a173d';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
+import { CURVES, turns, strip, extent, fileName } from './model.js?v=07a173d';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -147,7 +147,7 @@ function init() {
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: false },
     ],
-    worker: { module: new URL('./model.js?v=4ca5b0f', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
+    worker: { module: new URL('./model.js?v=07a173d', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a dragon curve as a folded strip',
     object: 'dragon curve',

@@ -1,8 +1,8 @@
 // Escher monster tiles: the goal and the tile found by annealing, the tiling
 // they make drawn in SVG, the printed patch in 3D and the print panel.
 
-import { t, onLang } from '../../i18n.js?v=4ca5b0f';
-import { fantasyScene } from '../fantasy/scene.js?v=4ca5b0f';
+import { t, onLang } from '../../i18n.js?v=07a173d';
+import { fantasyScene } from '../fantasy/scene.js?v=07a173d';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -33,7 +33,7 @@ function draw(m) {
 
 const sc = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=4ca5b0f', import.meta.url).href,
+  model: new URL('./model.js?v=07a173d', import.meta.url).href,
   preview: 'preview',
   eye: [0.2, -1.2, 1.6],
   onMesh: draw,

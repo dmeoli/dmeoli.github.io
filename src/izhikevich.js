@@ -6,11 +6,11 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=4ca5b0f';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=4ca5b0f';
-import { texClear, texSet, setTex } from './tex.js?v=4ca5b0f';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=07a173d';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=07a173d';
+import { texClear, texSet, setTex } from './tex.js?v=07a173d';
 
-import { sceneKey } from './keys.js?v=4ca5b0f';
+import { sceneKey } from './keys.js?v=07a173d';
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };
 let p = null;   // a, b, c, d, P of the neuron on the screen

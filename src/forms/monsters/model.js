@@ -21,12 +21,12 @@
 // the type. Units as in the biomorphs (about 10 per body radius), x forward,
 // z up, the ground at z = 0. No DOM: solid(o) runs in a worker.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=4ca5b0f';
-import { GENES, develop, field, colours, fromSeed, rng, hash } from '../biomorphs/model.js?v=4ca5b0f';
-import { simulate } from '../snowflakes/model.js?v=4ca5b0f';
-import { parse, derive, turtle, radii } from '../plants/lsystem.js?v=4ca5b0f';
-import { presets as PLANTS } from '../plants/presets.js?v=4ca5b0f';
-import { TPMS } from '../minimal-surfaces/model.js?v=4ca5b0f';
+import { implicitSolid, onBed } from '../../print/index.js?v=07a173d';
+import { GENES, develop, field, colours, fromSeed, rng, hash } from '../biomorphs/model.js?v=07a173d';
+import { simulate } from '../snowflakes/model.js?v=07a173d';
+import { parse, derive, turtle, radii } from '../plants/lsystem.js?v=07a173d';
+import { presets as PLANTS } from '../plants/presets.js?v=07a173d';
+import { TPMS } from '../minimal-surfaces/model.js?v=07a173d';
 
 /* ----------------------------------------------------------------- types -- */
 

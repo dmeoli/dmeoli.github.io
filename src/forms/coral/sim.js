@@ -4,7 +4,7 @@
 //   in:  { cmd: 'start', mode, o, target } | { cmd: 'play' } | { cmd: 'pause' } | { cmd: 'step' }
 //   out: { mode, data, done, extra }
 
-import { DLA, GrayScott, massRadius } from './model.js?v=4ca5b0f';
+import { DLA, GrayScott, massRadius } from './model.js?v=07a173d';
 
 let sim = null, mode = 'coral', target = 0, playing = false, timer = 0, gen = 0;
 

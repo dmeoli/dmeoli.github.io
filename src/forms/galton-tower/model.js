@@ -6,8 +6,8 @@
 // supports), the bins, and a base carrying in relief the numbers of the bins
 // and the expected histogram.
 
-import { merge, extrudePolygon, transform } from '../../print/index.js?v=4ca5b0f';
-import { annulus, numeralSegments } from '../fantasy/util.js?v=4ca5b0f';
+import { merge, extrudePolygon, transform } from '../../print/index.js?v=07a173d';
+import { annulus, numeralSegments } from '../fantasy/util.js?v=07a173d';
 
 // the binomial law of the number of steps to the right in n rows, wrapped on
 // M bins: bin j collects every k = j + ceil(n/2) mod M; returns M numbers

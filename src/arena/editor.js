@@ -7,8 +7,8 @@
 // address holds it whole (ownrun.js), so that the link shares it. Drawn in
 // SVG with the colors of the theme (the tokens of style.css).
 
-import { t, bi, onLang } from '../i18n.js?v=4ca5b0f';
-import { encodeGraph, encodeMap, encodeGrid, maps, instanceOf, custom, isCustom } from './ownrun.js?v=4ca5b0f';
+import { t, bi, onLang } from '../i18n.js?v=07a173d';
+import { encodeGraph, encodeMap, encodeGrid, maps, instanceOf, custom, isCustom } from './ownrun.js?v=07a173d';
 
 const NS = 'http://www.w3.org/2000/svg';
 const MAXV = 30, GW = 16, GH = 16;

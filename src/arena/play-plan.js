@@ -7,10 +7,10 @@
 // (the instance of a trace names its problem and its fluents only); the end
 // is compared with the shortest plan that the searches proved.
 
-import { PlanView } from './plan.js?v=4ca5b0f';
-import { Marks } from './cells.js?v=4ca5b0f';
-import { names, pathHint, pathReplay } from './play.js?v=4ca5b0f';
-import { bi } from '../i18n.js?v=4ca5b0f';
+import { PlanView } from './plan.js?v=07a173d';
+import { Marks } from './cells.js?v=07a173d';
+import { names, pathHint, pathReplay } from './play.js?v=07a173d';
+import { bi } from '../i18n.js?v=07a173d';
 
 const plural = (k, one, many) => (k === 1 ? one : many);
 const atom = (p, ...a) => `${p}(${a.join(', ')})`;

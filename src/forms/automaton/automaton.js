@@ -3,10 +3,10 @@
 // iterations per frame from several starts, the printed parts in 3D, and
 // the print panel.
 
-import { t, onLang } from '../../i18n.js?v=4ca5b0f';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=4ca5b0f';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=4ca5b0f';
-import { pose, cost, nelderMead, starts, targetOf, resample, curveString, DEFAULT, HW, fileName } from './model.js?v=4ca5b0f';
+import { t, onLang } from '../../i18n.js?v=07a173d';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=07a173d';
+import { pose, cost, nelderMead, starts, targetOf, resample, curveString, DEFAULT, HW, fileName } from './model.js?v=07a173d';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -154,7 +154,7 @@ onLang(() => { stats(); label(); });
 
 const view = createView($('stage'), { eye: [0.3, -1.1, 1.3], ratio: 0.6 });
 const build = workerBuilder(f => view.status(building(f)));
-const MODEL = new URL('./model.js?v=4ca5b0f', import.meta.url).href;
+const MODEL = new URL('./model.js?v=07a173d', import.meta.url).href;
 let pnl = null, ticket = 0;
 async function show3d() {
   const me = ++ticket;

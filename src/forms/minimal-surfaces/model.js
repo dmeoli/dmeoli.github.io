@@ -6,8 +6,8 @@
 // src/forms/mathematics/field.js. solid(o, progress) is what the page and the
 // download panel call, in a worker.
 
-import { implicitSolid, onBed, box, sphere, cylinder, intersect, union, translate, slab } from '../../print/index.js?v=4ca5b0f';
-import { Field } from '../mathematics/field.js?v=4ca5b0f';
+import { implicitSolid, onBed, box, sphere, cylinder, intersect, union, translate, slab } from '../../print/index.js?v=07a173d';
+import { Field } from '../mathematics/field.js?v=07a173d';
 
 /* ------------------------------------------- triply periodic surfaces -- */
 
