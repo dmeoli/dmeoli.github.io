@@ -21,7 +21,7 @@
 // along a ray times the stretch (s + delta)/s across it, so it fails when
 // delta drops by more than the distance travelled along a ray).
 
-import { implicitSolid, transform, bounds } from '../../print/index.js?v=3b9fbc1';
+import { implicitSolid, transform, bounds } from '../../print/index.js?v=1b271ff';
 
 export const DEFAULTS = { az: -60, el: 45, dist: 300, slope: 4, rise: 12 };
 

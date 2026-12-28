@@ -8,10 +8,10 @@
 // of after all of them. The cost of every method is counted in calls to the
 // oracle of one component.
 
-import { maxOfMin } from './problems/lagrangian1d.js?v=3b9fbc1';
-import { t, onLang } from './i18n.js?v=3b9fbc1';
+import { maxOfMin } from './problems/lagrangian1d.js?v=1b271ff';
+import { t, onLang } from './i18n.js?v=1b271ff';
 
-import { sceneKey } from './keys.js?v=3b9fbc1';
+import { sceneKey } from './keys.js?v=1b271ff';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 

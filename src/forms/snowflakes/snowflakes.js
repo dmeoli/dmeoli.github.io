@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
-import { printPanel, shareUrl } from '../../print/index.js?v=3b9fbc1';
-import { presets, history, fileName, simulate, plate } from './model.js?v=3b9fbc1';
+import { t, onLang, onTheme } from '../../i18n.js?v=1b271ff';
+import { printPanel, shareUrl } from '../../print/index.js?v=1b271ff';
+import { presets, history, fileName, simulate, plate } from './model.js?v=1b271ff';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -181,7 +181,7 @@ function grow() {
     show(plate(sim, { ...view, size: 80, h: 0.4 }));
     return;
   }
-  worker = new Worker(new URL('./sim-worker.js?v=3b9fbc1', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./sim-worker.js?v=1b271ff', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => {
     if (data.frame) { frame = data; draw(); }
     if (data.mesh) show(data);
@@ -237,7 +237,7 @@ function init() {
       { key: 'relief', label: { en: 'relief, mm', it: 'rilievo, mm' }, value: 0.8, min: 0, max: 1.5, step: 0.1 },
       { key: 'ring', type: 'check', label: { en: 'ring to hang', it: 'anello per appendere' }, value: true },
     ],
-    worker: { module: new URL('./model.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => [{ ...state, R, ...o }] },
+    worker: { module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => [{ ...state, R, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a snowflake after Reiter (2005)',
     object: 'snowflake',

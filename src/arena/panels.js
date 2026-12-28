@@ -7,11 +7,11 @@
 // bound and incumbent. Each panel says in its caption what a node, an edge
 // and a color mean, and, when it draws less than the tree, why.
 
-import { t } from '../i18n.js?v=3b9fbc1';
-import { renderTree } from './treeview.js?v=3b9fbc1';
-import { decisionModel, searchModel, localSeries } from './models.js?v=3b9fbc1';
-import { WORKERS } from './search.js?v=3b9fbc1';
-import { withGraph } from './graphs.js?v=3b9fbc1';
+import { t } from '../i18n.js?v=1b271ff';
+import { renderTree } from './treeview.js?v=1b271ff';
+import { decisionModel, searchModel, localSeries } from './models.js?v=1b271ff';
+import { WORKERS } from './search.js?v=1b271ff';
+import { withGraph } from './graphs.js?v=1b271ff';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = v => (v === null || v === undefined ? '–' : +(+v).toPrecision(5));

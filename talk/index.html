@@ -5,12 +5,12 @@
 <script>(function(){var P=history.pushState,R=history.replaceState;function f(u){if(typeof u!=='string'||u===''||u[0]==='/'||/^[a-z][a-z0-9+.-]*:/i.test(u))return u;if(u[0]==='#')return location.pathname+location.search+u;if(u[0]==='?')return location.pathname+u;return location.pathname.replace(/[^/]*$/,'')+u;}history.pushState=function(s,t,u){return arguments.length>2?P.call(this,s,t,f(u)):P.call(this,s,t);};history.replaceState=function(s,t,u){return arguments.length>2?R.call(this,s,t,f(u)):R.call(this,s,t);};})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Optimization and learning in 32 scenes: a talk</title>
+<title>Optimization and Learning in 32 Scenes: A Talk</title>
 <!-- scene-meta (tools/scene_meta.py) -->
 <meta name="description" content="A talk in 32 scenes, from the Lagrangian dual, bundle methods and the solvers of SMS++ to the simplex, branch and bound, and the networks that learn by optimization.">
 <link rel="canonical" href="https://dmeoli.github.io/talk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Optimization and learning in 32 scenes: a talk">
+<meta property="og:title" content="Optimization and Learning in 32 Scenes: A Talk">
 <meta property="og:description" content="A talk in 32 scenes, from the Lagrangian dual, bundle methods and the solvers of SMS++ to the simplex, branch and bound, and the networks that learn by optimization.">
 <meta property="og:url" content="https://dmeoli.github.io/talk/">
 <meta property="og:image" content="https://dmeoli.github.io/assets/play/present.webp">
@@ -23,8 +23,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=3b9fbc1"></script>
-<link rel="stylesheet" href="style.css?v=3b9fbc1">
+<script src="theme.js?v=1b271ff"></script>
+<link rel="stylesheet" href="style.css?v=1b271ff">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -51,7 +51,7 @@
   <span data-l="en">inside a scene: right arrow for one step, space to play and pause</span><span data-l="it" lang="it">dentro una scena: freccia a destra un passo, spazio avvia e mette in pausa</span>
 </div>
 <script type="module">
-  import { t, onLang } from './src/i18n.js?v=3b9fbc1';
+  import { t, onLang } from './src/i18n.js?v=1b271ff';
   // the talk: each slide is a scene with its whole configuration in the address,
   // its title and note in English (t, n) and in Italian (ti, ni)
   const slides = [

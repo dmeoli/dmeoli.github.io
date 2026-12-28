@@ -1,7 +1,7 @@
 // The growth of the crystal off the main thread: frames of the grid while it
 // grows (about 15 a second), then the plate at the resolution of the view.
 
-import { simulate, plate } from './model.js?v=3b9fbc1';
+import { simulate, plate } from './model.js?v=1b271ff';
 
 onmessage = ({ data: { o, view } }) => {
   let last = 0;

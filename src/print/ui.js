@@ -12,7 +12,7 @@
 //               { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
 //                 options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] } ],
 //     build:  o => mesh,                                   // or
-//     worker: { module: new URL('./my-print.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => [o] },
+//     worker: { module: new URL('./my-print.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => [o] },
 //     name:   o => 'myform_' + o.size + 'mm',               // base of the file names
 //     head:   'binary STL, millimetres, my form',           // STL header, ASCII, <= 80
 //     object: 'myform',                                     // name of the 3MF object
@@ -31,10 +31,10 @@
 // class print-public, which shows the elements .public-only of the page and
 // hides the .owner-only ones.
 
-import { t, bi, onLang, lang } from '../i18n.js?v=3b9fbc1';
-import { save } from './save.js?v=3b9fbc1';
-import { dims } from './mesh.js?v=3b9fbc1';
-import { OWNER } from './mode.js?v=3b9fbc1';
+import { t, bi, onLang, lang } from '../i18n.js?v=1b271ff';
+import { save } from './save.js?v=1b271ff';
+import { dims } from './mesh.js?v=1b271ff';
+import { OWNER } from './mode.js?v=1b271ff';
 
 // where the requests of prints go
 export const MAIL = 'donato.meoli@outlook.com';
@@ -133,7 +133,7 @@ function requestPanel(cfg, fields, inputs, tr, st, id) {
       if (f.type === 'check' && f.thick && o[f.key]) lines.push(`${t(f.thick.label.en, f.thick.label.it)}: ${o[f.thick.key]}`);
     }
     lines.push('', t('Notes (color, material, personalization): ', 'Note (colore, materiale, personalizzazione): '), '');
-    return `mailto:${MAIL}?subject=${encodeURIComponent('Stampa 3D: ' + title)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    return `mailto:${MAIL}?subject=${encodeURIComponent(t('3D print: ', 'Stampa 3D: ') + title)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
   // the link is written again just before it is followed, so that it carries
   // the scene and the fields as they are at that moment

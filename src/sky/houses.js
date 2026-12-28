@@ -5,9 +5,9 @@
 // bar, and the size of the largest house of each system against the
 // latitude, where Placidus and Koch end at the polar circle.
 
-import * as S from './core.js?v=3b9fbc1';
-import { $, el, clear, readState, writeState, clock, lonSign, SIGN_GLYPH, SIGN_ABBR } from './ui.js?v=3b9fbc1';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=3b9fbc1';
+import * as S from './core.js?v=1b271ff';
+import { $, el, clear, readState, writeState, clock, lonSign, SIGN_GLYPH, SIGN_ABBR } from './ui.js?v=1b271ff';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=1b271ff';
 
 const EPS = 23.4392911, LMAX = 85, POLAR = 90 - EPS;
 const SYS = S.SYSTEMS;

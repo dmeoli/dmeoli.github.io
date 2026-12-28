@@ -79,7 +79,10 @@ html { scroll-padding-top: calc(var(--nav-h, 4rem) + .75rem); }
              "https://gitlab.com/dmeoli",
              "https://www.linkedin.com/in/donato-meoli/",
              "https://scholar.google.com/citations?user=wubbENgAAAAJ",
-             "https://www.semanticscholar.org/author/2383183128"]
+             "https://www.semanticscholar.org/author/2383183128",
+             "https://arxiv.org/a/0009-0001-2500-2606",
+             "https://huggingface.co/dmeoli",
+             "https://www.kaggle.com/donatomeoli"]
 }
 </script>
 <script>
@@ -436,7 +439,7 @@ h1 {
 .venture + .creed { margin-top: var(--f8); }
 .creed {
   font-family: var(--mono); font-size: var(--s-05); color: var(--ink-soft);
-  margin: calc(-1 * var(--f3)) 0 0; letter-spacing: .01em; text-align: center;
+  margin: calc(-1 * var(--f3)) 0 0; letter-spacing: .01em;
 }
 .creed > span:not(.pun, .nw) { color: var(--gold); padding: 0 var(--f3); }
 .creed abbr { text-decoration: none; border-bottom: 1px dotted var(--ink-faint); cursor: help; }
@@ -1269,7 +1272,7 @@ footer {
       <figcaption><span data-l="en">semi-quoting Horace</span><span data-l="it" lang="it">semicit. Orazio</span></figcaption>
     </figure>
     <figure>
-      <blockquote lang="en"><a data-l="en" href="https://en.wikipedia.org/wiki/Hai_paura_del_buio%3F" title="Afterhours, Hai paura del buio? (1997)">I need a superficial thought</a><a data-l="it" href="https://it.wikipedia.org/wiki/Voglio_una_pelle_splendida" title="Afterhours, Voglio una pelle splendida (1997)">I need a superficial thought</a>.. <a href="https://web.stanford.edu/~boyd/cvxbook/" title="Boyd and Vandenberghe, Convex Optimization">that makes my loss convex</a></blockquote>
+      <blockquote lang="en"><a data-l="en" href="https://en.wikipedia.org/wiki/Hai_paura_del_buio%3F" title="Afterhours, Hai paura del buio? (1997)">I need a superficial thought</a><a data-l="it" href="https://it.wikipedia.org/wiki/Voglio_una_pelle_splendida" title="Afterhours, Voglio una pelle splendida (1997)">I need a superficial thought</a>… <a href="https://web.stanford.edu/~boyd/cvxbook/" title="Boyd and Vandenberghe, Convex Optimization">that makes my loss convex</a></blockquote>
       <figcaption><span data-l="en">semi-quoting Afterhours</span><span data-l="it" lang="it">semicit. Afterhours</span></figcaption>
     </figure>
   </div>
@@ -1284,7 +1287,7 @@ footer {
     può diventare trattabile da algoritmi che non si applicavano alla sua formulazione
     originaria.
   </p>
-  <p class="venture" data-l="en"><b>Founder</b> of <a href="https://prismamd.it">Prisma MD</a>, a platform for the clinical assessment of neurodevelopmental disorders, with Dr. <a href="https://iris.unito.it/cris/rp/rp07104">Stefano Bramante</a></p>
+  <p class="venture" data-l="en"><b>Founder</b> of <a href="https://prismamd.it">Prisma MD</a>, a platform for the clinical assessment of neurodevelopmental disorders, with <a href="https://iris.unito.it/cris/rp/rp07104">Stefano Bramante MD, PhD</a></p>
   <p class="venture" data-l="it" lang="it"><b>Fondatore</b> di <a href="https://prismamd.it">Prisma MD</a>, una piattaforma per la valutazione clinica dei disturbi del neurosviluppo, con il dott. <a href="https://iris.unito.it/cris/rp/rp07104">Stefano Bramante</a></p>
   <p class="venture" data-l="en"><b>Founder</b> of <a href="https://vernacvla-italiae.github.io">Vernacvla Italiæ</a>, an organization that preserves and promotes the regional languages and dialects of Italian culture through neural machine translation, with <a href="https://www.wdowiak.me">Eryk Wdowiak</a></p>
   <p class="venture" data-l="it" lang="it"><b>Fondatore</b> di <a href="https://vernacvla-italiae.github.io">Vernacvla Italiæ</a>, un'organizzazione che tutela e diffonde le lingue regionali e i dialetti della cultura italiana attraverso la traduzione automatica neurale, con <a href="https://www.wdowiak.me">Eryk Wdowiak</a></p>
@@ -1303,8 +1306,11 @@ footer {
     <a href="https://scholar.google.com/citations?user=wubbENgAAAAJ">Google Scholar</a>
     <a href="https://orcid.org/0009-0001-2500-2606">ORCID</a>
     <a href="https://www.semanticscholar.org/author/2383183128">Semantic Scholar</a>
+    <a href="https://arxiv.org/a/0009-0001-2500-2606">arXiv</a>
     <a href="https://github.com/dmeoli">GitHub</a>
     <a href="https://gitlab.com/dmeoli">GitLab</a>
+    <a href="https://huggingface.co/dmeoli">Hugging Face</a>
+    <a href="https://www.kaggle.com/donatomeoli">Kaggle</a>
     <a href="https://www.linkedin.com/in/donato-meoli/">LinkedIn</a>
   </nav>
   </div>
@@ -1419,8 +1425,8 @@ footer {
       </p>
       <p data-l="it" lang="it" id="r-opt-it">
         <b class="r-topic">Ottimizzazione matematica.</b> La decomposizione compie la stessa operazione
-        sulla struttura di un modello anziché sul suo formalismo. Vi rientrano il Rilassamento Lagrangiano e la corrispondente
-        Decomposizione di Dantzig-Wolfe, la Decomposizione di Benders, i Metodi Bundle che risolvono i duali non differenziabili che ne
+        sulla struttura di un modello anziché sul suo formalismo. Vi rientrano il rilassamento lagrangiano e la corrispondente
+        decomposizione di Dantzig-Wolfe, la decomposizione di Benders, i metodi bundle che risolvono i duali non differenziabili che ne
         derivano, e la risoluzione in parallelo dei sottoproblemi, che sono tipicamente
         molti e indipendenti per costruzione. È la premessa di
         <a href="https://github.com/SMSpp-Project">SMS++</a>, dove un
@@ -1536,7 +1542,7 @@ footer {
         </div>
       </article>
 
-      <h3 class="pubgroup"><span data-l="en">Technical reports</span><span data-l="it" lang="it">Technical report</span></h3>
+      <h3 class="pubgroup"><span data-l="en">Technical Reports</span><span data-l="it" lang="it">Technical report</span></h3>
 
       <article class="pub" id="t1">
         <a class="tag" href="#t1" title="Link to T1" data-title-it="Link a T1">T1</a>
@@ -1589,7 +1595,7 @@ footer {
       </article>
 
 
-      <h3 class="pubgroup"><span data-l="en">Software and code</span><span data-l="it" lang="it">Software e codice</span></h3>
+      <h3 class="pubgroup"><span data-l="en">Software and Code</span><span data-l="it" lang="it">Software e codice</span></h3>
       <article class="pub" id="s1">
         <a class="tag" href="#s1" title="Link to S1" data-title-it="Link a S1">S1</a>
         <div>
@@ -1756,7 +1762,7 @@ footer {
         <button type="button" role="tab" data-sub="learning"><span data-l="en">Learning</span><span data-l="it" lang="it">Apprendimento</span> <span class="count">4</span></button>
         <button type="button" role="tab" data-sub="networks"><span data-l="en">Inside Networks</span><span data-l="it" lang="it">Dentro le reti</span> <span class="count">8</span></button>
         <button type="button" role="tab" data-sub="generative"><span data-l="en"><span class="long">Representations and </span>Generative Models</span><span data-l="it" lang="it"><span class="long">Rappresentazioni e </span>modelli generativi</span> <span class="count">3</span></button>
-        <button type="button" role="tab" data-sub="bio"><span data-l="en">Bio-inspired</span><span data-l="it" lang="it">Bio-ispirati</span> <span class="count">5</span></button>
+        <button type="button" role="tab" data-sub="bio"><span data-l="en">Bio-Inspired</span><span data-l="it" lang="it">Bio-ispirati</span> <span class="count">5</span></button>
       </div>
       <div class="sub scenes" data-sub="learning" role="tabpanel">
         <article class="scene">
@@ -1816,7 +1822,7 @@ footer {
           <a class="media" href="/ml/networks/superposition/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/play/superposition.webm" data-poster="/assets/play/superposition.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Superposition"></video><video class="th-dark" src="/assets/play/superposition-dark.webm" data-poster="/assets/play/superposition-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Superposition"></video></a>
           <div class="text">
             <p class="num">02 / 08</p>
-            <h3><a href="/ml/networks/superposition/"><span data-l="en">Superposition</span><span data-l="it" lang="it">Superposition</span></a></h3>
+            <h3><a href="/ml/networks/superposition/">Superposition</a></h3>
             <p class="desc"><span data-l="en">Five features compressed into two dimensions: when they are dense the model keeps the two most important ones, whereas when they are sparse it arranges all five in a pentagon, at the cost of some interference (after the Toy Models of Anthropic).</span><span data-l="it" lang="it">Cinque caratteristiche compresse in due dimensioni: quando sono dense il modello tiene le due più importanti, mentre quando sono rare le dispone tutte e cinque a pentagono, al prezzo di un po' di interferenza (dai Toy Models di Anthropic).</span></p>
             <ul class="tags"><li>Superposition</li><li><span data-l="en">Interpretability</span><span data-l="it" lang="it">Interpretabilità</span></li></ul>
             <a class="go" href="/ml/networks/superposition/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -1833,7 +1839,7 @@ footer {
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/ml/networks/lstm/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/play/lstm.webm" data-poster="/assets/play/lstm.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="LSTM"></video><video class="th-dark" src="/assets/play/lstm-dark.webm" data-poster="/assets/play/lstm-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="LSTM"></video></a>
+          <a class="media" href="/ml/networks/lstm/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/play/lstm.webm" data-poster="/assets/play/lstm.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="LSTM and GRU"></video><video class="th-dark" src="/assets/play/lstm-dark.webm" data-poster="/assets/play/lstm-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="LSTM and GRU"></video></a>
           <div class="text">
             <p class="num">04 / 08</p>
             <h3><a href="/ml/networks/lstm/"><span data-l="en">LSTM and GRU</span><span data-l="it" lang="it">LSTM e GRU</span></a></h3>
@@ -1846,7 +1852,7 @@ footer {
           <a class="media" href="/ml/networks/attention/" tabindex="-1" aria-hidden="true"><video class="th-light" src="/assets/play/attention.webm" data-poster="/assets/play/attention.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Attention"></video><video class="th-dark" src="/assets/play/attention-dark.webm" data-poster="/assets/play/attention-dark.webp" width="640" height="442" muted loop playsinline preload="none" aria-label="Attention"></video></a>
           <div class="text">
             <p class="num">05 / 08</p>
-            <h3><a href="/ml/networks/attention/"><span data-l="en">Attention</span><span data-l="it" lang="it">Attention</span></a></h3>
+            <h3><a href="/ml/networks/attention/">Attention</a></h3>
             <p class="desc"><span data-l="en">A transformer with one or two layers learns to reverse, sort, or recall a sequence, and the attention pattern of each head can be watched as it forms: the anti-diagonal of the reversal, the induction head of the recall, and, for a single query, q, k, v and the softmax.</span><span data-l="it" lang="it">Un transformer di uno o due strati impara a invertire, ordinare o richiamare una sequenza, e si vede formarsi l'attenzione di ogni testa: l'antidiagonale dell'inversione, la testa a induzione del richiamo e, per una singola query, q, k, v e la softmax.</span></p>
             <ul class="tags"><li>Self-Attention</li><li><span data-l="en">Heads</span><span data-l="it" lang="it">Teste</span></li><li>Transformer</li></ul>
             <a class="go" href="/ml/networks/attention/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -1915,7 +1921,7 @@ footer {
             <a class="go" href="/ml/generative/diffusion/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
-        <button type="button" class="next" data-goto="bio"><span data-l="en">Next: Bio-inspired</span><span data-l="it" lang="it">Avanti: Bio-ispirati</span> <span class="arrow" aria-hidden="true">&rarr;</span></button>
+        <button type="button" class="next" data-goto="bio"><span data-l="en">Next: Bio-Inspired</span><span data-l="it" lang="it">Avanti: Bio-ispirati</span> <span class="arrow" aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="sub scenes" data-sub="bio" role="tabpanel">
         <article class="scene">
@@ -2096,10 +2102,10 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub scenes" data-sub="csp" role="tabpanel">
         <article class="scene">
-          <a class="media" href="/games/csp/coloring/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-coloring.webp" width="640" height="442" alt="Map coloring" loading="lazy"><img class="th-dark" src="/assets/play/games-coloring-dark.webp" width="640" height="442" alt="Map coloring" loading="lazy"></a>
+          <a class="media" href="/games/csp/coloring/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-coloring.webp" width="640" height="442" alt="Map Coloring" loading="lazy"><img class="th-dark" src="/assets/play/games-coloring-dark.webp" width="640" height="442" alt="Map Coloring" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 07</p>
-            <h3><a href="/games/csp/coloring/"><span data-l="en">Map coloring</span><span data-l="it" lang="it">Colorazione di mappe</span></a></h3>
+            <h3><a href="/games/csp/coloring/"><span data-l="en">Map Coloring</span><span data-l="it" lang="it">Colorazione di mappe</span></a></h3>
             <p class="desc"><span data-l="en">The maps of Australia, the USA, France, and random planar graphs colored by CaDiCaL, Gecode and Chuffed of SMS++.</span><span data-l="it" lang="it">Le mappe di Australia, Stati Uniti e Francia e alcuni grafi planari casuali, colorati da CaDiCaL, Gecode e Chuffed di SMS++.</span></p>
             <ul class="tags"><li>CSP</li><li>SAT</li></ul>
             <a class="go" href="/games/csp/coloring/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2126,10 +2132,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/games/csp/zebra/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-zebra.webp" width="640" height="442" alt="Zebra puzzle" loading="lazy"><img class="th-dark" src="/assets/play/games-zebra-dark.webp" width="640" height="442" alt="Zebra puzzle" loading="lazy"></a>
+          <a class="media" href="/games/csp/zebra/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-zebra.webp" width="640" height="442" alt="Zebra Puzzle" loading="lazy"><img class="th-dark" src="/assets/play/games-zebra-dark.webp" width="640" height="442" alt="Zebra Puzzle" loading="lazy"></a>
           <div class="text">
             <p class="num">04 / 07</p>
-            <h3><a href="/games/csp/zebra/"><span data-l="en">Zebra puzzle</span><span data-l="it" lang="it">Problema della zebra</span></a></h3>
+            <h3><a href="/games/csp/zebra/"><span data-l="en">Zebra Puzzle</span><span data-l="it" lang="it">Problema della zebra</span></a></h3>
             <p class="desc"><span data-l="en">The zebra puzzle of aima-python on a grid of attributes by houses, solved by CaDiCaL, Gecode and Chuffed of SMS++, or by step-by-step logical deduction.</span><span data-l="it" lang="it">Il problema della zebra di aima-python su una griglia di attributi per casa, risolto da CaDiCaL, Gecode e Chuffed di SMS++, oppure per deduzione logica passo passo.</span></p>
             <ul class="tags"><li>CSP</li><li>SAT</li><li><span data-l="en">Logic</span><span data-l="it" lang="it">Logica</span></li></ul>
             <a class="go" href="/games/csp/zebra/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2169,10 +2175,10 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub scenes" data-sub="search" role="tabpanel">
         <article class="scene">
-          <a class="media" href="/games/search/puzzle/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-puzzle.webp" width="640" height="442" alt="Sliding puzzle" loading="lazy"><img class="th-dark" src="/assets/play/games-puzzle-dark.webp" width="640" height="442" alt="Sliding puzzle" loading="lazy"></a>
+          <a class="media" href="/games/search/puzzle/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-puzzle.webp" width="640" height="442" alt="Sliding Puzzle" loading="lazy"><img class="th-dark" src="/assets/play/games-puzzle-dark.webp" width="640" height="442" alt="Sliding Puzzle" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 08</p>
-            <h3><a href="/games/search/puzzle/"><span data-l="en">Sliding puzzle</span><span data-l="it" lang="it">Gioco del 15</span></a></h3>
+            <h3><a href="/games/search/puzzle/"><span data-l="en">Sliding Puzzle</span><span data-l="it" lang="it">Gioco del 15</span></a></h3>
             <p class="desc"><span data-l="en">The 8- and the 15-puzzle solved by A*, IDA*, and HDA* of PBeFS; the tiles slide to each state expanded.</span><span data-l="it" lang="it">Il gioco dell'8 e quello del 15 risolti da A*, IDA* e HDA* di PBeFS; le tessere scorrono fino a ogni stato espanso.</span></p>
             <ul class="tags"><li>A*</li></ul>
             <a class="go" href="/games/search/puzzle/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2199,10 +2205,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/games/search/cube/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-cube.webp" width="640" height="442" alt="The cube" loading="lazy"><img class="th-dark" src="/assets/play/games-cube-dark.webp" width="640" height="442" alt="The cube" loading="lazy"></a>
+          <a class="media" href="/games/search/cube/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-cube.webp" width="640" height="442" alt="The Cube" loading="lazy"><img class="th-dark" src="/assets/play/games-cube-dark.webp" width="640" height="442" alt="The Cube" loading="lazy"></a>
           <div class="text">
             <p class="num">04 / 08</p>
-            <h3><a href="/games/search/cube/"><span data-l="en">The cube</span><span data-l="it" lang="it">Il cubo</span></a></h3>
+            <h3><a href="/games/search/cube/"><span data-l="en">The Cube</span><span data-l="it" lang="it">Il cubo</span></a></h3>
             <p class="desc"><span data-l="en">A scrambled 3x3x3 cube solved by IDA*, A*, and HDA* of PBeFS with the pattern databases of Korf; the cube turns along the solution path.</span><span data-l="it" lang="it">Un cubo 3x3x3 mescolato, risolto da IDA*, A* e HDA* di PBeFS con i pattern database di Korf; il cubo ruota lungo il cammino soluzione.</span></p>
             <ul class="tags"><li>A*</li><li><span data-l="en">Pattern Databases</span><span data-l="it" lang="it">Pattern database</span></li></ul>
             <a class="go" href="/games/search/cube/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2229,10 +2235,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/games/search/knapsack/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-knapsack.webp" width="640" height="442" alt="0-1 knapsack" loading="lazy"><img class="th-dark" src="/assets/play/games-knapsack-dark.webp" width="640" height="442" alt="0-1 knapsack" loading="lazy"></a>
+          <a class="media" href="/games/search/knapsack/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-knapsack.webp" width="640" height="442" alt="0-1 Knapsack" loading="lazy"><img class="th-dark" src="/assets/play/games-knapsack-dark.webp" width="640" height="442" alt="0-1 Knapsack" loading="lazy"></a>
           <div class="text">
             <p class="num">07 / 08</p>
-            <h3><a href="/games/search/knapsack/"><span data-l="en">0-1 knapsack</span><span data-l="it" lang="it">Zaino 0-1</span></a></h3>
+            <h3><a href="/games/search/knapsack/"><span data-l="en">0-1 Knapsack</span><span data-l="it" lang="it">Zaino 0-1</span></a></h3>
             <p class="desc"><span data-l="en">The 0-1 knapsack with 20 and 30 items, solved by the sequential, shared, and distributed branch-and-bound of PBeFS; the tree grows node by node.</span><span data-l="it" lang="it">Lo zaino 0-1 con 20 e 30 oggetti, risolto dal branch-and-bound di PBeFS in versione sequenziale, condivisa e distribuita; l'albero cresce nodo per nodo.</span></p>
             <ul class="tags"><li><span data-l="en">Branch and Bound</span><span data-l="it" lang="it">Branch and bound</span></li></ul>
             <a class="go" href="/games/search/knapsack/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2252,20 +2258,20 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub scenes" data-sub="adversarial" role="tabpanel">
         <article class="scene">
-          <a class="media" href="/games/adversarial/tictactoe/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-tictactoe.webp" width="640" height="442" alt="Tic-tac-toe" loading="lazy"><img class="th-dark" src="/assets/play/games-tictactoe-dark.webp" width="640" height="442" alt="Tic-tac-toe" loading="lazy"></a>
+          <a class="media" href="/games/adversarial/tictactoe/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-tictactoe.webp" width="640" height="442" alt="Tic-Tac-Toe" loading="lazy"><img class="th-dark" src="/assets/play/games-tictactoe-dark.webp" width="640" height="442" alt="Tic-Tac-Toe" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 02</p>
-            <h3><a href="/games/adversarial/tictactoe/"><span data-l="en">Tic-tac-toe</span><span data-l="it" lang="it">Tris</span></a></h3>
+            <h3><a href="/games/adversarial/tictactoe/"><span data-l="en">Tic-Tac-Toe</span><span data-l="it" lang="it">Tris</span></a></h3>
             <p class="desc"><span data-l="en">Minimax, alpha-beta and Monte Carlo tree search of aima-python choose the next move side by side, each drawing the game tree it explores.</span><span data-l="it" lang="it">Minimax, alfa-beta e la ricerca ad albero Monte Carlo di aima-python scelgono la prossima mossa affiancate, disegnando ciascuna l'albero che esplora.</span></p>
             <ul class="tags"><li><span data-l="en">Game playing</span><span data-l="it" lang="it">Giochi</span></li><li>Minimax</li><li>MCTS</li></ul>
             <a class="go" href="/games/adversarial/tictactoe/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/games/adversarial/connect4/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-connect4.webp" width="640" height="442" alt="Connect four" loading="lazy"><img class="th-dark" src="/assets/play/games-connect4-dark.webp" width="640" height="442" alt="Connect four" loading="lazy"></a>
+          <a class="media" href="/games/adversarial/connect4/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/games-connect4.webp" width="640" height="442" alt="Connect Four" loading="lazy"><img class="th-dark" src="/assets/play/games-connect4-dark.webp" width="640" height="442" alt="Connect Four" loading="lazy"></a>
           <div class="text">
             <p class="num">02 / 02</p>
-            <h3><a href="/games/adversarial/connect4/"><span data-l="en">Connect four</span><span data-l="it" lang="it">Forza quattro</span></a></h3>
+            <h3><a href="/games/adversarial/connect4/"><span data-l="en">Connect Four</span><span data-l="it" lang="it">Forza quattro</span></a></h3>
             <p class="desc"><span data-l="en">Alpha-beta with a cutoff and Monte Carlo tree search of aima-python choose the next move of connect four side by side on the same position.</span><span data-l="it" lang="it">Alfa-beta con taglio e la ricerca ad albero Monte Carlo di aima-python scelgono la prossima mossa di forza quattro affiancate sulla stessa posizione.</span></p>
             <ul class="tags"><li><span data-l="en">Game playing</span><span data-l="it" lang="it">Giochi</span></li><li><span data-l="en">Alpha-beta</span><span data-l="it" lang="it">Alfa-beta</span></li><li>MCTS</li></ul>
             <a class="go" href="/games/adversarial/connect4/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2289,60 +2295,60 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub scenes" data-sub="astronomy" role="tabpanel">
         <article class="scene">
-          <a class="media" href="/sky/astronomy/retrograde/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-retrograde.webp" width="640" height="442" alt="Retrograde motion" loading="lazy"><img class="th-dark" src="/assets/play/sky-retrograde-dark.webp" width="640" height="442" alt="Retrograde motion" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/retrograde/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-retrograde.webp" width="640" height="442" alt="Retrograde Motion" loading="lazy"><img class="th-dark" src="/assets/play/sky-retrograde-dark.webp" width="640" height="442" alt="Retrograde Motion" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 06</p>
-            <h3><a href="/sky/astronomy/retrograde/"><span data-l="en">Retrograde motion</span><span data-l="it" lang="it">Il moto retrogrado</span></a></h3>
+            <h3><a href="/sky/astronomy/retrograde/"><span data-l="en">Retrograde Motion</span><span data-l="it" lang="it">Il moto retrogrado</span></a></h3>
             <p class="desc"><span data-l="en">Around an opposition, the orbits seen from above, the loop that the planet draws on the sky, and the Ptolemaic epicycle that reproduces it, on the same clock.</span><span data-l="it" lang="it">Intorno a un'opposizione, le orbite viste dall'alto, il cappio che il pianeta disegna sul cielo e l'epiciclo tolemaico che lo riproduce, sullo stesso orologio.</span></p>
             <ul class="tags"><li><span data-l="en">Planets</span><span data-l="it" lang="it">Pianeti</span></li><li><span data-l="en">Epicycles</span><span data-l="it" lang="it">Epicicli</span></li><li><span data-l="en">Ptolemy</span><span data-l="it" lang="it">Tolomeo</span></li><li><span data-l="en">Kepler</span><span data-l="it" lang="it">Keplero</span></li></ul>
             <a class="go" href="/sky/astronomy/retrograde/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/sky/astronomy/precession/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-precession.webp" width="640" height="442" alt="Precession and the zodiac" loading="lazy"><img class="th-dark" src="/assets/play/sky-precession-dark.webp" width="640" height="442" alt="Precession and the zodiac" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/precession/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-precession.webp" width="640" height="442" alt="Precession and the Zodiac" loading="lazy"><img class="th-dark" src="/assets/play/sky-precession-dark.webp" width="640" height="442" alt="Precession and the Zodiac" loading="lazy"></a>
           <div class="text">
             <p class="num">02 / 06</p>
-            <h3><a href="/sky/astronomy/precession/"><span data-l="en">Precession and the zodiac</span><span data-l="it" lang="it">La precessione e lo zodiaco</span></a></h3>
+            <h3><a href="/sky/astronomy/precession/"><span data-l="en">Precession and the Zodiac</span><span data-l="it" lang="it">La precessione e lo zodiaco</span></a></h3>
             <p class="desc"><span data-l="en">The equinox moving along the ecliptic from 13000 BC to AD 15000 (a full turn takes about 26000 years), the tropical signs drifting away from the IAU constellations, and the astrological ages under three conventions.</span><span data-l="it" lang="it">L'equinozio che si sposta lungo l'eclittica dal 13000 a.C. al 15000 d.C. (un giro completo richiede circa 26000 anni), i segni tropicali che si allontanano dalle costellazioni IAU e le ere astrologiche secondo tre convenzioni.</span></p>
             <ul class="tags"><li><span data-l="en">Precession</span><span data-l="it" lang="it">Precessione</span></li><li><span data-l="en">Constellations</span><span data-l="it" lang="it">Costellazioni</span></li><li><span data-l="en">Zodiac</span><span data-l="it" lang="it">Zodiaco</span></li><li><span data-l="en">Ages</span><span data-l="it" lang="it">Ere</span></li></ul>
             <a class="go" href="/sky/astronomy/precession/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/sky/astronomy/houses/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-houses.webp" width="640" height="442" alt="Houses compared" loading="lazy"><img class="th-dark" src="/assets/play/sky-houses-dark.webp" width="640" height="442" alt="Houses compared" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/houses/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-houses.webp" width="640" height="442" alt="Houses Compared" loading="lazy"><img class="th-dark" src="/assets/play/sky-houses-dark.webp" width="640" height="442" alt="Houses Compared" loading="lazy"></a>
           <div class="text">
             <p class="num">03 / 06</p>
-            <h3><a href="/sky/astronomy/houses/"><span data-l="en">Houses compared</span><span data-l="it" lang="it">I sistemi di case a confronto</span></a></h3>
+            <h3><a href="/sky/astronomy/houses/"><span data-l="en">Houses Compared</span><span data-l="it" lang="it">I sistemi di case a confronto</span></a></h3>
             <p class="desc"><span data-l="en">Seven house systems for one moment of the sky while the latitude rises toward the pole, and why Placidus and Koch vanish beyond the polar circle.</span><span data-l="it" lang="it">Sette sistemi di case per un istante del cielo mentre la latitudine sale verso il polo, e perché Placidus e Koch scompaiono oltre il circolo polare.</span></p>
             <ul class="tags"><li><span data-l="en">Houses</span><span data-l="it" lang="it">Case</span></li><li><span data-l="en">Spherical Geometry</span><span data-l="it" lang="it">Geometria sferica</span></li><li><span data-l="en">Astrology</span><span data-l="it" lang="it">Astrologia</span></li></ul>
             <a class="go" href="/sky/astronomy/houses/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/sky/astronomy/roses/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-roses.webp" width="640" height="442" alt="The pentagram of Venus" loading="lazy"><img class="th-dark" src="/assets/play/sky-roses-dark.webp" width="640" height="442" alt="The pentagram of Venus" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/roses/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-roses.webp" width="640" height="442" alt="The Pentagram of Venus" loading="lazy"><img class="th-dark" src="/assets/play/sky-roses-dark.webp" width="640" height="442" alt="The Pentagram of Venus" loading="lazy"></a>
           <div class="text">
             <p class="num">04 / 06</p>
-            <h3><a href="/sky/astronomy/roses/"><span data-l="en">The pentagram of Venus</span><span data-l="it" lang="it">Il pentagramma di Venere</span></a></h3>
+            <h3><a href="/sky/astronomy/roses/"><span data-l="en">The Pentagram of Venus</span><span data-l="it" lang="it">Il pentagramma di Venere</span></a></h3>
             <p class="desc"><span data-l="en">The path of Venus around the Earth over 8 years, the 13:8 ratio of the periods, and the roses of the other planets from the continued fraction of their periods.</span><span data-l="it" lang="it">Il cammino di Venere intorno alla Terra in 8 anni, il rapporto 13:8 dei periodi, e le rose degli altri pianeti dalla frazione continua dei loro periodi.</span></p>
             <ul class="tags"><li><span data-l="en">Venus</span><span data-l="it" lang="it">Venere</span></li><li><span data-l="en">Synodic Period</span><span data-l="it" lang="it">Periodo sinodico</span></li><li><span data-l="en">Continued Fractions</span><span data-l="it" lang="it">Frazioni continue</span></li></ul>
             <a class="go" href="/sky/astronomy/roses/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/sky/astronomy/analemma/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-analemma.webp" width="640" height="442" alt="The analemma" loading="lazy"><img class="th-dark" src="/assets/play/sky-analemma-dark.webp" width="640" height="442" alt="The analemma" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/analemma/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-analemma.webp" width="640" height="442" alt="The Analemma" loading="lazy"><img class="th-dark" src="/assets/play/sky-analemma-dark.webp" width="640" height="442" alt="The Analemma" loading="lazy"></a>
           <div class="text">
             <p class="num">05 / 06</p>
-            <h3><a href="/sky/astronomy/analemma/"><span data-l="en">The analemma</span><span data-l="it" lang="it">L'analemma</span></a></h3>
+            <h3><a href="/sky/astronomy/analemma/"><span data-l="en">The Analemma</span><span data-l="it" lang="it">L'analemma</span></a></h3>
             <p class="desc"><span data-l="en">The Sun at the same mean time every day of a year, and the equation of time split into its parts due to eccentricity and obliquity.</span><span data-l="it" lang="it">Il Sole alla stessa ora media ogni giorno di un anno, e l'equazione del tempo separata nelle parti dovute all'eccentricità e all'obliquità.</span></p>
             <ul class="tags"><li><span data-l="en">Sun</span><span data-l="it" lang="it">Sole</span></li><li><span data-l="en">Equation of Time</span><span data-l="it" lang="it">Equazione del tempo</span></li><li><span data-l="en">Sundials</span><span data-l="it" lang="it">Meridiane</span></li></ul>
             <a class="go" href="/sky/astronomy/analemma/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/sky/astronomy/saros/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-saros.webp" width="640" height="442" alt="The Saros cycle" loading="lazy"><img class="th-dark" src="/assets/play/sky-saros-dark.webp" width="640" height="442" alt="The Saros cycle" loading="lazy"></a>
+          <a class="media" href="/sky/astronomy/saros/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/sky-saros.webp" width="640" height="442" alt="The Saros Cycle" loading="lazy"><img class="th-dark" src="/assets/play/sky-saros-dark.webp" width="640" height="442" alt="The Saros Cycle" loading="lazy"></a>
           <div class="text">
             <p class="num">06 / 06</p>
-            <h3><a href="/sky/astronomy/saros/"><span data-l="en">The Saros cycle</span><span data-l="it" lang="it">Il ciclo di Saros</span></a></h3>
+            <h3><a href="/sky/astronomy/saros/"><span data-l="en">The Saros Cycle</span><span data-l="it" lang="it">Il ciclo di Saros</span></a></h3>
             <p class="desc"><span data-l="en">The eclipses of 1901 to 2100 arranged by Saros series, and one series followed through its twelve centuries from one pole of the Earth to the other.</span><span data-l="it" lang="it">Le eclissi dal 1901 al 2100 ordinate per serie di Saros, e una serie seguita nei suoi dodici secoli da un polo all'altro della Terra.</span></p>
             <ul class="tags"><li><span data-l="en">Eclipses</span><span data-l="it" lang="it">Eclissi</span></li><li><span data-l="en">Moon</span><span data-l="it" lang="it">Luna</span></li><li>Saros</li></ul>
             <a class="go" href="/sky/astronomy/saros/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2352,10 +2358,10 @@ Decomposition methods and solvers for large-scale
       </div>
       <div class="sub scenes" data-sub="astrology" role="tabpanel">
         <article class="scene">
-          <a class="media" href="/sky/astrology/chart/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/astro-chart.webp" width="640" height="442" alt="The natal chart" loading="lazy"><img class="th-dark" src="/assets/play/astro-chart-dark.webp" width="640" height="442" alt="The natal chart" loading="lazy"></a>
+          <a class="media" href="/sky/astrology/chart/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/play/astro-chart.webp" width="640" height="442" alt="The Natal Chart" loading="lazy"><img class="th-dark" src="/assets/play/astro-chart-dark.webp" width="640" height="442" alt="The Natal Chart" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 01</p>
-            <h3><a href="/sky/astrology/chart/"><span data-l="en">The natal chart</span><span data-l="it" lang="it">La carta natale</span></a></h3>
+            <h3><a href="/sky/astrology/chart/"><span data-l="en">The Natal Chart</span><span data-l="it" lang="it">La carta natale</span></a></h3>
             <p class="desc"><span data-l="en">The sky of one moment, seen from one place, drawn on the wheel of the ecliptic with its signs, the Ascendant, the Midheaven, and the houses, beside the celestial sphere of the place, which a projection carries onto the wheel; the button Booklet opens a booklet of original texts on the chart, all still drafts.</span><span data-l="it" lang="it">Il cielo di un istante, visto da un luogo, disegnato sulla ruota dell'eclittica con i suoi segni, l'Ascendente, il Medio cielo e le case, accanto alla sfera celeste del luogo, che una proiezione porta sulla ruota; il pulsante Fascicolo apre un fascicolo di testi originali sulla carta, tutti ancora in bozza.</span></p>
             <ul class="tags"><li><span data-l="en">Ecliptic</span><span data-l="it" lang="it">Eclittica</span></li><li><span data-l="en">Celestial Sphere</span><span data-l="it" lang="it">Sfera celeste</span></li><li><span data-l="en">Houses</span><span data-l="it" lang="it">Case</span></li><li>Astronomy Engine</li></ul>
             <a class="go" href="/sky/astrology/chart/"><span data-l="en">Open the scene</span><span data-l="it" lang="it">Apri la scena</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -2374,7 +2380,7 @@ Decomposition methods and solvers for large-scale
     <div class="body">
       <p data-l="en">Shapes generated by formulae, which can be turned in 3D in the browser and ordered as 3D prints.</p>
       <p data-l="it" lang="it">Forme generate da formule, che puoi girare in 3D nel browser e ordinare come stampe 3D.</p>
-      <p class="order" data-l="en">Every shape on this page can be ordered as a 3D print, also customized in size, color and parameters: write to me at <a href="mailto:donato.meoli@outlook.com?subject=Stampa%203D">donato.meoli@outlook.com</a>, or use the button "Request this print" in its scene, which sends the link to the shape with the settings you chose.</p>
+      <p class="order" data-l="en">Every shape on this page can be ordered as a 3D print, also customized in size, color and parameters: write to me at <a href="mailto:donato.meoli@outlook.com?subject=3D%20print">donato.meoli@outlook.com</a>, or use the button "Request this print" in its scene, which sends the link to the shape with the settings you chose.</p>
       <p class="order" data-l="it" lang="it">Puoi ordinare ogni forma di questa pagina come stampa 3D, anche personalizzata in dimensione, colore e parametri: scrivimi a <a href="mailto:donato.meoli@outlook.com?subject=Stampa%203D">donato.meoli@outlook.com</a>, oppure usa nella sua scena il pulsante "Richiedi questa stampa", che manda il link alla forma con le impostazioni che hai scelto.</p>
       <div class="subnav" role="tablist">
         <button type="button" role="tab" data-sub="optimization-forms"><span data-l="en">Optimization</span><span data-l="it" lang="it">Ottimizzazione</span> <span class="count">6</span></button>
@@ -2436,10 +2442,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/optimization/lp/lp3d/?print" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/lp3d.webp" width="640" height="442" alt="A Linear Program in Three Variables" loading="lazy"><img class="th-dark" src="/assets/forms/lp3d-dark.webp" width="640" height="442" alt="A Linear Program in Three Variables" loading="lazy"></a>
+          <a class="media" href="/optimization/lp/lp3d/?print" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/lp3d.webp" width="640" height="442" alt="Linear Programming in 3D" loading="lazy"><img class="th-dark" src="/assets/forms/lp3d-dark.webp" width="640" height="442" alt="Linear Programming in 3D" loading="lazy"></a>
           <div class="text">
             <p class="num">05 / 06</p>
-            <h3><a href="/optimization/lp/lp3d/?print"><span data-l="en">A Linear Program in Three Variables</span><span data-l="it" lang="it">Un programma lineare in tre variabili</span></a></h3>
+            <h3><a href="/optimization/lp/lp3d/?print"><span data-l="en">Linear Programming in 3D</span><span data-l="it" lang="it">Programmazione lineare in 3D</span></a></h3>
             <p class="desc"><span data-l="en">The polytope of a linear program in three variables with the path of its method as a tube: the simplex along the edges of a solid, or the central path of the barrier method inside a frame of struts.</span><span data-l="it" lang="it">Il politopo di un programma lineare in tre variabili con il cammino del suo metodo come un tubo: il simplesso lungo gli spigoli di un solido, o il cammino centrale del metodo barriera dentro un telaio di aste.</span></p>
             <ul class="tags"><li><span data-l="en">Linear programming</span><span data-l="it" lang="it">Programmazione lineare</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="scene-of"><span data-l="en">The printable version of a scene of Optimization, also <a href="/optimization/lp/lp3d/">interactive</a></span><span data-l="it" lang="it">La versione da stampare di una scena di Ottimizzazione, anche <a href="/optimization/lp/lp3d/">interattiva</a></span></p>
@@ -2448,10 +2454,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/optimization/lp/polarity/?print" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/polarity.webp" width="640" height="442" alt="A Polytope and Its Polar" loading="lazy"><img class="th-dark" src="/assets/forms/polarity-dark.webp" width="640" height="442" alt="A Polytope and Its Polar" loading="lazy"></a>
+          <a class="media" href="/optimization/lp/polarity/?print" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/polarity.webp" width="640" height="442" alt="Polarity" loading="lazy"><img class="th-dark" src="/assets/forms/polarity-dark.webp" width="640" height="442" alt="Polarity" loading="lazy"></a>
           <div class="text">
             <p class="num">06 / 06</p>
-            <h3><a href="/optimization/lp/polarity/?print"><span data-l="en">A Polytope and Its Polar</span><span data-l="it" lang="it">Un politopo e il suo polare</span></a></h3>
+            <h3><a href="/optimization/lp/polarity/?print"><span data-l="en">Polarity</span><span data-l="it" lang="it">Polarità</span></a></h3>
             <p class="desc"><span data-l="en">A polytope and its polar as two solids at one scale, every face of one matching a vertex of the other: the cube and the octahedron, the dodecahedron and the icosahedron, a prism and its bipyramid.</span><span data-l="it" lang="it">Un politopo e il suo polare come due solidi alla stessa scala, ogni faccia dell'uno che corrisponde a un vertice dell'altro: il cubo e l'ottaedro, il dodecaedro e l'icosaedro, un prisma e la sua bipiramide.</span></p>
             <ul class="tags"><li><span data-l="en">Convex geometry</span><span data-l="it" lang="it">Geometria convessa</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="scene-of"><span data-l="en">The printable version of a scene of Optimization, also <a href="/optimization/lp/polarity/">interactive</a></span><span data-l="it" lang="it">La versione da stampare di una scena di Ottimizzazione, anche <a href="/optimization/lp/polarity/">interattiva</a></span></p>
@@ -2732,10 +2738,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/forms/anime/origami/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/origami.webp" width="640" height="442" alt="Origami and Kirigami that Move" loading="lazy"><img class="th-dark" src="/assets/forms/origami-dark.webp" width="640" height="442" alt="Origami and Kirigami that Move" loading="lazy"></a>
+          <a class="media" href="/forms/anime/origami/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/origami.webp" width="640" height="442" alt="Origami and Kirigami That Move" loading="lazy"><img class="th-dark" src="/assets/forms/origami-dark.webp" width="640" height="442" alt="Origami and Kirigami That Move" loading="lazy"></a>
           <div class="text">
             <p class="num">06 / 08</p>
-            <h3><a href="/forms/anime/origami/"><span data-l="en">Origami and Kirigami that Move</span><span data-l="it" lang="it">Origami e kirigami che si muovono</span></a></h3>
+            <h3><a href="/forms/anime/origami/"><span data-l="en">Origami and Kirigami That Move</span><span data-l="it" lang="it">Origami e kirigami che si muovono</span></a></h3>
             <p class="desc"><span data-l="en">The Miura-ori, whose rigid panels fold together as one mechanism, and the rotating squares of kirigami, with their closed-form motion; both print flat, as rigid panels joined by thin hinges, and fold or open in the hand.</span><span data-l="it" lang="it">Il Miura-ori, i cui pannelli rigidi si piegano insieme come un solo meccanismo, e i quadrati rotanti del kirigami, con il loro moto in forma chiusa; entrambi si stampano in piano, come pannelli rigidi uniti da cerniere sottili, e si piegano o si aprono in mano.</span></p>
             <ul class="tags"><li><span data-l="en">Rigid origami</span><span data-l="it" lang="it">Origami rigido</span></li><li><span data-l="en">Auxetics</span><span data-l="it" lang="it">Materiali auxetici</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
@@ -2754,10 +2760,10 @@ Decomposition methods and solvers for large-scale
           </div>
         </article>
         <article class="scene">
-          <a class="media" href="/forms/anime/twisty/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/twisty.webp" width="640" height="442" alt="Twisty Puzzles and their Groups" loading="lazy"><img class="th-dark" src="/assets/forms/twisty-dark.webp" width="640" height="442" alt="Twisty Puzzles and their Groups" loading="lazy"></a>
+          <a class="media" href="/forms/anime/twisty/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/twisty.webp" width="640" height="442" alt="Twisty Puzzles and Their Groups" loading="lazy"><img class="th-dark" src="/assets/forms/twisty-dark.webp" width="640" height="442" alt="Twisty Puzzles and Their Groups" loading="lazy"></a>
           <div class="text">
             <p class="num">08 / 08</p>
-            <h3><a href="/forms/anime/twisty/"><span data-l="en">Twisty Puzzles and their Groups</span><span data-l="it" lang="it">Rompicapi a rotazione e i loro gruppi</span></a></h3>
+            <h3><a href="/forms/anime/twisty/"><span data-l="en">Twisty Puzzles and Their Groups</span><span data-l="it" lang="it">Rompicapi a rotazione e i loro gruppi</span></a></h3>
             <p class="desc"><span data-l="en">A regular solid cut by planes across its face, corner or edge axes, whose caps turn in the browser; the order of the group of positions, computed by the Schreier-Sims algorithm, grows by many orders of magnitude as the cuts deepen. It prints as a static sculpture of the present state.</span><span data-l="it" lang="it">Un solido regolare tagliato da piani perpendicolari agli assi delle facce, dei vertici o degli spigoli, le cui calotte girano nel browser; l'ordine del gruppo delle posizioni, calcolato con l'algoritmo di Schreier-Sims, cresce di molti ordini di grandezza man mano che i tagli si approfondiscono. Si stampa come scultura statica dello stato attuale.</span></p>
             <ul class="tags"><li><span data-l="en">Permutation groups</span><span data-l="it" lang="it">Gruppi di permutazioni</span></li><li>Schreier-Sims</li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
@@ -2944,10 +2950,10 @@ Decomposition methods and solvers for large-scale
       <p class="eyebrow label"><span data-l="en">Creatures</span><span data-l="it" lang="it">Creature</span></p>
       <div class="scenes">
         <article class="scene">
-          <a class="media" href="/forms/creatures/biomorphs/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/biomorphs.webp" width="640" height="442" alt="Biomorphs that Evolve" loading="lazy"><img class="th-dark" src="/assets/forms/biomorphs-dark.webp" width="640" height="442" alt="Biomorphs that Evolve" loading="lazy"></a>
+          <a class="media" href="/forms/creatures/biomorphs/" tabindex="-1" aria-hidden="true"><img class="th-light" src="/assets/forms/biomorphs.webp" width="640" height="442" alt="Biomorphs That Evolve" loading="lazy"><img class="th-dark" src="/assets/forms/biomorphs-dark.webp" width="640" height="442" alt="Biomorphs That Evolve" loading="lazy"></a>
           <div class="text">
             <p class="num">01 / 01</p>
-            <h3><a href="/forms/creatures/biomorphs/"><span data-l="en">Biomorphs that Evolve</span><span data-l="it" lang="it">Biomorfi che evolvono</span></a></h3>
+            <h3><a href="/forms/creatures/biomorphs/"><span data-l="en">Biomorphs That Evolve</span><span data-l="it" lang="it">Biomorfi che evolvono</span></a></h3>
             <p class="desc"><span data-l="en">The biomorphs of Dawkins (1986) in 3D: 23 genes grow a creature from smoothly joined spheres and cones, eight mutants of it wait around the parent, and picking one child after another builds up a lineage by cumulative selection; each creature grows in three stages, has a card with its names and genes, is shared as a code in a link, and becomes a figurine for a 3D printer.</span><span data-l="it" lang="it">I biomorfi di Dawkins (1986) in 3D: 23 geni fanno crescere una creatura di sfere e coni fusi dolcemente, otto suoi mutanti aspettano attorno al genitore, e scegliendo un figlio dopo l'altro si costruisce una discendenza per selezione cumulativa; ogni creatura cresce in tre stadi, ha una scheda con i suoi nomi e i suoi geni, si condivide come codice in un link e diventa una statuina per una stampante 3D.</span></p>
             <ul class="tags"><li>Dawkins</li><li><span data-l="en">Cumulative selection</span><span data-l="it" lang="it">Selezione cumulativa</span></li><li><span data-l="en">Implicit surfaces</span><span data-l="it" lang="it">Superfici implicite</span></li><li><span data-l="en">3D printing</span><span data-l="it" lang="it">Stampa 3D</span></li></ul>
             <p class="print"><span data-l="en">On request, also customized</span><span data-l="it" lang="it">Su richiesta, anche personalizzata</span></p>
@@ -2968,7 +2974,7 @@ Decomposition methods and solvers for large-scale
     <div class="body">
       <p data-l="en">Paintings made with generative models that I train and guide, grouped in exhibitions: some devoted to a single painter and his way of seeing, others built around a theme. Each work rests on structured knowledge: iconographic ontologies and models of emotion that give the image a meaning to read.</p>
       <p data-l="it" lang="it">Quadri fatti con modelli generativi che addestro e guido, raccolti in mostre: alcune dedicate a un singolo pittore e al suo modo di vedere, altre costruite attorno a un tema. Ogni opera poggia su una conoscenza strutturata: ontologie iconografiche e modelli delle emozioni che danno all'immagine un significato da leggere.</p>
-      <p class="materico" data-l="en">Each work on this page, as well as a work made to measure, can be ordered as a textured 3D print that reproduces the relief of the brushstrokes, made in collaboration with <a href="https://materico.it/">Materico</a>; to order one, write to me at <a href="mailto:donato.meoli@outlook.com?subject=Stampa%203D%20Materico">donato.meoli@outlook.com</a> or use the link shown under a work when it is open.</p>
+      <p class="materico" data-l="en">Each work on this page, as well as a work made to measure, can be ordered as a textured 3D print that reproduces the relief of the brushstrokes, made in collaboration with <a href="https://materico.it/">Materico</a>; to order one, write to me at <a href="mailto:donato.meoli@outlook.com?subject=3D%20print%20Materico">donato.meoli@outlook.com</a> or use the link shown under a work when it is open.</p>
       <p class="materico" data-l="it" lang="it">Puoi ordinare ogni opera di questa pagina, e anche un'opera su misura, come stampa 3D materica che riproduce il rilievo delle pennellate, realizzata in collaborazione con <a href="https://materico.it/">Materico</a>; per ordinarla scrivimi a <a href="mailto:donato.meoli@outlook.com?subject=Stampa%203D%20Materico">donato.meoli@outlook.com</a> oppure usa il link che compare sotto un'opera quando è aperta.</p>
       <div class="subnav" role="tablist">
         <span class="group"><span data-l="en">By painter</span><span data-l="it" lang="it">Per autore</span></span>
@@ -2992,7 +2998,7 @@ Decomposition methods and solvers for large-scale
         <span class="group"><span data-l="en">Themed shows</span><span data-l="it" lang="it">Mostre a tema</span></span>
         <button type="button" role="tab" data-sub="concetti"><span data-l="en">Concepts</span><span data-l="it" lang="it">Concetti</span> <span class="count">13</span></button>
         <button type="button" role="tab" data-sub="emozioni"><span data-l="en">Emotions</span><span data-l="it" lang="it">Emozioni</span> <span class="count">16</span></button>
-        <button type="button" role="tab" data-sub="peccati"><span data-l="en">Deadly sins</span><span data-l="it" lang="it">Peccati capitali</span> <span class="count">7</span></button>
+        <button type="button" role="tab" data-sub="peccati"><span data-l="en">Deadly Sins</span><span data-l="it" lang="it">Peccati capitali</span> <span class="count">7</span></button>
       </div>
       <div class="sub" data-sub="modigliani" role="tabpanel">
       <p class="eyebrow label"><span data-l="en">After Amedeo Modigliani</span><span data-l="it" lang="it">Da Amedeo Modigliani</span></p>
@@ -3344,7 +3350,7 @@ Decomposition methods and solvers for large-scale
         <figure><button type="button" data-full="/assets/art/emozioni/tristezza.webp" data-buy><img src="/assets/art/emozioni/thumb/tristezza.webp" srcset="/assets/art/emozioni/thumb/tristezza.webp 480w, /assets/art/emozioni/tristezza.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="900" alt="Sadness" data-alt-it="Tristezza" loading="lazy"></button><figcaption><span data-l="en">Sadness</span><span data-l="it" lang="it">Tristezza</span></figcaption></figure>
         <figure><button type="button" data-full="/assets/art/emozioni/vergogna.webp" data-buy><img src="/assets/art/emozioni/thumb/vergogna.webp" srcset="/assets/art/emozioni/thumb/vergogna.webp 480w, /assets/art/emozioni/vergogna.webp 900w" sizes="(max-width: 600px) 45vw, 230px" width="900" height="900" alt="Shame" data-alt-it="Vergogna" loading="lazy"></button><figcaption><span data-l="en">Shame</span><span data-l="it" lang="it">Vergogna</span></figcaption></figure>
       </div>
-      <button type="button" class="next" data-goto="peccati"><span data-l="en">Next: Deadly sins</span><span data-l="it" lang="it">Avanti: Peccati capitali</span> <span class="arrow" aria-hidden="true">&rarr;</span></button>
+      <button type="button" class="next" data-goto="peccati"><span data-l="en">Next: Deadly Sins</span><span data-l="it" lang="it">Avanti: Peccati capitali</span> <span class="arrow" aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="sub" data-sub="peccati" role="tabpanel">
       <p class="eyebrow label"><span data-l="en">The Seven Deadly Sins</span><span data-l="it" lang="it">Peccati capitali</span></p>
@@ -3390,7 +3396,7 @@ Decomposition methods and solvers for large-scale
 <p class="sr" id="say" aria-live="polite"></p>
 <dialog class="lightbox" id="artbox" aria-labelledby="artbox-title"><div class="lb-scene"><div class="lb-card"><div class="lb-face lb-front"><img alt=""></div><div class="lb-face lb-back" id="artbox-back" role="region" aria-label="About this work" data-label-it="Retro dell'opera" aria-hidden="true" inert></div></div></div><p class="lb-head"><button type="button" class="lb-prev" aria-label="Previous work" title="Previous work" data-label-it="Opera precedente" data-title-it="Opera precedente">&lsaquo;</button><span class="lb-title" id="artbox-title" aria-live="polite"></span><button type="button" class="lb-next" aria-label="Next work" title="Next work" data-label-it="Opera successiva" data-title-it="Opera successiva">&rsaquo;</button></p><p class="lb-bar"><button type="button" class="flip" aria-expanded="false" aria-controls="artbox-back"><span data-l="en">About this work</span><span data-l="it" lang="it">Retro</span></button><a class="hd" download><span data-l="en">Download HD</span><span data-l="it" lang="it">Scarica in HD</span></a><a class="buy"><span data-l="en">Request a Materico 3D print</span><span data-l="it" lang="it">Richiedi una stampa 3D Materico</span></a><button type="button" class="close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button></p></dialog>
 <dialog class="agegate" id="agegate" aria-labelledby="agegate-t">
-  <h3 id="agegate-t"><span data-l="en">Artistic nudity</span><span data-l="it" lang="it">Nudo artistico</span></h3>
+  <h3 id="agegate-t"><span data-l="en">Artistic Nudity</span><span data-l="it" lang="it">Nudo artistico</span></h3>
   <p data-l="en">Some works in this exhibition show nude adult figures. To see them, confirm that you are at least 18 years old. The confirmation lasts while you stay on this page and is not stored: when you reload or come back, the works are covered again.</p>
   <p data-l="it" lang="it">Alcune opere di questa mostra ritraggono figure adulte nude. Per vederle, conferma di avere almeno 18 anni. La conferma vale finché resti su questa pagina e non viene salvata: quando ricarichi o torni, le opere sono di nuovo coperte.</p>
   <div class="row">
@@ -4107,7 +4113,7 @@ Decomposition methods and solvers for large-scale
       if (!hd.hidden) { hd.href = b.getAttribute('data-hd'); hd.setAttribute('download', b.getAttribute('data-hd').split('/').pop()); }
       buy.hidden = !b.hasAttribute('data-buy');
       if (!buy.hidden)
-        buy.href = 'mailto:donato.meoli@outlook.com?subject=' + encodeURIComponent('Stampa 3D Materico: ' + work) +
+        buy.href = 'mailto:donato.meoli@outlook.com?subject=' + encodeURIComponent((it ? 'Stampa 3D Materico: ' : '3D print Materico: ') + work) +
           '&body=' + encodeURIComponent((it ? 'Opera: ' : 'Work: ') + work + '\n' + location.origin + b.getAttribute('data-full') +
           '\n\n' + (it ? 'Dimensione: \nNote (personalizzazione): ' : 'Size: \nNotes (personalization): ') + '\n');
       turn(false, true);

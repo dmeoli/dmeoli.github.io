@@ -6,9 +6,9 @@
 // outside the dual region until the basis is optimal. The interior point method
 // follows the central path, in both regions at once.
 
-import { t, onLang } from './i18n.js?v=3b9fbc1';
+import { t, onLang } from './i18n.js?v=1b271ff';
 
-import { sceneKey } from './keys.js?v=3b9fbc1';
+import { sceneKey } from './keys.js?v=1b271ff';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const solve2 = (M, r) => { const d = M[0][0] * M[1][1] - M[0][1] * M[1][0]; return Math.abs(d) < 1e-12 ? null : [(r[0] * M[1][1] - M[0][1] * r[1]) / d, (M[0][0] * r[1] - r[0] * M[1][0]) / d]; };

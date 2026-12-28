@@ -7,7 +7,7 @@
 // lines; the lines of the other events of the same step of the timeline are
 // marked faintly, and those of a failure in red.
 
-import { bi } from '../i18n.js?v=3b9fbc1';
+import { bi } from '../i18n.js?v=1b271ff';
 
 // a program: lines [id, indent, text], a trailing "// ..." is a comment
 const P = s => s.trim().split('\n').map(l => {

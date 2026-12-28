@@ -11,8 +11,8 @@
 // their new places. Nothing is solved here.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=3b9fbc1';
-import { WORKERS } from './search.js?v=3b9fbc1';
+import { stage3d, clear } from '../stage3d.js?v=1b271ff';
+import { WORKERS } from './search.js?v=1b271ff';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = t => (t >= 1 ? 1 : 1 - (1 - t) ** 2);

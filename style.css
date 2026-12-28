@@ -159,10 +159,12 @@ nav.pages a[aria-current] { color: var(--accent); border-bottom: 1px solid var(-
 nav.pages .group { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 nav.pages { line-height: 1.8; }
 /* a row for each section of the site, its tabs named in it as on the home;
-   a name goes to the next line whole */
+   a name goes to the next line whole, and one longer than the row wraps
+   inside itself instead of being cut at the edge */
 nav.pages .row { overflow-x: clip; }
 nav.pages .in { margin-left: -1em; }
-nav.pages .it { white-space: nowrap; }
+nav.pages .it { white-space: nowrap; display: inline-block; max-width: 100%; vertical-align: top; }
+nav.pages .it a { white-space: normal; max-width: calc(100% - 1em); }
 nav.pages .d { display: inline-block; width: 1em; text-align: left; }
 nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 nav.pages a.group:hover, nav.pages a.tab:hover, nav.pages a.group:focus-visible, nav.pages a.tab:focus-visible { color: var(--accent); text-decoration: underline; }

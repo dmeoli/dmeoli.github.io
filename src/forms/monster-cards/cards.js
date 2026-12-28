@@ -3,11 +3,11 @@
 // invariants of its figurine, and the download panel. A worker builds the
 // figurine and the face; the state lives in the address.
 
-import { t, lang, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=3b9fbc1';
-import { TYPES, TYPE, names } from '../monsters/model.js?v=3b9fbc1';
-import { thickness } from '../lithophane/model.js?v=3b9fbc1';
-import { fileName } from './model.js?v=3b9fbc1';
+import { t, lang, onLang, onTheme } from '../../i18n.js?v=1b271ff';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1b271ff';
+import { TYPES, TYPE, names } from '../monsters/model.js?v=1b271ff';
+import { thickness } from '../lithophane/model.js?v=1b271ff';
+import { fileName } from './model.js?v=1b271ff';
 
 const $ = id => document.getElementById(id);
 const SPEC = { type: { def: 'water', values: TYPES }, seed: { def: 21, min: 0, max: 999999, int: true }, s: { def: '3', values: ['1', '2', '3'] } };
@@ -59,12 +59,12 @@ async function build() {
   // headless Chrome with a virtual time budget (the thumbnails) does not run
   // workers: the card is built on the page instead
   if (THUMB) {
-    const { cardData } = await import('./model.js?v=3b9fbc1');
+    const { cardData } = await import('./model.js?v=1b271ff');
     data = cardData(msg); draw(); stats();
     return;
   }
   if (worker) worker.terminate();
-  worker = new Worker(new URL('./card-worker.js?v=3b9fbc1', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./card-worker.js?v=1b271ff', import.meta.url), { type: 'module' });
   $('status').textContent = t('measuring the figurine and drawing the card…', 'misura della statuina e disegno della carta…');
   worker.onmessage = ({ data: r }) => {
     if (my !== token) return;
@@ -111,7 +111,7 @@ function init() {
       { key: 'lang', type: 'select', label: { en: 'language of the card', it: 'lingua della carta' }, value: lang(),
         options: [{ value: 'en', en: 'English', it: 'inglese' }, { value: 'it', en: 'Italian', it: 'italiano' }] },
     ],
-    worker: { module: new URL('./model.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed, type: state.type, stage: state.s }] },
+    worker: { module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed, type: state.type, stage: state.s }] },
     name: o => fileName({ ...o, seed: state.seed, type: state.type, stage: state.s }),
     head: 'binary STL, millimetres, a monster card as a lithophane',
     object: 'monster card',

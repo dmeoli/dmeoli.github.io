@@ -6,9 +6,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=3b9fbc1';
-import { printPanel } from '../../print/index.js?v=3b9fbc1';
-import { DLA, GrayScott, massRadius, loads, branchR, vaseMesh, relief, GS_PRESETS, DLA_DEFAULT, GS_DEFAULT, fileName } from './model.js?v=3b9fbc1';
+import { t, onLang, onTheme } from '../../i18n.js?v=1b271ff';
+import { printPanel } from '../../print/index.js?v=1b271ff';
+import { DLA, GrayScott, massRadius, loads, branchR, vaseMesh, relief, GS_PRESETS, DLA_DEFAULT, GS_DEFAULT, fileName } from './model.js?v=1b271ff';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -258,7 +258,7 @@ let worker = null;
 const send = m => { if (!worker) start(false); worker.postMessage(m); };
 function start(play = true) {
   if (worker) worker.terminate();
-  worker = new Worker(new URL('./sim.js?v=3b9fbc1', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./sim.js?v=1b271ff', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data: m }) => {
     if (m.mode !== state.mode) return;
     last = m.data;
@@ -371,7 +371,7 @@ function init() {
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: true,
         thick: { key: 'baseThick', label: { en: 'base, mm', it: 'base, mm' }, value: 2.4, min: 1, max: 8, step: 0.1 } },
     ],
-    worker: { module: new URL('./model.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => args({ ...o, mode: 'coral' }) },
+    worker: { module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => args({ ...o, mode: 'coral' }) },
     name: o => fileName({ ...state, ...o, mode: 'coral', n: last && last.n }),
     head: 'binary STL, millimetres, a coral grown by diffusion-limited aggregation',
     object: 'DLA coral',
@@ -386,7 +386,7 @@ function init() {
       { key: 'wall', label: { en: 'wall, mm', it: 'parete, mm' }, value: 1.8, min: 1, max: 4, step: 0.1 },
       { key: 'floor', label: { en: 'floor, mm', it: 'fondo, mm' }, value: 2, min: 1, max: 6, step: 0.1 },
     ],
-    worker: { module: new URL('./model.js?v=3b9fbc1', import.meta.url).href, fn: 'solid', args: o => args({ ...o, mode: 'turing' }) },
+    worker: { module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => args({ ...o, mode: 'turing' }) },
     name: o => fileName({ ...state, ...o, mode: 'turing' }),
     head: 'binary STL, millimetres, a vase with a Gray-Scott pattern',
     object: 'Turing vase',

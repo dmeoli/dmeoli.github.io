@@ -12,7 +12,7 @@
 // printed. Nothing here touches the DOM: the view and the download panel run
 // it in workers.
 
-import { onBed, outwards } from '../../print/index.js?v=3b9fbc1';
+import { onBed, outwards } from '../../print/index.js?v=1b271ff';
 
 export const PHI = (1 + Math.sqrt(5)) / 2;
 export const GOLDEN = 360 * (2 - PHI);            // 137.5077...

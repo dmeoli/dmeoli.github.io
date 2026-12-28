@@ -9,15 +9,15 @@
 // show its attention matrices, the lines from each prediction to the tokens
 // it reads, and q, k, v and the scores of one query.
 
-import { createModel } from './attention-model.js?v=3b9fbc1';
-import { keyCanvas, arrow } from './keycanvas.js?v=3b9fbc1';
-import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=3b9fbc1';
-import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=3b9fbc1';
-import { rng } from './nn.js?v=3b9fbc1';
-import { t, onLang, onTheme } from './i18n.js?v=3b9fbc1';
+import { createModel } from './attention-model.js?v=1b271ff';
+import { keyCanvas, arrow } from './keycanvas.js?v=1b271ff';
+import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=1b271ff';
+import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=1b271ff';
+import { rng } from './nn.js?v=1b271ff';
+import { t, onLang, onTheme } from './i18n.js?v=1b271ff';
 
-import { sceneKey } from './keys.js?v=3b9fbc1';
-import { hidpi } from './hidpi.js?v=3b9fbc1';
+import { sceneKey } from './keys.js?v=1b271ff';
+import { hidpi } from './hidpi.js?v=1b271ff';
 const $ = id => document.getElementById(id);
 const D = 24, MAXSTEPS = 4000;
 const S = { task: 'reverse', n: 6, layers: 1, heads: 2, causal: 1, ln: 1, lr: 0.003, seed: 1, x: '' };
