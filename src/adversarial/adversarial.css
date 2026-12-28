@@ -6,9 +6,9 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --gt-bad: #ff8a7a; } }
 .gtpanel { margin: 0; min-width: 0; }
 .gtpanel .scap { font-size: 12px; line-height: 1.4; color: var(--ink-soft); margin-bottom: 4px; }
-.gtpanel .sbox { overflow: auto; max-height: 460px; min-height: 60px; border: 1px solid var(--rule); border-radius: 6px; overscroll-behavior: contain; }
+.gtpanel .sbox { min-height: 60px; border: 1px solid var(--rule); border-radius: 6px; }
 .gtpanel .sstat { font: 11px/1.4 'IBM Plex Mono', monospace; color: var(--ink-soft); margin: 3px 0 0; }
-svg.gtree { display: block; max-width: none; }
+svg.gtree { display: block; max-width: 100%; height: auto !important; }
 .gtn { transition: transform .45s ease-out; animation: gtin .45s ease-out; }
 @keyframes gtin { from { opacity: 0; } to { opacity: 1; } }
 .gtn .gs { fill: var(--panel); stroke: var(--accent-2); stroke-width: 1.3; }
@@ -37,5 +37,8 @@ svg.gtree { display: block; max-width: none; }
 .lane.play.conflict .evline { color: var(--gt-bad); }
 .lane.play .playbar select { font: inherit; }
 .lane.play .playbar label { flex-wrap: wrap; }
-.lane.play .playbar select { width: auto; max-width: 100%; }
+/* the menus of the lane "You" shrink to the lane, each under its word when
+   the lane is narrow */
+.lane.play .playbar > * { min-width: 0; max-width: 100%; }
+.lane.play .playbar label > select { flex: 1 1 8ch; min-width: 0; max-width: 100%; }
 .gtn .gp { fill: var(--ink-soft); font-size: 8.5px; }

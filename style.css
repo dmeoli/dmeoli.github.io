@@ -249,11 +249,15 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 /* two languages, as on the site: the text not of the language chosen is hidden
    (theme.js sets data-lang from the choice made on dmeoli.github.io) */
 :root:not([data-lang="it"]) [data-l="it"], :root[data-lang="it"] [data-l="en"] { display: none !important; }
+/* a canvas used from the keyboard (src/keycanvas.js) shows the focus */
+canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* the bar of a scene opened on its own: back to the site, language, theme */
 .scenebar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -8px 0 8px;
   font: 12px 'IBM Plex Mono', monospace; color: var(--ink-soft); }
-.scenebar .home { margin-right: auto; color: var(--ink-soft); text-decoration: none; }
-.scenebar .home:hover { color: var(--accent); }
+.scenebar .way { margin-right: auto; }
+.scenebar .home, .scenebar .site { color: var(--ink-soft); text-decoration: none; }
+.scenebar .site { color: var(--ink); }
+.scenebar .home:hover, .scenebar .site:hover { color: var(--accent); }
 .scenebar button { font: inherit; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 2px 3px; cursor: pointer; }
 .scenebar button[data-set][aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .scenebar button:hover { color: var(--accent); }
@@ -262,8 +266,8 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
    buttons of the bar take the touch in a band at least 32 px high and wide */
 @media (pointer: coarse) {
   input[type=range] { height: 32px; }
-  .scenebar .home, .scenebar button { position: relative; }
-  .scenebar .home::after, .scenebar button::after {
+  .scenebar .home, .scenebar .site, .scenebar button { position: relative; }
+  .scenebar .home::after, .scenebar .site::after, .scenebar button::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 32px); height: max(100%, 32px); transform: translate(-50%, -50%);
   }
   /* the links of the index of the scenes, on rows tall enough to touch */

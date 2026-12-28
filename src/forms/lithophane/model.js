@@ -7,7 +7,7 @@
 // curved (the same field bent on an arc of a cylinder, which stands by
 // itself, the smooth side outwards), always in a frame.
 
-import { heightfield, transform, outwards, onBed } from '../../print/index.js?v=8f46969';
+import { heightfield, transform, outwards, onBed } from '../../print/index.js?v=2d26570';
 
 // the thickness of a pixel of linear luminance L in [0, 1]
 export function thickness(L, { thin = 0.8, thick = 3, mu = 1.2, curve = 'light' } = {}) {

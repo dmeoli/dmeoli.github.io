@@ -6,9 +6,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=8f46969';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=8f46969';
-import { presets, layout, solid, fileName, varName } from './model.js?v=8f46969';
+import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
+import { presets, layout, solid, fileName, varName } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 // #...&frame=1 makes the view as tall as the window (for the thumbnails)
@@ -254,7 +254,7 @@ function init() {
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: false,
         thick: { key: 'baseThick', label: { en: 'base, mm', it: 'base, mm' }, value: 2, min: 1, max: 6, step: 0.2 } },
     ],
-    worker: { module: new URL('./model.js?v=8f46969', import.meta.url).href, fn: 'solid',
+    worker: { module: new URL('./model.js?v=2d26570', import.meta.url).href, fn: 'solid',
       args: o => [{ preset: state.preset, rule: state.rule, c: state.c, style: state.style, ...o }] },
     name: o => fileName({ preset: state.preset, rule: state.rule, style: state.style, ...o }),
     head: 'binary STL, millimetres, a polytope with the path of the simplex',

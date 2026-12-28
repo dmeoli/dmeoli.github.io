@@ -1,8 +1,8 @@
 // The three tables of a chart (positions, cusps, aspects) as HTML, in the
 // language of the page; the scene and the booklet print the same ones.
 
-import { GLYPH, SIGN_GLYPH, SIGNS, SIGNS_IT, NAME_EN, NAME_IT, ASPECTS, signOf, dm, fmtOrb } from './core.js?v=8f46969';
-import { t } from '../i18n.js?v=8f46969';
+import { GLYPH, SIGN_GLYPH, SIGNS, SIGNS_IT, NAME_EN, NAME_IT, ASPECTS, signOf, dm, fmtOrb } from './core.js?v=2d26570';
+import { t } from '../i18n.js?v=2d26570';
 
 const nm = n => t(NAME_EN[n] || n, NAME_IT[n]);
 const sign = l => t(SIGNS[signOf(l)], SIGNS_IT[signOf(l)]);

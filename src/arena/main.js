@@ -9,25 +9,25 @@
 // same five rows (header, counters, event, board, the panel of its
 // paradigm), so that the parts of the lanes sit on the same lines.
 
-import { t, bi, onLang } from '../i18n.js?v=8f46969';
-import { openTrace, Replay, timed } from './trace.js?v=8f46969';
-import { BoardView } from './view3d.js?v=8f46969';
-import { drawTree } from './tree.js?v=8f46969';
-import { makePanel } from './panels.js?v=8f46969';
-import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=8f46969';
-import { drawCharts } from './charts.js?v=8f46969';
-import { CubeView } from './cube.js?v=8f46969';
-import { QueensView, SudokuView } from './cells.js?v=8f46969';
-import { HanoiView } from './hanoi.js?v=8f46969';
-import { PlanView } from './plan.js?v=8f46969';
-import { CellGridView, ZebraView } from './puzzles.js?v=8f46969';
-import { KnapsackView } from './knapsack.js?v=8f46969';
-import { PancakeView, TopSpinView } from './stacks.js?v=8f46969';
-import { PlayLane } from './play.js?v=8f46969';
-import { attachCode } from './pseudocode.js?v=8f46969';
-import { Predict, arenaQuestion, arenaNote } from './predict.js?v=8f46969';
+import { t, bi, onLang } from '../i18n.js?v=2d26570';
+import { openTrace, Replay, timed } from './trace.js?v=2d26570';
+import { BoardView } from './view3d.js?v=2d26570';
+import { drawTree } from './tree.js?v=2d26570';
+import { makePanel } from './panels.js?v=2d26570';
+import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=2d26570';
+import { drawCharts } from './charts.js?v=2d26570';
+import { CubeView } from './cube.js?v=2d26570';
+import { QueensView, SudokuView } from './cells.js?v=2d26570';
+import { HanoiView } from './hanoi.js?v=2d26570';
+import { PlanView } from './plan.js?v=2d26570';
+import { CellGridView, ZebraView } from './puzzles.js?v=2d26570';
+import { KnapsackView } from './knapsack.js?v=2d26570';
+import { PancakeView, TopSpinView } from './stacks.js?v=2d26570';
+import { PlayLane } from './play.js?v=2d26570';
+import { attachCode } from './pseudocode.js?v=2d26570';
+import { Predict, arenaQuestion, arenaNote } from './predict.js?v=2d26570';
 // the runs of the reader and the instances the reader draws (ownrun.js)
-import * as OWN from './ownrun.js?v=8f46969';
+import * as OWN from './ownrun.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game;
@@ -84,14 +84,14 @@ const INSTNAMES = {
 // the games that the reader can play in the lane "You" (play.js), first in the row
 // (module, class), loaded only on the page of that game
 const PLAY = {
-  queens: ['./play-cells.js?v=8f46969', 'QueensPlay'], coloring: ['./play-cells.js?v=8f46969', 'ColoringPlay'], sudoku: ['./play-cells.js?v=8f46969', 'SudokuPlay'],
-  zebra: ['./play-zebra.js?v=8f46969', 'ZebraPlay'],
-  kakuro: ['./play-puzzles.js?v=8f46969', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=8f46969', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=8f46969', 'CrosswordPlay'],
-  knapsack: ['./play-knapsack.js?v=8f46969', 'KnapsackPlay'],
-  pancake: ['./play-stacks.js?v=8f46969', 'PancakePlay'], topspin: ['./play-stacks.js?v=8f46969', 'TopSpinPlay'],
-  hanoi: ['./play-hanoi.js?v=8f46969', 'HanoiPlay'], cube: ['./play-cube.js?v=8f46969', 'CubePlay'],
-  puzzle: ['./play-search.js?v=8f46969', 'PuzzlePlay'],
-  planning: ['./play-plan.js?v=8f46969', 'PlanningPlay'] };
+  queens: ['./play-cells.js?v=2d26570', 'QueensPlay'], coloring: ['./play-cells.js?v=2d26570', 'ColoringPlay'], sudoku: ['./play-cells.js?v=2d26570', 'SudokuPlay'],
+  zebra: ['./play-zebra.js?v=2d26570', 'ZebraPlay'],
+  kakuro: ['./play-puzzles.js?v=2d26570', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=2d26570', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=2d26570', 'CrosswordPlay'],
+  knapsack: ['./play-knapsack.js?v=2d26570', 'KnapsackPlay'],
+  pancake: ['./play-stacks.js?v=2d26570', 'PancakePlay'], topspin: ['./play-stacks.js?v=2d26570', 'TopSpinPlay'],
+  hanoi: ['./play-hanoi.js?v=2d26570', 'HanoiPlay'], cube: ['./play-cube.js?v=2d26570', 'CubePlay'],
+  puzzle: ['./play-search.js?v=2d26570', 'PuzzlePlay'],
+  planning: ['./play-plan.js?v=2d26570', 'PlanningPlay'] };
 const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, game: GAME, lanes: () => lanes };
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));
@@ -731,14 +731,37 @@ function scoreboard() {
   box.hidden = !real.length;
   $('scorenote').hidden = !(lanes.length && !real.length);
   if (!real.length) return;
-  const keys = [...new Set(real.flatMap(L => Object.keys(L.tr.result.stats || {})))];
+  // the counters that some lane shown has (not empty, not zero in all)
+  const none = v => v === undefined || v === null || v === '' || v === 0 || (Array.isArray(v) && v.every(none));
+  const keys = [...new Set(real.flatMap(L => Object.keys(L.tr.result.stats || {})))]
+    .filter(k => real.some(L => !none((L.tr.result.stats || {})[k])));
   const cell = v => (Array.isArray(v) ? v.join(' / ') : v ?? '–');
   const hasCost = real.some(L => L.tr.result.cost !== undefined);
-  box.querySelector('table').innerHTML = `<tr><th>${t('solver', 'solutore')}</th><th>${t('status', 'esito')}</th>${hasCost ? `<th>${t('cost', 'costo')}</th>` : ''}<th>${t('events', 'eventi')}</th>${keys.map(k => `<th>${esc(k)}</th>`).join('')}</tr>` +
-    real.map(L => { const r = L.tr.result;
-      return `<tr><td><span class="lchip" style="--lane:var(--lane-${L.slot + 1})">${esc(laneName(L.file, L.tr.header.solver.name))}</span></td><td>${esc(r.status)}</td>${hasCost ? `<td>${fmt(r.cost)}</td>` : ''}<td>${r.events ?? L.tr.events.length}${r.capped ? t(' (capped)', ' (troncati)') : ''}</td>${keys.map(k => `<td>${cell(r.stats[k])}</td>`).join('')}</tr>`; }).join('');
+  // the columns: a heading and the cell of a lane
+  const cols = [[t('solver', 'solutore'), L => `<span class="lchip" style="--lane:var(--lane-${L.slot + 1})">${esc(laneName(L.file, L.tr.header.solver.name))}</span>`],
+    [t('status', 'esito'), L => esc(L.tr.result.status)]]
+    .concat(hasCost ? [[t('cost', 'costo'), L => fmt(L.tr.result.cost)]] : [])
+    .concat([[t('events', 'eventi'), L => `${L.tr.result.events ?? L.tr.events.length}${L.tr.result.capped ? t(' (capped)', ' (troncati)') : ''}`]])
+    .concat(keys.map(k => [esc(k), L => cell((L.tr.result.stats || {})[k])]));
+  const table = box.querySelector('table'), wrap = box.querySelector('.wrap');
+  // a row for each lane; where that is wider than the page, a row for each
+  // counter and a column for each lane, so that nothing scrolls inside the box
+  table.classList.remove('turned');
+  table.innerHTML = `<tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr>` +
+    real.map(L => `<tr>${cols.map(c => `<td>${c[1](L)}</td>`).join('')}</tr>`).join('');
+  if (wrap.scrollWidth > wrap.clientWidth + 1) {
+    table.classList.add('turned');
+    table.innerHTML = `<tr><th></th>${real.map(L => `<th>${cols[0][1](L)}</th>`).join('')}</tr>` +
+      cols.slice(1).map(c => `<tr><th>${c[0]}</th>${real.map(L => `<td>${c[1](L)}</td>`).join('')}</tr>`).join('');
+  }
+  if (!scoreWatch && window.ResizeObserver) {
+    let w = wrap.clientWidth;
+    scoreWatch = new ResizeObserver(() => { if (wrap.clientWidth !== w) { w = wrap.clientWidth; scoreboard(); } });
+    scoreWatch.observe(wrap);
+  }
   charts(real);
 }
+let scoreWatch = null;
 // the section "charts" under the scoreboard (charts.js), closed by default
 function charts(real) {
   let det = $('charts');

@@ -17,11 +17,17 @@
      below for any other path. */
   (function () {
     var SECTIONS = /^(research|ricerca|publications|pubblicazioni|software|optimization|ottimizzazione|ml|experts|esperti|games|giochi|sky|cielo|forms|forme|art|arte|experience|esperienze|education|formazione|contact|contatti)$/,
+        // the folders of the tabs, and the tab each one is, as the home names it
         TABS = { mathematics: 'mathematics', matematica: 'mathematics', nature: 'nature', natura: 'nature',
-                 creatures: 'creatures', creature: 'creatures', nerd: 'nerd', anime: 'anime', fantasy: 'fantasy' },
+                 creatures: 'creatures', creature: 'creatures', nerd: 'nerd', anime: 'anime-and-monsters',
+                 fantasy: 'fantasy-and-tabletop' },
+        SUBS = { decomposition: 'decomposition', lp: 'linear-and-integer', learning: 'learning',
+                 networks: 'inside-networks', generative: 'representations-and-generative-models',
+                 bio: 'bio-inspired', csp: 'constraints-and-sat', search: 'search-and-planning',
+                 adversarial: 'adversarial', astronomy: 'astronomy', astrology: 'astrology' },
         seg = location.pathname.replace(/^\/+/, '').split('/'), p = seg[0],
         // a scene path cut short (/games/csp/) names the tab of its section
-        hash = location.hash || (seg[1] ? '#' + seg[1] : '');
+        hash = location.hash || (SUBS[seg[1]] ? '#' + SUBS[seg[1]] : '');
     // the folder of the pages of the papers belongs to the publications
     if (p === 'papers') {
       var l = null;

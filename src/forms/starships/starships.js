@@ -5,10 +5,10 @@
 // ship, and the print panel.
 
 import * as THREE from 'three';
-import { t, onLang, onTheme } from '../../i18n.js?v=8f46969';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=8f46969';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=8f46969';
-import { evolve, derive, heightMap, targetMask, TARGETS, RULES, N, F, HMAX, fileName } from './model.js?v=8f46969';
+import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=2d26570';
+import { evolve, derive, heightMap, targetMask, TARGETS, RULES, N, F, HMAX, fileName } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -33,7 +33,7 @@ const build = workerBuilder(f => view.status(building(f)));
 const gold = new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.1 });
 const tint = () => { gold.color.set(css('--gold') || '#e3b341'); view.render(); };
 tint(); onTheme(tint);
-const MODEL = new URL('./model.js?v=8f46969', import.meta.url).href;
+const MODEL = new URL('./model.js?v=2d26570', import.meta.url).href;
 let ticket = 0;
 async function show3d() {
   const me = ++ticket;

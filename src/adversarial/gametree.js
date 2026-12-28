@@ -11,8 +11,8 @@
 // left of its row. The move chosen turns gold. Nodes keep their element
 // from one step to the next, so that they slide to their new places.
 
-import { t } from '../i18n.js?v=8f46969';
-import { fmt, same } from './replay.js?v=8f46969';
+import { t } from '../i18n.js?v=2d26570';
+import { fmt, same } from './replay.js?v=2d26570';
 
 const NS = 'http://www.w3.org/2000/svg';
 const SP = 30, ROW0 = 74, GUT = 56, TOP = 24;
@@ -45,7 +45,9 @@ export class TreePanel {
     const wmax = Math.max(...rows.map(r => r.length)) * SP;
     const W = GUT + wmax + 8, H = TOP + (rows.length - 1) * ROW + 40;
     this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const z = Math.max(1, Math.min(1.4, ((this.box.clientWidth || W) - 2) / W));
+    // the whole tree in the width of its box (smaller in a narrow lane, never
+    // scrolled inside it), at most 1.4 times its size in a wide one
+    const z = Math.min(1.4, ((this.box.clientWidth || W) - 2) / W);
     this.svg.style.width = W * z + 'px'; this.svg.style.height = H * z + 'px';
     const pos = new Map();
     rows.forEach((r, d) => { const x0 = GUT + (wmax - r.length * SP) / 2; r.forEach((q, i) => pos.set(q.id, [x0 + (i + 0.5) * SP, TOP + d * ROW])); });

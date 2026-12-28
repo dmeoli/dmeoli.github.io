@@ -1,9 +1,9 @@
 // Kraken and elven tree: the side view of the attraction points and of the
 // branches grown towards them, the form in 3D and the print panel.
 
-import { t, onLang } from '../../i18n.js?v=8f46969';
-import { fantasyScene } from '../fantasy/scene.js?v=8f46969';
-import { DEFAULTS } from './model.js?v=8f46969';
+import { t, onLang } from '../../i18n.js?v=2d26570';
+import { fantasyScene } from '../fantasy/scene.js?v=2d26570';
+import { DEFAULTS } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -37,7 +37,7 @@ function side(m) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=8f46969', import.meta.url).href,
+  model: new URL('./model.js?v=2d26570', import.meta.url).href,
   eye: [0.9, -1.6, 0.6],
   onChange: st => { $('gamma').disabled = st.scene === 'kraken'; },
   onMesh: side,

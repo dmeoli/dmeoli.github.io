@@ -8,13 +8,14 @@
 // capacity is measured on random patterns, adding them one at a time.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=8f46969';
-import { t as tx, onLang, onTheme } from './i18n.js?v=8f46969';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=2d26570';
+import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
+import { t as tx, onLang, onTheme } from './i18n.js?v=2d26570';
 import {
   N, KEYS, glyph, rng, corrupt, randomPattern, hebbian, projection, energy, update, permutation,
   overlaps, denseUpdate, denseEnergy, recallClassical, recallDense, plane, dot,
-} from './hopfield-model.js?v=8f46969';
-import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=8f46969';
+} from './hopfield-model.js?v=2d26570';
+import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const GLYPHS = Object.fromEntries(KEYS.map(k => [k, glyph(k)]));
@@ -72,7 +73,7 @@ function step() {
 // ------------------------------------------------------------------ drawing
 function draw() {
   drawState($('state'), { s: run.s, hot: dense() ? -1 : run.hot, flipped: run.last && run.last.flipped });
-  glyphHits = drawGlyphs($('glyphs'), { keys: KEYS, glyphs: GLYPHS, stored: new Set(keys), cue: S.cue });
+  glyphs();
   const w = dense() ? (run.last ? run.last.p : denseUpdate(X, run.s, beta()).p) : overlaps(X, run.s);
   drawBars($('bars'), { keys, values: w, signed: !dense(), cue: S.cue });
   drawEnergy($('energy'), run.hist, dense());
@@ -275,16 +276,34 @@ document.addEventListener('keydown', e => {
 });
 
 // a click on a glyph stores it or forgets it (one at least stays)
-$('glyphs').onclick = e => {
-  const r = $('glyphs').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-  const h = glyphHits.find(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
-  if (!h) return;
-  if (S.stored.includes(h.key)) { if (S.stored.length > 1) S.stored = S.stored.replace(h.key, ''); }
-  else S.stored += h.key;
+function toggle(key) {
+  if (S.stored.includes(key)) { if (S.stored.length > 1) S.stored = S.stored.replace(key, ''); }
+  else S.stored += key;
   memory();
   if (S.cue.length === 1 && !S.stored.includes(S.cue)) { S.cue = S.stored[0]; cueOptions(); newCue(); }
   else { cueOptions(); reset(); }
+}
+$('glyphs').onclick = e => {
+  const r = $('glyphs').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const h = glyphHits.find(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+  if (h) toggle(h.key);
 };
+// and from the keyboard: the arrows move a dashed frame over the glyphs (12
+// a row), Enter or Space stores or forgets the glyph framed
+let gcur = 0;
+function glyphs() {
+  glyphHits = drawGlyphs($('glyphs'), { keys: KEYS, glyphs: GLYPHS, stored: new Set(keys), cue: S.cue,
+                                        focus: document.activeElement === $('glyphs') ? gcur : -1 });
+}
+keyCanvas($('glyphs'), 'Glyphs: the arrows move among them, Enter or Space stores or forgets the one framed',
+  'Glifi: le frecce si spostano fra di essi, Invio o Spazio memorizza o dimentica quello incorniciato', e => {
+    const d = arrow(e);
+    if (d) { gcur = Math.max(0, Math.min(KEYS.length - 1, gcur + d[0] + 12 * d[1])); glyphs(); return true; }
+    if (e.key === 'Enter' || e.key === ' ') { toggle(KEYS[gcur]); return true; }
+    return false;
+  });
+$('glyphs').addEventListener('focus', glyphs);
+$('glyphs').addEventListener('blur', glyphs);
 // drawing on the state: the first pixel touched is flipped, the others take its new value
 let paint = null;
 const cell = e => {

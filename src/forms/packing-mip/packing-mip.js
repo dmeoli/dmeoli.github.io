@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=8f46969';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=8f46969';
-import { puzzles, data, dimsOf, tray, piece, solid, fileName } from './model.js?v=8f46969';
+import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
+import { puzzles, data, dimsOf, tray, piece, solid, fileName } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 // #...&frame=1 makes the view as tall as the window (for the thumbnails)

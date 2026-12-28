@@ -4,14 +4,14 @@
 // download panel, which builds the same solid finer.
 
 import * as THREE from 'three';
-import { t } from '../../i18n.js?v=8f46969';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=8f46969';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=8f46969';
-import { fileName, project, INFO, NAMES } from './model.js?v=8f46969';
+import { t } from '../../i18n.js?v=2d26570';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=2d26570';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=2d26570';
+import { fileName, project, INFO, NAMES } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const MODEL = new URL('./model.js?v=8f46969', import.meta.url).href;
+const MODEL = new URL('./model.js?v=2d26570', import.meta.url).href;
 // every parameter of the scene, kept in the address
 const SPEC = {
   shape: { def: '120-cell', values: NAMES },

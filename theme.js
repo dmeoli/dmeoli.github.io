@@ -243,19 +243,18 @@
         : /^(astro|sky)(-[a-z]+)?\.html$/.test(file) ? 'sky'
         : /^(index|components|benders|lp|lp3d|integer|polarity|packing-mip|simplex-path|lagrangian-dual)\.html$/.test(file) ? 'optimization'
         : 'ml',
-      back = link(BACK[key], sub);
+      back = link(BACK[key]);
   // the talk belongs to two sections, Optimization and Machine Learning: the
   // way back goes to the one the reader came from, Optimization otherwise
   if (seg === 'talk') {
     var from = '';
     try { var r = new URL(document.referrer); if (r.origin === location.origin) from = '/' + r.pathname.split('/')[1]; } catch (e) {}
     for (var k in BACK)
-      if (k !== 'talk' && (BACK[k][0] === from || BACK[k][1] === from)) { back = link(BACK[k], ''); break; }
+      if (k !== 'talk' && (BACK[k][0] === from || BACK[k][1] === from)) { back = link(BACK[k]); break; }
   }
-  function link(b, h) {
-    h = h ? '#' + h : '';
-    return '<a class="home" data-l="en" href="' + b[0] + h + '">&larr; ' + b[2] + '</a>' +
-           '<a class="home" data-l="it" lang="it" href="' + b[1] + h + '">&larr; ' + b[3] + '</a>';
+  function link(b) {
+    return '<a class="home" data-l="en" href="' + b[0] + '">&larr; ' + b[2] + '</a>' +
+           '<a class="home" data-l="it" lang="it" href="' + b[1] + '">&larr; ' + b[3] + '</a>';
   }
   // the bar goes in as soon as the body opens, before the first paint, so that
   // the page does not move down when the modules of the scene have loaded
@@ -269,8 +268,11 @@
     var bar = document.createElement('div');
     bar.className = 'scenebar';
     var form = document.querySelector('meta[name="forms-group"]');
-    if (form && (!printOnly || printing)) back = link(BACK.forms, form.content);
-    bar.innerHTML = back +
+    if (form && (!printOnly || printing)) { back = link(BACK.forms); sub = form.content; }
+    // (the name of the site first, so that a scene reached by a shared link
+    // says whose it is and leads to the home)
+    bar.innerHTML = '<span class="way"><a class="site" href="/">Donato, Maria Meoli</a>' +
+      '<span aria-hidden="true"> &middot; </span>' + back + '</span>' +
       '<button type="button" data-set="en">EN</button><span aria-hidden="true">&middot;</span>' +
       '<button type="button" data-set="it">IT</button>' +
       '<button type="button" class="theme">&#9680;</button>';
@@ -296,6 +298,14 @@
     // others on request
     document.addEventListener('DOMContentLoaded', function () {
       var pages = document.querySelector('nav.pages'), all = pages && pages.querySelector('.all');
+      // the way back names the tab as the home does, by the slug of its label
+      // in each language, which the index of the scenes carries
+      // (tools/pages_nav.py); without the index it leads to the section
+      if (pages && sub) bar.querySelectorAll('a.home').forEach(function (a) {
+        var t = pages.querySelector('a.tab[data-tab="' + sub + '"][data-l="' + a.getAttribute('data-l') + '"]') ||
+                pages.querySelector('a.tab[data-tab="' + sub + '"]:not([data-l])');
+        if (t) a.href = a.getAttribute('href') + '#' + t.getAttribute('href').split('#')[1];
+      });
       if (all) all.addEventListener('click', function () {
         all.setAttribute('aria-expanded', pages.classList.toggle('open'));
       });

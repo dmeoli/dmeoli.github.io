@@ -6,7 +6,7 @@
 // none. It does not cross itself as long as the profile is smaller than the
 // radius of curvature of the curve and the curve keeps away from itself.
 
-import { outwards } from './mesh.js?v=8f46969';
+import { outwards } from './mesh.js?v=2d26570';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

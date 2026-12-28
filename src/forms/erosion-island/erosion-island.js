@@ -1,9 +1,9 @@
 // Island carved by erosion: the map of the island (heights, hill shading and
 // the rivers given by the drainage area), the tile in 3D and the print panel.
 
-import { t, onLang, onTheme } from '../../i18n.js?v=8f46969';
-import { fantasyScene } from '../fantasy/scene.js?v=8f46969';
-import { DEFAULTS } from './model.js?v=8f46969';
+import { t, onLang, onTheme } from '../../i18n.js?v=2d26570';
+import { fantasyScene } from '../fantasy/scene.js?v=2d26570';
+import { DEFAULTS } from './model.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -65,7 +65,7 @@ function draw(m) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=8f46969', import.meta.url).href,
+  model: new URL('./model.js?v=2d26570', import.meta.url).href,
   eye: [0.6, -1.5, 0.8],
   onMesh: draw,
   panel: {

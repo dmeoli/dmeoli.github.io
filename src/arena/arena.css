@@ -1,8 +1,8 @@
 /* The scenes of the solver arena (games-*.html). The lanes stand on one row,
    of equal width, and every lane is a subgrid of the same five rows (header,
    counters, event, board, the panel of its paradigm), so that each part
-   sits on the same line in every lane; on a narrow screen the lanes stand
-   one under the other, so that nothing scrolls inside a box. */
+   sits on the same line in every lane; on a tablet they stand two by two,
+   on a phone one under the other, so that nothing scrolls inside a box. */
 h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
 #lanes {
   display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column;
@@ -14,6 +14,14 @@ h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-
 #lanes.swapping { opacity: 0; }   /* a smooth fade while the lanes are rebuilt */
 #lanes[data-n="1"] { max-width: 520px; }
 #lanes[data-n="2"] { max-width: 1040px; }
+/* two lanes a row: each spans its five rows, so that the parts of the two
+   lanes of a row still sit on the same lines */
+@media (min-width: 701px) and (max-width: 1100px) {
+  #lanes { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr));
+           row-gap: 14px; overflow-x: visible; scroll-snap-type: none; }
+  #lanes[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+  #lanes .lane { grid-row: span 5; }
+}
 @media (max-width: 700px) {
   #lanes { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr);
            row-gap: 14px; overflow-x: visible; scroll-snap-type: none; }
@@ -37,7 +45,9 @@ h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-
 .lane .counters { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5ch, 1fr)); gap: 4px 10px; margin: 0; align-content: start; }
 .lane .counters dt { white-space: nowrap; }
 .lane .counters dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.evline { font-size: 14px; line-height: 1.4; color: var(--ink-soft); margin: 0; height: 4.2em; overflow: hidden; }
+/* the event takes the room of its words: its row is shared by the lanes, so
+   the boards below stay on one line */
+.evline { font-size: 14px; line-height: 1.4; color: var(--ink-soft); margin: 0; min-height: 4.2em; }
 .lane.conflict .evline { color: #c0281e; }
 .lane .board { min-width: 0; }
 .lane .panel { min-width: 0; display: grid; gap: 4px; align-content: start; }
@@ -54,7 +64,10 @@ canvas.strip { display: block; width: 100%; height: 34px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tree-bad: #ff8a7a; } }
 .spanel { margin: 0; min-width: 0; }
 .spanel .scap { font-size: 12px; line-height: 1.4; color: var(--ink-soft); margin-bottom: 4px; }
-.spanel .sbox { overflow: auto; max-height: 270px; min-height: 40px; border: 1px solid var(--rule); border-radius: 6px; overscroll-behavior: contain; }
+/* a tree or a graph wider than its lane is drawn smaller, whole, instead of
+   scrolling inside its box */
+.spanel .sbox { min-height: 40px; border: 1px solid var(--rule); border-radius: 6px; }
+.spanel .sbox > svg { display: block; max-width: 100%; height: auto !important; }
 .spanel .sstat { font: 11px/1.4 'IBM Plex Mono', monospace; color: var(--ink-soft); margin: 3px 0 0; }
 .spanel .sstat:empty { display: none; }
 canvas.splot { display: block; width: 100%; }
@@ -97,7 +110,11 @@ svg.tview, svg.pg { display: block; max-width: none; }
 .timeline { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
 #time { width: 100%; }
 #score { margin-top: 12px; }
-#score .wrap { overflow-x: auto; }
+/* (main.js turns the table, a row for each counter, where it is wider than
+   the page) */
+#score table.turned th:first-child { white-space: normal; }
+#score table.turned tr:first-child th { white-space: normal; text-transform: none; letter-spacing: 0; text-align: right; overflow-wrap: anywhere; }
+#score table.turned .lchip { white-space: normal; }
 #score table { border-collapse: collapse; font: 12px 'IBM Plex Mono', monospace; width: 100%; }
 #score th, #score td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #score th { color: var(--ink-soft); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
@@ -138,7 +155,7 @@ ul.scenes p { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
 .lane.play .howto { font-size: 13px; line-height: 1.4; color: var(--ink-soft); margin: 0; }
 .playbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font: 12px 'IBM Plex Mono', monospace; color: var(--ink-soft); }
 .playbar label { display: inline-flex; gap: 4px; align-items: center; }
-.lane.play .evline { font-size: 13px; height: 6.5em; }
+.lane.play .evline { font-size: 13px; min-height: 6.5em; }
 /* the pseudocode under a lane (pseudocode.js): the lines of the event of
    the lane marked in gold, red for a failure, the other events of the step
    faintly; and the mode "predict" (predict.js): a checkbox in the controls,
@@ -240,12 +257,11 @@ svg.chart .dot { stroke: var(--panel); stroke-width: 1.5; }
 /* the second view of the structure panel (graphs.js): the toggle tree /
    graph, the constraint graph of a CSP lane and the implication graph of a
    CDCL or CaDiCaL lane; every color from the tokens of the theme */
-.sviewtog { display: flex; width: fit-content; max-width: 100%; margin: 4px auto 8px; gap: 0; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+.sviewtog { display: flex; flex-wrap: wrap; justify-content: center; width: fit-content; max-width: 100%; margin: 4px auto 8px; gap: 0; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
 .sviewtog button { font: 12.5px/1.2 'IBM Plex Mono', monospace; padding: 5px 15px; border: 0; border-radius: 0; background: transparent; color: var(--ink-soft); cursor: pointer; }
 .sviewtog button + button { border-left: 1px solid var(--rule); }
 .sviewtog button[aria-pressed="true"] { background: var(--lilac); color: var(--ink); }
 .sviewtog button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.spanel.cgraph .sbox, .spanel.igraph .sbox { max-height: 320px; }
 svg.cg, svg.ig { display: block; max-width: 100%; height: auto; }
 .cg .ce { fill: none; stroke: var(--rule); stroke-width: 1; transition: stroke .3s, stroke-width .3s; }
 .cg .ce.clue { stroke: var(--accent-2); stroke-width: 1.3; }

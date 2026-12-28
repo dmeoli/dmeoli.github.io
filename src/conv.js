@@ -11,10 +11,11 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=8f46969';
-import { makeSet } from './convdata.js?v=8f46969';
-import { rng } from './nn.js?v=8f46969';
-import { t, onLang, onTheme } from './i18n.js?v=8f46969';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=2d26570';
+import { makeSet } from './convdata.js?v=2d26570';
+import { rng } from './nn.js?v=2d26570';
+import { t, onLang, onTheme } from './i18n.js?v=2d26570';
+import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };
@@ -397,6 +398,15 @@ const pick = e => {
 };
 $('f1').addEventListener('click', pick);
 $('m1').addEventListener('click', pick);
+// and from the keyboard, on the filters: the arrows choose the one beside
+keyCanvas($('f1'), 'Filters of the first layer: the arrows choose the one that slides',
+  'Filtri del primo strato: le frecce scelgono quello che scorre', e => {
+    const d = arrow(e);
+    if (!d) return false;
+    const m = Math.max(0, Math.min(S.c1 - 1, S.f + d[0] + d[1]));
+    if (m !== S.f) { S.f = m; save(); refresh(); }
+    return true;
+  });
 $('slide').addEventListener('click', e => {
   const [px, py] = canvasPoint($('slide'), e), { cell, ix, iy, ox, oy } = SL;
   for (const [x0, y0] of [[ix, iy], [ox, oy]]) {

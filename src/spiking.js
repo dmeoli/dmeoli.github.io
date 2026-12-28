@@ -6,9 +6,10 @@
 // raster of a chosen point, the loss and the firing rate. The colours are the
 // tokens of style.css, read at every drawing.
 
-import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=8f46969';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=8f46969';
-import { texClear, texSet } from './tex.js?v=8f46969';
+import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=2d26570';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=2d26570';
+import { texClear, texSet } from './tex.js?v=2d26570';
+import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', code: 'rate', T: 50, H: 16, read: 'count', lam: 0, lr: 0.01, seed: 1, k: 5,
@@ -365,6 +366,15 @@ $('plane').onclick = e => {
   S.px = +(-6 + 12 * (e.clientX - r.left) / r.width).toFixed(2); S.py = +(6 - 12 * (e.clientY - r.top) / r.height).toFixed(2);
   save(); drawPlane(); drawRaster();
 };
+// and from the keyboard: the arrows move the point by half a unit
+keyCanvas($('plane'), 'The plane: the arrows move the point that is coded as spikes',
+  'Il piano: le frecce spostano il punto codificato in impulsi', e => {
+    const d = arrow(e);
+    if (!d) return false;
+    S.px = Math.max(-6, Math.min(6, +(S.px + 0.5 * d[0]).toFixed(2)));
+    S.py = Math.max(-6, Math.min(6, +(S.py - 0.5 * d[1]).toFixed(2)));
+    save(); drawPlane(); drawRaster(); return true;
+  });
 document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); stop(); stepOnce(); }

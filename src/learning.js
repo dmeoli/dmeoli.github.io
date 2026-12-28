@@ -4,9 +4,10 @@
 // side, as the contour and the 3D plots of optiml; one iteration index drives
 // both, and a click on the map moves the start.
 
-import { proxMax } from './problems/lagrangian2d.js?v=8f46969';
-import { createSurface, niceTicks, fmt } from './learning3d.js?v=8f46969';
-import { t as tr, onLang } from './i18n.js?v=8f46969';
+import { proxMax } from './problems/lagrangian2d.js?v=2d26570';
+import { createSurface, niceTicks, fmt } from './learning3d.js?v=2d26570';
+import { t as tr, onLang } from './i18n.js?v=2d26570';
+import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 
@@ -544,6 +545,15 @@ const readout = p => { $('readout').textContent = p ? `(${p[0].toFixed(2)}, ${p[
 $('map').addEventListener('click', e => { const p = toPlane(e); if (!p) return; traceSrc = ''; $('traceSel').value = ''; replays = []; start = p; reset(); });
 $('map').addEventListener('pointermove', e => { hoverMap = toPlane(e); readout(hoverMap); surf?.setHover(hoverMap); });
 $('map').addEventListener('pointerleave', () => { hoverMap = null; readout(null); surf?.setHover(null); });
+// and from the keyboard: the arrows move the start by a twentieth of the map
+keyCanvas($('map'), 'The map: the arrows move the starting point of the descent',
+  'La mappa: le frecce spostano il punto di partenza della discesa', e => {
+    const d = arrow(e);
+    if (!d) return false;
+    const [x0, x1, y0, y1] = F.box;
+    start = [Math.max(x0, Math.min(x1, start[0] + d[0] * (x1 - x0) / 20)), Math.max(y0, Math.min(y1, start[1] - d[1] * (y1 - y0) / 20))];
+    traceSrc = ''; $('traceSel').value = ''; replays = []; reset(); readout(start); return true;
+  });
 
 $('step').addEventListener('click', step);
 $('play').addEventListener('click', play);

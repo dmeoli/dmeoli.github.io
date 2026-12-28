@@ -3,8 +3,8 @@
 // of the softmax), the energy along the updates and the measured recall rates.
 // The colours are the tokens of style.css, read at every drawing.
 
-import { t as tx } from './i18n.js?v=8f46969';
-import { SIDE } from './hopfield-model.js?v=8f46969';
+import { t as tx } from './i18n.js?v=2d26570';
+import { SIDE } from './hopfield-model.js?v=2d26570';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function rgb(c) {
@@ -76,6 +76,8 @@ export function drawGlyphs(cv, o) {
     ctx.strokeStyle = on ? col(P.accent) : col(P.rule); ctx.lineWidth = on ? 1.5 : 1;
     ctx.strokeRect(x0 + 1, y0 + 1, b - 2, b - 2);
     if (k === o.cue) { ctx.strokeStyle = col(P.gold); ctx.lineWidth = 2.5; ctx.strokeRect(x0 + 2, y0 + 2, b - 4, b - 4); }
+    // the glyph of the keyboard (o.focus), dashed in ink
+    if (m === o.focus) { ctx.strokeStyle = col(P.ink); ctx.lineWidth = 2; ctx.setLineDash([3, 2]); ctx.strokeRect(x0 + 0.5, y0 + 0.5, b - 1, b - 1); ctx.setLineDash([]); }
     hits.push({ x: x0, y: y0, w: b, h: b, key: k });
   });
   return hits;

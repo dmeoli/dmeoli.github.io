@@ -9,11 +9,12 @@
 // show its attention matrices, the lines from each prediction to the tokens
 // it reads, and q, k, v and the scores of one query.
 
-import { createModel } from './attention-model.js?v=8f46969';
-import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=8f46969';
-import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=8f46969';
-import { rng } from './nn.js?v=8f46969';
-import { t, onLang, onTheme } from './i18n.js?v=8f46969';
+import { createModel } from './attention-model.js?v=2d26570';
+import { keyCanvas, arrow } from './keycanvas.js?v=2d26570';
+import { VOCAB, randomPrompt, answer, example, generate, evaluate, trainStep } from './attention-tasks.js?v=2d26570';
+import { palette, label, exampleLayout, drawExample, bigLayout, drawBig, thumbsLayout, drawThumbs, qkvHeight, qkvPart, drawQKV, drawCurves } from './attention-views.js?v=2d26570';
+import { rng } from './nn.js?v=2d26570';
+import { t, onLang, onTheme } from './i18n.js?v=2d26570';
 
 const $ = id => document.getElementById(id);
 const D = 24, MAXSTEPS = 4000;
@@ -145,6 +146,16 @@ $('thumbs').onclick = e => {
   const [x, y] = pos(e, e.target), h = thumbsLayout(e.target, S.layers, S.heads).hit(x, y);
   if (h) { sel.layer = h.layer; sel.head = h.head; draw(); }
 };
+// and from the keyboard: the arrows move to the head beside or to the layer
+// above or below
+keyCanvas($('thumbs'), 'Layers and heads: the arrows choose the head (left, right) and the layer (up, down)',
+  'Strati e teste: le frecce scelgono la testa (sinistra, destra) e lo strato (su, giù)', e => {
+    const d = arrow(e);
+    if (!d) return false;
+    sel.head = Math.max(0, Math.min(S.heads - 1, sel.head + d[0]));
+    sel.layer = Math.max(0, Math.min(S.layers - 1, sel.layer + d[1]));
+    draw(); return true;
+  });
 $('qkv').onmousemove = e => {
   const [x, y] = pos(e, e.target), v = qkvPart(e.target, D / S.heads, gen.tokens.length, x, y);
   if (v !== lit) { setLit(v); draw(); }
