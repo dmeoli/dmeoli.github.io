@@ -8,7 +8,7 @@
 // As in their section 7, the plane can instead be that of the two principal
 // directions of the path, where the path shows.
 
-import { rng } from './nn.js?v=1afde7e';
+import { rng } from './nn.js?v=8f46969';
 
 // the parameters in a fixed order: every neuron, then its incoming links
 export function params(net) {

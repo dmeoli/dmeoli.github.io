@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1551462
   },
   {
    "file": "hanoi-10.2-hda-pdb-4.jsonl",
@@ -33,7 +34,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1993447
   },
   {
    "file": "hanoi-8.2-astar-pdb-1.jsonl",
@@ -50,7 +52,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 900367
   },
   {
    "file": "hanoi-8.3-hda-pdb-4.jsonl",
@@ -67,7 +70,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1973381
   }
  ]
 }

@@ -11,10 +11,10 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=1afde7e';
-import { makeSet } from './convdata.js?v=1afde7e';
-import { rng } from './nn.js?v=1afde7e';
-import { t, onLang, onTheme } from './i18n.js?v=1afde7e';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=8f46969';
+import { makeSet } from './convdata.js?v=8f46969';
+import { rng } from './nn.js?v=8f46969';
+import { t, onLang, onTheme } from './i18n.js?v=8f46969';
 
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };

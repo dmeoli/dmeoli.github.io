@@ -4,12 +4,12 @@
 // core.js drawn as the wheel, the sphere and three tables. Nothing leaves the
 // page, and the data enter the address only through Copy link.
 
-import { chart, civilToUtc, HOUSE_SYSTEMS } from './core.js?v=1afde7e';
-import { drawWheel, drawKey } from './wheel.js?v=1afde7e';
-import { makeSphere } from './sphere.js?v=1afde7e';
-import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=1afde7e';
-import { EXAMPLE, readHash, toHash } from './state.js?v=1afde7e';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=1afde7e';
+import { chart, civilToUtc, HOUSE_SYSTEMS } from './core.js?v=8f46969';
+import { drawWheel, drawKey } from './wheel.js?v=8f46969';
+import { makeSphere } from './sphere.js?v=8f46969';
+import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=8f46969';
+import { EXAMPLE, readHash, toHash } from './state.js?v=8f46969';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=8f46969';
 
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');

@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 662887
   },
   {
    "file": "topspin-random.2-idastar-breakpoints-1.jsonl",
@@ -33,7 +34,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 733625
   },
   {
    "file": "topspin-random.3-hda-breakpoints-4.jsonl",
@@ -50,7 +52,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 800577
   },
   {
    "file": "topspin-walk20.1-astar-breakpoints-1.jsonl",
@@ -67,7 +70,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 153364
   },
   {
    "file": "topspin-walk20.2-idastar-breakpoints-1.jsonl",
@@ -84,7 +88,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 475187
   },
   {
    "file": "topspin-walk20.3-hda-breakpoints-4.jsonl",
@@ -101,7 +106,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 680949
   }
  ]
 }

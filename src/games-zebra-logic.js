@@ -9,7 +9,7 @@
 // solution. The sister scene games-zebra.html solves the same puzzle as a
 // CSP/SAT with real solver traces; this is the human, logical lane.
 
-import { t, onLang } from './i18n.js?v=1afde7e';
+import { t, onLang } from './i18n.js?v=8f46969';
 
 const CATS = {
   nat: ['English', 'Spanish', 'Ukrainian', 'Norwegian', 'Japanese'],

@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6193
   },
   {
    "file": "pancake-10.2-idastar-gap-1.jsonl",
@@ -33,7 +34,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4474
   },
   {
    "file": "pancake-10.3-hda-gap-4.jsonl",
@@ -50,7 +52,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 267843
   },
   {
    "file": "pancake-14.1-astar-gap-1.jsonl",
@@ -67,7 +70,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6001
   },
   {
    "file": "pancake-14.2-idastar-gap-1.jsonl",
@@ -84,7 +88,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6891
   },
   {
    "file": "pancake-14.3-hda-gap-4.jsonl",
@@ -101,7 +106,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 241508
   }
  ]
 }

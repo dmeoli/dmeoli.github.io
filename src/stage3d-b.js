@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { t, onLang } from './i18n.js?v=1afde7e';
+import { t, onLang } from './i18n.js?v=8f46969';
 
 export { THREE };
 export const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();

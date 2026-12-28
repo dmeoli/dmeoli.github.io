@@ -3,8 +3,8 @@
 // on a plane through the trained weights, low where the loss is low, with the
 // path of gradient descent engraved. No DOM: solid() runs in a worker.
 
-import D from './data.js?v=1afde7e';
-import { heightfield } from '../../print/index.js?v=1afde7e';
+import D from './data.js?v=8f46969';
+import { heightfield } from '../../print/index.js?v=8f46969';
 
 export const data = D;
 

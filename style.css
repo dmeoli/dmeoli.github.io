@@ -154,17 +154,13 @@ nav.pages .it { white-space: nowrap; }
 nav.pages .d { display: inline-block; width: 1em; text-align: left; }
 nav.pages .tab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 nav.pages a.group:hover, nav.pages a.tab:hover, nav.pages a.group:focus-visible, nav.pages a.tab:focus-visible { color: var(--accent); text-decoration: underline; }
-nav.pages .all { display: none; }
 /* inside the site the overlay bar already names the scene and closes it */
 .embedded nav.pages { display: none; }
-/* on a phone, and on a touch tablet, only the row of the scene, the others
-   behind a button */
-@media (max-width: 46rem), (pointer: coarse) and (max-width: 64rem) {
-  nav.pages:not(.open) .row:not(.cur) { display: none; }
-  nav.pages .all {
-    display: inline-block; margin-top: 4px; min-height: 32px; padding: 0 12px; font: inherit; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; cursor: pointer;
-  }
+/* on every screen only the row of the scene, the others behind a button */
+nav.pages:not(.open) .row:not(.cur) { display: none; }
+nav.pages .all {
+  display: inline-block; margin-top: 4px; min-height: 32px; padding: 0 12px; font: inherit; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px; cursor: pointer;
 }
 main.single { grid-template-columns: 1fr; }
 .stage canvas { width: 100%; height: auto; display: block; cursor: grab; }
@@ -280,6 +276,21 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
   /* the links of the sources in the footers, and the way back of a booklet */
   footer a, a.back { position: relative; }
   footer a::after, a.back::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 32px); transform: translateY(-50%); }
+}
+/* on a phone a long intro shows its first lines and the button More
+   (theme.js marks the header intro-cut and opens it with intro-open) */
+.intro-more { display: none; }
+@media (max-width: 699.98px) {
+  header.intro-cut:not(.intro-open) .intro-first {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-bottom: 6px;
+  }
+  header.intro-cut:not(.intro-open) .intro-rest { display: none; }
+  header.intro-cut .intro-more {
+    display: inline-block; margin: 0 0 14px; min-height: 32px; padding: 0 12px; font: 12px 'IBM Plex Mono', monospace;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 999px;
+  }
+  .intro-more .less, header.intro-open .intro-more .more { display: none; }
+  header.intro-open .intro-more .less { display: inline; }
 }
 /* bilingual text inside a button of the bar keeps the look of the button */
 .controls button span { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }

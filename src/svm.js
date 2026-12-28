@@ -3,10 +3,10 @@
 // [0, C], with sum alpha_i y_i = 0. SMO (Platt) optimizes two multipliers at a
 // time: every step lights the pair it moves, in the dual and in the primal.
 
-import { rng } from './nn.js?v=1afde7e';
+import { rng } from './nn.js?v=8f46969';
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=1afde7e';
-import { t as tr, onLang } from './i18n.js?v=1afde7e';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=8f46969';
+import { t as tr, onLang } from './i18n.js?v=8f46969';
 
 const $ = id => document.getElementById(id);
 const S = { kernel: 'linear', C: 1, gamma: 0.5, data: 'blobs', seed: 3 };

@@ -12,7 +12,8 @@
     "code": "aima-python 49ebbc3",
     "config": {}
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5739
   },
   {
    "file": "end-aima-cutoff.jsonl",
@@ -28,7 +29,8 @@
      "eval_fn": "EVAL of tools/aima_games_trace.py"
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5930
   },
   {
    "file": "end-aima-mcts.jsonl",
@@ -44,7 +46,8 @@
      "seed": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 197701
   },
   {
    "file": "middle-aima-cutoff.jsonl",
@@ -60,7 +63,8 @@
      "eval_fn": "EVAL of tools/aima_games_trace.py"
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 134248
   },
   {
    "file": "middle-aima-mcts.jsonl",
@@ -76,7 +80,8 @@
      "seed": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 232012
   },
   {
    "file": "opening-aima-cutoff.jsonl",
@@ -92,7 +97,8 @@
      "eval_fn": "EVAL of tools/aima_games_trace.py"
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 450271
   },
   {
    "file": "opening-aima-mcts.jsonl",
@@ -108,7 +114,8 @@
      "seed": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 482188
   }
  ]
 }

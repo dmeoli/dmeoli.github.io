@@ -13,7 +13,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 31003
   },
   {
    "file": "queens-12-chuffed.jsonl",
@@ -27,7 +28,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 37965
   },
   {
    "file": "queens-12-gecode.jsonl",
@@ -41,7 +43,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 23588
   },
   {
    "file": "queens-20-cadical.jsonl",
@@ -55,7 +58,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 552122
   },
   {
    "file": "queens-20-chuffed.jsonl",
@@ -69,7 +73,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 350172
   },
   {
    "file": "queens-20-gecode.jsonl",
@@ -83,7 +88,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 23393
   },
   {
    "file": "queens-8-cadical.jsonl",
@@ -97,7 +103,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 8365
   },
   {
    "file": "queens-8-chuffed.jsonl",
@@ -111,7 +118,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 9029
   },
   {
    "file": "queens-8-gecode.jsonl",
@@ -125,7 +133,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 17040
   }
  ]
 }

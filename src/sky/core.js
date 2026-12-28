@@ -8,7 +8,7 @@
 // equation of time and the numbering of eclipses in Saros series.
 // Everything is in degrees and days unless said otherwise.
 
-import { norm, delta, ascendant, midheaven, houseCusps as chartCusps } from '../astro/core.js?v=1afde7e';
+import { norm, delta, ascendant, midheaven, houseCusps as chartCusps } from '../astro/core.js?v=8f46969';
 export { norm, delta };
 
 const A = () => globalThis.Astronomy;

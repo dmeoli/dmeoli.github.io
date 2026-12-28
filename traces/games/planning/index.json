@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 2374
   },
   {
    "file": "air-cargo.2-aima-forward-astar.jsonl",
@@ -33,7 +34,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 9535
   },
   {
    "file": "air-cargo.3-aima-backward-astar.jsonl",
@@ -50,7 +52,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 11715
   },
   {
    "file": "air-cargo.4-aima-forward-ucs.jsonl",
@@ -67,7 +70,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 86392
   },
   {
    "file": "spare-tire.1-aima-graphplan.jsonl",
@@ -84,7 +88,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1649
   },
   {
    "file": "spare-tire.2-aima-forward-astar.jsonl",
@@ -101,7 +106,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1836
   },
   {
    "file": "spare-tire.3-aima-backward-astar.jsonl",
@@ -118,7 +124,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1953
   },
   {
    "file": "spare-tire.4-aima-forward-ucs.jsonl",
@@ -135,7 +142,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 2513
   },
   {
    "file": "sussman.1-aima-graphplan.jsonl",
@@ -152,7 +160,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1916
   },
   {
    "file": "sussman.2-aima-forward-astar.jsonl",
@@ -169,7 +178,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1713
   },
   {
    "file": "sussman.3-aima-backward-astar.jsonl",
@@ -186,7 +196,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1940
   },
   {
    "file": "sussman.4-aima-forward-ucs.jsonl",
@@ -203,7 +214,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5325
   }
  ]
 }

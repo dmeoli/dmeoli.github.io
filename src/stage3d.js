@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang } from './i18n.js?v=1afde7e';
+import { t, onLang } from './i18n.js?v=8f46969';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 export function palette() {

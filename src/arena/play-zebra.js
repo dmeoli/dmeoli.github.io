@@ -8,11 +8,11 @@
 // instance does not carry.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=1afde7e';
-import { ZebraView } from './puzzles.js?v=1afde7e';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=1afde7e';
-import { t, onLang } from '../i18n.js?v=1afde7e';
-import { solutionOf, foundBy } from './play-cells.js?v=1afde7e';
+import { label } from '../stage3d.js?v=8f46969';
+import { ZebraView } from './puzzles.js?v=8f46969';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=8f46969';
+import { t, onLang } from '../i18n.js?v=8f46969';
+import { solutionOf, foundBy } from './play-cells.js?v=8f46969';
 
 const GROUPS = [['colors', 'colori', 'color', 'colore'], ['pets', 'animali', 'pet', 'animale'], ['drinks', 'bevande', 'drink', 'bevanda'],
   ['nationalities', 'nazionalità', 'nationality', 'nazionalità'], ['smokes', 'sigarette', 'brand of smokes', 'marca di sigarette']];

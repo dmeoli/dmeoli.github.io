@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=1afde7e';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1afde7e';
-import { SOLIDS, puzzle, play, parseMoves, writeMoves, rotation, apply, sculpture, fileName } from './model.js?v=1afde7e';
+import { t, onLang, onTheme } from '../../i18n.js?v=8f46969';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=8f46969';
+import { SOLIDS, puzzle, play, parseMoves, writeMoves, rotation, apply, sculpture, fileName } from './model.js?v=8f46969';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -127,7 +127,7 @@ function computeOrder() {
   if (key === orderKey) return;
   orderKey = key; orderText = '';
   if (worker) worker.terminate();
-  worker = new Worker(new URL('./group-worker.js?v=1afde7e', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./group-worker.js?v=8f46969', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => { if (data.key !== orderKey) return; orderText = data.error ? '' : data.order; facts(); };
   worker.postMessage({ solid: state.solid, kind: state.kind, depth: state.depth, key });
 }
@@ -233,7 +233,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=1afde7e', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o, twistAxis: list.length ? list[list.length - 1].axis : 0 }] },
+    worker: { module: new URL('./model.js?v=8f46969', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o, twistAxis: list.length ? list[list.length - 1].axis : 0 }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a twisty puzzle sculpture',
     object: 'twisty puzzle',

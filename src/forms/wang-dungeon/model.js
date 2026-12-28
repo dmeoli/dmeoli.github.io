@@ -5,8 +5,8 @@
 // a dungeon laid by scanline with tiles that match their north and west
 // neighbors, and the relief tiles as solids in millimetres.
 
-import { merge } from '../../print/index.js?v=1afde7e';
-import { rng, columns, unpinch } from '../fantasy/util.js?v=1afde7e';
+import { merge } from '../../print/index.js?v=8f46969';
+import { rng, columns, unpinch } from '../fantasy/util.js?v=8f46969';
 
 export const N = 12;                 // cells per side of a tile
 export const DOOR = [4, 7];          // the cell of the door for color 0 and 1

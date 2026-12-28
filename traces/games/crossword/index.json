@@ -13,7 +13,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 205566
   },
   {
    "file": "crossword-1-chuffed.jsonl",
@@ -27,7 +28,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4897
   },
   {
    "file": "crossword-1-gecode.jsonl",
@@ -41,7 +43,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5017
   }
  ]
 }

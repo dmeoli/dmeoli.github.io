@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 75583
   },
   {
    "file": "cube-walk10.2-astar-korf-1.jsonl",
@@ -33,7 +34,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 15790
   },
   {
    "file": "cube-walk10.3-hda-korf-4.jsonl",
@@ -50,7 +52,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 199806
   },
   {
    "file": "cube-walk13.1-idastar-korf-1.jsonl",
@@ -67,7 +70,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 919495
   },
   {
    "file": "cube-walk13.2-astar-korf-1.jsonl",
@@ -84,7 +88,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 652611
   },
   {
    "file": "cube-walk13.3-hda-korf-4.jsonl",
@@ -101,7 +106,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 696920
   },
   {
    "file": "cube-walk5.1-idastar-korf-1.jsonl",
@@ -118,7 +124,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3425
   },
   {
    "file": "cube-walk5.2-astar-korf-1.jsonl",
@@ -135,7 +142,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3665
   },
   {
    "file": "cube-walk5.3-hda-korf-4.jsonl",
@@ -152,7 +160,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 72859
   }
  ]
 }

@@ -4,10 +4,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { presets, shell, fibonacci, logSpiral, PHI } from './shells-model.js?v=1afde7e';
-import { t, onLang, onTheme } from './i18n.js?v=1afde7e';
-import { printPanel } from './print/index.js?v=1afde7e';
-import { fileName } from './shells-print.js?v=1afde7e';
+import { presets, shell, fibonacci, logSpiral, PHI } from './shells-model.js?v=8f46969';
+import { t, onLang, onTheme } from './i18n.js?v=8f46969';
+import { printPanel } from './print/index.js?v=8f46969';
+import { fileName } from './shells-print.js?v=8f46969';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -295,7 +295,7 @@ function printSetup() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./shells-print.js?v=1afde7e', import.meta.url).href, fn: 'printMesh', args: o => [shellOf(), opts(o)] },
+    worker: { module: new URL('./shells-print.js?v=8f46969', import.meta.url).href, fn: 'printMesh', args: o => [shellOf(), opts(o)] },
     name: o => fileName(shellOf(), opts(o)),
     head: 'binary STL, millimetres, shell after Raup (1966)',
     object: 'shell',

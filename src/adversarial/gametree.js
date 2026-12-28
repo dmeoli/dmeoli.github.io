@@ -11,8 +11,8 @@
 // left of its row. The move chosen turns gold. Nodes keep their element
 // from one step to the next, so that they slide to their new places.
 
-import { t } from '../i18n.js?v=1afde7e';
-import { fmt, same } from './replay.js?v=1afde7e';
+import { t } from '../i18n.js?v=8f46969';
+import { fmt, same } from './replay.js?v=8f46969';
 
 const NS = 'http://www.w3.org/2000/svg';
 const SP = 30, ROW0 = 74, GUT = 56, TOP = 24;

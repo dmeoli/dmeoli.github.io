@@ -3,7 +3,7 @@
 // one renderer can shoot many still pictures for the grid of offspring.
 
 import * as THREE from 'three';
-import { screenMesh } from './model.js?v=1afde7e';
+import { screenMesh } from './model.js?v=8f46969';
 
 const cache = new Map();
 // the mesh of genome g at a stage, at a number of cells, kept for reuse

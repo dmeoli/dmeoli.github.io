@@ -13,7 +13,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1441
   },
   {
    "file": "australia-chuffed.jsonl",
@@ -27,7 +28,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1249
   },
   {
    "file": "australia-gecode.jsonl",
@@ -41,7 +43,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1511
   },
   {
    "file": "france-cadical.jsonl",
@@ -55,7 +58,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5459
   },
   {
    "file": "france-chuffed.jsonl",
@@ -69,7 +73,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3468
   },
   {
    "file": "france-gecode.jsonl",
@@ -83,7 +88,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3816
   },
   {
    "file": "planar-easy-1-cadical.jsonl",
@@ -97,7 +103,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4052
   },
   {
    "file": "planar-easy-1-chuffed.jsonl",
@@ -111,7 +118,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 2940
   },
   {
    "file": "planar-easy-1-gecode.jsonl",
@@ -125,7 +133,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3149
   },
   {
    "file": "planar-easy-2-cadical.jsonl",
@@ -139,7 +148,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4425
   },
   {
    "file": "planar-easy-2-chuffed.jsonl",
@@ -153,7 +163,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 2956
   },
   {
    "file": "planar-easy-2-gecode.jsonl",
@@ -167,7 +178,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3169
   },
   {
    "file": "planar-easy-3-cadical.jsonl",
@@ -181,7 +193,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4261
   },
   {
    "file": "planar-easy-3-chuffed.jsonl",
@@ -195,7 +208,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3023
   },
   {
    "file": "planar-easy-3-gecode.jsonl",
@@ -209,7 +223,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 3237
   },
   {
    "file": "planar-hard-1-cadical.jsonl",
@@ -223,7 +238,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5400
   },
   {
    "file": "planar-hard-1-chuffed.jsonl",
@@ -237,7 +253,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 11361
   },
   {
    "file": "planar-hard-1-gecode.jsonl",
@@ -251,7 +268,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 23781
   },
   {
    "file": "planar-hard-2-cadical.jsonl",
@@ -265,7 +283,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6154
   },
   {
    "file": "planar-hard-2-chuffed.jsonl",
@@ -279,7 +298,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6780
   },
   {
    "file": "planar-hard-2-gecode.jsonl",
@@ -293,7 +313,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 12222
   },
   {
    "file": "planar-hard-3-cadical.jsonl",
@@ -307,7 +328,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 8871
   },
   {
    "file": "planar-hard-3-chuffed.jsonl",
@@ -321,7 +343,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 4823
   },
   {
    "file": "planar-hard-3-gecode.jsonl",
@@ -335,7 +358,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 5326
   },
   {
    "file": "planar-medium-1-cadical.jsonl",
@@ -349,7 +373,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 7828
   },
   {
    "file": "planar-medium-1-chuffed.jsonl",
@@ -363,7 +388,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 12120
   },
   {
    "file": "planar-medium-1-gecode.jsonl",
@@ -377,7 +403,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 70783
   },
   {
    "file": "planar-medium-2-cadical.jsonl",
@@ -391,7 +418,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 7790
   },
   {
    "file": "planar-medium-2-chuffed.jsonl",
@@ -405,7 +433,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6042
   },
   {
    "file": "planar-medium-2-gecode.jsonl",
@@ -419,7 +448,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 11693
   },
   {
    "file": "planar-medium-3-cadical.jsonl",
@@ -433,7 +463,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 6408
   },
   {
    "file": "planar-medium-3-chuffed.jsonl",
@@ -447,7 +478,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 11295
   },
   {
    "file": "planar-medium-3-gecode.jsonl",
@@ -461,7 +493,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 13722
   },
   {
    "file": "usa-cadical.jsonl",
@@ -475,7 +508,8 @@
     "backend": "cadical-2.1.3",
     "config": "ColBSCfg.txt#1"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 12481
   },
   {
    "file": "usa-chuffed.jsonl",
@@ -489,7 +523,8 @@
     "backend": "org.chuffed.chuffed",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 8423
   },
   {
    "file": "usa-gecode.jsonl",
@@ -503,7 +538,8 @@
     "backend": "org.gecode.gecode",
     "config": "CSPBlock BlockSolverConfig, FlatZincCSPSolver"
    },
-   "sample": false
+   "sample": false,
+   "bytes": 9369
   }
  ]
 }

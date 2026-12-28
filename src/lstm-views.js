@@ -3,7 +3,7 @@
 // curves and the norms of the gradient with respect to h_t. The colours are the
 // tokens of style.css, read at every drawing so that both themes work.
 
-import { t as tx } from './i18n.js?v=1afde7e';
+import { t as tx } from './i18n.js?v=8f46969';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function rgb(c) {

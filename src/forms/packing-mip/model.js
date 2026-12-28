@@ -6,8 +6,8 @@
 // sampling); the clearance is taken half from every piece and half from the
 // tray. No DOM: solid() runs in a worker.
 
-import D from './data.js?v=1afde7e';
-import { merge } from '../../print/index.js?v=1afde7e';
+import D from './data.js?v=8f46969';
+import { merge } from '../../print/index.js?v=8f46969';
 
 export const puzzles = {
   pent6x10: { en: 'Pentominoes in 6 x 10', it: 'Pentamini in 6 x 10' },

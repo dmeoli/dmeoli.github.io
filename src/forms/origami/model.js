@@ -6,7 +6,7 @@
 // middle of their thickness (miuraSolid), or squares joined by narrow necks
 // (squaresSolid), so that the printed sheet folds or opens by hand.
 
-import { Layers } from '../../print/index.js?v=1afde7e';
+import { Layers } from '../../print/index.js?v=8f46969';
 
 const D2R = Math.PI / 180;
 

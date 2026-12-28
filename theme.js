@@ -122,6 +122,67 @@
   window.addEventListener('error', noGL);
   window.addEventListener('unhandledrejection', noGL);
 
+  // on a phone an intro that would push the first control of the scene below
+  // the first screen shows its first lines and a button More that opens the
+  // rest in place (the page grows, nothing scrolls inside a box); on a wider
+  // screen, or with a short intro, the intro is whole. The paragraphs of each
+  // language are cut by themselves, so the button of the language not shown is
+  // hidden with its text
+  var PHONE = 700;
+  function cutIntro() {
+    var head = document.querySelector('header'), h1 = head && head.querySelector('h1');
+    if (!h1) return;
+    var ps = [].filter.call(head.querySelectorAll('p'), function (p) { return !p.classList.contains('nogl'); });
+    if (!ps.length) return;
+    if (!head.hasAttribute('data-intro')) {
+      head.setAttribute('data-intro', '');
+      // a group for each language in each box of the header (the zebra scene
+      // has an intro for each of its two views)
+      var groups = [];
+      ps.forEach(function (p) {
+        var k = p.getAttribute('data-l') || '*', pi = groups.length;
+        for (var i = 0; i < groups.length; i++) if (groups[i].k === k && groups[i].box === p.parentNode) pi = i;
+        if (pi === groups.length) groups.push({ k: k, box: p.parentNode, ps: [] });
+        groups[pi].ps.push(p);
+      });
+      groups.forEach(function (gr, gi) {
+        var k = gr.k, g = gr.ps, ids = [];
+        g.forEach(function (p, i) {
+          if (!p.id) p.id = 'intro-' + gi + '-' + i;
+          ids.push(p.id);
+          p.classList.add(i ? 'intro-rest' : 'intro-first');
+        });
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'intro-more';
+        b.setAttribute('aria-controls', ids.join(' ')); b.setAttribute('aria-expanded', 'false');
+        if (k !== '*') { b.setAttribute('data-l', k); if (k === 'it') b.lang = 'it'; }
+        b.innerHTML = (k === '*' || k === 'en' ? '<span data-l="en" class="more">More</span><span data-l="en" class="less">Less</span>' : '') +
+                      (k === '*' || k === 'it' ? '<span data-l="it" lang="it" class="more">Altro</span><span data-l="it" lang="it" class="less">Meno</span>' : '');
+        b.addEventListener('click', function () { setOpen(!head.classList.contains('intro-open')); });
+        var last = g[g.length - 1];
+        last.parentNode.insertBefore(b, last.nextSibling);
+      });
+      // a link of the cut text reached by the keyboard opens the intro
+      head.addEventListener('focusin', function (e) {
+        if (head.classList.contains('intro-cut') && !head.classList.contains('intro-open') && e.target.closest('p')) setOpen(true);
+      });
+    }
+    function setOpen(o) {
+      head.classList.toggle('intro-open', o);
+      head.querySelectorAll('.intro-more').forEach(function (b) { b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    }
+    head.classList.remove('intro-cut');
+    if (innerWidth >= PHONE) return;
+    // the first control comes right after the intro: cut when the intro ends
+    // past the first screen, less the line of the control itself
+    if (head.getBoundingClientRect().bottom + scrollY + 40 > innerHeight) head.classList.add('intro-cut');
+  }
+  var cutT = null;
+  function cutLater() { clearTimeout(cutT); cutT = setTimeout(cutIntro, 100); }
+  document.addEventListener('DOMContentLoaded', cutIntro);
+  window.addEventListener('resize', cutLater);
+  window.addEventListener('langchange', cutLater);
+
   // the bar, only when the scene is not shown inside the site
   // a scene of Optimization that is also a form (<meta name="forms-mode"
   // content="print">) is the form, with its print panel (.print-only) and the
@@ -231,7 +292,7 @@
     window.addEventListener('themechange', mark);
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', mark);
     window.addEventListener('langchange', mark); mark();
-    // on a phone the index of the scenes shows the row of this one, and the
+    // the index of the scenes shows the row of this one, and the
     // others on request
     document.addEventListener('DOMContentLoaded', function () {
       var pages = document.querySelector('nav.pages'), all = pages && pages.querySelector('.all');

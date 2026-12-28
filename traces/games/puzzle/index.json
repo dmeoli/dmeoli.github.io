@@ -16,7 +16,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1607112
   },
   {
    "file": "15puzzle-korf79.2-astar-h2-1.jsonl",
@@ -33,7 +34,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1733223
   },
   {
    "file": "8puzzle-easy.2-astar-h2-1.jsonl",
@@ -50,7 +52,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 12694
   },
   {
    "file": "8puzzle-easy.3-idastar-h2-1.jsonl",
@@ -67,7 +70,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 17081
   },
   {
    "file": "8puzzle-easy.4-hda-h2-4.jsonl",
@@ -84,7 +88,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 729351
   },
   {
    "file": "8puzzle-hard.2-astar-h2-1.jsonl",
@@ -101,7 +106,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 310945
   },
   {
    "file": "8puzzle-hard.3-idastar-h2-1.jsonl",
@@ -118,7 +124,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 458604
   },
   {
    "file": "8puzzle-hard.4-hda-h2-4.jsonl",
@@ -135,7 +142,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 1002125
   },
   {
    "file": "8puzzle-medium.2-astar-h2-1.jsonl",
@@ -152,7 +160,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 53913
   },
   {
    "file": "8puzzle-medium.3-idastar-h2-1.jsonl",
@@ -169,7 +178,8 @@
      "threads": 1
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 95192
   },
   {
    "file": "8puzzle-medium.4-hda-h2-4.jsonl",
@@ -186,7 +196,8 @@
      "threads": 4
     }
    },
-   "sample": false
+   "sample": false,
+   "bytes": 811410
   }
  ]
 }

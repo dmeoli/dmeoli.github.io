@@ -3,8 +3,8 @@
 // large it is: the inked box is scaled to a side of 16 pixels (keeping its
 // aspect) and the centre of mass moved to the centre of the grid.
 
-import { makeSet } from './convdata.js?v=1afde7e';
-import { N } from './convnet.js?v=1afde7e';
+import { makeSet } from './convdata.js?v=8f46969';
+import { N } from './convnet.js?v=8f46969';
 
 const SIDE = 16;
 

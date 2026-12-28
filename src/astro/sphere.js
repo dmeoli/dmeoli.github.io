@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { GLYPH, SIGN_GLYPH } from './core.js?v=1afde7e';
+import { GLYPH, SIGN_GLYPH } from './core.js?v=8f46969';
 
 const D = Math.PI / 180;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

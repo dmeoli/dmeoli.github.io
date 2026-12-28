@@ -4,8 +4,8 @@
 // sources of food that are crystals; the network is raised as a relief at
 // least 1.5 mm wide, and slimes made of metaballs (Blinn 1982) sit on it.
 
-import { implicitSolid } from '../../print/index.js?v=1afde7e';
-import { rng } from '../fantasy/util.js?v=1afde7e';
+import { implicitSolid } from '../../print/index.js?v=8f46969';
+import { rng } from '../fantasy/util.js?v=8f46969';
 
 export const GRID = 200;
 
