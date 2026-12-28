@@ -8,11 +8,11 @@
 // compared with the optimum that the solver lanes proved.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=806bc95';
-import { t } from '../i18n.js?v=806bc95';
-import { KnapsackView } from './knapsack.js?v=806bc95';
-import { names } from './play.js?v=806bc95';
-import { solutionOf } from './play-cells.js?v=806bc95';
+import { label } from '../stage3d.js?v=ffc082e';
+import { t } from '../i18n.js?v=ffc082e';
+import { KnapsackView } from './knapsack.js?v=ffc082e';
+import { names } from './play.js?v=ffc082e';
+import { solutionOf } from './play-cells.js?v=ffc082e';
 
 const plural = (k, one, many) => (k === 1 ? one : many);
 

@@ -7,7 +7,7 @@
 // to assemble, the arms and the head come off, joined to the body by pins
 // in holes with a clearance.
 
-import { implicitSolid, merge, transform, onBed, bounds, flip } from '../../print/index.js?v=806bc95';
+import { implicitSolid, merge, transform, onBed, bounds, flip } from '../../print/index.js?v=ffc082e';
 
 export function rng(seed) {
   let a = (seed >>> 0) || 1;

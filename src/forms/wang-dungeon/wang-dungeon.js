@@ -1,9 +1,9 @@
 // Wang-tile dungeon: the map of a dungeon laid by scanline and the tile set
 // drawn on canvases, the relief tiles in 3D and the print panel.
 
-import { t, onTheme, onLang } from '../../i18n.js?v=806bc95';
-import { fantasyScene } from '../fantasy/scene.js?v=806bc95';
-import { tileSet, tileCells, layout, N, DOOR } from './model.js?v=806bc95';
+import { t, onTheme, onLang } from '../../i18n.js?v=ffc082e';
+import { fantasyScene } from '../fantasy/scene.js?v=ffc082e';
+import { tileSet, tileCells, layout, N, DOOR } from './model.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -59,7 +59,7 @@ function draw(state) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=806bc95', import.meta.url).href,
+  model: new URL('./model.js?v=ffc082e', import.meta.url).href,
   eye: [0.6, -1.4, 1.3],
   onChange: draw,
   panel: {

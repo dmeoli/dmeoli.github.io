@@ -2,10 +2,10 @@
 // constraints, and the dual as a map of the multipliers, where every region is
 // the set of multipliers at which one column is the lowest in the model.
 
-import { el } from './views.js?v=806bc95';
-import { hull } from './problems/lagrangian1d.js?v=806bc95';
-import { primalPoint, modelAt } from './problems/lagrangian2d.js?v=806bc95';
-import { t } from './i18n.js?v=806bc95';
+import { el } from './views.js?v=ffc082e';
+import { hull } from './problems/lagrangian1d.js?v=ffc082e';
+import { primalPoint, modelAt } from './problems/lagrangian2d.js?v=ffc082e';
+import { t } from './i18n.js?v=ffc082e';
 
 const scale = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
 const pts = (ps, X, Y) => ps.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');

@@ -2,11 +2,13 @@
 // step, the den in 3D (built in a worker from the same seed and number of
 // steps) and the print panel.
 
-import { t, onTheme, onLang } from '../../i18n.js?v=806bc95';
-import { fantasyScene } from '../fantasy/scene.js?v=806bc95';
-import { Physarum, network } from './model.js?v=806bc95';
+import { t, onTheme, onLang } from '../../i18n.js?v=ffc082e';
+import { fantasyScene } from '../fantasy/scene.js?v=ffc082e';
+import { Physarum, network } from './model.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
+// under reduced motion the network is drawn grown, in one frame, as with #sync
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const SPEC = {
   seed: { def: 1, min: 1, max: 99999, int: true },
@@ -27,7 +29,7 @@ function restart(state) {
 }
 function tick() {
   if (!sim) return;
-  const per = /[#&]sync\b/.test(location.hash) ? st.steps : 4;
+  const per = (/[#&]sync\b/.test(location.hash) || still.matches) ? st.steps : 4;
   for (let k = 0; k < per && sim.steps < st.steps; k++) sim.step();
   draw();
   if (sim.steps < st.steps) requestAnimationFrame(tick); else running = false;
@@ -56,7 +58,7 @@ function draw() {
 
 fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=806bc95', import.meta.url).href,
+  model: new URL('./model.js?v=ffc082e', import.meta.url).href,
   eye: [0.8, -1.4, 1.1],
   onChange: restart,
   panel: {

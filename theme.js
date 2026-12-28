@@ -254,10 +254,19 @@
     // a link to another page of the site (another scene, the ?print form of
     // this one) replaces the page in the frame instead of adding an entry to
     // the history of the site, so that closing the scene and Back act at once
+    // a link to another site (a paper, a DOI) opens in a new tab: many
+    // publishers refuse to be framed, and in the frame it would also add
+    // entries to the history of the site
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
-          (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin ||
+          (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        e.preventDefault();
+        window.open(a.href, '_blank', 'noopener');
+        return;
+      }
+      if (a.origin !== location.origin ||
           (a.pathname === location.pathname && a.search === location.search)) return;
       e.preventDefault();
       location.replace(a.href);

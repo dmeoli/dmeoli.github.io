@@ -1,8 +1,8 @@
 // Algorithms for the Lagrangian dual in two multipliers, with the same shape as
 // those in one: declared parameters, init and step, the whole trace in the state.
 
-import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=806bc95';
-import { t } from '../i18n.js?v=806bc95';
+import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=ffc082e';
+import { t } from '../i18n.js?v=ffc082e';
 
 function start(problem, l) {
   const l0 = [Math.min(problem.lmax, l[0]), Math.min(problem.lmax, l[1])];
@@ -105,7 +105,7 @@ export const level = {
   },
 };
 
-import { subgradSolver, bundleSolver } from './smspp2d.js?v=806bc95';
+import { subgradSolver, bundleSolver } from './smspp2d.js?v=ffc082e';
 
 // the replay of a trace (TRACE-FORMAT.md): one recorded oracle call per step
 export const replay = {

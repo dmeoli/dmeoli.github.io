@@ -6,10 +6,10 @@
 // raster of a chosen point, the loss and the firing rate. The colours are the
 // tokens of style.css, read at every drawing.
 
-import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=806bc95';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=806bc95';
-import { texClear, texSet } from './tex.js?v=806bc95';
-import { keyCanvas, arrow } from './keycanvas.js?v=806bc95';
+import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=ffc082e';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=ffc082e';
+import { texClear, texSet } from './tex.js?v=ffc082e';
+import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', code: 'rate', T: 50, H: 16, read: 'count', lam: 0, lr: 0.01, seed: 1, k: 5,

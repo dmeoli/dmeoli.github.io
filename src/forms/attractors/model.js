@@ -7,8 +7,8 @@
 // solid(o, progress) is what the page and the download panel call, in a
 // worker.
 
-import { onBed, capsule, union } from '../../print/index.js?v=806bc95';
-import { Field } from '../mathematics/field.js?v=806bc95';
+import { onBed, capsule, union } from '../../print/index.js?v=ffc082e';
+import { Field } from '../mathematics/field.js?v=ffc082e';
 
 // each system: its field, the default parameters, the step, the transient
 // and the default length (time units), the start

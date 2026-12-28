@@ -9,9 +9,9 @@
 // the data of a drawing computed in the worker)
 //   s.state, s.rebuild(), s.view
 
-import { t } from '../../i18n.js?v=806bc95';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=806bc95';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=806bc95';
+import { t } from '../../i18n.js?v=ffc082e';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=ffc082e';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
 const fmt = v => (Number.isInteger(v) ? String(v) : (+v.toFixed(2)).toString());

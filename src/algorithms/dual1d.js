@@ -2,8 +2,8 @@
 // parameters (the shell builds the controls from them) and has init and step;
 // a step returns the new state, and the state keeps the whole trace.
 
-import { maxOfMin } from '../problems/lagrangian1d.js?v=806bc95';
-import { t } from '../i18n.js?v=806bc95';
+import { maxOfMin } from '../problems/lagrangian1d.js?v=ffc082e';
+import { t } from '../i18n.js?v=ffc082e';
 
 function start(problem, l0) {
   const o = problem.oracle(l0);

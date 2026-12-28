@@ -9,25 +9,25 @@
 // same five rows (header, counters, event, board, the panel of its
 // paradigm), so that the parts of the lanes sit on the same lines.
 
-import { t, bi, onLang } from '../i18n.js?v=806bc95';
-import { openTrace, Replay, timed } from './trace.js?v=806bc95';
-import { BoardView } from './view3d.js?v=806bc95';
-import { drawTree } from './tree.js?v=806bc95';
-import { makePanel } from './panels.js?v=806bc95';
-import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=806bc95';
-import { drawCharts } from './charts.js?v=806bc95';
-import { CubeView } from './cube.js?v=806bc95';
-import { QueensView, SudokuView } from './cells.js?v=806bc95';
-import { HanoiView } from './hanoi.js?v=806bc95';
-import { PlanView } from './plan.js?v=806bc95';
-import { CellGridView, ZebraView } from './puzzles.js?v=806bc95';
-import { KnapsackView } from './knapsack.js?v=806bc95';
-import { PancakeView, TopSpinView } from './stacks.js?v=806bc95';
-import { PlayLane } from './play.js?v=806bc95';
-import { attachCode } from './pseudocode.js?v=806bc95';
-import { Predict, arenaQuestion, arenaNote } from './predict.js?v=806bc95';
+import { t, bi, onLang } from '../i18n.js?v=ffc082e';
+import { openTrace, Replay, timed } from './trace.js?v=ffc082e';
+import { BoardView } from './view3d.js?v=ffc082e';
+import { drawTree } from './tree.js?v=ffc082e';
+import { makePanel } from './panels.js?v=ffc082e';
+import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=ffc082e';
+import { drawCharts } from './charts.js?v=ffc082e';
+import { CubeView } from './cube.js?v=ffc082e';
+import { QueensView, SudokuView } from './cells.js?v=ffc082e';
+import { HanoiView } from './hanoi.js?v=ffc082e';
+import { PlanView } from './plan.js?v=ffc082e';
+import { CellGridView, ZebraView } from './puzzles.js?v=ffc082e';
+import { KnapsackView } from './knapsack.js?v=ffc082e';
+import { PancakeView, TopSpinView } from './stacks.js?v=ffc082e';
+import { PlayLane } from './play.js?v=ffc082e';
+import { attachCode } from './pseudocode.js?v=ffc082e';
+import { Predict, arenaQuestion, arenaNote } from './predict.js?v=ffc082e';
 // the runs of the reader and the instances the reader draws (ownrun.js)
-import * as OWN from './ownrun.js?v=806bc95';
+import * as OWN from './ownrun.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game;
@@ -84,14 +84,14 @@ const INSTNAMES = {
 // the games that the reader can play in the lane "You" (play.js), first in the row
 // (module, class), loaded only on the page of that game
 const PLAY = {
-  queens: ['./play-cells.js?v=806bc95', 'QueensPlay'], coloring: ['./play-cells.js?v=806bc95', 'ColoringPlay'], sudoku: ['./play-cells.js?v=806bc95', 'SudokuPlay'],
-  zebra: ['./play-zebra.js?v=806bc95', 'ZebraPlay'],
-  kakuro: ['./play-puzzles.js?v=806bc95', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=806bc95', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=806bc95', 'CrosswordPlay'],
-  knapsack: ['./play-knapsack.js?v=806bc95', 'KnapsackPlay'],
-  pancake: ['./play-stacks.js?v=806bc95', 'PancakePlay'], topspin: ['./play-stacks.js?v=806bc95', 'TopSpinPlay'],
-  hanoi: ['./play-hanoi.js?v=806bc95', 'HanoiPlay'], cube: ['./play-cube.js?v=806bc95', 'CubePlay'],
-  puzzle: ['./play-search.js?v=806bc95', 'PuzzlePlay'],
-  planning: ['./play-plan.js?v=806bc95', 'PlanningPlay'] };
+  queens: ['./play-cells.js?v=ffc082e', 'QueensPlay'], coloring: ['./play-cells.js?v=ffc082e', 'ColoringPlay'], sudoku: ['./play-cells.js?v=ffc082e', 'SudokuPlay'],
+  zebra: ['./play-zebra.js?v=ffc082e', 'ZebraPlay'],
+  kakuro: ['./play-puzzles.js?v=ffc082e', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=ffc082e', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=ffc082e', 'CrosswordPlay'],
+  knapsack: ['./play-knapsack.js?v=ffc082e', 'KnapsackPlay'],
+  pancake: ['./play-stacks.js?v=ffc082e', 'PancakePlay'], topspin: ['./play-stacks.js?v=ffc082e', 'TopSpinPlay'],
+  hanoi: ['./play-hanoi.js?v=ffc082e', 'HanoiPlay'], cube: ['./play-cube.js?v=ffc082e', 'CubePlay'],
+  puzzle: ['./play-search.js?v=ffc082e', 'PuzzlePlay'],
+  planning: ['./play-plan.js?v=ffc082e', 'PlanningPlay'] };
 const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, game: GAME, lanes: () => lanes };
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));
@@ -204,8 +204,11 @@ function renderModel(m) {
       `Una variabile booleana <code>v_c</code> per ogni variabile v e ogni valore c, la codifica diretta del CSP. Un vincolo "tutte diverse" si traduce nelle coppie di valori che respinge; ogni altro vincolo si traduce, per ogni prefisso di una tupla che accetta e per ogni valore della variabile successiva che nessuna tupla accettata ha dopo quel prefisso, nella clausola che li vieta insieme; le tuple sono chieste al vincolo di aima-python.`)
       : csp ? t(`A Boolean variable <code>v_c</code> for each variable v and value c, the direct encoding of the CSP: the pairs of values that a constraint rejects are asked of the constraint of aima-python.`,
       `Una variabile booleana <code>v_c</code> per ogni variabile v e ogni valore c, la codifica diretta del CSP: le coppie di valori che un vincolo respinge sono chieste al vincolo di aima-python.`)
-      : t(`A Boolean variable <code>v_c</code> for each vertex v and color c. The edge clauses are written once from each end, so the ${c.by_kind.edge} of them are ${c.by_kind.edge / 2} distinct ones twice.`,
-      `Una variabile booleana <code>v_c</code> per ogni vertice v e ogni colore c. Le clausole dei lati sono scritte una volta da ciascun estremo, quindi le ${c.by_kind.edge} sono ${c.by_kind.edge / 2} distinte, ognuna due volte.`)}</p>
+      : c.distinct < c.clauses
+      ? t(`A Boolean variable <code>v_c</code> for each vertex v and color c. Some clauses are written more than once, so ${c.clauses - c.distinct} of the ${c.clauses} are repeated.`,
+      `Una variabile booleana <code>v_c</code> per ogni vertice v e ogni colore c. Alcune clausole sono scritte più di una volta, quindi ${c.clauses - c.distinct} delle ${c.clauses} sono ripetute.`)
+      : t(`A Boolean variable <code>v_c</code> for each vertex v and color c, and one clause per edge and color.`,
+      `Una variabile booleana <code>v_c</code> per ogni vertice v e ogni colore c, e una clausola per lato e colore.`)}</p>
     ${Object.keys(kinds).map(g => `<p class="kind">${kinds[g]} (${c.by_kind[g]})</p><ul class="cl">${list(g, s => s.text)}</ul>`).join('')}`;
 }
 

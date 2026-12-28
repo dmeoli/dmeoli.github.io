@@ -2,14 +2,14 @@
 // the resolution of the view, its formula and a line of its history, and the
 // download panel, which builds the same solid finer.
 
-import { t } from '../../i18n.js?v=806bc95';
-import { setTex, texClear, texSet } from '../../tex.js?v=806bc95';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=806bc95';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=806bc95';
-import { fileName, coprime } from './model.js?v=806bc95';
+import { t } from '../../i18n.js?v=ffc082e';
+import { setTex, texClear, texSet } from '../../tex.js?v=ffc082e';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=ffc082e';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=ffc082e';
+import { fileName, coprime } from './model.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=806bc95', import.meta.url).href;
+const MODEL = new URL('./model.js?v=ffc082e', import.meta.url).href;
 // the size that each form takes when it is chosen
 const SIZE = { heart: 60, butterfly: 100, lissajous: 70 };
 const INTS = ['turns', 'nx', 'ny', 'nz'], PHASES = ['px', 'py', 'pz'];

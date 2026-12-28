@@ -23,9 +23,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=806bc95"></script>
-<link rel="stylesheet" href="style.css?v=806bc95">
-<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
+<script src="theme.js?v=ffc082e"></script>
+<link rel="stylesheet" href="style.css?v=ffc082e">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
   /* a column whose middle, the scene, takes the room left by the bars (with
@@ -51,7 +51,7 @@
   <span data-l="en">inside a scene: right arrow for one step, space to play and pause</span><span data-l="it" lang="it">dentro una scena: freccia a destra un passo, spazio avvia e mette in pausa</span>
 </div>
 <script type="module">
-  import { t, onLang } from './src/i18n.js?v=806bc95';
+  import { t, onLang } from './src/i18n.js?v=ffc082e';
   // the talk: each slide is a scene with its whole configuration in the address,
   // its title and note in English (t, n) and in Italian (ti, ni)
   const slides = [
@@ -156,7 +156,11 @@
     $('title').textContent = t(s.t, s.ti); $('note').textContent = t(s.n, s.ni); $('n').textContent = `${i + 1} / ${slides.length}`;
     // the titles may hold formulas
     if (M) M.startup.promise = M.startup.promise.then(() => M.typesetPromise([$('title'), $('note')]));
-    if ($('scene').getAttribute('src') !== s.u) $('scene').src = s.u;
+    // the page of the frame is replaced, not its src set: setting the src of
+    // a frame adds an entry to the history of the page, so that Back would
+    // step through the slides instead of leaving the talk
+    const f = $('scene');
+    if (f.dataset.u !== s.u) { f.dataset.u = s.u; f.contentWindow.location.replace(new URL(s.u, location.href).href); }
     history.replaceState(null, '', '#' + (i + 1));
   }
   // the texts of the deck in the language of the site (the scene follows it by itself)

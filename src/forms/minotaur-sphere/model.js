@@ -6,9 +6,9 @@
 // that the tree does not cross. The solid is the ball with the walls in
 // relief, cut flat at the bottom or split into two hemispheres.
 
-import { isosurface, dropCrumbs, merge, transform } from '../../print/index.js?v=806bc95';
-import { Field } from '../mathematics/field.js?v=806bc95';
-import { rng, nrm } from '../fantasy/util.js?v=806bc95';
+import { isosurface, dropCrumbs, merge, transform } from '../../print/index.js?v=ffc082e';
+import { Field } from '../mathematics/field.js?v=ffc082e';
+import { rng, nrm } from '../fantasy/util.js?v=ffc082e';
 
 // the geodesic sphere of frequency f: unit vertices, faces, edges
 export function geodesic(f) {

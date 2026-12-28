@@ -10,7 +10,7 @@
 // one of the Switch Transformer, alpha K sum_i f_i P_i. All the parameters
 // sit in one Float64Array, with the gradients and the moments of Adam beside.
 
-import { rng, dataset } from './nn.js?v=806bc95';
+import { rng, dataset } from './nn.js?v=ffc082e';
 
 export const HE = 4;   // hidden units of an MLP expert
 export const HR = 8;   // hidden units of an MLP router

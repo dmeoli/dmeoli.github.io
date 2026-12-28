@@ -7,8 +7,8 @@
 // The assembly is deterministic: the same chart, language and start of the
 // year ahead give the same booklet, word for word.
 
-import { SIGNS, SIGNS_IT, NAME_EN, NAME_IT, ASPECTS, fmtOrb } from './core.js?v=806bc95';
-import { factors, transits } from './factors.js?v=806bc95';
+import { SIGNS, SIGNS_IT, NAME_EN, NAME_IT, ASPECTS, fmtOrb } from './core.js?v=ffc082e';
+import { factors, transits } from './factors.js?v=ffc082e';
 
 let RULES = null;
 const TEXTS = {};

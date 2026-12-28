@@ -2,8 +2,8 @@
 // the state kept in the address, the clock of Reset, Step and Play, and the
 // formats of angles and dates.
 
-import { t, lang, onLang } from '../i18n.js?v=806bc95';
-import { norm } from './core.js?v=806bc95';
+import { t, lang, onLang } from '../i18n.js?v=ffc082e';
+import { norm } from './core.js?v=ffc082e';
 
 export const $ = id => document.getElementById(id);
 export const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

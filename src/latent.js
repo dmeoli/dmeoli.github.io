@@ -10,13 +10,13 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=806bc95';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=806bc95';
-import { makeNormSet, normalize } from './latent-data.js?v=806bc95';
-import { N } from './convnet.js?v=806bc95';
-import { rng } from './nn.js?v=806bc95';
-import { t, onLang, onTheme } from './i18n.js?v=806bc95';
-import { keyCanvas, arrow } from './keycanvas.js?v=806bc95';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=ffc082e';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=ffc082e';
+import { makeNormSet, normalize } from './latent-data.js?v=ffc082e';
+import { N } from './convnet.js?v=ffc082e';
+import { rng } from './nn.js?v=ffc082e';
+import { t, onLang, onTheme } from './i18n.js?v=ffc082e';
+import { keyCanvas, arrow } from './keycanvas.js?v=ffc082e';
 
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };
