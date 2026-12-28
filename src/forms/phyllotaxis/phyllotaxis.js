@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, bi, onLang, onTheme } from '../../i18n.js?v=1b271ff';
-import { printPanel, shareUrl } from '../../print/index.js?v=1b271ff';
-import { presets, GOLDEN, FIB, fileName, form, vogel, links, families, packingCurve } from './model.js?v=1b271ff';
+import { t, bi, onLang, onTheme } from '../../i18n.js?v=4ca5b0f';
+import { printPanel, shareUrl } from '../../print/index.js?v=4ca5b0f';
+import { presets, GOLDEN, FIB, fileName, form, vogel, links, families, packingCurve } from './model.js?v=4ca5b0f';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -118,7 +118,7 @@ function show(d) {
 
 /* ------------------------------------------------------------ worker ---- */
 
-const worker = new Worker(new URL('./view-worker.js?v=1b271ff', import.meta.url), { type: 'module' });
+const worker = new Worker(new URL('./view-worker.js?v=4ca5b0f', import.meta.url), { type: 'module' });
 let busy = false, queued = false, seq = 0, curve = null;
 const opts = () => ({ shape: state.shape, style: state.style, N: state.N, relief: state.relief, alpha: state.alpha, petals: state.petals });
 // #sync=1 computes on the main thread, for headless screenshots that do
@@ -255,7 +255,7 @@ function init() {
   request();
   // the curve in a worker of its own, so that the form comes first
   if (SYNC) { curve = { a0: PK.a0, a1: PK.a1, steps: 600, q: packingCurve(PK.a0, PK.a1, 600) }; drawPack(); }
-  const cw = new Worker(new URL('./view-worker.js?v=1b271ff', import.meta.url), { type: 'module' });
+  const cw = new Worker(new URL('./view-worker.js?v=4ca5b0f', import.meta.url), { type: 'module' });
   cw.onmessage = ({ data }) => { curve = data.curve; drawPack(); cw.terminate(); };
   cw.postMessage({ curve: { a0: PK.a0, a1: PK.a1, steps: 1500 } });
   $('preset').addEventListener('change', e => { Object.assign(state, presets[e.target.value], { preset: e.target.value }); resetView(); changed(); });
@@ -285,7 +285,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'grid', it: 'griglia' }, value: 'normal',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'normal', en: 'normal', it: 'normale' }, { value: 'fine', en: 'fine', it: 'fine' }] },
     ],
-    worker: { module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), preset: state.preset, ...o }] },
+    worker: { module: new URL('./model.js?v=4ca5b0f', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), preset: state.preset, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, phyllotaxis after Vogel',
     object: 'phyllotaxis',

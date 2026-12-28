@@ -10,7 +10,7 @@
 // The coefficient of x^2 in f is (3 sqrt 33 - 7) / 112, as in the equation
 // of 2011: with it f(4) = s(4) and the outline closes.
 
-import { Layers } from './print/index.js?v=1b271ff';
+import { Layers } from './print/index.js?v=4ca5b0f';
 
 const S10 = Math.sqrt(10), S33 = Math.sqrt(33);
 

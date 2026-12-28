@@ -3,17 +3,17 @@
 // state lives in the address. In a race two algorithms run on the same
 // instance from the same start, each with its primal and its dual.
 
-import * as p1 from './problems/lagrangian1d.js?v=1b271ff';
-import * as p2 from './problems/lagrangian2d.js?v=1b271ff';
-import { algorithms as a1 } from './algorithms/dual1d.js?v=1b271ff';
-import { algorithms as a2 } from './algorithms/dual2d.js?v=1b271ff';
-import { primal, dual, curve } from './views.js?v=1b271ff';
-import { primal2, dualMap, curve2 } from './views2d.js?v=1b271ff';
-import { dual3d, dispose3d } from './views3d.js?v=1b271ff';
-import { texClear, texSet } from './tex.js?v=1b271ff';
-import { t, onLang } from './i18n.js?v=1b271ff';
+import * as p1 from './problems/lagrangian1d.js?v=4ca5b0f';
+import * as p2 from './problems/lagrangian2d.js?v=4ca5b0f';
+import { algorithms as a1 } from './algorithms/dual1d.js?v=4ca5b0f';
+import { algorithms as a2 } from './algorithms/dual2d.js?v=4ca5b0f';
+import { primal, dual, curve } from './views.js?v=4ca5b0f';
+import { primal2, dualMap, curve2 } from './views2d.js?v=4ca5b0f';
+import { dual3d, dispose3d } from './views3d.js?v=4ca5b0f';
+import { texClear, texSet } from './tex.js?v=4ca5b0f';
+import { t, onLang } from './i18n.js?v=4ca5b0f';
 
-import { sceneKey } from './keys.js?v=1b271ff';
+import { sceneKey } from './keys.js?v=4ca5b0f';
 const $ = id => document.getElementById(id);
 
 function svgIn(box, cls, viewBox) {

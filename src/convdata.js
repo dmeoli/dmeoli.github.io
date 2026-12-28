@@ -2,8 +2,8 @@
 // stroke of random width) in a few font families, at random size, rotation
 // and offset, onto a 20x20 grid of intensities in [0, 1]. No external data.
 
-import { rng } from './nn.js?v=1b271ff';
-import { N } from './convnet.js?v=1b271ff';
+import { rng } from './nn.js?v=4ca5b0f';
+import { N } from './convnet.js?v=4ca5b0f';
 
 const FAMILIES = ['sans-serif', 'serif', 'monospace'];
 const STYLES = ['', 'bold ', 'italic ', 'italic bold '];

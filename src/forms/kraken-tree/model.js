@@ -13,8 +13,8 @@
 // sea around a ship. Units: millimetres for a form 100 mm tall, scaled at the
 // end. No DOM: the model runs in workers.
 
-import { implicitSolid, tube, merge, transform, bounds } from '../../print/index.js?v=1b271ff';
-import { rng } from '../fantasy/util.js?v=1b271ff';
+import { implicitSolid, tube, merge, transform, bounds } from '../../print/index.js?v=4ca5b0f';
+import { rng } from '../fantasy/util.js?v=4ca5b0f';
 
 export const DEFAULTS = { scene: 'tree', seed: 3, points: 600, di: 16, dk: 4, D: 2, up: 0.6, gamma: 2.5, rmin: 0.8 };
 

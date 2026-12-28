@@ -10,7 +10,7 @@
 // softmax. All arrays are flat Float64Arrays in row-major order; a matrix of
 // a layer in -> out is W[i * out + j], so that a row vector h maps to h W.
 
-import { rng } from './nn.js?v=1b271ff';
+import { rng } from './nn.js?v=4ca5b0f';
 
 function tensor(name, n, scale, r) {
   const data = new Float64Array(n);

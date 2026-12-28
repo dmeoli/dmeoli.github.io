@@ -6,13 +6,13 @@
 // are trained together, with Adam on the same minibatches, on toy tasks generated in the page; the chain
 // of cells, the heat maps and the gradients are drawn from the real values.
 
-import { forward, rng, argmax } from './lstm-net.js?v=1b271ff';
-import { createRun } from './lstm-run.js?v=1b271ff';
-import { TASKS, sample } from './lstm-tasks.js?v=1b271ff';
-import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=1b271ff';
-import { t as tx, onLang, onTheme } from './i18n.js?v=1b271ff';
+import { forward, rng, argmax } from './lstm-net.js?v=4ca5b0f';
+import { createRun } from './lstm-run.js?v=4ca5b0f';
+import { TASKS, sample } from './lstm-tasks.js?v=4ca5b0f';
+import { drawChain, drawHeat, drawLoss, drawGrad } from './lstm-views.js?v=4ca5b0f';
+import { t as tx, onLang, onTheme } from './i18n.js?v=4ca5b0f';
 
-import { sceneKey } from './keys.js?v=1b271ff';
+import { sceneKey } from './keys.js?v=4ca5b0f';
 const $ = id => document.getElementById(id);
 const S = { task: 'first', T: 20, H: 6, lr: 0.005, show: 'lstm', seed: 2, seq: 1, t: 20 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });

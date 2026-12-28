@@ -7,7 +7,7 @@
 // --lane-<slot> of arena.css, which also marks the top of its lane), small
 // multiples on shared axes, no number that the traces do not give.
 
-import { t } from '../i18n.js?v=1b271ff';
+import { t } from '../i18n.js?v=4ca5b0f';
 
 const NS = 'http://www.w3.org/2000/svg';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

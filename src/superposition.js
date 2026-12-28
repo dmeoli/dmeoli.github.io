@@ -10,13 +10,13 @@
 // m = 3 the columns of W are arrows in a ball, and the packings are solids:
 // antipodal pairs along three orthogonal axes make an octahedron.
 
-import * as SM from './superposition-model.js?v=1b271ff';
-import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=1b271ff';
+import * as SM from './superposition-model.js?v=4ca5b0f';
+import { THREE, stage3d, axes, label, tok, onTheme } from './stage3d-b.js?v=4ca5b0f';
 import { ConvexHull } from 'three/addons/math/ConvexHull.js';
-import { t, onLang } from './i18n.js?v=1b271ff';
+import { t, onLang } from './i18n.js?v=4ca5b0f';
 
-import { sceneKey } from './keys.js?v=1b271ff';
-import { hidpi } from './hidpi.js?v=1b271ff';
+import { sceneKey } from './keys.js?v=4ca5b0f';
+import { hidpi } from './hidpi.js?v=4ca5b0f';
 const $ = id => document.getElementById(id);
 const S = { n: 5, m: 2, sparsity: 0, decay: 0.9, out: 'relu', seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });

@@ -3,7 +3,7 @@
 // with the loss (1/B) sum over the batch of sum_i I_i (x_i - x'_i)^2, its
 // gradient, and Adam on W (m x n) and b.
 
-import { rng } from './nn.js?v=1b271ff';
+import { rng } from './nn.js?v=4ca5b0f';
 
 export function init(n, m, seed) {
   const r = rng(seed * 101 + 3);

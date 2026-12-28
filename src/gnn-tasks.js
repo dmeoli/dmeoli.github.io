@@ -15,8 +15,8 @@
 //   same degree get the same states in every round (the 1-WL test, Xu et al.),
 //   so that one of the pair shown is always answered wrong.
 
-import { forward, backward, zeroGrad, adam } from './gnn-model.js?v=1b271ff';
-import { rng } from './nn.js?v=1b271ff';
+import { forward, backward, zeroGrad, adam } from './gnn-model.js?v=4ca5b0f';
+import { rng } from './nn.js?v=4ca5b0f';
 
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const argmax = (P, v, C) => { let b = 0; for (let c = 1; c < C; c++) if (P[v * C + c] > P[v * C + b]) b = c; return b; };

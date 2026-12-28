@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onTheme, onLang } from '../../i18n.js?v=1b271ff';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1b271ff';
-import { solid, grid, linear, fileName } from './model.js?v=1b271ff';
+import { t, onTheme, onLang } from '../../i18n.js?v=4ca5b0f';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=4ca5b0f';
+import { solid, grid, linear, fileName } from './model.js?v=4ca5b0f';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -160,7 +160,7 @@ function init() {
     ],
     // the luminance is computed here, from the picture in this page
     worker: {
-      module: new URL('./model.js?v=1b271ff', import.meta.url).href, fn: 'solid',
+      module: new URL('./model.js?v=4ca5b0f', import.meta.url).href, fn: 'solid',
       args: o => {
         const frame = Math.max(0.01, o.frame), L = luminance(o.size, frame, +o.px);
         return [{ ...L, size: o.size, frame, frameThick: Math.max(o.thick + 1, FT), thin: o.thin, thick: Math.max(o.thin + 0.4, o.thick), mu: MU, curve: state.curve, shape: state.shape, angle: state.angle }];
