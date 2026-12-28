@@ -7,7 +7,7 @@
 // with rounded edges and numbers engraved as strokes (the digits are drawn
 // here as polylines, no font file), and laid on a face for printing.
 
-import { implicitSolid, onBed, transform } from '../../print/index.js?v=d646608';
+import { implicitSolid, onBed, transform } from '../../print/index.js?v=05e69a0';
 
 const PHI = (1 + Math.sqrt(5)) / 2;
 const nrm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };

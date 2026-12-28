@@ -7,8 +7,8 @@
 // language of the page); solid() takes its plain numbers, without the DOM,
 // so that the download panel runs it in a worker.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=d646608';
-import { instances, randomInstance, geometry, simplex, barrier, cons } from '../../lp3-core.js?v=d646608';
+import { implicitSolid, onBed } from '../../print/index.js?v=05e69a0';
+import { instances, randomInstance, geometry, simplex, barrier, cons } from '../../lp3-core.js?v=05e69a0';
 
 
 // o: { inst, seed, mode: 'simplex' | 'ipm', rule } -> the polytope in the

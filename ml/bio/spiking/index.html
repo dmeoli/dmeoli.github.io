@@ -23,8 +23,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=d646608"></script>
-<link rel="stylesheet" href="style.css?v=d646608">
+<script src="theme.js?v=05e69a0"></script>
+<link rel="stylesheet" href="style.css?v=05e69a0">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -41,6 +41,7 @@ main.spk #loss { max-width: none; }
 .knobs label > span { grid-column: 1 / -1; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 .knobs label > output { min-width: 4ch; color: var(--ink); }
 .knobs input[type=range] { width: 110px; }
+.knobs button { font-size: 12px; padding: 3px 8px; }
 .knobs mjx-container, .key mjx-container { font-size: 120%; }
 .key { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px 'IBM Plex Mono', monospace; color: var(--ink-soft); }
 .key li { display: flex; align-items: center; gap: 6px; }
@@ -109,6 +110,7 @@ main.spk #loss { max-width: none; }
     <label><span><span data-l="en">threshold</span><span data-l="it" lang="it">soglia</span> \(\theta\)</span><input id="theta" type="range" min="0.2" max="2" step="0.05"><output id="thetav"></output></label>
     <label><span><span data-l="en">input</span><span data-l="it" lang="it">ingresso</span> \(I\)</span><input id="I" type="range" min="0" max="1.5" step="0.01"><output id="Iv"></output></label>
     <label><span><span data-l="en">noise</span><span data-l="it" lang="it">rumore</span> \(\sigma\)</span><input id="sigma" type="range" min="0" max="0.5" step="0.01"><output id="sigmav"></output></label>
+    <button id="scopeplay" type="button">Pause</button>
   </div>
   </figure>
   <figure><figcaption><span data-l="en">The f-I curve: the rate, in spikes per step, under a
@@ -207,6 +209,6 @@ Networks</a> (2019); il neurone a tempo discreto con reset per sottrazione e il 
 gradiente seguono J. K. Eshraghian et al., <a href="https://arxiv.org/abs/2109.12894">Training
 Spiking Neural Networks Using Lessons From Deep Learning</a> (2023), e i dati sono quelli del
 TensorFlow Playground. La scena ne reimplementa il modello dalle equazioni.</span></footer>
-<script type="module" src="src/spiking.js?v=d646608"></script>
+<script type="module" src="src/spiking.js?v=05e69a0"></script>
 </body>
 </html>

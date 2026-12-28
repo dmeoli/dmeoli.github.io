@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prisma MD · showcase</title>
+<title>Prisma MD · vetrina</title>
 <meta name="description" content="Prisma MD, a platform for the assessment of ADHD and autism in adults: a teaching case with invented data, from the clinician's pages to the report.">
 <link rel="canonical" href="https://dmeoli.github.io/prisma-md/">
 <meta property="og:type" content="website">
@@ -88,14 +88,14 @@ footer { margin-top: 40px; font: 12px/1.6 var(--mono); color: var(--ink-soft); m
 <body>
 <div class="wrap">
   <div class="scenebar">
-    <a class="home" href="/experts" data-l="en">&larr; dmeoli.github.io</a><a class="home" href="/esperti" data-l="it" lang="it">&larr; dmeoli.github.io</a>
+    <a class="home" href="/">&larr; dmeoli.github.io</a>
     <span class="lang" role="group" aria-label="Lingua / Language"><button data-set="en" aria-pressed="false">EN</button><span aria-hidden="true">&middot;</span><button data-set="it" aria-pressed="true">IT</button></span>
     <button type="button" class="theme" aria-label="Tema chiaro o scuro">&#9680;</button>
   </div>
 
   <h1>Prisma MD</h1>
   <p data-l="it">Prisma MD è una piattaforma per la valutazione dell'ADHD e dei disturbi dello spettro autistico nell'adulto, che sviluppo con il dott. Stefano Bramante, psichiatra: raccoglie i questionari, le interviste e i test, valuta i criteri del DSM-5-TR con un sistema esperto in Prolog (<a href="https://github.com/dmeoli/PESAD">PESAD</a>) e ne ricava un report, che il clinico modifica e integra per redigere il referto finale. La piattaforma è ad uso esclusivo dei clinici (il paziente vede soltanto ciò che il clinico gli rilascia); qui se ne vedono le pagine vere su un caso didattico, e il servizio è su <a href="https://prismamd.it">prismamd.it</a>.</p>
-  <p data-l="en">Prisma MD is a platform for the assessment of ADHD and autism spectrum disorders in adults, which I develop with Dr. Stefano Bramante, psychiatrist: it collects the questionnaires, the interviews and the tests, checks the DSM-5-TR criteria with an expert system in Prolog (<a href="https://github.com/dmeoli/PESAD">PESAD</a>) and draws from them a report, which the clinician revises and completes to write the final report. The platform is for the exclusive use of clinicians (the patient sees only what the clinician releases); these are its real pages on a teaching case, and the service is at <a href="https://prismamd.it">prismamd.it</a>.</p>
+  <p data-l="en">Prisma MD is a platform for the assessment of ADHD and autism spectrum disorders in adults, which I develop with Stefano Bramante MD, PhD, psychiatrist: it collects the questionnaires, the interviews and the tests, checks the DSM-5-TR criteria with an expert system in Prolog (<a href="https://github.com/dmeoli/PESAD">PESAD</a>) and draws from them a report, which the clinician revises and completes to write the final report. The platform is for the exclusive use of clinicians (the patient sees only what the clinician releases); these are its real pages on a teaching case, and the service is at <a href="https://prismamd.it">prismamd.it</a>.</p>
   <p><span class="stamp" data-l="it">Caso didattico · paziente fittizio</span><span class="stamp" data-l="en">Teaching case · fictitious patient</span></p>
   <p class="note" data-l="it">ES-01 non esiste: è un'adulta di 32 anni inventata, con ADHD dall'infanzia e autismo, un'ansia generalizzata attuale, un episodio depressivo passato e uno screening per il borderline positivo che il sistema riconosce come effetto dell'ADHD. Ogni dato è inventato; la diagnosi resta del clinico.</p>
   <p class="note" data-l="en">ES-01 does not exist: an invented 32-year-old woman with ADHD from childhood and autism, a current generalized anxiety, a past depressive episode and a positive borderline screen that the system reads as an effect of the ADHD. Every datum is invented; the diagnosis remains the clinician's.</p>
@@ -149,15 +149,13 @@ const STEPS = {
     ["6", "What the patient sees", "Her personal area: the reports and the results the clinician chose to share.", [["area", "en/area-paziente.html"]]],
   ],
 };
-// the language of the site (its key 'lang'), else the browser's
 let lang = "it";
 let saved = null;
-try { saved = localStorage.getItem("lang"); } catch (e) {}
+try { saved = localStorage.getItem("prisma-md-lang"); } catch (e) {}
 if (saved === "en" || saved === "it") lang = saved;
 else if (navigator.language && !navigator.language.toLowerCase().startsWith("it")) lang = "en";
 async function show() {
   document.documentElement.lang = lang;
-  document.title = lang === "it" ? "Prisma MD · vetrina" : "Prisma MD · showcase";
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === lang));
   themeBtn.setAttribute("aria-label", lang === "it" ? "Tema chiaro o scuro" : "Light or dark theme");
   themeBtn.title = themeBtn.getAttribute("aria-label");
@@ -173,7 +171,7 @@ async function show() {
     `<p class="pz-label" style="margin-top:10px">${L.f}</p><ul class="flags">${out.flags.map(f => `<li>${f}</li>`).join("")}</ul>`;
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.set; try { localStorage.setItem("lang", lang); } catch (e) {} show();
+  lang = b.dataset.set; try { localStorage.setItem("prisma-md-lang", lang); } catch (e) {} show();
 }));
 // the theme toggle, with the site's shared 'theme' key: the prism redraws on data-theme
 const themeBtn = document.querySelector(".scenebar .theme");

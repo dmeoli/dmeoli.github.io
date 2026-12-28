@@ -3,7 +3,7 @@
 // thickness `base`; the bottom is flat at z = 0 and four walls close the
 // sides. Good for a relief, a surface z = f(x, y), a landscape of a loss.
 
-import { Grow } from './mesh.js?v=d646608';
+import { Grow } from './mesh.js?v=05e69a0';
 
 export function heightfield(H, nx, ny, { dx = 1, dy = 1, base = 1 } = {}) {
   const P = new Grow(Float32Array, 6 * nx * ny), I = new Grow(Uint32Array, 12 * nx * ny);

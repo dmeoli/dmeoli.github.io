@@ -52,13 +52,16 @@ h1 { font-weight: 600; margin: 0 0 6px; color: var(--accent); }
 @media (pointer: coarse) { .controls { --ctl-h: 32px; } }
 .transport { display: flex; flex-wrap: nowrap; gap: 8px; align-items: end; margin-left: auto; flex: none; }
 .transport #play { min-width: 5.2em; }
-/* on a phone the counter and the buttons wrap instead of widening the page */
-@media (max-width: 480px) { .transport { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; margin-left: 0; } .stats { flex-wrap: wrap; row-gap: 6px; } }
+/* on a phone the counter takes a line of its own and the buttons share the
+   next ones, each row filled, so that a button that wraps is not left alone
+   and ragged under the others */
+@media (max-width: 480px) { .transport { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; margin-left: 0; } .transport > .counter { flex: 1 1 100%; } .transport > button { flex: 1 1 auto; } .stats { flex-wrap: wrap; row-gap: 6px; } }
 .counter { margin-right: 6px; }
 .counter output { font: 500 18px/1.2 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; min-width: 4ch; }
 .controls > .row { flex-basis: 100%; }
 @media (max-width: 640px) { .settings { flex-basis: 100%; } }
-.inline { display: flex; gap: 8px; align-items: end; }
+/* a field with its button: the button drops under the field when the pair does not fit */
+.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
 .controls span { text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); font-size: 11px; }
 .params { display: flex; gap: 18px; flex-wrap: wrap; }
 .params label { grid-template-columns: auto auto; align-items: center; column-gap: 8px; }

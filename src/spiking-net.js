@@ -9,7 +9,7 @@
 // pass uses S too, so that the same backward is the exact gradient of a smooth
 // model (the tests check it against finite differences).
 
-import { rng, dataset } from './nn.js?v=d646608';
+import { rng, dataset } from './nn.js?v=05e69a0';
 export { rng };
 
 // the fast sigmoid of steepness k and its derivative, S(0) = 1/2, S' integrating to 1

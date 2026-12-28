@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onTheme, onLang } from '../../i18n.js?v=d646608';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=d646608';
-import { solid, fileName, DIMENSION } from './model.js?v=d646608';
+import { t, onTheme, onLang } from '../../i18n.js?v=05e69a0';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=05e69a0';
+import { solid, fileName, DIMENSION } from './model.js?v=05e69a0';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -138,7 +138,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'normal', it: 'normale' }, { value: 'fine', en: 'fine (slow)', it: 'alta (lenta)' }] },
     ],
-    worker: { module: new URL('./model.js?v=d646608', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
+    worker: { module: new URL('./model.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
     name: o => fileName({ ...opts(), ...o }),
     head: 'binary STL, millimetres, a fractal',
     object: 'fractal',

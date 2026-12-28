@@ -8,13 +8,13 @@
 // position has no recorded trace, with the port of engine.js.
 
 import * as THREE from 'three';
-import { t, bi, onLang } from '../i18n.js?v=d646608';
-import { GameBoard, cellName } from './board.js?v=d646608';
-import { parseTrace, fmt, same } from './replay.js?v=d646608';
-import { TreePanel } from './gametree.js?v=d646608';
-import * as E from './engine.js?v=d646608';
-import { attachCode } from '../arena/pseudocode.js?v=d646608';
-import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=d646608';
+import { t, bi, onLang } from '../i18n.js?v=05e69a0';
+import { GameBoard, cellName } from './board.js?v=05e69a0';
+import { parseTrace, fmt, same } from './replay.js?v=05e69a0';
+import { TreePanel } from './gametree.js?v=05e69a0';
+import * as E from './engine.js?v=05e69a0';
+import { attachCode } from '../arena/pseudocode.js?v=05e69a0';
+import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=05e69a0';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game, C4 = GAME === 'connect4';

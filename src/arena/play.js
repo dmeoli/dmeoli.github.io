@@ -63,7 +63,7 @@
 // and compares the end with the results the traces recorded.
 
 import * as THREE from 'three';
-import { t, bi } from '../i18n.js?v=d646608';
+import { t, bi } from '../i18n.js?v=05e69a0';
 
 // a list in words: "a, b and c", with the conjunction of the language
 export const names = (xs, and) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ` ${and} ` + xs[xs.length - 1]);
@@ -74,6 +74,8 @@ export class PlayLane {
   constructor(art, Game, inst, ctx) {
     this.art = art;
     art.classList.add('play');
+    // the sentence on the last move is read out, as in the adversarial games
+    art.querySelector('.evline').setAttribute('aria-live', 'polite');
     const board = art.querySelector('.board');
     this.game = new Game(board, inst, ctx);
     this.game.opt = {};

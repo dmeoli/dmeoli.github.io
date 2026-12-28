@@ -3589,6 +3589,7 @@ Decomposition methods and solvers for large-scale
       }
       if (photo) photo.setAttribute('aria-label', labels[l]);
       if (theme) { theme.setAttribute('aria-label', themeLabels[l]); theme.title = themeLabels[l]; }
+      if (window.dmeoliCards) window.dmeoliCards(l);
     }
     for (var i = 0; i < buttons.length; i++) {
       if (!buttons[i].hasAttribute('data-set')) continue;
@@ -3706,6 +3707,17 @@ Decomposition methods and solvers for large-scale
       });
       return p;
     }
+    function cardLang(pic, l) {
+      var c = (l === 'it' && pic.getAttribute('data-card-it')) || pic.getAttribute('data-card'),
+          src = BASE + c + '-light.svg', set = BASE + c + '-dark.svg',
+          img = pic.querySelector('img'), dark = pic.querySelector('source');
+      if (img.getAttribute('src') !== src) img.src = src;
+      if (dark.srcset !== set) dark.srcset = set;
+    }
+    window.dmeoliCards = function (l) {
+      var ps = host.querySelectorAll('picture[data-card-it]');
+      for (var i = 0; i < ps.length; i++) cardLang(ps[i], l);
+    };
     fetch(BASE + 'assets/projects.json').then(function (r) { return r.json(); })
       .then(function (data) {
         data.sections.forEach(function (sec) {
@@ -3720,11 +3732,15 @@ Decomposition methods and solvers for large-scale
             a.href = repo.url;
             var t = document.documentElement.getAttribute('data-theme');
             dark.media = t ? (t === 'dark' ? 'all' : 'not all') : '(prefers-color-scheme: dark)';
-            dark.srcset = BASE + repo.card + '-dark.svg';
-            img.src = BASE + repo.card + '-light.svg';
+            // the card of the language shown: an Italian one where the
+            // profile has it, the English one otherwise
+            pic.setAttribute('data-card', repo.card);
+            if (repo.card_it) pic.setAttribute('data-card-it', repo.card_it);
+            pic.appendChild(dark); pic.appendChild(img);
+            cardLang(pic, document.documentElement.getAttribute('data-lang'));
             img.alt = repo.name; img.width = 400; img.height = 120;
             img.loading = 'lazy';
-            pic.appendChild(dark); pic.appendChild(img); a.appendChild(pic);
+            a.appendChild(pic);
             item.appendChild(a);
             if (repo.note)
               note(repo.note).forEach(function (e) { item.appendChild(e); });

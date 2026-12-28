@@ -11,13 +11,13 @@
 // 2014) and an adversarial example made by iterated FGSM (Goodfellow et al.
 // 2015).
 
-import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=d646608';
-import { makeSet } from './convdata.js?v=d646608';
-import { rng } from './nn.js?v=d646608';
-import { t, onLang, onTheme } from './i18n.js?v=d646608';
-import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
+import { makeNet, forward, trainBatch, accuracy, visualize, receptiveField, classScore, fgsm, argmax, N, P1, P2, NC } from './convnet.js?v=05e69a0';
+import { makeSet } from './convdata.js?v=05e69a0';
+import { rng } from './nn.js?v=05e69a0';
+import { t, onLang, onTheme } from './i18n.js?v=05e69a0';
+import { keyCanvas, arrow } from './keycanvas.js?v=05e69a0';
 
-import { sceneKey } from './keys.js?v=d646608';
+import { sceneKey } from './keys.js?v=05e69a0';
 const $ = id => document.getElementById(id);
 const S = { c1: 6, c2: 8, lr: 0.003, seed: 1, f: 0, salc: -1, salx: 0, tgt: -1, eps: 0.1, iters: 10 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S && Number.isFinite(+v)) S[k] = +v; });

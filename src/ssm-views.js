@@ -2,7 +2,7 @@
 // colours are the tokens of style.css, read at every drawing so that both
 // themes work.
 
-import { t as tx } from './i18n.js?v=d646608';
+import { t as tx } from './i18n.js?v=05e69a0';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function rgb(c) {

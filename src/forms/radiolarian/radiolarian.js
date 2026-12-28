@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=d646608';
-import { printPanel } from '../../print/index.js?v=d646608';
-import { presets, KEYS, defaults, fileName, icoFreq, viewMesh, stats } from './model.js?v=d646608';
+import { t, onLang, onTheme } from '../../i18n.js?v=05e69a0';
+import { printPanel } from '../../print/index.js?v=05e69a0';
+import { presets, KEYS, defaults, fileName, icoFreq, viewMesh, stats } from './model.js?v=05e69a0';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -106,7 +106,7 @@ function rebuild() {
   clearTimeout(timer);
   timer = setTimeout(() => {
     if (worker) worker.terminate();
-    worker = new Worker(new URL('./view-worker.js?v=d646608', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./view-worker.js?v=05e69a0', import.meta.url), { type: 'module' });
     const o = Object.fromEntries(KEYS.map(k => [k, state[k]]));
     // cells of the grid: about two across a bar in the fine pass
     const n = o.lattice === 'ico' ? 10 * icoFreq(o.cells) ** 2 + 2 : o.cells, rb = o.bar * 1.1 / Math.sqrt(n);
@@ -230,7 +230,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=d646608', import.meta.url).href, fn: 'solid', args: o => [{ ...Object.fromEntries(KEYS.map(k => [k, state[k]])), ...o }] },
+    worker: { module: new URL('./model.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [{ ...Object.fromEntries(KEYS.map(k => [k, state[k]])), ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, radiolarian after Haeckel (1904)',
     object: 'radiolarian',

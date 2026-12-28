@@ -9,8 +9,8 @@
 // split is kept only when the exact test on the blocking graphs below passes
 // at every stage; otherwise the next try is drawn. No DOM: runs in workers.
 
-import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=d646608';
-import { rng } from '../robots/model.js?v=d646608';
+import { implicitSolid, merge, transform, onBed, bounds } from '../../print/index.js?v=05e69a0';
+import { rng } from '../robots/model.js?v=05e69a0';
 
 export const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 export const DIRNAMES = ['+x', '−x', '+y', '−y', '+z', '−z'];

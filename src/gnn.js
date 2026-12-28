@@ -7,15 +7,15 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=d646608';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=d646608';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=d646608';
-import { rng } from './nn.js?v=d646608';
-import { setTex } from './tex.js?v=d646608';
-import { t, onLang, onTheme } from './i18n.js?v=d646608';
-import { keyCanvas } from './keycanvas.js?v=d646608';
+import { createModel, forward, incoming } from './gnn-model.js?v=05e69a0';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=05e69a0';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=05e69a0';
+import { rng } from './nn.js?v=05e69a0';
+import { setTex } from './tex.js?v=05e69a0';
+import { t, onLang, onTheme } from './i18n.js?v=05e69a0';
+import { keyCanvas } from './keycanvas.js?v=05e69a0';
 
-import { sceneKey } from './keys.js?v=d646608';
+import { sceneKey } from './keys.js?v=05e69a0';
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });

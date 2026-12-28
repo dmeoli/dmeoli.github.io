@@ -7,8 +7,8 @@
 // surfaces cross themselves and the solid stays closed. solid(o, progress)
 // is what the page and the download panel call, in a worker.
 
-import { onBed, cylinder, translate, union, slab, intersect } from '../../print/index.js?v=d646608';
-import { Field } from '../mathematics/field.js?v=d646608';
+import { onBed, cylinder, translate, union, slab, intersect } from '../../print/index.js?v=05e69a0';
+import { Field } from '../mathematics/field.js?v=05e69a0';
 
 const { sin, cos, PI, sqrt } = Math;
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);

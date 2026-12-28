@@ -8,16 +8,16 @@
 // capacity is measured on random patterns, adding them one at a time.
 
 import * as THREE from 'three';
-import { stage3d, rod, ball, clear, label } from './stage3d.js?v=d646608';
-import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
-import { t as tx, onLang, onTheme } from './i18n.js?v=d646608';
+import { stage3d, rod, ball, clear, label } from './stage3d.js?v=05e69a0';
+import { keyCanvas, arrow } from './keycanvas.js?v=05e69a0';
+import { t as tx, onLang, onTheme } from './i18n.js?v=05e69a0';
 import {
   N, KEYS, glyph, rng, corrupt, randomPattern, hebbian, projection, energy, update, permutation,
   overlaps, denseUpdate, denseEnergy, recallClassical, recallDense, plane, dot,
-} from './hopfield-model.js?v=d646608';
-import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=d646608';
+} from './hopfield-model.js?v=05e69a0';
+import { drawState, drawGlyphs, drawBars, drawEnergy, drawCapacity } from './hopfield-views.js?v=05e69a0';
 
-import { sceneKey } from './keys.js?v=d646608';
+import { sceneKey } from './keys.js?v=05e69a0';
 const $ = id => document.getElementById(id);
 const GLYPHS = Object.fromEntries(KEYS.map(k => [k, glyph(k)]));
 const S = { net: 'hebb', noise: 0.1, lb: -0.7, stored: 'IQVXZ', cue: 'Q', seed: 1 };

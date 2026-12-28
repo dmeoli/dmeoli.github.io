@@ -14,7 +14,7 @@
 // buckets keeps the evaluation local, so that each point sees only the few
 // capsules near it.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=d646608';
+import { implicitSolid, onBed } from '../../print/index.js?v=05e69a0';
 
 const PHI = (1 + Math.sqrt(5)) / 2, GOLD = Math.PI * (3 - Math.sqrt(5));
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

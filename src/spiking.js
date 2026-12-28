@@ -6,12 +6,12 @@
 // raster of a chosen point, the loss and the firing rate. The colours are the
 // tokens of style.css, read at every drawing.
 
-import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=d646608';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=d646608';
-import { texClear, texSet } from './tex.js?v=d646608';
-import { keyCanvas, arrow } from './keycanvas.js?v=d646608';
+import { rate, gauss, rng, S as fast, dS, encode, forward, createRun, D } from './spiking-net.js?v=05e69a0';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=05e69a0';
+import { texClear, texSet } from './tex.js?v=05e69a0';
+import { keyCanvas, arrow } from './keycanvas.js?v=05e69a0';
 
-import { sceneKey } from './keys.js?v=d646608';
+import { sceneKey } from './keys.js?v=05e69a0';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', code: 'rate', T: 50, H: 16, read: 'count', lam: 0, lr: 0.01, seed: 1, k: 5,
   beta: 0.9, theta: 1, I: 0.25, sigma: 0.1, px: NaN, py: NaN };
@@ -327,17 +327,24 @@ function play() {
   playing = true; $('play').textContent = tx('Pause', 'Pausa'); requestAnimationFrame(frame);
 }
 
-// the neuron runs on its own, one step per frame, while it is on the screen
-let visible = true;
-new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe($('scope'));
+// the neuron runs on its own, one step every 30 ms, while it is on the screen
+// and not paused; the frames are requested only while it runs
+let visible = true, paused = false, ticking = false;
 // with reduced motion the scope is filled at once and redrawn when a knob moves
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 function scopeFill() { for (let k = 0; k < N; k++) scopeStep(); drawScope(); }
+const scopeRuns = () => visible && !paused && !still.matches;
 let last = 0;
 function scopeLoop(ts) {
-  if (visible && !still.matches && ts - last > 30) { last = ts; scopeStep(); drawScope(); }
+  if (!scopeRuns()) { ticking = false; return; }
+  if (ts - last > 30) { last = ts; scopeStep(); drawScope(); }
   requestAnimationFrame(scopeLoop);
 }
+function scopeStart() { if (!ticking && scopeRuns()) { ticking = true; requestAnimationFrame(scopeLoop); } }
+new IntersectionObserver(es => { visible = es[0].isIntersecting; scopeStart(); }).observe($('scope'));
+still.addEventListener('change', () => { $('scopeplay').hidden = still.matches; scopeStart(); });
+$('scopeplay').hidden = still.matches;
+$('scopeplay').addEventListener('click', () => { paused = !paused; words(); scopeStart(); });
 
 function save() {
   const o = {}; for (const k of Object.keys(DEF)) o[k] = S[k];
@@ -392,6 +399,7 @@ function words() {
   for (const [id, o] of Object.entries(OPTS)) for (const op of $(id).options) op.textContent = tx(...o[op.value]);
   $('reset').textContent = tx('Reset', 'Ricomincia'); $('step').textContent = tx('Step', 'Passo');
   $('play').textContent = playing ? tx('Pause', 'Pausa') : tx('Play', 'Avvia');
+  $('scopeplay').textContent = paused ? tx('Play', 'Avvia') : tx('Pause', 'Pausa');
 }
 function redrawAll() { palette(); drawScope(); drawFI(); drawSurr(); if (run) drawNet(); }
 onLang(() => { words(); redrawAll(); });
@@ -401,4 +409,4 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(red
 palette(); words();
 for (let q = 0; q < N; q++) scopeStep();
 reset(); drawFI(); drawScope();
-requestAnimationFrame(scopeLoop);
+scopeStart();

@@ -2,7 +2,7 @@
 // hidden layers and a softmax on the logits, trained with Adam on the
 // cross-entropy. The weights are flat Float64Arrays, W[l] of size out x in.
 
-import { rng } from './nn.js?v=d646608';
+import { rng } from './nn.js?v=05e69a0';
 
 export function makeNet(sizes, seed = 1) {
   const r = rng(seed * 7919 + 3), gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());

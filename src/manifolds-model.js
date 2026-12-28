@@ -4,7 +4,7 @@
 // first put in space at z = 0, so that the linear map of the first layer, a
 // 3 x 2 matrix, reads as a map of space that sends the plane onto a plane.
 
-import { build, forward, backward, update, rng } from './nn.js?v=d646608';
+import { build, forward, backward, update, rng } from './nn.js?v=05e69a0';
 
 // the data, in [-1, 1]^2, labels +1 and -1
 export function makeData(kind, r) {

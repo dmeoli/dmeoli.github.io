@@ -1,7 +1,7 @@
 // The point clouds of the scene P, all inside about [-2.2, 2.2]^2, so that the
 // data and the standard normal of t = T fit the same plane.
 
-import { mulberry, gauss } from './diffusion-model.js?v=d646608';
+import { mulberry, gauss } from './diffusion-model.js?v=05e69a0';
 
 export const DATASETS = {
   spirals: 'Two spirals', ring: 'Ring', gaussians: 'Eight gaussians', word: 'The word DDPM', checker: 'Checkerboard',
