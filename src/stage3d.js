@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang } from './i18n.js?v=5309770';
+import { t, onLang } from './i18n.js?v=806bc95';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 export function palette() {
@@ -15,7 +15,24 @@ export function palette() {
     gold: c('--gold', '#6c5920'), ground: c('--ground', '#e8e2f3'), red: new THREE.Color('#c0281e') };
 }
 
-// a text label that always faces the camera; size is its height in world units
+// a text label that always faces the camera; size is its height in world
+// units, but never less than LABEL_PX pixels on the screen (the text inside
+// about 11 px), so that the label stays readable when the board is small (a
+// phone) or the camera far away
+export const LABEL_PX = 15;
+const _sz = new THREE.Vector2(), _mv = new THREE.Vector3(), _k = new THREE.Vector3();
+function minSize(r, scene, cam) {
+  // the height on the screen, as the shader of the sprite computes it
+  const m = this.matrixWorld.elements, sy = Math.hypot(m[4], m[5], m[6]);
+  if (!sy) return;
+  _mv.setFromMatrixPosition(this.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
+  const d = cam.isPerspectiveCamera ? -_mv.z : 1;
+  if (d <= 0) return;
+  const px = sy * cam.projectionMatrix.elements[5] * r.getSize(_sz).y / 2 / d;
+  // matrixWorld is computed again from the scale at every render, so the
+  // enlargement lasts one frame and the label keeps its size in the world
+  if (px > 0 && px < LABEL_PX) this.matrixWorld.scale(_k.set(LABEL_PX / px, LABEL_PX / px, 1));
+}
 export function label(text, color, size = 0.06) {
   const fs = 56, cv = document.createElement('canvas'), g = cv.getContext('2d');
   const font = `500 ${fs}px "IBM Plex Mono", monospace`;
@@ -28,6 +45,7 @@ export function label(text, color, size = 0.06) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
   s.scale.set(size * cv.width / cv.height, size, 1);
   s.renderOrder = 10;
+  s.onBeforeRender = minSize;
   return s;
 }
 

@@ -4,8 +4,8 @@
 // polygon, the tree is linked to the plane. Cuts: the facets of the integer
 // hull that separate the current continuous optimum, i.e., the best cuts.
 
-import { hull } from './problems/lagrangian1d.js?v=5309770';
-import { t, onLang } from './i18n.js?v=5309770';
+import { hull } from './problems/lagrangian1d.js?v=806bc95';
+import { t, onLang } from './i18n.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
@@ -242,7 +242,10 @@ function drawTree() {
   for (const n of nodes) if (n.parent !== null) {
     const [x1, y1] = pos.get(n.parent), [x2, y2] = pos.get(n.id);
     el('line', { x1, y1, x2, y2, class: 'treeedge' }, svg);
-    el('text', { x: (x1 + x2) / 2 + 4, y: (y1 + y2) / 2, class: 'lab small' }, svg).textContent = nodeName(n);
+    // the branch to the left named on the left of its edge, the one to the
+    // right on the right, so that the two names of a pair never meet
+    const left = x2 < x1;
+    el('text', { x: (x1 + x2) / 2 + (left ? -4 : 4), y: (y1 + y2) / 2, class: 'lab small', ...(left ? { 'text-anchor': 'end' } : {}) }, svg).textContent = nodeName(n);
   }
   for (const n of nodes) {
     const fresh = last && last.kids && last.kids.includes(n.id);
@@ -250,6 +253,30 @@ function drawTree() {
     el('circle', { cx: x, cy: y, r: 13 }, g);
     el('text', { x, y: y + 4, class: 'tval' }, g).textContent = n.sol ? n.sol.value.toFixed(1) : '∅';
     g.addEventListener('click', () => { selected = n.id; draw(); });
+    // from the keyboard: Tab reaches every node, Enter or Space selects it,
+    // the arrows go to the parent (up), the first child (down) and the
+    // nodes before and after (left, right)
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-pressed', n.id === selected ? 'true' : 'false');
+    g.setAttribute('aria-label', `${nodeName(n)}: ${t(n.status, statusWords[n.status] || n.status)}`
+      + (n.sol ? t(`, bound ${n.sol.value.toFixed(1)}`, `, bound ${n.sol.value.toFixed(1)}`) : t(', empty', ', vuoto')));
+    g.dataset.node = n.id;
+    g.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      let to = null;
+      if (e.key === 'Enter' || e.key === ' ') { selected = n.id; to = n.id; }
+      else if (e.key === 'ArrowUp' && n.parent !== null) to = n.parent;
+      else if (e.key === 'ArrowDown') { const k = nodes.find(m => m.parent === n.id); if (k) to = k.id; }
+      else if (e.key === 'ArrowLeft' && n.id > 0) to = n.id - 1;
+      else if (e.key === 'ArrowRight' && n.id < nodes.length - 1) to = n.id + 1;
+      else return;
+      e.preventDefault(); e.stopPropagation();
+      if (to === null) return;
+      if (e.key === 'Enter' || e.key === ' ') draw();
+      const f = svg.querySelector(`g.tnode[data-node="${to}"]`);
+      if (f) f.focus();
+    });
   }
 }
 

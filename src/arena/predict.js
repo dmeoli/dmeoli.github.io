@@ -10,7 +10,7 @@
 // minimax backs up, a cutoff of alpha-beta, the move finally chosen); other
 // events pass without one. Each lane keeps its score, right over asked.
 
-import { bi } from '../i18n.js?v=5309770';
+import { bi } from '../i18n.js?v=806bc95';
 
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const B = ([en, it]) => bi(esc(en), esc(it));

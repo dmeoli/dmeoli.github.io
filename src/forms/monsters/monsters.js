@@ -5,11 +5,11 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=5309770';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=5309770';
-import { GENES } from '../biomorphs/model.js?v=5309770';
-import { creatureObject, lights, frame } from '../biomorphs/view.js?v=5309770';
-import { TYPES, TYPE, beats, genome, typeParams, monster, screenMesh, names, number, palette, fileName } from './model.js?v=5309770';
+import { t, onLang, onTheme } from '../../i18n.js?v=806bc95';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=806bc95';
+import { GENES } from '../biomorphs/model.js?v=806bc95';
+import { creatureObject, lights, frame } from '../biomorphs/view.js?v=806bc95';
+import { TYPES, TYPE, beats, genome, typeParams, monster, screenMesh, names, number, palette, fileName } from './model.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const SPEC = { type: { def: 'ice', values: TYPES }, seed: { def: 21, min: 0, max: 999999, int: true }, s: { def: '3', values: ['1', '2', '3', 'c'] } };
@@ -190,7 +190,7 @@ function init() {
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: true },
     ],
-    worker: { module: new URL('./model.js?v=5309770', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed, type: state.type }] },
+    worker: { module: new URL('./model.js?v=806bc95', import.meta.url).href, fn: 'solid', args: o => [{ ...o, seed: state.seed, type: state.type }] },
     name: o => fileName({ ...o, seed: state.seed, type: state.type }),
     head: 'binary STL, millimetres, a monster typed by mathematics',
     object: 'monster',

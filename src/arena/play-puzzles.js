@@ -12,10 +12,10 @@
 // end is compared with the solutions that the solver lanes recorded.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=5309770';
-import { CellGridView } from './puzzles.js?v=5309770';
-import { Marks } from './cells.js?v=5309770';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=5309770';
+import { label } from '../stage3d.js?v=806bc95';
+import { CellGridView } from './puzzles.js?v=806bc95';
+import { Marks } from './cells.js?v=806bc95';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=806bc95';
 
 // the words of the crossword, which the instance of the traces does not
 // carry: words1 of aima-python, the list of crossword-1

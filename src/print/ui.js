@@ -12,7 +12,7 @@
 //               { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
 //                 options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] } ],
 //     build:  o => mesh,                                   // or
-//     worker: { module: new URL('./my-print.js?v=5309770', import.meta.url).href, fn: 'solid', args: o => [o] },
+//     worker: { module: new URL('./my-print.js?v=806bc95', import.meta.url).href, fn: 'solid', args: o => [o] },
 //     name:   o => 'myform_' + o.size + 'mm',               // base of the file names
 //     head:   'binary STL, millimetres, my form',           // STL header, ASCII, <= 80
 //     object: 'myform',                                     // name of the 3MF object
@@ -31,10 +31,10 @@
 // class print-public, which shows the elements .public-only of the page and
 // hides the .owner-only ones.
 
-import { t, bi, onLang, lang } from '../i18n.js?v=5309770';
-import { save } from './save.js?v=5309770';
-import { dims } from './mesh.js?v=5309770';
-import { OWNER } from './mode.js?v=5309770';
+import { t, bi, onLang, lang } from '../i18n.js?v=806bc95';
+import { save } from './save.js?v=806bc95';
+import { dims } from './mesh.js?v=806bc95';
+import { OWNER } from './mode.js?v=806bc95';
 
 // where the requests of prints go
 export const MAIL = 'donato.meoli@outlook.com';

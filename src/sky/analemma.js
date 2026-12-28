@@ -4,9 +4,9 @@
 // of time with its two parts, and the figure drawn by the equation of time
 // against the declination, with the figures that each part alone would draw.
 
-import * as S from './core.js?v=5309770';
-import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=5309770';
-import { t, onLang, onTheme } from '../i18n.js?v=5309770';
+import * as S from './core.js?v=806bc95';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=806bc95';
+import { t, onLang, onTheme } from '../i18n.js?v=806bc95';
 
 const A = () => globalThis.Astronomy;
 const W = 400, C = W / 2;

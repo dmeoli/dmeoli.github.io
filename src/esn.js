@@ -8,9 +8,9 @@
 // the page with Adam on the same set.
 
 import { BENCH, DESIGN, makeTask, makeReservoir, runReservoir, echoDistance, gram, cholesky, cholSolve, predict, errors,
-  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=5309770';
-import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=5309770';
-import { t as tx, onLang, onTheme } from './i18n.js?v=5309770';
+  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=806bc95';
+import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=806bc95';
+import { t as tx, onLang, onTheme } from './i18n.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 // the hyperparameters the lab selected (esn_*_hyperparams_immse.txt and the

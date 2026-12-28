@@ -810,8 +810,8 @@ footer {
 .sections a.side { font-size: var(--s-075); color: var(--heading); letter-spacing: .146em; }
 .sections a.side:hover, .sections a.side:focus-visible, .sections a.side[aria-current="true"] { color: var(--accent); }
 .sections .ext-mark { margin-left: .2em; font-size: .85em; letter-spacing: 0; opacity: .7; }   /* the link leaves the site */
-/* on a wide screen the menu stands in the middle of the page */
-@media (min-width: 90rem) { .sections { justify-content: center; } }
+/* wherever the menu is drawn as the pyramid it stands in the middle of the page */
+@media (min-width: 761px) { .sections { justify-content: center; } }
 /* on a tablet held sideways or a short laptop screen the rows below the
    first join in one line, so that the menu takes two lines and the section
    starts above the fold */
@@ -3805,14 +3805,14 @@ Decomposition methods and solvers for large-scale
         DESC = { en: document.querySelector('meta[name="description"]').getAttribute('content').replace(/^Donato, Maria Meoli, /, ''),
                  it: 'Borsista di ricerca al Dipartimento di Informatica, Universit\u00e0 di Pisa: ottimizzazione matematica, IA simbolica e machine learning.' };
     // the new section starts right under the menu, if the page was
-    // scrolled past it; on a phone, where the menu stands above the mottos
-    // and the ventures, also when the section is still below them
-    var phone = matchMedia('(max-width: 46rem)');
+    // scrolled past it, and also when the section still starts below the
+    // middle of the screen (on a phone the menu stands above the mottos and
+    // the ventures, on a laptop the section starts near the fold)
     function top() {
       var nav = document.querySelector('.sections'),
           m = document.querySelector('main').getBoundingClientRect().top,
           y = m + window.scrollY - nav.offsetHeight;
-      if (window.scrollY > y || (phone.matches && m > innerHeight / 2)) { window.dmeoliJump = true; window.scrollTo(0, y); }
+      if (window.scrollY > y || m > innerHeight / 2) { window.dmeoliJump = true; window.scrollTo(0, y); }
     }
     var NAME = 'Donato, Maria Meoli';
     root.classList.add('paged');
@@ -4589,7 +4589,7 @@ Decomposition methods and solvers for large-scale
     mark();
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || !SCENES.test(a.href) || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      if (!a || a.target === '_blank' || dlg.contains(a) || !SCENES.test(a.href) || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       var card = a.closest('.scene'), h = card && card.querySelector('h3');
       open(a.href, h ? h.innerText.trim() : a.getAttribute('data-scene') || a.innerText.trim(), false, a.href);

@@ -4,9 +4,9 @@
 // it are the colours still possible, and the regions of a conflict flash.
 
 import * as THREE from 'three';
-import { stage3d, rod, clear, label } from '../stage3d.js?v=5309770';
-import { t, onLang } from '../i18n.js?v=5309770';
-import { Marks } from './cells.js?v=5309770';
+import { stage3d, rod, clear, label } from '../stage3d.js?v=806bc95';
+import { t, onLang } from '../i18n.js?v=806bc95';
+import { Marks } from './cells.js?v=806bc95';
 
 export const HUES = { R: '#c2453d', G: '#4f9a5a', B: '#3f6fb5', Y: '#d9b23a' };
 const LOW = 0.05, HIGH = 0.15;
@@ -68,7 +68,9 @@ export class BoardView {
           body.material.transparent = true; body.material.opacity = 0.35;
           body.scale.z = LOW * 0.5;
           const l = label(t('not in the instance', 'fuori dall\'istanza'), P.soft, 0.05);
-          l.position.set(r.label[0], r.label[1] - 0.06, 0.08);
+          // the words end at the region, inside the board however large they are drawn
+          l.center.set(1, 0.5);
+          l.position.set(r.label[0] + 0.04, r.label[1] - 0.06, 0.08);
           S.content.add(l);
           continue;
         }

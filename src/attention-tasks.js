@@ -8,7 +8,7 @@
 //   recall:   a_1 ... a_n | a_i               with target a_{i+1}, distinct a's
 // (recall is the induction pattern "a b ... a -> b").
 
-import { forward, backward, probs, zeroGrad, adam } from './attention-model.js?v=5309770';
+import { forward, backward, probs, zeroGrad, adam } from './attention-model.js?v=806bc95';
 
 export const SEP = 10, VOCAB = 11;
 export const tasks = {

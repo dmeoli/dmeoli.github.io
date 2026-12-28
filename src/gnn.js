@@ -7,12 +7,13 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=5309770';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=5309770';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=5309770';
-import { rng } from './nn.js?v=5309770';
-import { setTex } from './tex.js?v=5309770';
-import { t, onLang, onTheme } from './i18n.js?v=5309770';
+import { createModel, forward, incoming } from './gnn-model.js?v=806bc95';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=806bc95';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=806bc95';
+import { rng } from './nn.js?v=806bc95';
+import { setTex } from './tex.js?v=806bc95';
+import { t, onLang, onTheme } from './i18n.js?v=806bc95';
+import { keyCanvas } from './keycanvas.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };
@@ -273,6 +274,19 @@ gcv.onpointermove = e => {
 };
 gcv.onpointerup = gcv.onpointercancel = () => { drag = -1; L.pin = -1; gcv.classList.remove('dragging'); };
 gcv.onpointerleave = e => { if (drag < 0 && e.pointerType === 'mouse') { hover = -1; setLit(null); draw(); } };
+// from the keyboard: the left and right arrows choose the previous and the
+// next vertex, as a click on it does, Escape lets it go
+keyCanvas(gcv, 'The graph: the left and right arrows choose a vertex, whose update is drawn on the right; Escape clears it',
+  'Il grafo: le frecce sinistra e destra scelgono un vertice, il cui aggiornamento è disegnato a destra; Esc lo toglie', e => {
+    const N = D.display.N;
+    let v;
+    if (e.key === 'ArrowRight') v = hover < 0 ? 0 : (hover + 1) % N;
+    else if (e.key === 'ArrowLeft') v = hover < 0 ? N - 1 : (hover + N - 1) % N;
+    else if (e.key === 'Escape' && hover >= 0) v = -1;
+    else return false;
+    hover = S.v = v; setLit(v >= 0 ? 'm' : null); save(); draw();
+    return true;
+  });
 $('strips').onmousemove = e => {
   if (hover < 0) return;
   const [, y] = pos(e, e.target), i = stripRow(y), rows = 2 + Math.min(8, incoming(D.display, S.agg)[hover].length) + 1;

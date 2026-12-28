@@ -63,7 +63,7 @@
 // and compares the end with the results the traces recorded.
 
 import * as THREE from 'three';
-import { t, bi } from '../i18n.js?v=5309770';
+import { t, bi } from '../i18n.js?v=806bc95';
 
 // a list in words: "a, b and c", with the conjunction of the language
 export const names = (xs, and) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ` ${and} ` + xs[xs.length - 1]);
@@ -280,16 +280,52 @@ export class PlayLane {
     const cv = S.renderer.domElement, ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
     cv.tabIndex = 0;
     cv.setAttribute('aria-label', t('your board', 'la tua tavola'));
+    const c = new THREE.Vector3(), up = new THREE.Vector3();
+    const playOf = o => { while (o && o.userData.play === undefined) o = o.parent; return o; };
+    const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+    // a small target (a peg, a token) drawn within rad pixels of the pointer:
+    // a finger, or a mouse that just misses, still picks it
+    const near = (e, rad) => {
+      const r = cv.getBoundingClientRect();
+      up.set(0, 1, 0).applyQuaternion(S.camera.quaternion);
+      let best = null, bd = rad;
+      for (const t of this.game.targets()) t.traverse(o => {
+        if (!o.isMesh || !o.geometry || !shown(o)) return;
+        const p = playOf(o);
+        if (!p) return;
+        if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+        const bs = o.geometry.boundingSphere, rw = bs.radius * o.matrixWorld.getMaxScaleOnAxis();
+        c.copy(bs.center).applyMatrix4(o.matrixWorld);
+        const top = c.clone().addScaledVector(up, rw).project(S.camera);
+        c.project(S.camera);
+        if (c.z > 1) return;
+        const x = (c.x + 1) / 2 * r.width + r.left, y = (1 - c.y) / 2 * r.height + r.top;
+        const pr = Math.hypot((top.x - c.x) * r.width / 2, (top.y - c.y) * r.height / 2);
+        if (pr > 14) return;    // only the small ones: a large target is picked by the ray
+        const d = Math.max(0, Math.hypot(e.clientX - x, e.clientY - y) - pr);
+        if (d <= bd) { bd = d; best = { object: o, point: c.clone(), play: p }; }
+      });
+      return best;
+    };
     const pick = this.pick = e => {
       const r = cv.getBoundingClientRect();
       ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       // the matrices as now, even if the board has not been drawn since
       S.scene.updateMatrixWorld(); S.camera.updateMatrixWorld();
+      // a touch first looks for a small target under the finger
+      const touch = e.pointerType && e.pointerType !== 'mouse';
+      if (touch) {
+        const n = near(e, 12);
+        if (n) { const a = this.game.actionAt(n.play.userData.play, n); if (a) return a; }
+      }
       ray.setFromCamera(ndc, S.camera);
       for (const h of ray.intersectObjects(this.game.targets(), true)) {
-        let o = h.object;
-        while (o && o.userData.play === undefined) o = o.parent;
+        const o = playOf(h.object);
         if (o) { const a = this.game.actionAt(o.userData.play, h); if (a) return a; }
+      }
+      if (!touch) {
+        const n = near(e, 6);
+        if (n) { const a = this.game.actionAt(n.play.userData.play, n); if (a) return a; }
       }
       return null;
     };

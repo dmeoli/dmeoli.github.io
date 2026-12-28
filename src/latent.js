@@ -10,12 +10,13 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=5309770';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=5309770';
-import { makeNormSet, normalize } from './latent-data.js?v=5309770';
-import { N } from './convnet.js?v=5309770';
-import { rng } from './nn.js?v=5309770';
-import { t, onLang, onTheme } from './i18n.js?v=5309770';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=806bc95';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=806bc95';
+import { makeNormSet, normalize } from './latent-data.js?v=806bc95';
+import { N } from './convnet.js?v=806bc95';
+import { rng } from './nn.js?v=806bc95';
+import { t, onLang, onTheme } from './i18n.js?v=806bc95';
+import { keyCanvas, arrow } from './keycanvas.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };
@@ -305,6 +306,25 @@ for (const id of ['lat', 'grid']) {
   };
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', () => { down = null; });
+  // from the keyboard: the arrows move the ring (with Shift farther), Enter
+  // or Space chooses for the interpolation the digit nearest the ring
+  keyCanvas(cv, 'The plane of the codes: the arrows move the ring, Enter chooses the digit nearest it for the interpolation',
+    'Il piano dei codici: le frecce spostano l\'anello, Invio sceglie per l\'interpolazione la cifra più vicina', e => {
+      const d = arrow(e);
+      if (d) {
+        const p = toPx(st.view, st.probe), k = (e.shiftKey ? 5 : 1) * FR.side / 40;
+        const q = [Math.max(FR.x0, Math.min(FR.x0 + FR.side, p[0] + d[0] * k)), Math.max(FR.y0, Math.min(FR.y0 + FR.side, p[1] + d[1] * k))];
+        st.probe = toZ(st.view, ...q); if (!running) refresh();
+        return true;
+      }
+      if (e.key !== 'Enter' && e.key !== ' ') return false;
+      if (!st.codes) return true;
+      const p = toPx(st.view, st.probe);
+      let hit = -1, bd = Infinity;
+      st.codes.forEach((c, i) => { if (!c) return; const q = toPx(st.view, c), dd = Math.hypot(q[0] - p[0], q[1] - p[1]); if (dd < bd) { bd = dd; hit = i; } });
+      if (hit >= 0) { st.sel = st.sel.length >= 2 ? [hit] : [...st.sel, hit]; if (!running) refresh(); }
+      return true;
+    });
 }
 
 // the pad: a soft round brush, in grid units

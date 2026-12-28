@@ -5,11 +5,11 @@
 // chosen among those of optiml, dropout during training, and a race of two
 // networks from the same weights.
 
-import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=5309770';
-import { texClear, texSet } from './tex.js?v=5309770';
-import { getV, landscape, project, at } from './landscape.js?v=5309770';
-import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=5309770';
-import { t as tr, onLang } from './i18n.js?v=5309770';
+import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=806bc95';
+import { texClear, texSet } from './tex.js?v=806bc95';
+import { getV, landscape, project, at } from './landscape.js?v=806bc95';
+import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=806bc95';
+import { t as tr, onLang } from './i18n.js?v=806bc95';
 
 const oname = o => tr(o.name, o.it ?? o.name);
 
@@ -113,6 +113,8 @@ function drawNet(net, svgId, k) {
     pos.set(n, [colX(l, L), H / 2 + (i - (layer.length - 1) / 2) * DY]);
   }));
   const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); p.appendChild(e); return e; };
+  const at = new Map();    // a unit -> [its layer, its row], both from 1
+  net.forEach((layer, l) => layer.forEach((n, i) => at.set(n, [l + 1, i + 1])));
   for (const layer of net) for (const n of layer) for (const lk of n.inputs) {
     const [x1, y1] = pos.get(lk.src), [x2, y2] = pos.get(n), w = lk.w;
     const dpath = `M${x1 + R},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2 - R},${y2}`;
@@ -121,6 +123,16 @@ function drawNet(net, svgId, k) {
     const hit = el('path', { d: dpath, fill: 'none', stroke: 'transparent', 'stroke-width': 10, class: 'linkhit' });
     hit.addEventListener('click', e => editWeight(lk, e));
     hit.appendChild(document.createElementNS(NS, 'title')).textContent = tr(`weight ${w.toFixed(3)} (click to edit)`, `peso ${w.toFixed(3)} (clic per modificarlo)`);
+    // from the keyboard: Tab reaches the link, Enter or Space edits its weight
+    const [la, ia] = at.get(lk.src), [, ib] = at.get(n), id = `${svgId}-${la}-${ia}-${ib}`;
+    hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.dataset.link = id;
+    hit.setAttribute('aria-label', tr(`weight ${w.toFixed(3)} from unit ${ia} of layer ${la} to unit ${ib} of layer ${la + 1}, Enter to edit`,
+      `peso ${w.toFixed(3)} dall'unità ${ia} dello strato ${la} all'unità ${ib} dello strato ${la + 1}, Invio per modificarlo`));
+    hit.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault(); e.stopPropagation();
+      editWeight(lk, e, hit);
+    });
   }
   net.forEach((layer, l) => layer.forEach((n, i) => {
     const [x, y] = pos.get(n), size = 2 * R;
@@ -134,14 +146,27 @@ function drawNet(net, svgId, k) {
   }));
 }
 
-// a small field next to the pointer, no dialog: Enter or leaving it applies
-function editWeight(link, e) {
+// a small field next to the pointer, no dialog: Enter or leaving it applies,
+// Escape closes it unchanged; opened from the keyboard (hit: the link) it
+// stands next to the link, and the focus goes back to the link
+function editWeight(link, e, hit = null) {
   stop();
   const box = $('wedit'), inp = box.querySelector('input');
-  box.hidden = false; box.style.left = `${e.pageX + 8}px`; box.style.top = `${e.pageY - 14}px`;
+  let x = e.pageX, y = e.pageY;
+  if (hit || x === undefined) {
+    const r = (hit || e.currentTarget).getBoundingClientRect();
+    x = r.left + r.width / 2 + scrollX; y = r.top + r.height / 2 + scrollY;
+  }
+  box.hidden = false; box.style.left = `${x + 8}px`; box.style.top = `${y - 14}px`;
   inp.value = link.w.toFixed(3); inp.focus(); inp.select();
-  const apply = () => { const v = parseFloat(inp.value); if (isFinite(v)) link.w = v; box.hidden = true; inp.onchange = inp.onblur = null; draw(); };
+  const back = () => { if (!hit) return; const h = document.querySelector(`path.linkhit[data-link="${hit.dataset.link}"]`); if (h) h.focus(); };
+  const done = () => { box.hidden = true; inp.onchange = inp.onblur = inp.onkeydown = null; };
+  const apply = () => { const v = parseFloat(inp.value); if (isFinite(v)) link.w = v; done(); draw(); back(); };
   inp.onchange = apply; inp.onblur = apply;
+  inp.onkeydown = k => {
+    if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); done(); back(); }
+    else if (k.key === 'Enter') { k.preventDefault(); k.stopPropagation(); apply(); }
+  };
 }
 
 // the loss landscape (src/landscape.js): computed on demand around the current

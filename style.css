@@ -44,6 +44,12 @@ h1 { font-weight: 600; margin: 0 0 6px; color: var(--accent); }
 .controls label:has(> input[type=range]) { grid-template-columns: auto auto; align-items: center; column-gap: 8px; justify-content: start; }
 .controls label:has(> input[type=range]) > span { grid-column: 1 / -1; }
 .controls label > output { min-width: 3.5ch; }
+/* every control of a row as tall as a select (a slider, a box, a counter
+   included), so that the names stand on one line and the controls under them */
+.controls { --ctl-h: 31px; }
+.controls label:not(.predictopt) { grid-template-rows: auto minmax(var(--ctl-h), auto); align-items: center; }
+.controls label.predictopt { min-height: var(--ctl-h); }
+@media (pointer: coarse) { .controls { --ctl-h: 32px; } }
 .transport { display: flex; flex-wrap: nowrap; gap: 8px; align-items: end; margin-left: auto; flex: none; }
 .transport #play { min-width: 5.2em; }
 /* on a phone the counter and the buttons wrap instead of widening the page */
@@ -226,10 +232,15 @@ canvas.neuron { width: 34px; height: 34px; border-radius: 4px; border: 1px solid
 .tnode.pruned circle, .tnode.infeasible circle { fill: var(--ink-soft); opacity: .5; }
 .tnode.branched circle { fill: var(--accent-2); }
 .tnode.hot circle { stroke: var(--ink); stroke-width: 3; }
+.tnode { outline: none; }
+/* a node wide enough for its value when the labels are enlarged on a phone */
+svg[data-kfit] .tnode circle { r: max(13px, calc(11px / var(--k, 1))); }
+.tnode:focus-visible circle { stroke: var(--gold); stroke-width: 4; }
 .tval { font: 9px 'IBM Plex Mono', monospace; fill: #fff; text-anchor: middle; pointer-events: none; }
 .trbox { fill: var(--gold); opacity: .08; }
 #land { width: 100%; max-width: 320px; height: auto; border-radius: 6px; }
-.linkhit { cursor: pointer; }
+.linkhit { cursor: pointer; outline: none; }
+.linkhit:focus-visible { stroke: var(--gold); stroke-opacity: .55; }
 .wedit { position: absolute; z-index: 10; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; padding: 3px; }
 .wedit input { width: 80px; font: 12px 'IBM Plex Mono', monospace; }
 
@@ -283,10 +294,11 @@ canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offse
   footer a, a.back { position: relative; }
   footer a::after, a.back::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 32px); transform: translateY(-50%); }
 }
-/* on a phone a long intro shows its first lines and the button More
-   (theme.js marks the header intro-cut and opens it with intro-open) */
+/* on a phone, upright or held sideways, a long intro shows its first lines
+   and the button More (theme.js marks the header intro-cut and opens it with
+   intro-open) */
 .intro-more { display: none; }
-@media (max-width: 699.98px) {
+@media (max-width: 699.98px), (max-height: 500px) {
   header.intro-cut:not(.intro-open) .intro-first {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-bottom: 6px;
   }
@@ -298,6 +310,9 @@ canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offse
   .intro-more .less, header.intro-open .intro-more .more { display: none; }
   header.intro-open .intro-more .less { display: inline; }
 }
+/* the labels of an SVG figure at least 9 px tall on the screen, however
+   small the figure is drawn (theme.js sets --k and --fs0) */
+@media screen { svg[data-kfit] text[data-fs0] { font-size: max(var(--fs0), calc(9px / var(--k, 1))) !important; } }
 /* bilingual text inside a button of the bar keeps the look of the button */
 .controls button span { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
 /* the print panel of a scene that is a form only when opened with ?print (theme.js) */

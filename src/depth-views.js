@@ -4,7 +4,7 @@
 // layer over the plane. The colours are the tokens of style.css, read at every
 // drawing so that both themes work.
 
-import { t as tr } from './i18n.js?v=5309770';
+import { t as tr } from './i18n.js?v=806bc95';
 
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function rgb(c) {

@@ -24,8 +24,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=5309770"></script>
-<link rel="stylesheet" href="style.css?v=5309770">
+<script src="theme.js?v=806bc95"></script>
+<link rel="stylesheet" href="style.css?v=806bc95">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -56,7 +56,7 @@ main.batman figcaption { min-height: 0; }
 .eqs2 mjx-container { white-space: nowrap; }
 .eqs2 { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
 .plotwrap { position: relative; }
-#plot { touch-action: manipulation; }
+#plot { touch-action: manipulation; overflow: visible; }   /* the ticks, held at a readable size on a phone, may pass the frame */
 #plot .grid { stroke: var(--rule); stroke-width: 1; }
 #plot .axis { stroke: var(--ink-soft); stroke-width: 1; opacity: .6; }
 #plot .tick { font: 11px 'IBM Plex Mono', monospace; fill: var(--ink-soft); }
@@ -204,6 +204,6 @@ lang="it">Scena Y. L'equazione come pubblicata su Reddit (r/pics, 28 luglio
 <a href="https://math.stackexchange.com/questions/54506">"Is this Batman equation for real?"</a>;
 si veda anche E. W. Weisstein, <a href="https://mathworld.wolfram.com/BatmanCurve.html">Batman curve</a>, MathWorld. Le funzioni e le disuguaglianze
 sono quelle del file di GeoGebra qui sopra, dell'agosto 2011.</span></footer>
-<script type="module" src="src/batman.js?v=5309770"></script>
+<script type="module" src="src/batman.js?v=806bc95"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 // Units: about 10 per body radius; x forward, y to the left, z up, the ground
 // at z = 0. No DOM here: solid(o) runs in the worker of the download panel.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=5309770';
+import { implicitSolid, onBed } from '../../print/index.js?v=806bc95';
 
 /* --------------------------------------------------------------- genome -- */
 

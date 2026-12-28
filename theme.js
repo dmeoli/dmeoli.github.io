@@ -122,9 +122,10 @@
   window.addEventListener('error', noGL);
   window.addEventListener('unhandledrejection', noGL);
 
-  // on a phone an intro that would push the first control of the scene below
-  // the first screen shows its first lines and a button More that opens the
-  // rest in place (the page grows, nothing scrolls inside a box); on a wider
+  // on a phone (held upright, or sideways: a screen at most 500 px tall) an
+  // intro that would push the first control of the scene below the first
+  // screen shows its first lines and a button More that opens the rest in
+  // place (the page grows, nothing scrolls inside a box); on a larger
   // screen, or with a short intro, the intro is whole. The paragraphs of each
   // language are cut by themselves, so the button of the language not shown is
   // hidden with its text
@@ -187,7 +188,7 @@
       head.querySelectorAll('.intro-more').forEach(function (b) { b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     }
     head.classList.remove('intro-cut');
-    if (innerWidth >= PHONE) return;
+    if (innerWidth >= PHONE && innerHeight > 500) return;
     // the first control comes right after the intro: cut when the intro ends
     // past the first screen, less the line of the control itself
     if (head.getBoundingClientRect().bottom + scrollY + 40 > innerHeight) head.classList.add('intro-cut');
@@ -197,6 +198,41 @@
   document.addEventListener('DOMContentLoaded', cutIntro);
   window.addEventListener('resize', cutLater);
   window.addEventListener('langchange', cutLater);
+
+  // the text of a figure drawn in SVG shrinks with its viewBox: on a phone a
+  // figure 680 units wide is drawn at about 360 px, and its labels at half
+  // their size. Each figure carries its scale (--k, pixels per unit) and each
+  // label its own size (--fs0); style.css keeps the label, on the screen, at
+  // least 9 px tall, and leaves the printed page as it is
+  function svgFit() {
+    var figs = [], pend = false;
+    function scale(svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+      if (!vb || !vb.width || !vb.height || !r.width) return;
+      var k = Math.min(r.width / vb.width, r.height / vb.height);
+      svg.style.setProperty('--k', String(Math.round(k * 1000) / 1000));
+    }
+    var ro = 'ResizeObserver' in window ? new ResizeObserver(function (es) { es.forEach(function (e) { scale(e.target); }); }) : null;
+    function scan() {
+      pend = false;
+      document.querySelectorAll('svg[viewBox]').forEach(function (svg) {
+        var ts = svg.querySelectorAll('text:not([data-fs0])');
+        if (!ts.length) return;
+        if (figs.indexOf(svg) < 0) { figs.push(svg); svg.setAttribute('data-kfit', ''); if (ro) ro.observe(svg); }
+        ts.forEach(function (t) {
+          var fs = parseFloat(getComputedStyle(t).fontSize);
+          t.setAttribute('data-fs0', '');
+          if (fs > 0) t.style.setProperty('--fs0', fs + 'px');
+        });
+        scale(svg);
+      });
+    }
+    function later() { if (!pend) { pend = true; requestAnimationFrame(scan); } }
+    scan();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { figs.forEach(scale); });
+  }
+  document.addEventListener('DOMContentLoaded', svgFit);
 
   // the bar, only when the scene is not shown inside the site
   // a scene of Optimization that is also a form (<meta name="forms-mode"

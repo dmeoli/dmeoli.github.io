@@ -6,12 +6,12 @@
 // list of the factors, for the screen and for A4 paper. Nothing leaves the
 // browser.
 
-import { chart, civilToUtc, HOUSE_SYSTEMS, GLYPH, ASPECTS } from './core.js?v=5309770';
-import { drawWheel } from './wheel.js?v=5309770';
-import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=5309770';
-import { EXAMPLE, readHash, toHash } from './state.js?v=5309770';
-import { portrait, ready, texts, label, fmtDate } from './portrait.js?v=5309770';
-import { t, lang, onLang } from '../i18n.js?v=5309770';
+import { chart, civilToUtc, HOUSE_SYSTEMS, GLYPH, ASPECTS } from './core.js?v=806bc95';
+import { drawWheel } from './wheel.js?v=806bc95';
+import { positionsTable, cuspsTable, aspectsTable } from './tables.js?v=806bc95';
+import { EXAMPLE, readHash, toHash } from './state.js?v=806bc95';
+import { portrait, ready, texts, label, fmtDate } from './portrait.js?v=806bc95';
+import { t, lang, onLang } from '../i18n.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');

@@ -4,9 +4,10 @@
 // as a convolution, the HiPPO-LegS memory, and a selective SSM trained in the
 // page against a time-invariant one.
 
-import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=5309770';
-import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=5309770';
-import { t as tx, onLang, onTheme } from './i18n.js?v=5309770';
+import { discretize, scan, kernel, convolve, signal, legsScan, reconstruct, history, createRun, forward } from './ssm-model.js?v=806bc95';
+import { drawPoles, drawKernel, drawScan, drawConv, drawHistory, drawCoefs, drawBasis, drawSequence, drawCurves, SRANGE } from './ssm-views.js?v=806bc95';
+import { t as tx, onLang, onTheme } from './i18n.js?v=806bc95';
+import { keyCanvas, arrow } from './keycanvas.js?v=806bc95';
 
 const $ = id => document.getElementById(id);
 const fmt = v => (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : v.toFixed(4));
@@ -80,6 +81,24 @@ $('poles').onpointermove = e => {
 };
 $('poles').onpointerup = $('poles').onpointercancel = () => { drag = null; };
 $('poles').onpointerleave = () => { if (!drag && S1.sel >= 0) { S1.sel = -1; draw1(); } };
+// from the keyboard: Page Up and Page Down choose the pole, the arrows move
+// it in the s plane (left and right its decay, up and down its frequency)
+keyCanvas($('poles'), 'The poles: Page Up and Page Down choose the pole, the arrows move it',
+  'I poli: Pagina su e Pagina giù scelgono il polo, le frecce lo spostano', e => {
+    const n = S1.modes;
+    if (e.key === 'PageUp' || e.key === 'PageDown') {
+      S1.sel = S1.sel < 0 ? 0 : (S1.sel + (e.key === 'PageDown' ? 1 : n - 1)) % n;
+      draw1(); return true;
+    }
+    const d = arrow(e);
+    if (!d) return false;
+    if (S1.sel < 0 || S1.sel >= n) S1.sel = 0;
+    const p = S1.poles[S1.sel], k = e.shiftKey ? 5 : 1;
+    p.re = Math.max(SRANGE.re0, Math.min(-0.01, p.re + d[0] * k * (SRANGE.re1 - SRANGE.re0) / 60));
+    p.im = Math.max(0, Math.min(SRANGE.im, p.im - d[1] * k * SRANGE.im / 60));
+    draw1(); return true;
+  });
+$('poles').addEventListener('blur', () => { if (!drag && S1.sel >= 0) { S1.sel = -1; draw1(); } });
 
 // ---------------------------------------------------------------- part 2
 const M2 = 400;
