@@ -40,6 +40,9 @@ h1 { font-weight: 600; margin: 0 0 6px; color: var(--accent); }
 .settings { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; flex: 1 1 0; min-width: 0; }
 .controls label { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
 .controls select { max-width: 100%; min-width: 0; }
+/* the whole name of an option cut by its select (theme.js) */
+.sel-full { display: block; font: 12px/1.35 'IBM Plex Mono', monospace; color: var(--ink-soft); overflow-wrap: anywhere; }
+.controls span.sel-full { text-transform: none; letter-spacing: normal; font-size: 12px; }
 /* a slider with its value: the value on the right of the slider, as in .params */
 .controls label:has(> input[type=range]) { grid-template-columns: auto auto; align-items: center; column-gap: 8px; justify-content: start; }
 .controls label:has(> input[type=range]) > span { grid-column: 1 / -1; }
@@ -277,7 +280,29 @@ canvas[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offse
 .scenebar button { font: inherit; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 2px 3px; cursor: pointer; }
 .scenebar button[data-set][aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .scenebar button:hover { color: var(--accent); }
-.scenebar .theme { font-size: 14px; margin-left: 6px; }
+.scenebar .theme { margin-left: 6px; }
+/* every link and button of the bar is at least 24 px high, and the theme
+   button 24 px square, with the moon and the sun of the home */
+.scenebar a, .scenebar button { display: inline-flex; align-items: center; min-height: 24px; }
+.scenebar .way { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.scenebar button { padding-block: 0; }
+.scenebar button { justify-content: center; min-width: 24px; }
+.scenebar .theme svg {
+  width: 15px; height: 15px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.scenebar .theme .sun, :root[data-theme="dark"] .scenebar .theme .moon { display: none; }
+:root[data-theme="dark"] .scenebar .theme .sun { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .scenebar .theme .sun { display: block; }
+  :root:not([data-theme="light"]) .scenebar .theme .moon { display: none; }
+}
+/* and on a phone the links of the index of the scenes as well, on rows at
+   least 24 px apart */
+@media (max-width: 699.98px), (pointer: coarse) {
+  nav.pages { line-height: 24px; }
+  nav.pages a { display: inline-block; min-height: 24px; }
+}
 /* on a touch screen the sliders are taller to grab, and the small links and
    buttons of the bar take the touch in a band at least 32 px high and wide */
 @media (pointer: coarse) {

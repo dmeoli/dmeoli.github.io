@@ -8,7 +8,7 @@
 // set, it is closed and oriented also where the surface crosses itself or the
 // tubes overlap, which a sweep cannot give.
 
-import { isosurface, dropCrumbs } from '../../print/index.js?v=05e69a0';
+import { isosurface, dropCrumbs } from '../../print/index.js?v=1f1075b';
 
 export class Field {
   // box [[x0, y0, z0], [x1, y1, z1]] in mm (padded here), cells of side h,

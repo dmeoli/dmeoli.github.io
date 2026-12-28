@@ -23,8 +23,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=05e69a0"></script>
-<link rel="stylesheet" href="style.css?v=05e69a0">
+<script src="theme.js?v=1f1075b"></script>
+<link rel="stylesheet" href="style.css?v=1f1075b">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <style>
@@ -87,7 +87,7 @@ p.prose { margin: 0 0 14px; max-width: 72ch; }
   <div class="settings">
     <label><span><span data-l="en">rule</span><span data-l="it" lang="it">regola</span></span><select id="rule"><option value="hebb">Hebb</option><option value="oja">Oja</option><option value="sub">subtractive normalization</option><option value="bcm">BCM</option><option value="cov">covariance</option></select></label>
     <label><span><span data-l="en">race against</span><span data-l="it" lang="it">in gara con</span></span><select id="race"><option value="">none</option><option value="hebb">Hebb</option><option value="oja">Oja</option><option value="sub">subtractive normalization</option><option value="bcm">BCM</option><option value="cov">covariance</option></select></label>
-    <label><span>\(\eta\)</span><input id="leta" type="range" min="-5" max="-2" step="0.05" value="-3.4" aria-label="log10 eta"><output id="etav"></output></label>
+    <label><span>\(\eta\)</span><input id="leta" type="range" min="-5" max="-2" step="0.05" value="-3.4" aria-label="log10 eta" data-label-it="log10 di eta"><output id="etav"></output></label>
     <label><span>\(\alpha\) <span data-l="en">(Oja)</span><span data-l="it" lang="it">(Oja)</span></span><select id="alpha"><option value="1">1 (Oja 1982)</option><option value="0.001">0.001 (lab)</option></select></label>
     <label><span><span data-l="en">cloud</span><span data-l="it" lang="it">nuvola</span></span><select id="cloud"><option value="lab">lab data</option><option value="gauss">elongated Gaussian</option><option value="rotated">rotated, off the origin</option><option value="clusters">two clusters</option></select></label>
     <label class="check"><input id="center" type="checkbox"><span><span data-l="en">center the data</span><span data-l="it" lang="it">centra i dati</span></span></label>
@@ -267,14 +267,14 @@ la regola sottrattiva con \(\eta = 5 \cdot 10^{-3}\), e \(|w|\) arriva a \(5.7 \
 regola della covarianza sottrae la media \(\langle u \rangle\) sulla nuvola, come in Dayan e Abbott, e
 poiché i dati del laboratorio sono centrati diverge con lo stesso tasso.</p>
 
-<footer><span data-l="en">Scene V, after the laboratory LAB2_1 of the course of
+<footer><span data-l="en">After the laboratory LAB2_1 of the course of
 Computational Neuroscience in <a href="https://github.com/dmeoli/ComputationalNeuroscience">dmeoli/ComputationalNeuroscience</a>,
 whose data and parameters it uses, D. O. Hebb, The Organization of Behavior (1949), E. Oja,
 <a href="https://doi.org/10.1007/BF00275687">Simplified neuron model as a principal component analyzer</a>
 (1982), E. L. Bienenstock, L. N. Cooper and P. W. Munro,
 <a href="https://doi.org/10.1523/JNEUROSCI.02-01-00032.1982">Theory for the development of neuron selectivity</a>
 (1982), N. Intrator and L. N. Cooper, <a href="https://doi.org/10.1016/S0893-6080(05)80003-6">Objective function formulation of the BCM theory of visual cortical plasticity</a>
-(1992), and P. Dayan and L. F. Abbott, Theoretical Neuroscience (2001), chapter 8: the scene reimplements the model from its equations.</span><span data-l="it" lang="it">Scena V, dal
+(1992), and P. Dayan and L. F. Abbott, Theoretical Neuroscience (2001), chapter 8: the scene reimplements the model from its equations.</span><span data-l="it" lang="it">Dal
 laboratorio LAB2_1 del corso di Computational Neuroscience in
 <a href="https://github.com/dmeoli/ComputationalNeuroscience">dmeoli/ComputationalNeuroscience</a>, di
 cui usa i dati e i parametri, D. O. Hebb, The Organization of Behavior (1949), E. Oja,
@@ -283,6 +283,6 @@ cui usa i dati e i parametri, D. O. Hebb, The Organization of Behavior (1949), E
 <a href="https://doi.org/10.1523/JNEUROSCI.02-01-00032.1982">Theory for the development of neuron selectivity</a>
 (1982), N. Intrator e L. N. Cooper, <a href="https://doi.org/10.1016/S0893-6080(05)80003-6">Objective function formulation of the BCM theory of visual cortical plasticity</a>
 (1992), e P. Dayan e L. F. Abbott, Theoretical Neuroscience (2001), capitolo 8: la scena ne reimplementa il modello dalle equazioni.</span></footer>
-<script type="module" src="src/hebbian.js?v=05e69a0"></script>
+<script type="module" src="src/hebbian.js?v=1f1075b"></script>
 </body>
 </html>

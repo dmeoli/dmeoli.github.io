@@ -7,12 +7,12 @@
 // four planes: the forward process at the time t of the slider, the learnt
 // field at that time, the sampling with its trails, and the loss.
 
-import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=05e69a0';
-import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=05e69a0';
-import { setTex } from './tex.js?v=05e69a0';
-import { t as tt, onLang, onTheme } from './i18n.js?v=05e69a0';
+import { schedule, noisy, makeNet, makeTrainer, trainStep, makeSampler, samplerStep, forward, slicedW, exactDisplacement, mulberry, gauss } from './diffusion-model.js?v=1f1075b';
+import { DATASETS, DATASETS_IT, makeData } from './diffusion-data.js?v=1f1075b';
+import { setTex } from './tex.js?v=1f1075b';
+import { t as tt, onLang, onTheme } from './i18n.js?v=1f1075b';
 
-import { sceneKey } from './keys.js?v=05e69a0';
+import { sceneKey } from './keys.js?v=1f1075b';
 const $ = id => document.getElementById(id);
 const S = { data: 'spirals', sched: 'linear', T: 100, depth: 3, width: 64, lr: 0.003, sampler: 'ddpm', seed: 1, t: 30 };
 const NUM = new Set(['T', 'depth', 'width', 'lr', 'seed', 't']);

@@ -3,9 +3,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=05e69a0';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=05e69a0';
-import { design, solid, fileName, gcd } from './model.js?v=05e69a0';
+import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
+import { design, solid, fileName, gcd } from './model.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -133,7 +133,7 @@ function init() {
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
+    worker: { module: new URL('./model.js?v=1f1075b', import.meta.url).href, fn: 'solid', args: o => [{ ...state, ...o }] },
     name: o => fileName({ ...state, ...o }),
     head: 'binary STL, millimetres, a magic circle medallion',
     object: 'magic circle',

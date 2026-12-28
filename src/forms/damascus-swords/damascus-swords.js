@@ -2,10 +2,10 @@
 // steel, a click on a child makes it the parent of the next generation; the
 // parent in 3D, its genes, the etched blade at full size, and the print panel.
 
-import { t, onLang, onTheme, bi } from '../../i18n.js?v=05e69a0';
-import { fantasyScene } from '../fantasy/scene.js?v=05e69a0';
-import { writeState } from '../../print/index.js?v=05e69a0';
-import { GENES, DEFAULT_CODE, decode, encode, children, sword, parts, at, damascus, bladeC, bladeW } from './model.js?v=05e69a0';
+import { t, onLang, onTheme, bi } from '../../i18n.js?v=1f1075b';
+import { fantasyScene } from '../fantasy/scene.js?v=1f1075b';
+import { writeState } from '../../print/index.js?v=1f1075b';
+import { GENES, DEFAULT_CODE, decode, encode, children, sword, parts, at, damascus, bladeC, bladeW } from './model.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -86,7 +86,7 @@ function genes() {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=05e69a0', import.meta.url).href,
+  model: new URL('./model.js?v=1f1075b', import.meta.url).href,
   eye: [0.35, -1.0, 1.4],
   onChange: () => { if (ready) { grid(); genes(); } },
   panel: {

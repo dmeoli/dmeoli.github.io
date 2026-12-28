@@ -5,10 +5,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=05e69a0';
-import { printPanel } from '../../print/index.js?v=05e69a0';
-import { GALLERY, GENES, encode, decode, fromSeed, litter, names, number, kind, palette, fileName } from './model.js?v=05e69a0';
-import { meshOf, creatureObject, lights, frame, stills } from './view.js?v=05e69a0';
+import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
+import { printPanel } from '../../print/index.js?v=1f1075b';
+import { GALLERY, GENES, encode, decode, fromSeed, litter, names, number, kind, palette, fileName } from './model.js?v=1f1075b';
+import { meshOf, creatureObject, lights, frame, stills } from './view.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
 
@@ -252,7 +252,7 @@ function init() {
         options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] },
       { key: 'base', type: 'check', label: { en: 'base', it: 'base' }, value: true },
     ],
-    worker: { module: new URL('./model.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [{ ...o, code: encode(state.g) }] },
+    worker: { module: new URL('./model.js?v=1f1075b', import.meta.url).href, fn: 'solid', args: o => [{ ...o, code: encode(state.g) }] },
     name: o => fileName({ ...o, code: encode(state.g) }),
     head: 'binary STL, millimetres, a biomorph',
     object: 'biomorph',

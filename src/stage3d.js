@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang } from './i18n.js?v=05e69a0';
+import { t, onLang } from './i18n.js?v=1f1075b';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 export function palette() {
@@ -75,6 +75,11 @@ export function clear(group) {
   group.clear();
 }
 
+// the direction from which a board is looked at: on a touch screen nearly
+// from above (12 degrees from the vertical), so that its cells are as large
+// as the screen allows
+export const lookAt = dir => (matchMedia('(pointer: coarse)').matches ? [0, -0.21, 0.98] : dir);
+
 // box: an empty element; opts: { camera, target, aspect (height / width),
 // onTheme (redraws the figure), onFrame (dt, called before every render) }
 export function stage3d(box, opts = {}) {
@@ -131,9 +136,76 @@ export function stage3d(box, opts = {}) {
     });
   }
 
+  // S.fit({ dir, margin }): the camera looks at the content from the
+  // direction dir (from the target to the camera; the one of the view
+  // aimed at by default), as near as the content allows, and the canvas is
+  // as tall as the content drawn: the board fills the width of its box,
+  // without empty bands above or below it (again at every change of width)
+  let fitW = 0;
+  // (at the next frame, when the view has placed its pieces, which a
+  // constructor builds at their full height)
+  S.fit = (o = {}) => { S.fitOpts = o; fitW = 0; requestAnimationFrame(() => { fitW = 0; resize(); }); };
+  const _b = new THREE.Box3(), _b2 = new THREE.Box3(), _v = new THREE.Vector3();
+  function fitView(w) {
+    const o = S.fitOpts, m = o.margin || 0.94;
+    // (the parts drawn now: a hidden queen or frame does not count)
+    _b.makeEmpty(); content.updateMatrixWorld(true);
+    content.traverseVisible(ob => {
+      if (!ob.geometry) return;
+      if (!ob.geometry.boundingBox) ob.geometry.computeBoundingBox();
+      _b2.copy(ob.geometry.boundingBox).applyMatrix4(ob.matrixWorld); _b.union(_b2);
+    });
+    if (_b.isEmpty()) return false;
+    const pts = [];
+    for (let k = 0; k < 8; k++) pts.push(new THREE.Vector3(k & 1 ? _b.max.x : _b.min.x, k & 2 ? _b.max.y : _b.min.y, k & 4 ? _b.max.z : _b.min.z));
+    const dir = (o.dir ? new THREE.Vector3(...o.dir) : camera.position.clone().sub(controls.target)).normalize(),
+          f = dir.clone().negate(), r = f.clone().cross(camera.up).normalize(), u = r.clone().cross(f),
+          tn = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const c = _b.getCenter(new THREE.Vector3());
+    // the half extents, across and up, of the content seen from c + d dir,
+    // and the offset of its middle
+    const span = d => {
+      const cam = c.clone().addScaledVector(dir, d);
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const p of pts) {
+        _v.copy(p).sub(cam);
+        const z = _v.dot(f), sx = _v.dot(r) / z, sy = _v.dot(u) / z;
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      }
+      return { X: (x1 - x0) / 2, Y: (y1 - y0) / 2, mx: (x0 + x1) / 2, my: (y0 + y1) / 2 };
+    };
+    const size = _b.getSize(new THREE.Vector3()).length();
+    let d = 2 * size, A = 1;
+    for (let it = 0; it < 4; it++) {
+      // the nearest distance at which the content fits, for the shape A of the
+      // canvas that it asks for (between 1 / 1.2 and 2, width over height)
+      let lo = size * 0.05, hi = size * 20;
+      for (let k = 0; k < 40; k++) {
+        const md = (lo + hi) / 2, q = span(md);
+        A = Math.min(2, Math.max(1 / 1.2, q.X / q.Y));
+        if (Math.max(q.X / (tn * A), q.Y / tn) > m) lo = md; else hi = md;
+      }
+      d = hi;
+      const q = span(d);
+      // and the middle of the content in the middle of the canvas
+      c.addScaledVector(r, q.mx * d).addScaledVector(u, q.my * d);
+    }
+    const h = Math.round(w / A);
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.height = h + 'px';
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    S.aim(c.clone().addScaledVector(dir, d).toArray(), c.toArray());
+    return true;
+  }
+
   const resize = () => {
     const full = document.fullscreenElement === box || document.webkitFullscreenElement === box;
     const w = box.clientWidth || 480;
+    if (full) fitW = 0;
+    if (S.fitOpts && !full) {
+      if (w === fitW) return;
+      if (fitView(w)) { fitW = w; return; }
+    }
     const h = full ? Math.max(200, window.innerHeight - bar.offsetHeight - 24) : Math.round(w * (opts.aspect || 0.9));
     renderer.setSize(w, h, false);
     renderer.domElement.style.height = h + 'px';

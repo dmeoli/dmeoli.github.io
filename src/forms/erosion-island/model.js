@@ -9,8 +9,8 @@
 // (Braun and Willett 2013), a step that is stable for any time step. A small
 // hillslope diffusion rounds the ridges. No DOM: the model runs in workers.
 
-import { heightfield } from '../../print/index.js?v=05e69a0';
-import { rng } from '../fantasy/util.js?v=05e69a0';
+import { heightfield } from '../../print/index.js?v=1f1075b';
+import { rng } from '../fantasy/util.js?v=1f1075b';
 
 export const DEFAULTS = { seed: 7, steps: 200, K: 2, m: 0.5, uplift: 1, rough: 0.5, n: 160 };
 

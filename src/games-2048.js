@@ -8,7 +8,7 @@
 // lines parallel to a direction — so one engine and one search serve every
 // combination; only the cells, the directions and the drawing differ by shape.
 
-import { t, onLang } from './i18n.js?v=05e69a0';
+import { t, onLang } from './i18n.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
 

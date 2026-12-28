@@ -43,6 +43,22 @@
   }
   window.addEventListener('langchange', relangOptions);
   document.addEventListener('DOMContentLoaded', relangOptions);
+  // and the names read aloud and the tooltips written in the page:
+  // aria-label="lanes" data-label-it="corsie", title="..." data-title-it="..."
+  // (the English is kept in data-label-en and data-title-en)
+  function relangAttrs() {
+    var it = root.getAttribute('data-lang') === 'it',
+        es = document.querySelectorAll('[data-label-it], [data-title-it]');
+    for (var i = 0; i < es.length; i++)
+      [['label', 'aria-label'], ['title', 'title']].forEach(function (p) {
+        var e = es[i], v = e.getAttribute('data-' + p[0] + '-it');
+        if (v === null) return;
+        if (!e.hasAttribute('data-' + p[0] + '-en')) e.setAttribute('data-' + p[0] + '-en', e.getAttribute(p[1]) || '');
+        e.setAttribute(p[1], it ? v : e.getAttribute('data-' + p[0] + '-en'));
+      });
+  }
+  window.addEventListener('langchange', relangAttrs);
+  document.addEventListener('DOMContentLoaded', relangAttrs);
   applyTheme(read('theme')); applyLang(outer() || read('lang'));
   window.addEventListener('storage', function (e) {
     if (e.key === 'theme' || e.key === null) applyTheme(read('theme'));
@@ -85,6 +101,48 @@
     }
     setTimeout(function () { fitting = false; }, 0);
   }
+  // a select narrower than the name of its option (an instance on a phone)
+  // shows the whole name on a line under it, which follows the choice
+  var measure = null;
+  function fullNames() {
+    var ss = document.querySelectorAll('select');
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i], o = s.selectedOptions && s.selectedOptions[0],
+          n = s.nextElementSibling, note = n && n.classList.contains('sel-full') ? n : null, cut = false;
+      if (o && s.getClientRects().length) {
+        var cs = getComputedStyle(s);
+        measure = measure || document.createElement('canvas').getContext('2d');
+        measure.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        // (the arrow of the select takes about 20 px)
+        cut = measure.measureText(o.textContent).width >
+              s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 20;
+      }
+      if (cut) {
+        if (!note) {
+          note = document.createElement('span'); note.className = 'sel-full'; note.setAttribute('aria-hidden', 'true');
+          s.after(note);
+        }
+        if (note.textContent !== o.textContent) note.textContent = o.textContent;
+      } else if (note) note.remove();
+    }
+  }
+  var fullT = null;
+  function fullLater() { clearTimeout(fullT); fullT = setTimeout(fullNames, 60); }
+  ['change', 'input'].forEach(function (k) { document.addEventListener(k, function (e) { if (e.target.tagName === 'SELECT') fullLater(); }, true); });
+  window.addEventListener('langchange', fullLater);
+  window.addEventListener('resize', fullLater);
+  window.addEventListener('load', fullLater);
+  document.addEventListener('DOMContentLoaded', function () {
+    fullLater();
+    // the options written later by the scripts (the instances of a trace)
+    new MutationObserver(function (rs) {
+      for (var i = 0; i < rs.length; i++) {
+        var t = rs[i].target; if (t.nodeType === 3) t = t.parentNode;
+        if (t && /^(SELECT|OPTION|OPTGROUP)$/.test(t.tagName)) return fullLater();
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+
   var fitT = null;
   function later() { clearTimeout(fitT); fitT = setTimeout(fit, 150); }
   window.addEventListener('resize', later);
@@ -346,7 +404,10 @@
       '<span aria-hidden="true"> &middot; </span>' + back + '</span>' +
       '<button type="button" data-set="en">EN</button><span aria-hidden="true">&middot;</span>' +
       '<button type="button" data-set="it">IT</button>' +
-      '<button type="button" class="theme">&#9680;</button>';
+      '<button type="button" class="theme">' +
+      '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>' +
+      '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' +
+      '</button>';
     document.body.prepend(bar);
     function mark() {
       var l = root.getAttribute('data-lang'), th = bar.querySelector('.theme'),

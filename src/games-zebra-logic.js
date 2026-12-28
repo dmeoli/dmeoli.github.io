@@ -9,7 +9,7 @@
 // solution. The sister scene games-zebra.html solves the same puzzle as a
 // CSP/SAT with real solver traces; this is the human, logical lane.
 
-import { t, onLang } from './i18n.js?v=05e69a0';
+import { t, onLang } from './i18n.js?v=1f1075b';
 
 const CATS = {
   nat: ['English', 'Spanish', 'Ukrainian', 'Norwegian', 'Japanese'],
@@ -248,6 +248,7 @@ function banner(kind, html) {
 function setMode(m) {
   mode = m; stopPlay();
   $('mwatch').classList.toggle('on', m === 'watch'); $('mplay').classList.toggle('on', m === 'play');
+  $('mwatch').setAttribute('aria-pressed', String(m === 'watch')); $('mplay').setAttribute('aria-pressed', String(m === 'play'));
   $('watchctl').style.display = m === 'watch' ? '' : 'none';
   $('playctl').style.display = m === 'play' ? '' : 'none';
   if (m === 'watch') { pos = 0; renderWatch(); } else playStart();

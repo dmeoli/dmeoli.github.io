@@ -8,11 +8,11 @@
 // the page with Adam on the same set.
 
 import { BENCH, DESIGN, makeTask, makeReservoir, runReservoir, echoDistance, gram, cholesky, cholSolve, predict, errors,
-  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=05e69a0';
-import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=05e69a0';
-import { t as tx, onLang, onTheme } from './i18n.js?v=05e69a0';
+  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=1f1075b';
+import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=1f1075b';
+import { t as tx, onLang, onTheme } from './i18n.js?v=1f1075b';
 
-import { sceneKey } from './keys.js?v=05e69a0';
+import { sceneKey } from './keys.js?v=1f1075b';
 const $ = id => document.getElementById(id);
 // the hyperparameters the lab selected (esn_*_hyperparams_immse.txt and the
 // files of LAB3_1), and the test MSE it reports; the full NARMA10 has no lab run
@@ -36,34 +36,70 @@ let task, res, X, G, w, yh, err, echo, mc, edges, nets = null, hist = { idnn: []
 let dirty = 0, playing = false, training = null, last = 0, overview = null;
 const P = () => ({ rho: S.rho, omega: S.om, leak: S.leak });
 
-function compute() {
-  const t0 = performance.now();
-  if (dirty <= 0) { task = makeTask(S.bench, 1); resetNets(); }
-  if (dirty <= 1) {
-    res = makeReservoir(S.N, S.conn, S.seed);
+// the levels run one after the other with a pause between them, so that
+// the page (and the home around a scene opened in it) is not frozen for the
+// whole computation; the results go in together at the end, and a compute
+// overtaken by a change of the parameters (gen) stops at the next pause
+let gen = 0;
+const pause = () => new Promise(r => setTimeout(r, 0));
+async function compute() {
+  const my = ++gen, t0 = performance.now(), Q = { ...S }, p = { rho: Q.rho, omega: Q.om, leak: Q.leak }, d0 = dirty;
+  let task1 = task, res1 = res, edges1 = edges, X1 = X, echo1 = echo, G1 = G;
+  if (d0 <= 0) task1 = makeTask(Q.bench, 1);
+  if (d0 <= 1) {
+    res1 = makeReservoir(Q.N, Q.conn, Q.seed);
     // the strongest connections, for the ring
     const all = [];
-    for (let i = 0; i < S.N; i++) for (const j of res.rows[i]) if (i !== j) all.push([i, j, res.W[i * S.N + j]]);
+    for (let i = 0; i < Q.N; i++) for (const j of res1.rows[i]) if (i !== j) all.push([i, j, res1.W[i * Q.N + j]]);
     all.sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]));
-    edges = all.slice(0, Math.min(all.length, Math.max(60, S.N)));
+    edges1 = all.slice(0, Math.min(all.length, Math.max(60, Q.N)));
+    await pause(); if (my !== gen) return;
   }
-  if (dirty <= 2) {
-    X = runReservoir(res, P(), task.u);
-    echo = echoDistance(res, P(), task.u, 300);
-    mc = null;
+  if (d0 <= 2) {
+    // the run in blocks of 1000 steps, each from the state the one before left
+    const u = task1.u, x = new Float64Array(Q.N);
+    X1 = new Float32Array(u.length * Q.N);
+    for (let a = 0; a < u.length; a += 1000) {
+      const b = Math.min(u.length, a + 1000);
+      X1.set(runReservoir(res1, p, u.slice(a, b), x, b - a, x), a * Q.N);
+      await pause(); if (my !== gen) return;
+    }
+    echo1 = echoDistance(res1, p, task1.u, 300);
+    await pause(); if (my !== gen) return;
   }
-  if (dirty <= 3) G = gram(X, S.N, task.y, Math.min(S.wash, DESIGN - 100), DESIGN);
-  w = cholSolve(cholesky(G.A, G.M, 10 ** S.lam), G.M, G.b);
-  yh = predict(X, S.N, w);
-  const T = task.y.length, w0 = Math.min(S.wash, DESIGN - 100);
+  if (d0 <= 3) { G1 = gram(X1, Q.N, task1.y, Math.min(Q.wash, DESIGN - 100), DESIGN); await pause(); if (my !== gen) return; }
+  const w1 = cholSolve(cholesky(G1.A, G1.M, 10 ** Q.lam), G1.M, G1.b), yh1 = predict(X1, Q.N, w1);
+  const T = task1.y.length, w0 = Math.min(Q.wash, DESIGN - 100);
+  task = task1; res = res1; edges = edges1; X = X1; echo = echo1; G = G1; w = w1; yh = yh1;
+  if (d0 <= 0) resetNets();
+  if (d0 <= 2) mc = null;
   err = { tr: errors(task.y, yh, w0, DESIGN), te: errors(task.y, yh, DESIGN, T), ms: performance.now() - t0 };
   dirty = 9;
   draw();
-  if (!mc) setTimeout(() => { if (!mc && dirty === 9) { mc = memoryCapacity(res, P(), Math.min(100, 2 * S.N)); drawMemory(); } }, 30);
+  if (!mc) memory();
+}
+// the memory capacity, in a worker (src/esn-mc-worker.js); a result of a
+// reservoir changed meanwhile is dropped, and without workers it is computed
+// here as before
+let mcWorker = null, mcId = 0, mcKey = '';
+function memory() {
+  const K = Math.min(100, 2 * S.N), key = [S.N, S.conn, S.seed, S.rho, S.om, S.leak].join();
+  if (key === mcKey) return;
+  mcKey = key;
+  const id = ++mcId;
+  if (mcWorker === null) {
+    try {
+      mcWorker = new Worker(new URL('./esn-mc-worker.js?v=1f1075b', import.meta.url), { type: 'module' });
+      mcWorker.onmessage = e => { if (e.data.id === mcId) { mc = e.data.mc; mcKey = ''; drawMemory(); } };
+      mcWorker.onerror = () => { mcWorker = false; mcKey = ''; if (!mc) memory(); };
+    } catch (e) { mcWorker = false; }
+  }
+  if (mcWorker) mcWorker.postMessage({ id, res, p: P(), K });
+  else setTimeout(() => { if (id === mcId && !mc && dirty === 9) { mc = memoryCapacity(res, P(), K); mcKey = ''; drawMemory(); } }, 30);
 }
 let pend = null;
 function invalidate(level) {
-  dirty = Math.min(dirty, level);
+  dirty = Math.min(dirty, level); gen++;
   $('rep').textContent = tx('computing...', 'calcolo in corso...');
   clearTimeout(pend); pend = setTimeout(() => { compute(); save(); }, 60);
 }

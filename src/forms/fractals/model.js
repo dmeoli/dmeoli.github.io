@@ -6,7 +6,7 @@
 // power z -> z^8 + c stays bounded, traced through its distance estimator
 // by marching tetrahedra).
 
-import { implicitSolid, onBed, transform, Grow } from '../../print/index.js?v=05e69a0';
+import { implicitSolid, onBed, transform, Grow } from '../../print/index.js?v=1f1075b';
 
 /* ------------------------------------------------------- Menger sponge -- */
 

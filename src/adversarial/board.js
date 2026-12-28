@@ -9,7 +9,7 @@
 // is ringed. X is in the accent of the theme, O in its gold.
 
 import * as THREE from 'three';
-import { stage3d, clear, label, rod } from '../stage3d.js?v=05e69a0';
+import { stage3d, clear, label, rod } from '../stage3d.js?v=1f1075b';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = t => (t >= 1 ? 1 : 1 - (1 - t) ** 2);

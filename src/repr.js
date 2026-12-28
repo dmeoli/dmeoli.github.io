@@ -11,14 +11,14 @@
 // probe from its previous weights, so that the picture moves continuously.
 // All the work is done in slices, within a time budget per animation frame.
 
-import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=05e69a0';
-import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=05e69a0';
-import { makeSet } from './convdata.js?v=05e69a0';
-import { rng } from './nn.js?v=05e69a0';
-import { N } from './convnet.js?v=05e69a0';
-import { t, onLang, onTheme } from './i18n.js?v=05e69a0';
+import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=1f1075b';
+import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=1f1075b';
+import { makeSet } from './convdata.js?v=1f1075b';
+import { rng } from './nn.js?v=1f1075b';
+import { N } from './convnet.js?v=1f1075b';
+import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
 
-import { sceneKey } from './keys.js?v=05e69a0';
+import { sceneKey } from './keys.js?v=1f1075b';
 const $ = id => document.getElementById(id);
 const S = { view: 'tsne', perp: 30, hid: '64-32', lr: 0.003, seed: 1, marks: 'dots' };
 const CHOICES = { view: ['tsne', 'pca', 'probe'], hid: ['32-16', '64-32', '128-64'], marks: ['dots', 'digits'] };

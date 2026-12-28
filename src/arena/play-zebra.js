@@ -8,11 +8,11 @@
 // instance does not carry.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=05e69a0';
-import { ZebraView } from './puzzles.js?v=05e69a0';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=05e69a0';
-import { t, onLang } from '../i18n.js?v=05e69a0';
-import { solutionOf, foundBy } from './play-cells.js?v=05e69a0';
+import { label, lookAt } from '../stage3d.js?v=1f1075b';
+import { ZebraView } from './puzzles.js?v=1f1075b';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=1f1075b';
+import { t, onLang } from '../i18n.js?v=1f1075b';
+import { solutionOf, foundBy } from './play-cells.js?v=1f1075b';
 
 const GROUPS = [['colors', 'colori', 'color', 'colore'], ['pets', 'animali', 'pet', 'animale'], ['drinks', 'bevande', 'drink', 'bevanda'],
   ['nationalities', 'nazionalità', 'nationality', 'nazionalità'], ['smokes', 'sigarette', 'brand of smokes', 'marca di sigarette']];
@@ -40,7 +40,7 @@ const FIXED = [['Norwegian', 1, 'The Norwegian lives in the first house.', 'Il n
 // houses over the columns and, under the grid, the legend of one row: its
 // attributes with the color of their pegs and the digit of their key
 class PlayZebraView extends ZebraView {
-  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.25, 2.3], [0, -0.1, 0]); }
+  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.25, 2.3], [0, -0.1, 0]); this.S.fit({ dir: lookAt([0, -1.15, 2.3]) }); }
   build() {
     super.build();
     const { S, inst, v } = this, P = S.colors, H = inst.colours.length;

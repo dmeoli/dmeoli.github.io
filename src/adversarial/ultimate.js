@@ -8,7 +8,7 @@
 // 3 (the classic game) or 4. The rules live here, generic over actions/result/
 // terminal/utility, so the self-contained MCTS below plays any n.
 
-import { t, onLang } from '../i18n.js?v=05e69a0';
+import { t, onLang } from '../i18n.js?v=1f1075b';
 
 // ---------------------------------------------------------------- rules
 function linesOf(n) {
@@ -90,7 +90,13 @@ function aiMove() {
 }
 
 function render() {
-  const n = G.n, board = $('umeta'); board.replaceChildren();
+  const n = G.n, board = $('umeta');
+  // the cell in focus is rebuilt with the board: the focus goes back to it,
+  // or to the first cell open to a move, or to the board while the search
+  // thinks
+  const f = document.activeElement, had = f === board || board.contains(f),
+        fb = had && f.dataset.b !== undefined ? +f.dataset.b : -1, fc = fb < 0 ? -1 : +f.dataset.c;
+  board.replaceChildren();
   board.style.setProperty('--n', n);
   const allow = new Set(S.winner ? [] : (S.forced !== null && playable(G, S, S.forced) ? [S.forced] : [...Array(G.S).keys()].filter(b => playable(G, S, b))));
   for (let b = 0; b < G.S; b++) {
@@ -100,16 +106,30 @@ function render() {
     else if (S.big[b] === 'draw') sb.classList.add('draw');
     else if (allow.has(b) && S.to === 'X' && !busy) sb.classList.add('live');
     sb.style.setProperty('--n', n);
+    sb.setAttribute('role', 'group');
+    sb.setAttribute('aria-label', t(`board ${b + 1}`, `tavola ${b + 1}`) +
+      (S.big[b] === 'X' || S.big[b] === 'O' ? t(`, won by ${S.big[b]}`, `, vinta da ${S.big[b]}`) : S.big[b] === 'draw' ? t(', drawn', ', patta') : ''));
     for (let c = 0; c < G.S; c++) {
       const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'uc';
       const v = S.boards[b][c];
-      if (v) { cell.classList.add(v === 'X' ? 'x' : 'o'); cell.textContent = v === 'X' ? '✕' : '○'; cell.disabled = true; }
+      cell.dataset.b = b; cell.dataset.c = c;
+      cell.setAttribute('aria-label', t(`board ${b + 1}, cell ${c + 1}, `, `tavola ${b + 1}, casella ${c + 1}, `) + (v || t('empty', 'vuota')));
+      if (v) {
+        cell.classList.add(v === 'X' ? 'x' : 'o'); cell.disabled = true;
+        const g = document.createElement('span'); g.setAttribute('aria-hidden', 'true'); g.textContent = v === 'X' ? '✕' : '○'; cell.appendChild(g);
+      }
       else if (allow.has(b) && S.to === 'X' && !busy) { cell.onclick = () => cellClick(b, c); }
       else cell.disabled = true;
       sb.appendChild(cell);
     }
-    if (S.big[b] === 'X' || S.big[b] === 'O') { const badge = document.createElement('span'); badge.className = 'ubadge'; badge.textContent = S.big[b] === 'X' ? '✕' : '○'; sb.appendChild(badge); }
+    if (S.big[b] === 'X' || S.big[b] === 'O') { const badge = document.createElement('span'); badge.className = 'ubadge'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = S.big[b] === 'X' ? '✕' : '○'; sb.appendChild(badge); }
     board.appendChild(sb);
+  }
+  if (had) {
+    const same = board.querySelector(`.uc[data-b="${fb}"][data-c="${fc}"]:not(:disabled)`),
+          open = board.querySelector('.uc:not(:disabled)');
+    if (!board.hasAttribute('tabindex')) board.tabIndex = -1;
+    (same || open || board).focus({ preventScroll: true });
   }
   status();
 }
@@ -127,6 +147,7 @@ function status() {
 
 function words() {
   $('u-new').textContent = t('New game', 'Nuova partita');
+  $('umeta').setAttribute('aria-label', t('ultimate tic-tac-toe', 'tris ultimate'));
   $('u-nlab').textContent = t('board', 'tavola');
   $('u-dlab').textContent = t('search', 'ricerca');
   [...$('u-diff').options].forEach(o => { if (o.value === '400') o.textContent = t('easy', 'facile'); if (o.value === '1500') o.textContent = t('medium', 'media'); if (o.value === '4000') o.textContent = t('hard', 'difficile'); });

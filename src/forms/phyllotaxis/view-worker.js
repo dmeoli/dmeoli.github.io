@@ -2,7 +2,7 @@
 // form at the resolution of the screen, the links of Vogel's disc, and once
 // the curve of packing against the divergence angle.
 
-import { form, vogel, links, families, packingCurve } from './model.js?v=05e69a0';
+import { form, vogel, links, families, packingCurve } from './model.js?v=1f1075b';
 
 onmessage = ({ data }) => {
   if (data.curve) {

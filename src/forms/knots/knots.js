@@ -2,14 +2,14 @@
 // the resolution of the view, its formula and its history, and the download
 // panel, which builds the same solid finer.
 
-import { t } from '../../i18n.js?v=05e69a0';
-import { setTex, texClear, texSet } from '../../tex.js?v=05e69a0';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=05e69a0';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=05e69a0';
-import { fileName, isKnot, OBJECTS } from './model.js?v=05e69a0';
+import { t } from '../../i18n.js?v=1f1075b';
+import { setTex, texClear, texSet } from '../../tex.js?v=1f1075b';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=1f1075b';
+import { fileName, isKnot, OBJECTS } from './model.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=05e69a0', import.meta.url).href;
+const MODEL = new URL('./model.js?v=1f1075b', import.meta.url).href;
 // every parameter of the scene, kept in the address
 const SPEC = {
   object: { def: 'klein', values: OBJECTS },

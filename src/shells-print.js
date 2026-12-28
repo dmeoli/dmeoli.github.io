@@ -15,7 +15,7 @@
 // where the aperture is thinner than the wall, the whorl is solid, and the
 // part smaller than a cell vanishes.
 
-import { isosurface, dropCrumbs, fit } from './print/index.js?v=05e69a0';
+import { isosurface, dropCrumbs, fit } from './print/index.js?v=1f1075b';
 
 const TAU = 2 * Math.PI;
 

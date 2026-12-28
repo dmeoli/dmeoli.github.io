@@ -98,7 +98,8 @@ export function makeReservoir(N, conn, seed) {
 
 // x(t) = (1 - a) x(t-1) + a tanh(W_in [1; u(t)] + W x(t-1)), from x0 (zeros by
 // default); returns the states, one row of N per step, in a Float32Array
-export function runReservoir(res, p, u, x0 = null, T = u.length) {
+// (and, given last, the final state in it, to go on from there)
+export function runReservoir(res, p, u, x0 = null, T = u.length, last = null) {
   const { N, W, Win, rows } = res, g = p.rho / res.rad, om = p.omega, a = p.leak;
   const X = new Float32Array(T * N), x = x0 ? Float64Array.from(x0) : new Float64Array(N), nx = new Float64Array(N);
   const sparse = res.nnz < 0.5 * N * N;
@@ -113,6 +114,7 @@ export function runReservoir(res, p, u, x0 = null, T = u.length) {
     }
     x.set(nx); X.set(nx, t * N);
   }
+  if (last) last.set(x);
   return X;
 }
 

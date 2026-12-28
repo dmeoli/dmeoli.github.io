@@ -63,7 +63,7 @@
 // and compares the end with the results the traces recorded.
 
 import * as THREE from 'three';
-import { t, bi } from '../i18n.js?v=05e69a0';
+import { t, bi } from '../i18n.js?v=1f1075b';
 
 // a list in words: "a, b and c", with the conjunction of the language
 export const names = (xs, and) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ` ${and} ` + xs[xs.length - 1]);

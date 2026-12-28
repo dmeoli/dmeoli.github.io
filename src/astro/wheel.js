@@ -3,8 +3,8 @@
 // zodiac band, house cusps and numbers, the bodies (moved apart where they
 // crowd, with a line back to their true longitude) and the aspect lines.
 
-import { norm, delta, signOf, GLYPH, SIGN_GLYPH, ASPECTS, NAME_EN, NAME_IT } from './core.js?v=05e69a0';
-import { t } from '../i18n.js?v=05e69a0';
+import { norm, delta, signOf, GLYPH, SIGN_GLYPH, ASPECTS, NAME_EN, NAME_IT } from './core.js?v=1f1075b';
+import { t } from '../i18n.js?v=1f1075b';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent, text) => {

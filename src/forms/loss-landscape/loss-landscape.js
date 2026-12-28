@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=05e69a0';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=05e69a0';
-import { data, solid, fileName, twinOffset, heightAt, scaler } from './model.js?v=05e69a0';
+import { t, onLang, onTheme } from '../../i18n.js?v=1f1075b';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1f1075b';
+import { data, solid, fileName, twinOffset, heightAt, scaler } from './model.js?v=1f1075b';
 
 const $ = id => document.getElementById(id);
 // #...&frame=1 makes the view as tall as the window (for the thumbnails)
@@ -122,7 +122,7 @@ function init() {
       { key: 'path', type: 'check', label: { en: 'engrave the path', it: 'incidi il cammino' }, value: true },
       { key: 'base', label: { en: 'base, mm', it: 'base, mm' }, value: 3, min: 1, max: 10, step: 0.5 },
     ],
-    worker: { module: new URL('./model.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [{ dirs: state.dirs, scale: state.scale, ...o }] },
+    worker: { module: new URL('./model.js?v=1f1075b', import.meta.url).href, fn: 'solid', args: o => [{ dirs: state.dirs, scale: state.scale, ...o }] },
     name: o => fileName({ dirs: state.dirs, scale: state.scale, ...o }),
     head: 'binary STL, millimetres, a loss landscape',
     object: 'loss landscape',

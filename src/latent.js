@@ -10,15 +10,15 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=05e69a0';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=05e69a0';
-import { makeNormSet, normalize } from './latent-data.js?v=05e69a0';
-import { N } from './convnet.js?v=05e69a0';
-import { rng } from './nn.js?v=05e69a0';
-import { t, onLang, onTheme } from './i18n.js?v=05e69a0';
-import { keyCanvas, arrow } from './keycanvas.js?v=05e69a0';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=1f1075b';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=1f1075b';
+import { makeNormSet, normalize } from './latent-data.js?v=1f1075b';
+import { N } from './convnet.js?v=1f1075b';
+import { rng } from './nn.js?v=1f1075b';
+import { t, onLang, onTheme } from './i18n.js?v=1f1075b';
+import { keyCanvas, arrow } from './keycanvas.js?v=1f1075b';
 
-import { sceneKey } from './keys.js?v=05e69a0';
+import { sceneKey } from './keys.js?v=1f1075b';
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {

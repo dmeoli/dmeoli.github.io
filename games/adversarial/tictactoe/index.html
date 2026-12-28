@@ -23,10 +23,10 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=05e69a0"></script>
-<link rel="stylesheet" href="style.css?v=05e69a0">
-<link rel="stylesheet" href="stage3d.css?v=05e69a0">
-<link rel="stylesheet" href="src/arena/arena.css?v=05e69a0">
+<script src="theme.js?v=1f1075b"></script>
+<link rel="stylesheet" href="style.css?v=1f1075b">
+<link rel="stylesheet" href="stage3d.css?v=1f1075b">
+<link rel="stylesheet" href="src/arena/arena.css?v=1f1075b">
 <link rel="stylesheet" href="src/adversarial/adversarial.css">
 <script type="importmap">
 { "imports": {
@@ -63,7 +63,7 @@ body.umode #cctl, body.umode #lanes, body.umode .timeline, body.umode #cfoot { d
   <p class="lede" data-l="en">Minimax, alpha-beta and Monte Carlo tree search of aima-python choose the next move of tic-tac-toe side by side on the same position. Under each board the page draws the game tree that the search explores as the timeline advances, while the board shows, as see-through marks, the moves that lead to the node of the current event (the cell of the last one ringed). Minimax visits the whole tree and backs the values up level by level (+1 when the side to move at the root wins, &minus;1 when it loses, 0 for a draw), a MAX node taking the largest value of its children and a MIN node the smallest. Alpha-beta finds the same move while it carries the window &alpha;, &beta; of the values still worth looking at, written at the left of each row of the tree, and prunes the moves that cannot change the choice, which are drawn dashed and grayed. Monte Carlo tree search plays instead a thousand random games from the leaves of a tree that it grows by the rule UCB, and chooses the move visited most; each disc of its tree is as large as the visits of its move, and the board shows the random game as small faint marks. The traces were recorded by running the functions of aima-python, instrumented without changing their behavior, and the counters compare the nodes that the searches visit. In the first lane, "You", one plays against the search chosen in its menu, and at the end the page says whether each move was optimal by its minimax value. Under each lane, the pseudocode of its search marks the lines that the current event carries out, and the box "predict" makes Step halt before each event that the trace settles and ask what the search does next, keeping the score of each lane.</p>
   <p class="lede" data-l="it" lang="it">Minimax, alfa-beta e la ricerca ad albero Monte Carlo di aima-python scelgono affiancate la prossima mossa del tris sulla stessa posizione. Sotto ogni tavola la pagina disegna l'albero di gioco che la ricerca esplora mentre la linea del tempo avanza, e la tavola mostra, come segni trasparenti, le mosse che portano al nodo dell'evento corrente (con un anello sulla cella dell'ultima). Minimax visita l'albero intero e riporta i valori livello per livello (+1 se vince chi muove alla radice, &minus;1 se perde, 0 se la partita è pari): un nodo MAX prende il valore massimo dei figli, un nodo MIN il minimo. Alfa-beta trova la stessa mossa portando con sé la finestra &alpha;, &beta; dei valori che vale ancora la pena guardare, scritta a sinistra di ogni riga dell'albero, e pota le mosse che non possono cambiare la scelta, disegnate tratteggiate e in grigio. La ricerca ad albero Monte Carlo gioca invece mille partite a caso dalle foglie di un albero che fa crescere con la regola UCB, e sceglie la mossa più visitata; ogni disco del suo albero è grande quanto le visite della sua mossa, e la tavola mostra la partita a caso con segni piccoli e tenui. Le tracce sono state registrate eseguendo le funzioni di aima-python, strumentate senza cambiarne il comportamento, e i contatori confrontano i nodi che le ricerche visitano. Nella prima corsia, "Tu", si gioca contro la ricerca scelta nel suo menu, e alla fine la pagina dice se ogni mossa era ottima secondo il suo valore minimax. Sotto ogni corsia, lo pseudocodice della sua ricerca evidenzia le righe che l'evento corrente esegue, e la casella "prevedi" fa fermare Passo prima di ogni evento che la traccia determina, per chiedere che cosa farà la ricerca, con il punteggio di ogni corsia.</p>
 </header>
-<div class="umode-tabs"><button id="mc" class="mt on" type="button"><span data-l="en">Compare solvers</span><span data-l="it" lang="it">Confronto solutori</span></button><button id="mu" class="mt" type="button"><span data-l="en">Play ultimate</span><span data-l="it" lang="it">Gioca ultimate</span></button></div>
+<div class="umode-tabs" role="group" aria-label="Mode" data-label-it="Modalità"><button id="mc" class="mt on" type="button" aria-pressed="true"><span data-l="en">Compare solvers</span><span data-l="it" lang="it">Confronto solutori</span></button><button id="mu" class="mt" type="button" aria-pressed="false"><span data-l="en">Play ultimate</span><span data-l="it" lang="it">Gioca ultimate</span></button></div>
 <section class="controls" id="cctl">
   <div class="settings">
     <label><span data-l="en">position</span><span data-l="it" lang="it">posizione</span><select id="inst"></select></label>
@@ -71,8 +71,8 @@ body.umode #cctl, body.umode #lanes, body.umode .timeline, body.umode #cfoot { d
   </div>
   <div class="transport"><label class="counter"><span data-l="en">step</span><span data-l="it" lang="it">passo</span><output id="iter">0</output></label><button id="reset" type="button"><span data-l="en">Reset</span><span data-l="it" lang="it">Ricomincia</span></button><button id="step" type="button"><span data-l="en">Step</span><span data-l="it" lang="it">Passo</span></button><button id="play" type="button"><span data-l="en">Play</span><span data-l="it" lang="it">Avvia</span></button></div>
 </section>
-<section id="lanes" data-n="0" aria-label="lanes"></section>
-<div class="timeline"><input id="time" type="range" min="0" max="0" value="0" aria-label="timeline"></div>
+<section id="lanes" data-n="0" aria-label="lanes" data-label-it="corsie"></section>
+<div class="timeline"><input id="time" type="range" min="0" max="0" value="0" aria-label="timeline" data-label-it="linea del tempo"></div>
 <footer id="cfoot"><span data-l="en">Play replays the lanes at the chosen speed (one position of the timeline a second, unless changed), Step advances by one position and Reset goes back to the start. One can also drag the timeline, and turn a board by dragging it and zoom it with the wheel. Each trace is a file of traces/games/tictactoe, written by tools/aima_games_trace.py; a trace longer than 200 events is sampled evenly on the timeline, while its counters stay exact. The lane "You" answers with the move of the recorded trace when its position is one of those recorded, and otherwise with a port of the same function to JavaScript, which gives the move of aima-python on every position checked; Monte Carlo tree search draws its random games from a generator of its own, so that its answers are not those of Python.</span><span data-l="it" lang="it">Avvia ripete le corsie alla velocità scelta (una posizione della linea del tempo al secondo, se non la si cambia), Passo avanza di una posizione e Ricomincia torna all'inizio. Si può anche trascinare la linea del tempo, e ruotare una tavola trascinandola e ingrandirla con la rotella. Ogni traccia è un file di traces/games/tictactoe, scritto da tools/aima_games_trace.py; una traccia più lunga di 200 eventi è campionata in modo uniforme sulla linea del tempo, mentre i suoi contatori restano esatti. La corsia "Tu" risponde con la mossa della traccia registrata quando la sua posizione è una di quelle registrate, e altrimenti con una versione in JavaScript della stessa funzione, che dà la mossa di aima-python su ogni posizione controllata; la ricerca ad albero Monte Carlo trae le sue partite a caso da un generatore suo, quindi le sue risposte non sono quelle di Python.</span></footer>
 <section id="ultimate">
   <p class="lede" data-l="en">Ultimate tic-tac-toe. The board is a 3×3 grid of nine small tic-tac-toe boards; win a small board, by three in a row, and it claims its square on the big board, which is won the same way. The twist: the cell you play in <b>sends</b> your opponent to the small board of that position (play top-right, and the next move must be in the top-right board); if that board is already won or full, the move is free and any highlighted board will do. You are ✕ and move first; the search is ○, a Monte Carlo tree search that plays a few thousand random games before each move. The board can be set to 4×4 (win a small board by four in a row).</p>
@@ -84,17 +84,18 @@ body.umode #cctl, body.umode #lanes, body.umode .timeline, body.umode #cfoot { d
     </div>
     <div class="transport"><button id="u-new" type="button">New game</button></div>
   </section>
-  <p id="ustatus" class="ustatus"></p>
+  <p id="ustatus" class="ustatus" role="status" aria-live="polite"></p>
   <div id="umeta" class="umeta"></div>
 </section>
-<script type="module" src="src/adversarial/main.js?v=05e69a0"></script>
+<script type="module" src="src/adversarial/main.js?v=1f1075b"></script>
 <script type="module">
-  import { mountUltimate } from './src/adversarial/ultimate.js?v=05e69a0';
+  import { mountUltimate } from './src/adversarial/ultimate.js?v=1f1075b';
   const mc = document.getElementById('mc'), mu = document.getElementById('mu');
   let mounted = false;
   function show(u) {
     document.body.classList.toggle('umode', u);
     mc.classList.toggle('on', !u); mu.classList.toggle('on', u);
+    mc.setAttribute('aria-pressed', String(!u)); mu.setAttribute('aria-pressed', String(u));
     if (u && !mounted) { mounted = true; mountUltimate(); }
   }
   mc.onclick = () => show(false); mu.onclick = () => show(true);

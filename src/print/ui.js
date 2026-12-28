@@ -12,7 +12,7 @@
 //               { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
 //                 options: [{ value: 'draft', en: 'draft', it: 'bozza' }, { value: 'fine', en: 'fine', it: 'alta' }] } ],
 //     build:  o => mesh,                                   // or
-//     worker: { module: new URL('./my-print.js?v=05e69a0', import.meta.url).href, fn: 'solid', args: o => [o] },
+//     worker: { module: new URL('./my-print.js?v=1f1075b', import.meta.url).href, fn: 'solid', args: o => [o] },
 //     name:   o => 'myform_' + o.size + 'mm',               // base of the file names
 //     head:   'binary STL, millimetres, my form',           // STL header, ASCII, <= 80
 //     object: 'myform',                                     // name of the 3MF object
@@ -31,10 +31,10 @@
 // class print-public, which shows the elements .public-only of the page and
 // hides the .owner-only ones.
 
-import { t, bi, onLang, lang } from '../i18n.js?v=05e69a0';
-import { save } from './save.js?v=05e69a0';
-import { dims } from './mesh.js?v=05e69a0';
-import { OWNER } from './mode.js?v=05e69a0';
+import { t, bi, onLang, lang } from '../i18n.js?v=1f1075b';
+import { save } from './save.js?v=1f1075b';
+import { dims } from './mesh.js?v=1f1075b';
+import { OWNER } from './mode.js?v=1f1075b';
 
 // where the requests of prints go
 export const MAIL = 'donato.meoli@outlook.com';
@@ -89,7 +89,10 @@ export function printPanel(host, cfg) {
       lab.appendChild(sel); set.appendChild(lab); inputs.push([f, sel]); selects.push([f, sel]);
     } else number(f);
   }
-  const names = () => { for (const [f, sel] of selects) f.options.forEach((o, i) => { sel.options[i].textContent = t(o.en, o.it); }); };
+  const names = () => {
+    for (const [f, sel] of selects) f.options.forEach((o, i) => { sel.options[i].textContent = t(o.en, o.it); });
+    for (const [f, inp] of inputs) if (f.what) inp.title = t(f.what.en, f.what.it ?? f.what.en);
+  };
   names(); onLang(names);
   const tr = mk('div', { class: 'transport' });
   const st = mk('p', { class: 'row pstatus', id: id('status'), 'aria-live': 'polite' });

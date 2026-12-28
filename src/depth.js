@@ -5,13 +5,13 @@
 // is trained in the page on a data set of the TensorFlow Playground, and for
 // every layer the page draws its activations and the gradient of its weights.
 
-import { createRun, DATA } from './depth-run.js?v=05e69a0';
+import { createRun, DATA } from './depth-run.js?v=1f1075b';
 const DATA_IT = { circle: 'Cerchio', xor: 'XOR', gauss: 'Gaussiane', spiral: 'Spirale' };
-import { INITS } from './depth-net.js?v=05e69a0';
-import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=05e69a0';
-import { t as tr, onLang, onTheme } from './i18n.js?v=05e69a0';
+import { INITS } from './depth-net.js?v=1f1075b';
+import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=1f1075b';
+import { t as tr, onLang, onTheme } from './i18n.js?v=1f1075b';
 
-import { sceneKey } from './keys.js?v=05e69a0';
+import { sceneKey } from './keys.js?v=1f1075b';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', depth: 20, width: 12, act: 'tanh', init: 'naive', norm: 'none', res: 0, opt: 'adam', lr: 0.01, seed: 1 };
 const S = { ...DEF };

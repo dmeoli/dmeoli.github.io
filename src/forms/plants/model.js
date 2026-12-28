@@ -5,9 +5,9 @@
 // (src/print), standing on a disc or lying flat. It never touches the DOM, so
 // that the download panel runs it in a worker.
 
-import { parse, derive, turtle, radii } from './lsystem.js?v=05e69a0';
-import { presets } from './presets.js?v=05e69a0';
-import { implicitSolid } from '../../print/index.js?v=05e69a0';
+import { parse, derive, turtle, radii } from './lsystem.js?v=1f1075b';
+import { presets } from './presets.js?v=1f1075b';
+import { implicitSolid } from '../../print/index.js?v=1f1075b';
 
 export { presets };
 

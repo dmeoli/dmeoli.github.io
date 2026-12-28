@@ -5,8 +5,8 @@
 // them, gold when feasible, grey when pruned or infeasible, the current
 // node ringed, the bound in the tooltip and under the nodes of a small tree.
 
-import { renderTree } from './treeview.js?v=05e69a0';
-import { WORKERS } from './search.js?v=05e69a0';
+import { renderTree } from './treeview.js?v=1f1075b';
+import { WORKERS } from './search.js?v=1f1075b';
 
 const fmt = v => +(+v).toPrecision(4);
 

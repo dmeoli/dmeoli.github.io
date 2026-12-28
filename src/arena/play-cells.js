@@ -10,17 +10,17 @@
 // box holds is refused.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=05e69a0';
-import { QueensView, SudokuView, Marks } from './cells.js?v=05e69a0';
-import { BoardView } from './view3d.js?v=05e69a0';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=05e69a0';
-import { maps } from './ownrun.js?v=05e69a0';
+import { label, lookAt } from '../stage3d.js?v=1f1075b';
+import { QueensView, SudokuView, Marks } from './cells.js?v=1f1075b';
+import { BoardView } from './view3d.js?v=1f1075b';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=1f1075b';
+import { maps } from './ownrun.js?v=1f1075b';
 
 // QueensView with the names of the columns (on the far side) and of the rows,
 // so that the event line can be read on it
 class PlayQueensView extends QueensView {
   // the camera a little farther than in the other lanes, to frame the names
-  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.5, 2.65], [0, 0.02, 0]); }
+  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.5, 2.65], [0, 0.02, 0]); this.S.fit({ dir: lookAt([0, -1.52, 2.63]) }); }
   build() {
     super.build();
     const { S, n, u } = this, P = S.colors, size = Math.min(0.075, u * 0.5), e = n * u / 2 + size * 0.9;
@@ -477,10 +477,13 @@ const PEERS = Array.from({ length: 81 }, (_, i) => {
 // SudokuView with the picks of the cells and, under the board, a palette of
 // the nine digits and a key that clears a cell
 class PlaySudokuView extends SudokuView {
-  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.75, 2.95], [0, -0.1, 0]); }
+  constructor(box, inst) { super(box, inst); this.S.aim([0, -1.75, 2.95], [0, -0.1, 0]); this.S.fit({ dir: lookAt([0, -1.65, 2.95]) }); }
   build() {
     super.build();
-    const { S } = this, P = S.colors, u = this.u, w = u * 0.86;
+    // on a touch screen the pad takes two rows of five larger keys
+    const { S } = this, P = S.colors, u = this.u, two = matchMedia('(pointer: coarse)').matches,
+          step = two ? u * 1.6 : u, w = step * 0.86;
+    this.pw = step * 0.95;
     this.cells.forEach((it, i) => { it.m.userData.play = { sel: i }; });
     const ink = hex(P.ink), paper = hex(P.lilac);
     this.ptex = { on: [], off: [] };
@@ -492,7 +495,8 @@ class PlaySudokuView extends SudokuView {
       this.ptex.off.push(digitTex(hex(P.soft), hex(P.ground), text));
       const side = new THREE.MeshStandardMaterial({ color: P.lilac, roughness: 0.7 }), top = new THREE.MeshStandardMaterial({ map: this.ptex.on[d - 1], roughness: 0.7 });
       const m = new THREE.Mesh(geo, [side, side, side, side, top, side]);
-      const x = (d - 5.5) * u, y = -4.5 * u - 0.03 - u * 1.05;
+      const x = two ? ((d - 1) % 5 - 2) * step : (d - 5.5) * u,
+            y = -4.5 * u - 0.03 - (two ? step * (0.75 + Math.floor((d - 1) / 5)) : u * 1.05);
       m.position.set(x, y, u * 0.125);
       m.userData.play = { d: d % 10 };
       S.content.add(m);
@@ -658,6 +662,6 @@ export class SudokuPlay {
     v.show(board, this.hot, focus);
     const used = this.sel !== null && hint && this.given[this.sel] < 0 ? this.used(this.sel) : new Set();
     v.pal.forEach((p, k) => { const off = k < 9 && used.has(k); p.top.map = (off ? v.ptex.off : v.ptex.on)[k]; p.side.color.copy(off ? P.ground : P.lilac); });
-    v.pmarks.show(pf, k => { const p = v.pal[k]; return p ? [p.x, p.y, v.u * 0.95, v.u * 0.95] : null; });
+    v.pmarks.show(pf, k => { const p = v.pal[k]; return p ? [p.x, p.y, v.pw, v.pw] : null; });
   }
 }

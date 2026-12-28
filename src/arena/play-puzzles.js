@@ -12,10 +12,10 @@
 // end is compared with the solutions that the solver lanes recorded.
 
 import * as THREE from 'three';
-import { label } from '../stage3d.js?v=05e69a0';
-import { CellGridView } from './puzzles.js?v=05e69a0';
-import { Marks } from './cells.js?v=05e69a0';
-import { names, cspLabel, cspHint, cspReplay } from './play.js?v=05e69a0';
+import { label, lookAt } from '../stage3d.js?v=1f1075b';
+import { CellGridView } from './puzzles.js?v=1f1075b';
+import { Marks } from './cells.js?v=1f1075b';
+import { names, cspLabel, cspHint, cspReplay } from './play.js?v=1f1075b';
 
 // the words of the crossword, which the instance of the traces does not
 // carry: words1 of aima-python, the list of crossword-1
@@ -107,6 +107,7 @@ class PlayGridView extends CellGridView {
   frameAll() {
     const { top, bottom } = this.extent, yc = (top + bottom) / 2, f = Math.max(0.8, (top - bottom) / 1.75);
     this.S.aim([0, yc - 1.35 * f, 2.55 * f], [0, yc, 0]);
+    this.S.fit({ dir: lookAt([0, -1.35, 2.55]) });
   }
 }
 

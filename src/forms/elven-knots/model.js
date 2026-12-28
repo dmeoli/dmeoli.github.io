@@ -6,7 +6,7 @@
 // degrees; over and under alternate along every strand. The amulet is a
 // relief in two heights on a disc with a bail, or on a shield.
 
-import { implicitSolid } from '../../print/index.js?v=05e69a0';
+import { implicitSolid } from '../../print/index.js?v=1f1075b';
 
 /* ------------------------------------------------------------ the graphs -- */
 

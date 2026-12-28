@@ -23,9 +23,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
-<script src="theme.js?v=05e69a0"></script>
-<link rel="stylesheet" href="style.css?v=05e69a0">
-<link rel="stylesheet" href="stage3d.css?v=05e69a0">
+<script src="theme.js?v=1f1075b"></script>
+<link rel="stylesheet" href="style.css?v=1f1075b">
+<link rel="stylesheet" href="stage3d.css?v=1f1075b">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, chtml: { scale: 1 }, options: { menuOptions: { settings: { inTabOrder: false } } }, startup: { typeset: true } };</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
 <script type="importmap">
@@ -89,7 +89,7 @@ figure.land { max-width: 820px; justify-self: center; width: 100%; }
     <label><span><span data-l="en">network</span><span data-l="it" lang="it">rete</span></span><select id="net"><option value="hebb">classical, Hebbian rule</option><option value="proj">classical, projection rule</option><option value="dense">dense (modern)</option></select></label>
     <label><span><span data-l="en">cue</span><span data-l="it" lang="it">indizio</span></span><select id="cue"></select></label>
     <div class="inline"><label><span><span data-l="en">flipped pixels</span><span data-l="it" lang="it">pixel invertiti</span></span><input id="noise" type="range" min="0" max="0.5" step="0.01" value="0.1"><output id="noisev"></output></label><button id="newcue" type="button">New cue</button></div>
-    <label><span>\(\beta\) <span data-l="en">(dense)</span><span data-l="it" lang="it">(densa)</span></span><input id="lb" type="range" min="-2.5" max="0" step="0.05" value="-0.7" aria-label="log10 beta"><output id="betav"></output></label>
+    <label><span>\(\beta\) <span data-l="en">(dense)</span><span data-l="it" lang="it">(densa)</span></span><input id="lb" type="range" min="-2.5" max="0" step="0.05" value="-0.7" aria-label="log10 beta" data-label-it="log10 di beta"><output id="betav"></output></label>
   </div>
   <div class="transport"><label class="counter"><span><span data-l="en">updates</span><span data-l="it" lang="it">aggiornamenti</span></span><output id="count">0</output></label><button id="reset" type="button">Reset</button><button id="step" type="button">Step</button><button id="play" type="button">Play</button></div>
 </section>
@@ -216,15 +216,15 @@ i pesi si distribuiscono sui pattern che si somigliano e l'aggiornamento si ferm
 metastabile, la loro media, disegnata in grigio sullo stato (memorizza tutti i 36 glifi, scegli la
 rete densa e abbassa \(\beta\) sotto 0.05).</p>
 
-<footer><span data-l="en">Scene Q, after J. J. Hopfield,
+<footer><span data-l="en">After J. J. Hopfield,
 <a href="https://doi.org/10.1073/pnas.79.8.2554">Neural networks and physical systems with emergent collective computational abilities</a>
 (1982), D. Krotov and J. J. Hopfield, <a href="https://arxiv.org/abs/1606.01164">Dense Associative Memory for Pattern Recognition</a>
 (2016), and H. Ramsauer et al., <a href="https://arxiv.org/abs/2008.02217">Hopfield Networks is All You Need</a>
-(2020); the scene reimplements the model from its equations.</span><span data-l="it" lang="it">Scena Q, da J. J. Hopfield,
+(2020); the scene reimplements the model from its equations.</span><span data-l="it" lang="it">Da J. J. Hopfield,
 <a href="https://doi.org/10.1073/pnas.79.8.2554">Neural networks and physical systems with emergent collective computational abilities</a>
 (1982), D. Krotov e J. J. Hopfield, <a href="https://arxiv.org/abs/1606.01164">Dense Associative Memory for Pattern Recognition</a>
 (2016), e H. Ramsauer et al., <a href="https://arxiv.org/abs/2008.02217">Hopfield Networks is All You Need</a>
 (2020); la scena ne reimplementa il modello dalle equazioni.</span></footer>
-<script type="module" src="src/hopfield.js?v=05e69a0"></script>
+<script type="module" src="src/hopfield.js?v=1f1075b"></script>
 </body>
 </html>

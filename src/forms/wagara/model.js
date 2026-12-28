@@ -6,8 +6,8 @@
 // rounded ridges follows from the distance, on a seamless tile, a framed
 // square or a round coaster.
 
-import { heightfield } from '../../print/index.js?v=05e69a0';
-import { disc } from '../magic-circles/model.js?v=05e69a0';
+import { heightfield } from '../../print/index.js?v=1f1075b';
+import { disc } from '../magic-circles/model.js?v=1f1075b';
 
 const S3 = Math.sqrt(3);
 
