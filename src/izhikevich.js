@@ -6,9 +6,9 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=e46ee9f';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=e46ee9f';
-import { texClear, texSet, setTex } from './tex.js?v=e46ee9f';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=1afde7e';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=1afde7e';
+import { texClear, texSet, setTex } from './tex.js?v=1afde7e';
 
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };

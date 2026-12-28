@@ -3,14 +3,14 @@
 // equations and a line of history, and the download panel, which builds the
 // same solid finer.
 
-import { t } from '../../i18n.js?v=e46ee9f';
-import { setTex, texClear, texSet } from '../../tex.js?v=e46ee9f';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=e46ee9f';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=e46ee9f';
-import { SYSTEMS, fileName } from './model.js?v=e46ee9f';
+import { t } from '../../i18n.js?v=1afde7e';
+import { setTex, texClear, texSet } from '../../tex.js?v=1afde7e';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=1afde7e';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=1afde7e';
+import { SYSTEMS, fileName } from './model.js?v=1afde7e';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=e46ee9f', import.meta.url).href;
+const MODEL = new URL('./model.js?v=1afde7e', import.meta.url).href;
 
 // the sliders of each system (name, range, step) and its text
 const INFO = {

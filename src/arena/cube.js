@@ -7,8 +7,8 @@
 // those of the trace.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=e46ee9f';
-import { WORKERS } from './search.js?v=e46ee9f';
+import { stage3d, clear } from '../stage3d.js?v=1afde7e';
+import { WORKERS } from './search.js?v=1afde7e';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the colours of the faces, as the cube is usually sold

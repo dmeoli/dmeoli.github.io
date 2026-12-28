@@ -6,7 +6,7 @@
 // Sudoku with their candidates. Nothing is solved here.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=e46ee9f';
+import { stage3d, clear } from '../stage3d.js?v=1afde7e';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RED = new THREE.Color('#c0281e');

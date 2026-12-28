@@ -6,8 +6,8 @@
 // it from the planes (cuts) the oracle returns. No DOM: solid() runs in a
 // worker for the download panel.
 
-import { maxModel, proxMax, levelProject, modelAt } from '../../problems/lagrangian2d.js?v=e46ee9f';
-import { heightfield } from '../../print/index.js?v=e46ee9f';
+import { maxModel, proxMax, levelProject, modelAt } from '../../problems/lagrangian2d.js?v=1afde7e';
+import { heightfield } from '../../print/index.js?v=1afde7e';
 
 export const inst = {
   c: [5, 9, 4, 6, 8, 4, 9], a1: [2, 3, 4, 2, 2, 0, 4], a2: [0, 4, 3, 2, 0, 4, 2],

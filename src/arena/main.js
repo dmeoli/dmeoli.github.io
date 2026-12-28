@@ -9,25 +9,25 @@
 // same five rows (header, counters, event, board, the panel of its
 // paradigm), so that the parts of the lanes sit on the same lines.
 
-import { t, bi, onLang } from '../i18n.js?v=e46ee9f';
-import { openTrace, Replay, timed } from './trace.js?v=e46ee9f';
-import { BoardView } from './view3d.js?v=e46ee9f';
-import { drawTree } from './tree.js?v=e46ee9f';
-import { makePanel } from './panels.js?v=e46ee9f';
-import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=e46ee9f';
-import { drawCharts } from './charts.js?v=e46ee9f';
-import { CubeView } from './cube.js?v=e46ee9f';
-import { QueensView, SudokuView } from './cells.js?v=e46ee9f';
-import { HanoiView } from './hanoi.js?v=e46ee9f';
-import { PlanView } from './plan.js?v=e46ee9f';
-import { CellGridView, ZebraView } from './puzzles.js?v=e46ee9f';
-import { KnapsackView } from './knapsack.js?v=e46ee9f';
-import { PancakeView, TopSpinView } from './stacks.js?v=e46ee9f';
-import { PlayLane } from './play.js?v=e46ee9f';
-import { attachCode } from './pseudocode.js?v=e46ee9f';
-import { Predict, arenaQuestion, arenaNote } from './predict.js?v=e46ee9f';
+import { t, bi, onLang } from '../i18n.js?v=1afde7e';
+import { openTrace, Replay, timed } from './trace.js?v=1afde7e';
+import { BoardView } from './view3d.js?v=1afde7e';
+import { drawTree } from './tree.js?v=1afde7e';
+import { makePanel } from './panels.js?v=1afde7e';
+import { SearchReplay, PuzzleView, drawStrip, WORKERS, heurOf, tileTerms } from './search.js?v=1afde7e';
+import { drawCharts } from './charts.js?v=1afde7e';
+import { CubeView } from './cube.js?v=1afde7e';
+import { QueensView, SudokuView } from './cells.js?v=1afde7e';
+import { HanoiView } from './hanoi.js?v=1afde7e';
+import { PlanView } from './plan.js?v=1afde7e';
+import { CellGridView, ZebraView } from './puzzles.js?v=1afde7e';
+import { KnapsackView } from './knapsack.js?v=1afde7e';
+import { PancakeView, TopSpinView } from './stacks.js?v=1afde7e';
+import { PlayLane } from './play.js?v=1afde7e';
+import { attachCode } from './pseudocode.js?v=1afde7e';
+import { Predict, arenaQuestion, arenaNote } from './predict.js?v=1afde7e';
 // the runs of the reader and the instances the reader draws (ownrun.js)
-import * as OWN from './ownrun.js?v=e46ee9f';
+import * as OWN from './ownrun.js?v=1afde7e';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game;
@@ -84,14 +84,14 @@ const INSTNAMES = {
 // the games that the reader can play in the lane "You" (play.js), first in the row
 // (module, class), loaded only on the page of that game
 const PLAY = {
-  queens: ['./play-cells.js?v=e46ee9f', 'QueensPlay'], coloring: ['./play-cells.js?v=e46ee9f', 'ColoringPlay'], sudoku: ['./play-cells.js?v=e46ee9f', 'SudokuPlay'],
-  zebra: ['./play-zebra.js?v=e46ee9f', 'ZebraPlay'],
-  kakuro: ['./play-puzzles.js?v=e46ee9f', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=e46ee9f', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=e46ee9f', 'CrosswordPlay'],
-  knapsack: ['./play-knapsack.js?v=e46ee9f', 'KnapsackPlay'],
-  pancake: ['./play-stacks.js?v=e46ee9f', 'PancakePlay'], topspin: ['./play-stacks.js?v=e46ee9f', 'TopSpinPlay'],
-  hanoi: ['./play-hanoi.js?v=e46ee9f', 'HanoiPlay'], cube: ['./play-cube.js?v=e46ee9f', 'CubePlay'],
-  puzzle: ['./play-search.js?v=e46ee9f', 'PuzzlePlay'],
-  planning: ['./play-plan.js?v=e46ee9f', 'PlanningPlay'] };
+  queens: ['./play-cells.js?v=1afde7e', 'QueensPlay'], coloring: ['./play-cells.js?v=1afde7e', 'ColoringPlay'], sudoku: ['./play-cells.js?v=1afde7e', 'SudokuPlay'],
+  zebra: ['./play-zebra.js?v=1afde7e', 'ZebraPlay'],
+  kakuro: ['./play-puzzles.js?v=1afde7e', 'KakuroPlay'], crypto: ['./play-puzzles.js?v=1afde7e', 'CryptoPlay'], crossword: ['./play-puzzles.js?v=1afde7e', 'CrosswordPlay'],
+  knapsack: ['./play-knapsack.js?v=1afde7e', 'KnapsackPlay'],
+  pancake: ['./play-stacks.js?v=1afde7e', 'PancakePlay'], topspin: ['./play-stacks.js?v=1afde7e', 'TopSpinPlay'],
+  hanoi: ['./play-hanoi.js?v=1afde7e', 'HanoiPlay'], cube: ['./play-cube.js?v=1afde7e', 'CubePlay'],
+  puzzle: ['./play-search.js?v=1afde7e', 'PuzzlePlay'],
+  planning: ['./play-plan.js?v=1afde7e', 'PlanningPlay'] };
 const info = window.__arena = { errors: [], pyodide: null, modelSeconds: null, game: GAME, lanes: () => lanes };
 window.addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) info.errors.push(String(e.message)); });
 window.addEventListener('unhandledrejection', e => info.errors.push(String(e.reason && e.reason.message || e.reason)));

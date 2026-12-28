@@ -10,12 +10,12 @@
 // the code and the reconstruction of a digit drawn by hand, and the two terms
 // of the loss.
 
-import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=e46ee9f';
-import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=e46ee9f';
-import { makeNormSet, normalize } from './latent-data.js?v=e46ee9f';
-import { N } from './convnet.js?v=e46ee9f';
-import { rng } from './nn.js?v=e46ee9f';
-import { t, onLang, onTheme } from './i18n.js?v=e46ee9f';
+import { makeModel, trainBatch, forward, losses, decode, code, D } from './latent-model.js?v=1afde7e';
+import { palette, drawPlane, drawGrid, drawImage, drawStrip, drawCurves, toPx, toZ, FR, CF } from './latent-views.js?v=1afde7e';
+import { makeNormSet, normalize } from './latent-data.js?v=1afde7e';
+import { N } from './convnet.js?v=1afde7e';
+import { rng } from './nn.js?v=1afde7e';
+import { t, onLang, onTheme } from './i18n.js?v=1afde7e';
 
 const $ = id => document.getElementById(id);
 const S = { model: 'ae', beta: 1, H: 128, lr: 0.002, seed: 1 };

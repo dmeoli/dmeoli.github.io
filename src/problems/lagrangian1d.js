@@ -4,7 +4,7 @@
 // c.v + l (a.v - b) is concave and piecewise linear: every integer point gives
 // a line (a cut), and the oracle returns the point that is lowest at l.
 
-import { t } from '../i18n.js?v=e46ee9f';
+import { t } from '../i18n.js?v=1afde7e';
 
 // a regular polygon with n sides, radius r and centre (cx, cy), counter-clockwise
 const ngon = (n, r, cx, cy, rot = 0.13) =>

@@ -1,6 +1,6 @@
 // The order of the group of a puzzle, off the main thread: the message is
 // the puzzle { solid, kind, depth }, the answer { order } as a decimal string.
-import { puzzle, moves, groupOrder } from './model.js?v=e46ee9f';
+import { puzzle, moves, groupOrder } from './model.js?v=1afde7e';
 
 onmessage = ({ data }) => {
   try {

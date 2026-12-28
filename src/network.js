@@ -5,11 +5,11 @@
 // chosen among those of optiml, dropout during training, and a race of two
 // networks from the same weights.
 
-import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=e46ee9f';
-import { texClear, texSet } from './tex.js?v=e46ee9f';
-import { getV, landscape, project, at } from './landscape.js?v=e46ee9f';
-import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=e46ee9f';
-import { t as tr, onLang } from './i18n.js?v=e46ee9f';
+import { build, forward, backward, dropMask, update, optimizers, dataset, features, rng } from './nn.js?v=1afde7e';
+import { texClear, texSet } from './tex.js?v=1afde7e';
+import { getV, landscape, project, at } from './landscape.js?v=1afde7e';
+import { THREE, stage3d, axes, tok, css, onTheme } from './stage3d-b.js?v=1afde7e';
+import { t as tr, onLang } from './i18n.js?v=1afde7e';
 
 const oname = o => tr(o.name, o.it ?? o.name);
 

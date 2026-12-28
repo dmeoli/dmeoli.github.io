@@ -1,8 +1,8 @@
 /* The scenes of the solver arena (games-*.html). The lanes stand on one row,
    of equal width, and every lane is a subgrid of the same five rows (header,
    counters, event, board, the panel of its paradigm), so that each part
-   sits on the same line in every lane; on a narrow screen the row scrolls
-   inside its box, a lane at a time, and the page never does. */
+   sits on the same line in every lane; on a narrow screen the lanes stand
+   one under the other, so that nothing scrolls inside a box. */
 h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
 #lanes {
   display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column;
@@ -15,8 +15,9 @@ h2.part { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-
 #lanes[data-n="1"] { max-width: 520px; }
 #lanes[data-n="2"] { max-width: 1040px; }
 @media (max-width: 700px) {
-  #lanes { grid-auto-columns: 84%; }
-  #lanes[data-n="1"] { grid-auto-columns: 100%; }
+  #lanes { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr);
+           row-gap: 14px; overflow-x: visible; scroll-snap-type: none; }
+  #lanes .lane { grid-row: auto; grid-template-rows: repeat(5, auto); }
 }
 /* a lane fades in when added and out when removed (main.js), so the row of
    lanes changes smoothly and the kept lanes do not flash */

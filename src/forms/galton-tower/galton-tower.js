@@ -2,9 +2,9 @@
 // the histogram of the bins against the wrapped binomial law, the tower in
 // 3D and the print panel.
 
-import { t, onTheme, onLang } from '../../i18n.js?v=e46ee9f';
-import { fantasyScene } from '../fantasy/scene.js?v=e46ee9f';
-import { wrapped, tv, geometry, pegAngle, binAngle } from './model.js?v=e46ee9f';
+import { t, onTheme, onLang } from '../../i18n.js?v=1afde7e';
+import { fantasyScene } from '../fantasy/scene.js?v=1afde7e';
+import { wrapped, tv, geometry, pegAngle, binAngle } from './model.js?v=1afde7e';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -82,7 +82,7 @@ function hist() {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=e46ee9f', import.meta.url).href,
+  model: new URL('./model.js?v=1afde7e', import.meta.url).href,
   eye: [1, -1.6, 0.7],
   onChange: state => { const changed = !st || st.M !== state.M || st.n !== state.n || st.p !== state.p; st = state; if (changed) reset(); },
   panel: {
