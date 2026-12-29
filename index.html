@@ -470,6 +470,7 @@ h1 {
   font-family: var(--mono); font-size: var(--s-05); color: var(--ink-soft);
   text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: var(--f3);
 }
+.links .brk { flex-basis: 100%; height: 0; }   /* profiles above, code, models and data below */
 .links a:hover, .links a:focus-visible { color: var(--accent); border-color: var(--accent); }
 
 /* ---- the menu of the sections, which stays on top, and whose links are
@@ -1322,15 +1323,16 @@ footer {
   <nav class="links" aria-label="Elsewhere" data-label-it="Altrove">
     <a href="/cv.pdf" data-l="en">CV (PDF)</a>
     <a href="/cv-it.pdf" data-l="it" lang="it">CV (PDF)</a>
+    <a href="https://www.linkedin.com/in/donato-meoli/">LinkedIn</a>
     <a href="https://scholar.google.com/citations?user=wubbENgAAAAJ">Google Scholar</a>
     <a href="https://orcid.org/0009-0001-2500-2606">ORCID</a>
     <a href="https://www.semanticscholar.org/author/2383183128">Semantic Scholar</a>
     <a href="https://arxiv.org/a/0009-0001-2500-2606">arXiv</a>
+    <span class="brk" aria-hidden="true"></span>
     <a href="https://github.com/dmeoli">GitHub</a>
     <a href="https://gitlab.com/dmeoli">GitLab</a>
     <a href="https://huggingface.co/dmeoli">Hugging Face</a>
     <a href="https://www.kaggle.com/donatomeoli">Kaggle</a>
-    <a href="https://www.linkedin.com/in/donato-meoli/">LinkedIn</a>
   </nav>
   </div>
   <a class="portrait" href="/photo-large.jpg" aria-label="Open the photo">
