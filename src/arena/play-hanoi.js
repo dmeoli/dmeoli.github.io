@@ -7,9 +7,9 @@
 // the searches proved.
 
 import * as THREE from 'three';
-import { HanoiView } from './hanoi.js?v=07a173d';
-import { optimum, against } from './play-stacks.js?v=07a173d';
-import { pathHint, pathReplay } from './play.js?v=07a173d';
+import { HanoiView } from './hanoi.js?v=cde06e9';
+import { optimum, against } from './play-stacks.js?v=cde06e9';
+import { pathHint, pathReplay } from './play.js?v=cde06e9';
 
 const plural = (k, one, many) => (k === 1 ? one : many);
 
@@ -161,7 +161,7 @@ export class HanoiPlay {
   }
   // the disk that moves from x to y, and its pegs
   moveOf(x, y) { const d = x.findIndex((p, k) => p !== y[k]); return { d, from: x[d], to: y[d] }; }
-  diskMove(x, y) { const m = this.moveOf(x, y); return [`disk ${m.d + 1}, peg ${m.from + 1} to ${m.to + 1}`, `disco ${m.d + 1}, piolo ${m.from + 1} a ${m.to + 1}`]; }
+  diskMove(x, y) { const m = this.moveOf(x, y); return [`disk ${m.d + 1}, peg ${m.from + 1} to ${m.to + 1}`, `disco ${m.d + 1}, dal piolo ${m.from + 1} al ${m.to + 1}`]; }
   label(s0, s1) { return this.diskMove(s0.x, s1.x); }
   paths() { return { ctx: this.ctx, key: s => s.x.join(','), pkey: p => p.join(','), pname: (p, q) => this.diskMove(p, q) }; }
   hint(o) {

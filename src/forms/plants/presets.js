@@ -15,7 +15,7 @@ A ->(.25) F(1)A
 F(l) -> F(l*1.25)`,
     note: {
       en: 'Each apex A is rewritten by one of three productions chosen at random with probabilities 0.4, 0.35 and 0.25 (two lateral shoots, one, or none), as the stochastic L-systems of section 1.7 of the book, so that every seed gives a different shrub of the same kind; each new shoot is rolled by 137.5 degrees from the last, every internode grows by 1.25 per step, and a slight upward tropism keeps the shrub standing.',
-      it: "Ogni apice A è riscritto da una di tre produzioni scelta a caso con probabilità 0.4, 0.35 e 0.25 (due germogli laterali, uno o nessuno), come i sistemi L stocastici della sezione 1.7 del libro, sicché ogni seme dà un arbusto diverso della stessa specie; ogni nuovo germoglio è ruotato di 137.5 gradi rispetto al precedente, ogni internodo cresce di 1.25 a ogni passo, e un leggero tropismo verso l'alto tiene l'arbusto in piedi.",
+      it: "Ogni apice A è riscritto da una di tre produzioni scelta a caso con probabilità 0,4, 0,35 e 0,25 (due germogli laterali, uno o nessuno), come i sistemi L stocastici della sezione 1.7 del libro, sicché ogni seme dà un arbusto diverso della stessa specie; ogni nuovo germoglio è ruotato di 137,5 gradi rispetto al precedente, ogni internodo cresce di 1,25 a ogni passo, e un leggero tropismo verso l'alto tiene l'arbusto in piedi.",
     },
   },
   ternary: {
@@ -31,7 +31,7 @@ F(l) -> F(l*lr)
 !(w) -> !(w*vr)`,
     note: {
       en: 'Every apex A puts out three branches, each pitched by the angle from the axis and rolled by 94.74 and 132.63 degrees from the one before, while every internode grows by 1.109 per step, so that the old wood is longer than the young; gravity (the tropism e = 0.22 of the book) bends the branches down, and a negative e, as for shoots that grow towards the light, closes the crown into an upright cone. The widths !(w) of the book grow by the square root of 3 per step, which is the rule of Leonardo for three branches of equal weight, and the drawing follows it.',
-      it: 'Ogni apice A mette tre rami, ciascuno inclinato dell\'angolo rispetto all\'asse e ruotato di 94.74 e 132.63 gradi rispetto al precedente, mentre ogni internodo cresce di 1.109 a ogni passo, sicché il legno vecchio è più lungo del giovane; la gravità (il tropismo e = 0.22 del libro) piega i rami verso il basso, e un e negativo, come per i germogli che crescono verso la luce, chiude la chioma in un cono eretto. Le larghezze !(w) del libro crescono della radice di 3 a ogni passo, che è la regola di Leonardo per tre rami di peso uguale, e il disegno la segue.',
+      it: 'Ogni apice A mette tre rami, ciascuno inclinato dell\'angolo rispetto all\'asse e ruotato di 94,74 e 132,63 gradi rispetto al precedente, mentre ogni internodo cresce di 1,109 a ogni passo, sicché il legno vecchio è più lungo del giovane; la gravità (il tropismo e = 0,22 del libro) piega i rami verso il basso, e un e negativo, come per i germogli che crescono verso la luce, chiude la chioma in un cono eretto. Le larghezze !(w) del libro crescono della radice di 3 a ogni passo, che è la regola di Leonardo per tre rami di peso uguale, e il disegno la segue.',
     },
   },
   monopodial: {
@@ -47,7 +47,7 @@ B(l,w) -> !(w)F(l)[-$C(l*r2,w*wr)]C(l*r1,w*wr)
 C(l,w) -> !(w)F(l)[+$B(l*r2,w*wr)]B(l*r1,w*wr)`,
     note: {
       en: 'Honda (1971) modelled trees with a main axis that keeps growing (monopodial): the trunk A shortens by r1 = 0.9 at every node and puts out a lateral branch B, rolled by the divergence angle 137.5 degrees from the last one, which in turn branches to the left and to the right, alternately, in a plane kept horizontal by $. The branches leave the trunk at the angle of the slider, 45 degrees in the book.',
-      it: 'Honda (1971) ha modellato alberi con un asse principale che continua a crescere (monopodiali): il tronco A si accorcia di r1 = 0.9 a ogni nodo e mette un ramo laterale B, ruotato dell\'angolo di divergenza di 137.5 gradi rispetto al precedente, che a sua volta si ramifica a sinistra e a destra, alternatamente, in un piano tenuto orizzontale da $. I rami lasciano il tronco all\'angolo del cursore, 45 gradi nel libro.',
+      it: 'Honda (1971) ha modellato alberi con un asse principale che continua a crescere (monopodiali): il tronco A si accorcia di r1 = 0,9 a ogni nodo e mette un ramo laterale B, ruotato dell\'angolo di divergenza di 137,5 gradi rispetto al precedente, che a sua volta si ramifica a sinistra e a destra, alternatamente, in un piano tenuto orizzontale da $. I rami lasciano il tronco all\'angolo del cursore, 45 gradi nel libro.',
     },
   },
   sympodial: {
@@ -75,7 +75,7 @@ S -> FL
 L -> ['''^^{-f+f+f-|-f+f+f}]`,
     note: {
       en: 'The three-dimensional bush of the book: the apex A gives three shoots rolled apart by five and seven turns of 22.5 degrees, every internode F leaves behind a segment S that carries a leaf L, and the leaf is a polygon traced by the moves f between { and }; the leaves are drawn here and left out of the printed solid.',
-      it: 'Il cespuglio tridimensionale del libro: l\'apice A dà tre germogli separati da cinque e da sette rotazioni di 22.5 gradi, ogni internodo F si lascia dietro un segmento S che porta una foglia L, e la foglia è un poligono tracciato dalle mosse f fra { e }; le foglie sono disegnate qui e lasciate fuori dal solido da stampare.',
+      it: 'Il cespuglio tridimensionale del libro: l\'apice A dà tre germogli separati da cinque e da sette rotazioni di 22,5 gradi, ogni internodo F si lascia dietro un segmento S che porta una foglia L, e la foglia è un poligono tracciato dalle mosse f fra { e }; le foglie sono disegnate qui e lasciate fuori dal solido da stampare.',
     },
   },
   fern: {

@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onTheme, onLang } from '../../i18n.js?v=07a173d';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
-import { solid, fileName, DIMENSION } from './model.js?v=07a173d';
+import { t, onTheme, onLang } from '../../i18n.js?v=cde06e9';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=cde06e9';
+import { solid, fileName, DIMENSION } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -133,12 +133,12 @@ function init() {
   printPanel($('print'), {
     size: { value: FORMS[state.form].size, min: 20, max: 250, what: { en: 'side, edge or width', it: 'lato, spigolo o larghezza' } },
     fields: [
-      { key: 'neck', label: { en: 'tetrahedron joints, mm', it: 'giunture tetraedro, mm' }, value: 0.6, min: 0.3, max: 2, step: 0.1 },
-      { key: 'thick', label: { en: 'bulb thickening, mm', it: 'ispessimento bulbo, mm' }, value: 0.4, min: 0, max: 2, step: 0.1 },
+      { key: 'neck', label: { en: 'tetrahedron joints, mm', it: 'giunture del tetraedro, mm' }, value: 0.6, min: 0.3, max: 2, step: 0.1 },
+      { key: 'thick', label: { en: 'bulb thickening, mm', it: 'ispessimento del bulbo, mm' }, value: 0.4, min: 0, max: 2, step: 0.1 },
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'normal', it: 'normale' }, { value: 'fine', en: 'fine (slow)', it: 'alta (lenta)' }] },
     ],
-    worker: { module: new URL('./model.js?v=07a173d', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
+    worker: { module: new URL('./model.js?v=cde06e9', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
     name: o => fileName({ ...opts(), ...o }),
     head: 'binary STL, millimetres, a fractal',
     object: 'fractal',

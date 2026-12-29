@@ -2,14 +2,14 @@
 // the resolution of the view, its formula and a line of its history, and the
 // download panel, which builds the same solid finer.
 
-import { t } from '../../i18n.js?v=07a173d';
-import { setTex, texClear, texSet } from '../../tex.js?v=07a173d';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=07a173d';
-import { fileName, coprime } from './model.js?v=07a173d';
+import { t } from '../../i18n.js?v=cde06e9';
+import { setTex, texClear, texSet } from '../../tex.js?v=cde06e9';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=cde06e9';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=cde06e9';
+import { fileName, coprime } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=07a173d', import.meta.url).href;
+const MODEL = new URL('./model.js?v=cde06e9', import.meta.url).href;
 // the size that each form takes when it is chosen
 const SIZE = { heart: 60, butterfly: 100, lissajous: 70 };
 const INTS = ['turns', 'nx', 'ny', 'nz'], PHASES = ['px', 'py', 'pz'];
@@ -27,12 +27,12 @@ const INFO = {
   heart: {
     tex: '\\left(x^2 + \\tfrac94 y^2 + z^2 - 1\\right)^3 - x^2 z^3 - \\tfrac{9}{80}\\, y^2 z^3 = 0',
     en: 'A surface of degree 6 that appears in the work of Gabriel Taubin on drawing algebraic curves and surfaces in the 1990s, and that has since become the Valentine\'s day example of every plotting program. Its section by the plane \\(y = 0\\) is the heart curve \\((x^2 + z^2 - 1)^3 = x^2 z^3\\), with a cusp at the top and a point at the bottom, where the gradient vanishes.',
-    it: 'Una superficie di grado 6 che compare nei lavori di Gabriel Taubin sul disegno di curve e superfici algebriche negli anni 1990, e che da allora è l\'esempio di San Valentino di ogni programma di grafici. La sua sezione col piano \\(y = 0\\) è la curva a cuore \\((x^2 + z^2 - 1)^3 = x^2 z^3\\), con una cuspide in alto e una punta in basso, dove il gradiente si annulla.',
+    it: 'Una superficie di grado 6 che compare nei lavori di Gabriel Taubin sul disegno di curve e superfici algebriche negli anni 1990, e che da allora è l\'esempio di San Valentino di ogni programma che disegna grafici. La sua sezione col piano \\(y = 0\\) è la curva a cuore \\((x^2 + z^2 - 1)^3 = x^2 z^3\\), con una cuspide in alto e una punta in basso, dove il gradiente si annulla.',
   },
   butterfly: {
     tex: 'r = e^{\\sin\\theta} - 2\\cos 4\\theta + \\sin^5\\!\\left(\\frac{2\\theta - \\pi}{24}\\right)',
     en: 'Published by Temple H. Fay in the American Mathematical Monthly in 1989 as an example for students of polar curves: the first two terms draw the wings, and the slow fifth power, of period \\(24\\pi\\), makes each of the twelve turns a little different, so that the curve closes only after all of them.',
-    it: 'Pubblicata da Temple H. Fay sull\'American Mathematical Monthly nel 1989 come esempio di curva polare per gli studenti: i primi due termini disegnano le ali, e la lenta quinta potenza, di periodo \\(24\\pi\\), rende ogni giro dei dodici un po\' diverso, sicché la curva si chiude solo dopo tutti.',
+    it: 'Pubblicata da Temple H. Fay sull\'American Mathematical Monthly nel 1989 come esempio di curva polare per gli studenti: i primi due termini disegnano le ali, e la quinta potenza, che varia lentamente con periodo \\(24\\pi\\), rende ognuno dei dodici giri un po\' diverso, sicché la curva si chiude solo dopo averli percorsi tutti.',
   },
   lissajous: {
     tex: '\\begin{aligned} x &= \\cos(n_x t + \\varphi_x)\\\\ y &= \\cos(n_y t + \\varphi_y)\\\\ z &= \\cos(n_z t + \\varphi_z) \\end{aligned}',

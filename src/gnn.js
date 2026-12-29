@@ -7,16 +7,16 @@
 // the page (src/gnn-tasks.js); the views (src/gnn-views.js) colour every node
 // by its state at the chosen round and show the messages into one node.
 
-import { createModel, forward, incoming } from './gnn-model.js?v=07a173d';
-import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=07a173d';
-import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=07a173d';
-import { rng } from './nn.js?v=07a173d';
-import { setTex } from './tex.js?v=07a173d';
-import { t, onLang, onTheme } from './i18n.js?v=07a173d';
-import { keyCanvas } from './keycanvas.js?v=07a173d';
+import { createModel, forward, incoming } from './gnn-model.js?v=cde06e9';
+import { TASKS, argmax, PAIRS } from './gnn-tasks.js?v=cde06e9';
+import { palette, project, createLayout, nodeRadius, drawGraph, drawStrips, stripsHeight, stripRow, drawCurves } from './gnn-views.js?v=cde06e9';
+import { rng } from './nn.js?v=cde06e9';
+import { setTex } from './tex.js?v=cde06e9';
+import { t, onLang, onTheme } from './i18n.js?v=cde06e9';
+import { keyCanvas } from './keycanvas.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
-import { hidpi } from './hidpi.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
+import { hidpi } from './hidpi.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 const S = { task: 'community', agg: 'gcn', K: 3, H: 12, lr: 0.01, comm: 2, lab: 2, pair: 'ring', g: 1, seed: 1, k: 3, v: -1 };
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in S) S[k] = typeof S[k] === 'number' ? +v : v; });

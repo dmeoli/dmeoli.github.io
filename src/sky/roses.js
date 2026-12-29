@@ -5,9 +5,9 @@
 // near commensurabilities of the periods come from the continued fraction of
 // their ratio. Positions from Astronomy Engine in the ecliptic of J2000.
 
-import * as S from './core.js?v=07a173d';
-import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=07a173d';
-import { t, lang, onLang, onTheme } from '../i18n.js?v=07a173d';
+import * as S from './core.js?v=cde06e9';
+import { $, el, clear, path, readState, writeState, clock, dateStr } from './ui.js?v=cde06e9';
+import { t, lang, onLang, onTheme } from '../i18n.js?v=cde06e9';
 
 const W = 400, C = W / 2;
 const START = Date.UTC(2020, 0, 1);

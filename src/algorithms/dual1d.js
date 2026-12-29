@@ -2,8 +2,8 @@
 // parameters (the shell builds the controls from them) and has init and step;
 // a step returns the new state, and the state keeps the whole trace.
 
-import { maxOfMin } from '../problems/lagrangian1d.js?v=07a173d';
-import { t } from '../i18n.js?v=07a173d';
+import { maxOfMin } from '../problems/lagrangian1d.js?v=cde06e9';
+import { t } from '../i18n.js?v=cde06e9';
 
 function start(problem, l0) {
   const o = problem.oracle(l0);
@@ -41,7 +41,7 @@ export const subgradient = {
 };
 
 export const kelley = {
-  get name() { return t("Kelley's cutting plane", "Piano di taglio di Kelley"); },
+  get name() { return t("Kelley's cutting plane", "Piani di taglio di Kelley"); },
   params: { l0: { get label() { return t('start', "punto iniziale"); }, min: 0, max: 3, step: 0.1, value: 0 } },
   get explain() { return t('Maximizes the model, the minimum of all the cuts found so far, over the whole interval: the next point can jump far away from a good one.', "Massimizza il modello, il minimo di tutti i tagli trovati finora, sull'intero intervallo: il punto successivo può saltare lontano da uno buono."); },
   init: (problem, p) => start(problem, p.l0),

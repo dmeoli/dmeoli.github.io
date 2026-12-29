@@ -9,7 +9,7 @@
 // solution. The sister scene games-zebra.html solves the same puzzle as a
 // CSP/SAT with real solver traces; this is the human, logical lane.
 
-import { t, onLang } from './i18n.js?v=07a173d';
+import { t, onLang } from './i18n.js?v=cde06e9';
 
 const CATS = {
   nat: ['English', 'Spanish', 'Ukrainian', 'Norwegian', 'Japanese'],
@@ -99,7 +99,7 @@ function record(st) { STEPS.push(st); }
 function build() {
   STEPS = [];
   const p = mk();
-  record({ kind: 'start', s: snap(p), en: 'Every value may sit in any house; the clues will narrow it down.', it: 'Ogni valore può stare in qualunque casa; gli indizi la restringeranno.' });
+  record({ kind: 'start', s: snap(p), en: 'Every value may sit in any house; the clues will narrow it down.', it: 'Ogni valore può stare in qualunque casa; gli indizi restringeranno le possibilità.' });
   let go = true, guard = 0;
   while (go && guard++ < 200) {
     go = false;
@@ -122,7 +122,7 @@ function build() {
       } if (done) break; } if (done) break; }
     }
   }
-  if (solved(p)) { SOLUTION = snap(p); record({ kind: 'done', s: snap(p), en: 'Solved by logic alone.', it: 'Risolto per sola logica.' }); }
+  if (solved(p)) { SOLUTION = snap(p); record({ kind: 'done', s: snap(p), en: 'Solved by logic alone.', it: 'Risolto con la sola logica.' }); }
 }
 
 // ------------------------------------------------------------------ view
@@ -173,7 +173,7 @@ function drawTree(pr) {
   const arrow = lab => `<span class="ta">${lab ? `<span class="tl">${lab}</span>` : ''}→</span>`;
   box.innerHTML =
     node('assume', t(`assume h(${nmEn(pr.v)}) = ${pr.h + 1}`, `ipotesi h(${nmIt(pr.v)}) = ${pr.h + 1}`)) +
-    arrow(t('propagate', 'propago')) +
+    arrow(t('propagate', 'propagazione')) +
     node('clash', t('⊥ clash', '⊥ assurdo')) +
     arrow('') +
     node('concl', t(`so h(${nmEn(pr.v)}) ≠ ${pr.h + 1}`, `quindi h(${nmIt(pr.v)}) ≠ ${pr.h + 1}`));
@@ -208,7 +208,7 @@ function eliminate(c, v, h) {
   U[c][v].delete(h);
   structural(U);                 // the obvious bookkeeping is done for you
   renderPlay();
-  if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta per logica.'));
+  if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta con la sola logica.'));
 }
 const uSolved = () => { for (const c in CATS) for (const v of CATS[c]) if (U[c][v].size !== 1) return false; return true; };
 function checkSolved() { if (!uSolved()) return false; for (const c in CATS) for (const v of CATS[c]) if (U[c][v][Symbol.iterator] && [...U[c][v]][0] !== SOLUTION[c][v][0]) return false; return true; }
@@ -226,7 +226,7 @@ function hint() {                // apply the next deduction the solver would ma
   for (const c of ORDER) for (const v of CATS[c]) { if (U[c][v].size <= 1) continue; for (const h of [...U[c][v]]) { const q = clone(U); q[c][v] = new Set([h]); if (!propagate(q)) { U[c][v].delete(h); structural(U); renderPlay(); drawTree({ v, h }); return; } } }
   renderPlay();
 }
-function renderPlayKeepClue(i) { drawGrid(snap(U), null, eliminate, null); drawClues(i); drawTree(null); if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta per logica.')); }
+function renderPlayKeepClue(i) { drawGrid(snap(U), null, eliminate, null); drawClues(i); drawTree(null); if (checkSolved()) banner('answer', t('Solved: you did it by logic.', 'Risolto: ce l’hai fatta con la sola logica.')); }
 function check() {               // flag the cells where a solution value was ruled out
   const wrong = new Set();
   for (const c in CATS) for (let h = 0; h < 5; h++) {

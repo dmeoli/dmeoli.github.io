@@ -7,8 +7,8 @@
 // beta times the KL divergence of q(z | x) from N(0, I); everything is
 // trained with Adam.
 
-import { rng } from './nn.js?v=07a173d';
-import { N } from './convnet.js?v=07a173d';
+import { rng } from './nn.js?v=cde06e9';
+import { N } from './convnet.js?v=cde06e9';
 
 export const D = N * N, Z = 2;
 export const PARAMS = ['W1', 'b1', 'W2', 'b2', 'W3', 'b3', 'W4', 'b4'];

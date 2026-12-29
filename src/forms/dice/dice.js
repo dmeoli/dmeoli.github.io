@@ -4,9 +4,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onTheme, onLang } from '../../i18n.js?v=07a173d';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
-import { KINDS, layout, numbering, solid, fileName, stableFaces } from './model.js?v=07a173d';
+import { t, onTheme, onLang } from '../../i18n.js?v=cde06e9';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=cde06e9';
+import { KINDS, layout, numbering, solid, fileName, stableFaces } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -117,7 +117,7 @@ function facts() {
     : t('isohedral: a symmetry takes any face to any other', 'isoedro: una simmetria porta ogni faccia su ogni altra');
   const sum = state.kind === 'd4' ? t('a number at each corner', 'un numero per vertice')
     : opposite ? t(`opposite faces add to ${D.count + 1}`, `le facce opposte sommano ${D.count + 1}`)
-    : t('no exactly opposite faces: the most opposite ones add to ' + (D.count + 1), 'nessuna faccia esattamente opposta: le più opposte sommano ' + (D.count + 1));
+    : t('no exactly opposite faces: the most opposite ones add to ' + (D.count + 1), 'nessuna faccia esattamente opposta: le più vicine a essere opposte sommano ' + (D.count + 1));
   const sup = { no: t('none needed', 'non servono'), maybe: t('usually none', 'di solito no'), yes: t('needed', 'servono') }[support.supports];
   const rows = [
     [t('faces', 'facce'), `${D.count}${state.kind === 'long' ? t(' (and two roofs)', ' (più due tetti)') : ''}`],
@@ -149,12 +149,12 @@ function init() {
   printPanel($('print'), {
     size: { value: KINDS[state.kind].size, min: 10, max: 120, what: { en: 'largest dimension', it: 'misura maggiore' } },
     fields: [
-      { key: 'round', label: { en: 'edge radius, mm', it: 'raggio spigoli, mm' }, value: 0.8, min: 0, max: 4, step: 0.1 },
+      { key: 'round', label: { en: 'edge radius, mm', it: 'raggio degli spigoli, mm' }, value: 0.8, min: 0, max: 4, step: 0.1 },
       { key: 'depth', label: { en: 'engraving, mm', it: 'incisione, mm' }, value: 0.6, min: 0.3, max: 0.9, step: 0.05 },
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',
         options: [{ value: 'draft', en: 'normal', it: 'normale' }, { value: 'fine', en: 'fine', it: 'alta' }] },
     ],
-    worker: { module: new URL('./model.js?v=07a173d', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
+    worker: { module: new URL('./model.js?v=cde06e9', import.meta.url).href, fn: 'solid', args: o => [{ ...opts(), ...o }] },
     name: o => fileName({ ...opts(), ...o }),
     head: 'binary STL, millimetres, a fair die',
     object: 'fair die',

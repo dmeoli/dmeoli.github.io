@@ -5,13 +5,13 @@
 // is trained in the page on a data set of the TensorFlow Playground, and for
 // every layer the page draws its activations and the gradient of its weights.
 
-import { createRun, DATA } from './depth-run.js?v=07a173d';
+import { createRun, DATA } from './depth-run.js?v=cde06e9';
 const DATA_IT = { circle: 'Cerchio', xor: 'XOR', gauss: 'Gaussiane', spiral: 'Spirale' };
-import { INITS } from './depth-net.js?v=07a173d';
-import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=07a173d';
-import { t as tr, onLang, onTheme } from './i18n.js?v=07a173d';
+import { INITS } from './depth-net.js?v=cde06e9';
+import { drawMap, drawLoss, drawLayers, drawStrip, nice } from './depth-views.js?v=cde06e9';
+import { t as tr, onLang, onTheme } from './i18n.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 const DEF = { data: 'circle', depth: 20, width: 12, act: 'tanh', init: 'naive', norm: 'none', res: 0, opt: 'adam', lr: 0.01, seed: 1 };
 const S = { ...DEF };
@@ -84,9 +84,9 @@ function explain(m) {
   const d = S.depth, g1 = m.gnorm[0], gd = m.gnorm[d - 1], h = m.acts[d - 1];
   const e = Math.log10(g1 / gd), sci = v => (isFinite(v) ? v.toExponential(1).replace('e+', 'e') : tr('not finite', 'non finito'));
   let ratio;
-  if (!isFinite(e)) ratio = tr('is not finite', 'non è finito');
-  else if (Math.abs(e) < 1) ratio = tr('is of the same order as that of the last layer', "è dello stesso ordine di quello dell'ultimo strato");
-  else ratio = tr(`is 10^${e.toFixed(0)} times that of layer ${d}`, `è 10^${e.toFixed(0)} volte quello dello strato ${d}`);
+  if (!isFinite(e)) ratio = tr('is not finite', 'e non è finito');
+  else if (Math.abs(e) < 1) ratio = tr('is of the same order as that of the last layer', "ed è dello stesso ordine di quello dell'ultimo strato");
+  else ratio = tr(`is 10^${e.toFixed(0)} times that of layer ${d}`, `ed è 10^${e.toFixed(0)} volte quello dello strato ${d}`);
   let sat = '';
   if (!S.res && S.act === 'tanh') sat = tr(`${pct(h, v => Math.abs(v) > 0.99)} of the units of layer ${d} are saturated (|h| > 0.99)`, `il ${pct(h, v => Math.abs(v) > 0.99)} delle unità dello strato ${d} è saturo (|h| > 0,99)`);
   else if (!S.res && S.act === 'sigmoid') sat = tr(`${pct(h, v => v < 0.01 || v > 0.99)} of the units of layer ${d} are saturated`, `il ${pct(h, v => v < 0.01 || v > 0.99)} delle unità dello strato ${d} è saturo`);
@@ -94,7 +94,7 @@ function explain(m) {
   const sd = Math.sqrt(h.reduce((s, v) => s + v * v, 0) / h.length - (h.reduce((s, v) => s + v, 0) / h.length) ** 2);
   return tr(`Epoch ${run.epoch}: the gradient with respect to the weights of layer 1 has norm ${sci(g1)} and ${ratio}; ` +
     `the activations of layer ${d} have standard deviation ${sci(sd)}${sat ? ', and ' + sat : ''}. Test accuracy ${(100 * m.testAcc).toFixed(0)}%.`,
-    `Epoca ${run.epoch}: il gradiente rispetto ai pesi dello strato 1 ha norma ${sci(g1)} e ${ratio}; ` +
+    `Epoca ${run.epoch}: il gradiente rispetto ai pesi dello strato 1 ha norma ${sci(g1)} ${ratio}; ` +
     `le attivazioni dello strato ${d} hanno deviazione standard ${sci(sd)}${sat ? ', e ' + sat : ''}. Accuratezza di test ${(100 * m.testAcc).toFixed(0)}%.`);
 }
 const pct = (a, f) => `${(100 * a.reduce((s, v) => s + (f(v) ? 1 : 0), 0) / a.length).toFixed(0)}%`;

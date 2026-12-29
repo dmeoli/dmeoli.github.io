@@ -8,11 +8,11 @@
 // the page with Adam on the same set.
 
 import { BENCH, DESIGN, makeTask, makeReservoir, runReservoir, echoDistance, gram, cholesky, cholSolve, predict, errors,
-  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=07a173d';
-import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=07a173d';
-import { t as tx, onLang, onTheme } from './i18n.js?v=07a173d';
+  memoryCapacity, makeIDNN, idnnEpoch, idnnPredict, makeRNN, rnnEpoch, rnnPredict } from './esn-core.js?v=cde06e9';
+import { drawSeries, drawRing, drawEig, drawEcho, drawWeights, drawMC, drawCompare, drawCurves, fmt } from './esn-views.js?v=cde06e9';
+import { t as tx, onLang, onTheme } from './i18n.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 // the hyperparameters the lab selected (esn_*_hyperparams_immse.txt and the
 // files of LAB3_1), and the test MSE it reports; the full NARMA10 has no lab run
@@ -89,7 +89,7 @@ function memory() {
   const id = ++mcId;
   if (mcWorker === null) {
     try {
-      mcWorker = new Worker(new URL('./esn-mc-worker.js?v=07a173d', import.meta.url), { type: 'module' });
+      mcWorker = new Worker(new URL('./esn-mc-worker.js?v=cde06e9', import.meta.url), { type: 'module' });
       mcWorker.onmessage = e => { if (e.data.id === mcId) { mc = e.data.mc; mcKey = ''; drawMemory(); } };
       mcWorker.onerror = () => { mcWorker = false; mcKey = ''; if (!mc) memory(); };
     } catch (e) { mcWorker = false; }

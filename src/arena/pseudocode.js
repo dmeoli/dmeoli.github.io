@@ -7,7 +7,7 @@
 // lines; the lines of the other events of the same step of the timeline are
 // marked faintly, and those of a failure in red.
 
-import { bi } from '../i18n.js?v=07a173d';
+import { bi } from '../i18n.js?v=cde06e9';
 
 // a program: lines [id, indent, text], a trailing "// ..." is a comment
 const P = s => s.trim().split('\n').map(l => {
@@ -305,7 +305,7 @@ export function family(h) {
   if (!F) return null;
   const X = !plan ? '' : plan[1] === 'forward' ? 'the actions whose preconditions hold' : 'regression through each relevant action';
   const nm = { astar: ['A*', 'A*'], wastar: [`weighted A* (w = ${w})`, `A* pesato (w = ${w})`], ucs: ['uniform-cost search', 'la ricerca a costo uniforme'], greedy: ['greedy best-first search', 'la ricerca best-first greedy'] }[base];
-  const pl = !plan ? ['', ''] : plan[1] === 'forward' ? [', forward over the states of the plan', ', in avanti sugli stati del piano'] : [', backward over the subgoals', ', all\'indietro sui sottobiettivi'];
+  const pl = !plan ? ['', ''] : plan[1] === 'forward' ? [', forward over the states of the plan', ', in avanti sugli stati del piano'] : [', backward over the subgoals', ', all\'indietro sui sotto-obiettivi'];
   return { key: 'bestfirst', sub: { F, X }, name: [`${nm[0]} as best-first search, as AIMA states it${pl[0]}`, `${nm[1]} come ricerca best-first, come la scrive AIMA${pl[1]}`] };
 }
 

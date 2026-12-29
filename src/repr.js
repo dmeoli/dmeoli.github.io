@@ -11,15 +11,15 @@
 // probe from its previous weights, so that the picture moves continuously.
 // All the work is done in slices, within a time budget per animation frame.
 
-import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=07a173d';
-import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=07a173d';
-import { makeSet } from './convdata.js?v=07a173d';
-import { rng } from './nn.js?v=07a173d';
-import { N } from './convnet.js?v=07a173d';
-import { t, onLang, onTheme } from './i18n.js?v=07a173d';
+import { makeNet, trainBatch, forward, layerActivations } from './repr-net.js?v=cde06e9';
+import { sqdist, distTo, condRows, symmetrize, TSNE, klDivergence, placeNew, mean, covRows, symFill, PCA, project, neighbours, knnAccuracy, Probe } from './repr-embed.js?v=cde06e9';
+import { makeSet } from './convdata.js?v=cde06e9';
+import { rng } from './nn.js?v=cde06e9';
+import { N } from './convnet.js?v=cde06e9';
+import { t, onLang, onTheme } from './i18n.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
-import { hidpi } from './hidpi.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
+import { hidpi } from './hidpi.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 const S = { view: 'tsne', perp: 30, hid: '64-32', lr: 0.003, seed: 1, marks: 'dots' };
 const CHOICES = { view: ['tsne', 'pca', 'probe'], hid: ['32-16', '64-32', '128-64'], marks: ['dots', 'digits'] };

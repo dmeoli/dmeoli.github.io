@@ -1,6 +1,6 @@
 // The worker of the view: the geometry of viewgeom.js off the main thread.
 
-import { build } from './viewgeom.js?v=07a173d';
+import { build } from './viewgeom.js?v=cde06e9';
 
 onmessage = ({ data }) => {
   try {

@@ -8,13 +8,13 @@
 // position has no recorded trace, with the port of engine.js.
 
 import * as THREE from 'three';
-import { t, bi, onLang } from '../i18n.js?v=07a173d';
-import { GameBoard, cellName } from './board.js?v=07a173d';
-import { parseTrace, fmt, same } from './replay.js?v=07a173d';
-import { TreePanel } from './gametree.js?v=07a173d';
-import * as E from './engine.js?v=07a173d';
-import { attachCode } from '../arena/pseudocode.js?v=07a173d';
-import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=07a173d';
+import { t, bi, onLang } from '../i18n.js?v=cde06e9';
+import { GameBoard, cellName } from './board.js?v=cde06e9';
+import { parseTrace, fmt, same } from './replay.js?v=cde06e9';
+import { TreePanel } from './gametree.js?v=cde06e9';
+import * as E from './engine.js?v=cde06e9';
+import { attachCode } from '../arena/pseudocode.js?v=cde06e9';
+import { Predict, gameQuestion, gameNote } from '../arena/predict.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const GAME = document.body.dataset.game, C4 = GAME === 'connect4';
@@ -184,12 +184,12 @@ class YouLane {
     let verdict = ['', ''];
     if (!C4) {
       const vals = E.moveValues(g, s), best = Math.max(...vals.map(x => x.v)), mine = vals.find(x => same(x.move, m)).v;
-      const word = v => (v > 0 ? ['a win', 'una vittoria'] : v < 0 ? ['a loss', 'una sconfitta'] : ['a draw', 'un pari']);
+      const word = v => (v > 0 ? ['a win', 'una vittoria'] : v < 0 ? ['a loss', 'una sconfitta'] : ['a draw', 'un pareggio']);
       if (mine === best) { this.optimal++; verdict = [` It is optimal: with best play it leads to ${word(mine)[0]}.`, ` È ottima: con il gioco migliore porta a ${word(mine)[1]}.`]; }
       else {
         const b = vals.find(x => x.v === best).move;
         this.misses.push([cellName(false, m), cellName(false, b), mine, best]);
-        verdict = [` It is not optimal: it leads to ${word(mine)[0]}, while ${cellName(false, b)} kept ${word(best)[0]}.`, ` Non è ottima: porta a ${word(mine)[1]}, mentre ${cellName(false, b)} teneva ${word(best)[1]}.`];
+        verdict = [` It is not optimal: it leads to ${word(mine)[0]}, while ${cellName(false, b)} kept ${word(best)[0]}.`, ` Non è ottima: porta a ${word(mine)[1]}, mentre ${cellName(false, b)} avrebbe portato a ${word(best)[1]}.`];
       }
     }
     this.s = E.result(g, s, m);
@@ -234,7 +234,7 @@ class YouLane {
     const s = this.s;
     if (!E.terminal(s)) return false;
     const u = E.utility(s, this.me);
-    const res = u > 0 ? ['You win!', 'Hai vinto!'] : u < 0 ? [`The search wins (${this.me === 'X' ? 'O' : 'X'} has ${this.g.k} in a row).`, `Vince la ricerca (${this.me === 'X' ? 'O' : 'X'} ha ${this.g.k} in fila).`] : ['A draw: the board is full.', 'Pari: la tavola è piena.'];
+    const res = u > 0 ? ['You win!', 'Hai vinto!'] : u < 0 ? [`The search wins (${this.me === 'X' ? 'O' : 'X'} has ${this.g.k} in a row).`, `Vince la ricerca (${this.me === 'X' ? 'O' : 'X'} ha ${this.g.k} in fila).`] : ['A draw: the board is full.', 'Pareggio: la tavola è piena.'];
     let opt = ['', ''];
     if (!C4 && this.mine) {
       opt = this.misses.length

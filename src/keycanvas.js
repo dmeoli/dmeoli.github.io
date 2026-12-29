@@ -3,7 +3,7 @@
 // page), and its handler gets the keys before the shortcuts of the scene.
 // key(e) returns true when it used the key.
 
-import { t, onLang } from './i18n.js?v=07a173d';
+import { t, onLang } from './i18n.js?v=cde06e9';
 
 export function keyCanvas(cv, en, it, key) {
   cv.tabIndex = 0;

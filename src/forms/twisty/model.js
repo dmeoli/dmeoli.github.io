@@ -9,7 +9,7 @@
 // one solid, with grooves along the cuts and the number of its original
 // face engraved on every facelet.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=07a173d';
+import { implicitSolid, onBed } from '../../print/index.js?v=cde06e9';
 
 const PHI = (1 + Math.sqrt(5)) / 2, EPS = 1e-7;
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

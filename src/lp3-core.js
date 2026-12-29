@@ -3,7 +3,7 @@
 // origin is a vertex, the first basis of the simplex). The constraints are kept
 // as rows g.x <= h: the m rows of A, then -x_j <= 0.
 
-import { t } from './i18n.js?v=07a173d';
+import { t } from './i18n.js?v=cde06e9';
 
 export const instances = {
   chvatal: { label: 'Chvátal: max 5x1 + 4x2 + 3x3', it: 'Chvátal: max 5x1 + 4x2 + 3x3', c: [5, 4, 3],

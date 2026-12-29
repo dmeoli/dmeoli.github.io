@@ -8,8 +8,8 @@
 // corners that deform the goal least. The tiles are printed as flat
 // interlocking pieces, laid in their places in the tiling with a clearance.
 
-import { merge, triangulate, signedArea, extrude } from '../../print/index.js?v=07a173d';
-import { rng, annulus } from '../fantasy/util.js?v=07a173d';
+import { merge, triangulate, signedArea, extrude } from '../../print/index.js?v=cde06e9';
+import { rng, annulus } from '../fantasy/util.js?v=cde06e9';
 
 export const TYPES = {
   TTTT: { k: 4, kinds: 'TTTT', pairs: [[0, 2], [1, 3]] },

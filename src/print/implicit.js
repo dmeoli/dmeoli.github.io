@@ -6,7 +6,7 @@
 // (dropCrumbs in mesh.js removes them). A distance-like f (|grad f| close to 1
 // near the surface) gives the best triangles; the helpers below build some.
 
-import { Grow, dropCrumbs } from './mesh.js?v=07a173d';
+import { Grow, dropCrumbs } from './mesh.js?v=cde06e9';
 
 /* ---------------------------------------------------- marching tetrahedra -- */
 

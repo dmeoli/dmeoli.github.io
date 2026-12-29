@@ -8,9 +8,9 @@
 // compared with the optimum that they proved.
 
 import * as THREE from 'three';
-import { CubeView } from './cube.js?v=07a173d';
-import { optimum, against } from './play-stacks.js?v=07a173d';
-import { pathHint, pathReplay, lanePaths } from './play.js?v=07a173d';
+import { CubeView } from './cube.js?v=cde06e9';
+import { optimum, against } from './play-stacks.js?v=cde06e9';
+import { pathHint, pathReplay, lanePaths } from './play.js?v=cde06e9';
 
 const FACES = 'URFDLB';
 const NORMAL = { U: [0, 0, 1], D: [0, 0, -1], F: [0, -1, 0], B: [0, 1, 0], R: [1, 0, 0], L: [-1, 0, 0] };

@@ -6,11 +6,11 @@
 // amplitude of the protocol, live; the equations; the f-I curve. The colours
 // are the tokens of style.css, read at every drawing.
 
-import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=07a173d';
-import { t as tx, onLang, onTheme, bi } from './i18n.js?v=07a173d';
-import { texClear, texSet, setTex } from './tex.js?v=07a173d';
+import { BEHAVIOURS, byId, labPars, input, init, step, simulate, times, dv, du, vNull, fixedPoints, rate, ampRange } from './izhikevich-model.js?v=cde06e9';
+import { t as tx, onLang, onTheme, bi } from './i18n.js?v=cde06e9';
+import { texClear, texSet, setTex } from './tex.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 const S = { id: 'A', speed: 50, field: 'on' };
 let p = null;   // a, b, c, d, P of the neuron on the screen
@@ -96,7 +96,7 @@ const NOTES = {
   K: ['Two pairs of brief pulses of 0.65, one 20 ms apart and one 40 ms apart: the first pair does nothing and the second gives a spike, because the rest is a stable focus whose damped oscillation has a period of about 41 ms, and a second pulse that arrives in phase with the oscillation left by the first adds to it. Such a neuron, a resonator, is selective to the timing of its input.',
     'Due coppie di brevi stimoli di 0.65, una a 20 ms di distanza e una a 40 ms: la prima coppia non fa nulla e la seconda dà un impulso, perché il riposo è un fuoco stabile la cui oscillazione smorzata ha un periodo di circa 41 ms, e un secondo stimolo che arriva in fase con l\'oscillazione lasciata dal primo si somma a essa. Un neurone così, un risonatore, è selettivo rispetto ai tempi del suo ingresso.'],
   L: ['Two pairs of pulses of 9 for 2 ms, the first 5 ms apart and the second 10 ms apart: only the close pair fires, since the rest is a node (with the parameters of class 1, real eigenvalues) and the effect of a pulse decays without oscillating, so the second pulse adds to what is left of the first, which is more the closer they are. This is an integrator, the counterpart of the resonator.',
-    'Due coppie di stimoli di 9 per 2 ms, la prima a 5 ms di distanza e la seconda a 10 ms: solo la coppia vicina fa scaricare il neurone, poiché il riposo è un nodo (con i parametri della classe 1, autovalori reali) e l\'effetto di uno stimolo decade senza oscillare, così il secondo stimolo si somma a ciò che resta del primo, che è tanto più quanto più sono vicini. È un integratore, la controparte del risonatore.'],
+    'Due coppie di stimoli di 9 per 2 ms, la prima a 5 ms di distanza e la seconda a 10 ms: solo la coppia vicina fa scaricare il neurone, poiché il riposo è un nodo (con i parametri della classe 1, autovalori reali) e l\'effetto di uno stimolo decade senza oscillare, così il secondo stimolo si somma a ciò che resta del primo, che è tanto maggiore quanto più sono vicini. È un integratore, la controparte del risonatore.'],
   M: ['A negative pulse of \\(-15\\) for 5 ms is followed, after a while, by one spike: during the inhibition \\(v\\) falls and \\(u\\), which follows \\(bv\\) with \\(b > 0\\), falls with it, so that at the release the recovery is low and the trajectory overshoots the threshold on its way back to the rest. This is the post-inhibitory, or rebound, spike.',
     'Uno stimolo negativo di \\(-15\\) per 5 ms è seguito, dopo un po\', da un impulso: durante l\'inibizione \\(v\\) scende e \\(u\\), che segue \\(bv\\) con \\(b > 0\\), scende con essa, così che al rilascio il recupero è basso e la traiettoria oltrepassa la soglia tornando verso il riposo. È l\'impulso post-inibitorio, o di rimbalzo.'],
   N: ['The same negative pulse, with \\(c = -52\\) and \\(d = 0\\): the rebound is now a burst of seven spikes, since the high reset and the zero increment of \\(u\\) put the trajectory back past the threshold after each spike, until \\(u\\), growing with \\(v\\), closes the burst.',
@@ -112,7 +112,7 @@ const NOTES = {
   S: ['The neuron rests at \\(I = 80\\) and fires tonically while the current is lowered to 75: with \\(a < 0\\) and \\(b < 0\\) the roles of excitation and inhibition are swapped, and the rest, a stable fixed point at the high current, becomes unstable at the low one, as the type of the fixed points under the phase plane shows when the current changes.',
     'Il neurone riposa a \\(I = 80\\) e scarica in modo tonico mentre la corrente è abbassata a 75: con \\(a < 0\\) e \\(b < 0\\) i ruoli di eccitazione e inibizione si scambiano, e il riposo, un punto fisso stabile alla corrente alta, diventa instabile a quella bassa, come mostra il tipo dei punti fissi sotto il piano delle fasi quando la corrente cambia.'],
   T: ['The same swapped neuron with \\(c = -45\\) and \\(d = -2\\) fires two bursts while the current is lowered: the reset above the threshold and the negative \\(d\\) make each spike call the next, until the slow \\(u\\) closes the burst. Of the twenty behaviors this is the one that depends most on the step of the lab, \\(\\tau = 0.5\\): with a smaller step the bursts merge into a fast tonic discharge.',
-    'Lo stesso neurone scambiato con \\(c = -45\\) e \\(d = -2\\) emette due burst mentre la corrente è abbassata: il reset sopra la soglia e il \\(d\\) negativo fanno sì che ogni impulso chiami il successivo, finché la lenta \\(u\\) chiude il burst. Dei venti comportamenti è quello che dipende di più dal passo del laboratorio, \\(\\tau = 0.5\\): con un passo più piccolo i burst si fondono in una scarica tonica veloce.'],
+    'Lo stesso neurone a ruoli scambiati, con \\(c = -45\\) e \\(d = -2\\), emette due burst mentre la corrente è abbassata: il reset sopra la soglia e il \\(d\\) negativo fanno sì che ogni impulso chiami il successivo, finché la lenta \\(u\\) chiude il burst. Dei venti comportamenti è quello che dipende di più dal passo del laboratorio, \\(\\tau = 0.5\\): con un passo più piccolo i burst si fondono in una scarica tonica veloce.'],
 };
 
 // ------------------------------------------------------------------ the run

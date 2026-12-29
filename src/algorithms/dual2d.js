@@ -1,8 +1,8 @@
 // Algorithms for the Lagrangian dual in two multipliers, with the same shape as
 // those in one: declared parameters, init and step, the whole trace in the state.
 
-import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=07a173d';
-import { t } from '../i18n.js?v=07a173d';
+import { maxModel, proxMax, modelAt, levelProject } from '../problems/lagrangian2d.js?v=cde06e9';
+import { t } from '../i18n.js?v=cde06e9';
 
 function start(problem, l) {
   const l0 = [Math.min(problem.lmax, l[0]), Math.min(problem.lmax, l[1])];
@@ -43,7 +43,7 @@ export const subgradient = {
 };
 
 export const kelley = {
-  get name() { return t("Kelley's cutting plane", "Piano di taglio di Kelley"); },
+  get name() { return t("Kelley's cutting plane", "Piani di taglio di Kelley"); },
   params: { ...startParams },
   get explain() { return t('Maximizes the model over the whole box: with few cuts the model is far from the function, so the next point jumps from one corner to another.', "Massimizza il modello sull'intero quadrato: con pochi tagli il modello è lontano dalla funzione, e il punto successivo salta da un vertice a un altro."); },
   init: (problem, p) => start(problem, [p.l1, p.l2]),
@@ -105,7 +105,7 @@ export const level = {
   },
 };
 
-import { subgradSolver, bundleSolver } from './smspp2d.js?v=07a173d';
+import { subgradSolver, bundleSolver } from './smspp2d.js?v=cde06e9';
 
 // the replay of a trace (TRACE-FORMAT.md): one recorded oracle call per step
 export const replay = {

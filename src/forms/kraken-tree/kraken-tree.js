@@ -1,9 +1,9 @@
 // Kraken and elven tree: the side view of the attraction points and of the
 // branches grown towards them, the form in 3D and the print panel.
 
-import { t, onLang } from '../../i18n.js?v=07a173d';
-import { fantasyScene } from '../fantasy/scene.js?v=07a173d';
-import { DEFAULTS } from './model.js?v=07a173d';
+import { t, onLang } from '../../i18n.js?v=cde06e9';
+import { fantasyScene } from '../fantasy/scene.js?v=cde06e9';
+import { DEFAULTS } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -37,12 +37,12 @@ function side(m) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=07a173d', import.meta.url).href,
+  model: new URL('./model.js?v=cde06e9', import.meta.url).href,
   eye: [0.9, -1.6, 0.6],
   onChange: st => { $('gamma').disabled = st.scene === 'kraken'; },
   onMesh: side,
   panel: {
-    size: { value: 100, min: 60, max: 250, label: { en: 'size, mm (tree height, sea length)', it: 'dimensione, mm (altezza albero, lunghezza mare)' } },
+    size: { value: 100, min: 60, max: 250, label: { en: 'size, mm (tree height, sea length)', it: 'dimensione, mm (altezza dell\'albero, lunghezza del mare)' } },
     fields: [
       { key: 'rmin', label: { en: 'thinnest branch, radius mm', it: 'ramo più sottile, raggio mm' }, value: 0.8, min: 0.5, max: 2, step: 0.1 },
       { key: 'res', type: 'select', label: { en: 'resolution', it: 'risoluzione' }, value: 'draft',

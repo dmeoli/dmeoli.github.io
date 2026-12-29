@@ -8,7 +8,7 @@
 // lines parallel to a direction — so one engine and one search serve every
 // combination; only the cells, the directions and the drawing differ by shape.
 
-import { t, onLang } from './i18n.js?v=07a173d';
+import { t, onLang } from './i18n.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 
@@ -175,7 +175,7 @@ function render() {
   $('pad').querySelectorAll('button').forEach((el, i) => el.classList.toggle('hint', i === hintDir));
   let msg;
   if (over) msg = t(`Game over: no move left. Best tile ${Math.max(0, ...Object.values(state))}.`, `Fine partita: nessuna mossa possibile. Tessera migliore ${Math.max(0, ...Object.values(state))}.`);
-  else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per di più.`);
+  else if (won) msg = t(`You reached ${GOAL}! Keep going for more.`, `Hai raggiunto ${GOAL}! Continua per andare oltre.`);
   else if (hintDir >= 0) msg = t(`Expectimax suggests ${dirs[hintDir].arrow}.`, `Expectimax suggerisce ${dirs[hintDir].arrow}.`);
   else msg = hex ? t(`Slide with Q W A D Z X or the pad. Reach the ${GOAL} tile.`, `Scorri con Q W A D Z X o il tastierino. Raggiungi la tessera ${GOAL}.`)
     : t(`Slide with the arrow keys or the pad. Reach the ${GOAL} tile.`, `Scorri con le frecce o il tastierino. Raggiungi la tessera ${GOAL}.`);

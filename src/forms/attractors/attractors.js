@@ -3,14 +3,14 @@
 // equations and a line of history, and the download panel, which builds the
 // same solid finer.
 
-import { t } from '../../i18n.js?v=07a173d';
-import { setTex, texClear, texSet } from '../../tex.js?v=07a173d';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
-import { createView, workerBuilder, building } from '../mathematics/view.js?v=07a173d';
-import { SYSTEMS, fileName } from './model.js?v=07a173d';
+import { t } from '../../i18n.js?v=cde06e9';
+import { setTex, texClear, texSet } from '../../tex.js?v=cde06e9';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=cde06e9';
+import { createView, workerBuilder, building } from '../mathematics/view.js?v=cde06e9';
+import { SYSTEMS, fileName } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
-const MODEL = new URL('./model.js?v=07a173d', import.meta.url).href;
+const MODEL = new URL('./model.js?v=cde06e9', import.meta.url).href;
 
 // the sliders of each system (name, range, step) and its text
 const INFO = {
@@ -24,13 +24,13 @@ const INFO = {
     pars: { p1: ['a', 0.05, 0.35, 0.005], p2: ['b', 0.05, 2, 0.01], p3: ['c', 2, 12, 0.05] }, T: [20, 300, 5],
     tex: '\\dot x = -y - z,\\quad \\dot y = x + ay,\\quad \\dot z = b + z(x - c)',
     en: 'Otto Rössler looked in 1976 for the simplest flow with chaos, with one product of variables instead of the two of Lorenz: the trajectory spirals outwards in a plane, and at the outer edge it is lifted and folded back to the middle, like dough that is stretched and folded. As c grows from 2.5 the period of the loop doubles, and doubles again, until at 5.7 it never repeats.',
-    it: 'Otto Rössler cercò nel 1976 il flusso più semplice con il caos, con un solo prodotto di variabili invece dei due di Lorenz: la traiettoria gira a spirale verso l\'esterno in un piano, e al bordo esterno viene sollevata e ripiegata verso il centro, come una pasta che si stira e si ripiega. Al crescere di c da 2.5 il periodo del giro raddoppia, e raddoppia ancora, finché a 5.7 non si ripete più.',
+    it: 'Otto Rössler cercò nel 1976 il flusso più semplice che fosse caotico, con un solo prodotto di variabili invece dei due di Lorenz: la traiettoria gira a spirale verso l\'esterno in un piano, e al bordo esterno viene sollevata e ripiegata verso il centro, come una pasta che si stira e si ripiega. Al crescere di c da 2,5 il periodo del giro raddoppia, e raddoppia ancora, finché a 5,7 non si ripete più.',
   },
   thomas: {
     pars: { p1: ['b', 0.1, 0.33, 0.001] }, T: [100, 1500, 10],
     tex: '\\dot x = \\sin y - bx,\\quad \\dot y = \\sin z - by,\\quad \\dot z = \\sin x - bz',
     en: 'René Thomas, a biologist who studied the feedback circuits of genes, proposed in 1999 this system, the same under the cyclic exchange of x, y and z. The number b is a friction: above about 0.33 the motion stops at a point, near 0.208 it is chaotic, and at b = 0 it becomes a random walk through a lattice of cells.',
-    it: 'René Thomas, biologo che studiava i circuiti di retroazione dei geni, propose nel 1999 questo sistema, invariato per lo scambio ciclico di x, y e z. Il numero b è un attrito: sopra circa 0.33 il moto si ferma in un punto, vicino a 0.208 è caotico, e con b = 0 diventa una passeggiata a caso attraverso un reticolo di celle.',
+    it: 'René Thomas, biologo che studiava i circuiti di retroazione dei geni, propose nel 1999 questo sistema, invariato per lo scambio ciclico di x, y e z. Il numero b è un attrito: sopra circa 0,33 il moto si ferma in un punto, vicino a 0,208 è caotico, e con b = 0 diventa una passeggiata a caso attraverso un reticolo di celle.',
   },
 };
 

@@ -5,9 +5,9 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, onLang, onTheme } from '../../i18n.js?v=07a173d';
-import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=07a173d';
-import { data, solid, fileName, twinOffset, heightAt, scaler } from './model.js?v=07a173d';
+import { t, onLang, onTheme } from '../../i18n.js?v=cde06e9';
+import { printPanel, readState, writeState, shareUrl } from '../../print/index.js?v=cde06e9';
+import { data, solid, fileName, twinOffset, heightAt, scaler } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 // #...&frame=1 makes the view as tall as the window (for the thumbnails)
@@ -101,7 +101,7 @@ function stats() {
 
 // the options of the selects in both languages
 const OPTS = {
-  dirs: { interp: ['to the initial weights, and random', 'verso i pesi iniziali, e casuale'], pca: ['principal components of the path', 'componenti principali del cammino'], random: ['random, filter-normalized', 'casuali, normalizzate per filtro'] },
+  dirs: { interp: ['to the initial weights, and random', 'verso i pesi iniziali e una casuale'], pca: ['principal components of the path', 'componenti principali del cammino'], random: ['random, filter-normalized', 'casuali, normalizzate per filtro'] },
   scale: { log: ['log of the loss', 'logaritmo della loss'], linear: ['loss', 'loss'] },
 };
 const optNames = () => { for (const [id, m] of Object.entries(OPTS)) for (const o of $(id).options) if (m[o.value]) o.textContent = t(...m[o.value]); };
@@ -122,7 +122,7 @@ function init() {
       { key: 'path', type: 'check', label: { en: 'engrave the path', it: 'incidi il cammino' }, value: true },
       { key: 'base', label: { en: 'base, mm', it: 'base, mm' }, value: 3, min: 1, max: 10, step: 0.5 },
     ],
-    worker: { module: new URL('./model.js?v=07a173d', import.meta.url).href, fn: 'solid', args: o => [{ dirs: state.dirs, scale: state.scale, ...o }] },
+    worker: { module: new URL('./model.js?v=cde06e9', import.meta.url).href, fn: 'solid', args: o => [{ dirs: state.dirs, scale: state.scale, ...o }] },
     name: o => fileName({ dirs: state.dirs, scale: state.scale, ...o }),
     head: 'binary STL, millimetres, a loss landscape',
     object: 'loss landscape',

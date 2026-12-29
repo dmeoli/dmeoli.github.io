@@ -1,10 +1,10 @@
 // Dragon eggs: the four measures of the egg, its outline drawn with the
 // measures marked, the scaled egg in 3D and the print panel.
 
-import { t, onLang } from '../../i18n.js?v=07a173d';
-import { setTex } from '../../tex.js?v=07a173d';
-import { fantasyScene } from '../fantasy/scene.js?v=07a173d';
-import { eggRadius, SHAPES, profile, cutHeight } from './model.js?v=07a173d';
+import { t, onLang } from '../../i18n.js?v=cde06e9';
+import { setTex } from '../../tex.js?v=cde06e9';
+import { fantasyScene } from '../fantasy/scene.js?v=cde06e9';
+import { eggRadius, SHAPES, profile, cutHeight } from './model.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -44,7 +44,7 @@ function outline(st) {
 
 const s = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=07a173d', import.meta.url).href,
+  model: new URL('./model.js?v=cde06e9', import.meta.url).href,
   eye: [1, -1.6, 0.55],
   onChange: outline,
   panel: {

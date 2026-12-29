@@ -5,7 +5,7 @@
 // which keeps the vertices, the edges and the path of the simplex). No DOM
 // here: the download panel runs solid() in a worker.
 
-import { implicitSolid, onBed } from '../../print/index.js?v=07a173d';
+import { implicitSolid, onBed } from '../../print/index.js?v=cde06e9';
 
 export const presets = {
   // a Klee-Minty cube with small coefficients, so that it stays close to a

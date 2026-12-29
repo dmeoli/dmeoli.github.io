@@ -5,8 +5,8 @@
 // solved here: the states are those of the trace.
 
 import * as THREE from 'three';
-import { stage3d, clear } from '../stage3d.js?v=07a173d';
-import { WORKERS } from './search.js?v=07a173d';
+import { stage3d, clear } from '../stage3d.js?v=cde06e9';
+import { WORKERS } from './search.js?v=cde06e9';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

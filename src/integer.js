@@ -4,10 +4,10 @@
 // polygon, the tree is linked to the plane. Cuts: the facets of the integer
 // hull that separate the current continuous optimum, i.e., the best cuts.
 
-import { hull } from './problems/lagrangian1d.js?v=07a173d';
-import { t, onLang } from './i18n.js?v=07a173d';
+import { hull } from './problems/lagrangian1d.js?v=cde06e9';
+import { t, onLang } from './i18n.js?v=cde06e9';
 
-import { sceneKey } from './keys.js?v=07a173d';
+import { sceneKey } from './keys.js?v=cde06e9';
 const $ = id => document.getElementById(id);
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 
@@ -304,7 +304,7 @@ function eventText() {
   if (n.status.startsWith('pruned')) return t(`Node ${nm}: its bound ${f(n.sol.value)} is not better than the best integer value ${f(last.inc)}, so it is pruned without branching.`,
     `Nodo ${nm}: il suo bound ${f(n.sol.value)} non è migliore del miglior valore intero ${f(last.inc)}, quindi si pota senza ramificare.`);
   if (n.status === 'integer') return t(`Node ${nm}: its continuous optimum ${pt(n.sol.x)} is integer${last.better ? `, the new best integer point (the square), value ${f(n.sol.value)}` : ', but not better than the best one'}.`,
-    `Nodo ${nm}: il suo ottimo continuo ${pt(n.sol.x)} è intero${last.better ? `, il nuovo miglior punto intero (il quadrato), di valore ${f(n.sol.value)}` : ', ma non migliore del migliore'}.`);
+    `Nodo ${nm}: il suo ottimo continuo ${pt(n.sol.x)} è intero${last.better ? `, il nuovo miglior punto intero (il quadrato), di valore ${f(n.sol.value)}` : ', ma non migliore del miglior punto intero trovato'}.`);
   const b = n.branch, xv = `x${b.fi + 1}`;
   return t(`Node ${nm}: its continuous optimum ${pt(n.sol.x)} has ${xv} = ${f(b.v)}, fractional, so it branches into ${xv} ≤ ${b.lo} and ${xv} ≥ ${b.hi}; the gold strip ${b.lo} < ${xv} < ${b.hi} holds no integer point and is dropped.`,
     `Nodo ${nm}: il suo ottimo continuo ${pt(n.sol.x)} ha ${xv} = ${f(b.v)}, frazionario, quindi si ramifica in ${xv} ≤ ${b.lo} e ${xv} ≥ ${b.hi}; la striscia dorata ${b.lo} < ${xv} < ${b.hi} non contiene punti interi e si scarta.`);

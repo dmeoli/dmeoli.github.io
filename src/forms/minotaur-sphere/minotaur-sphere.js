@@ -2,8 +2,8 @@
 // the walls and the way from the start to the goal, the ball in 3D and the
 // print panel.
 
-import { t, onLang } from '../../i18n.js?v=07a173d';
-import { fantasyScene } from '../fantasy/scene.js?v=07a173d';
+import { t, onLang } from '../../i18n.js?v=cde06e9';
+import { fantasyScene } from '../fantasy/scene.js?v=cde06e9';
 
 const $ = id => document.getElementById(id);
 const SPEC = {
@@ -62,7 +62,7 @@ function draw(m) {
 
 const sc = fantasyScene({
   spec: SPEC,
-  model: new URL('./model.js?v=07a173d', import.meta.url).href,
+  model: new URL('./model.js?v=cde06e9', import.meta.url).href,
   preview: 'preview',
   eye: [1, -1.5, 0.9],
   onMesh: draw,

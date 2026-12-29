@@ -7,11 +7,11 @@
 // bound and incumbent. Each panel says in its caption what a node, an edge
 // and a color mean, and, when it draws less than the tree, why.
 
-import { t } from '../i18n.js?v=07a173d';
-import { renderTree } from './treeview.js?v=07a173d';
-import { decisionModel, searchModel, localSeries } from './models.js?v=07a173d';
-import { WORKERS } from './search.js?v=07a173d';
-import { withGraph } from './graphs.js?v=07a173d';
+import { t } from '../i18n.js?v=cde06e9';
+import { renderTree } from './treeview.js?v=cde06e9';
+import { decisionModel, searchModel, localSeries } from './models.js?v=cde06e9';
+import { WORKERS } from './search.js?v=cde06e9';
+import { withGraph } from './graphs.js?v=cde06e9';
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = v => (v === null || v === undefined ? '–' : +(+v).toPrecision(5));
@@ -201,7 +201,7 @@ function searchPanel(box, tr) {
           : t(`The tree of the recursive calls of RBFS: a node is a state expanded, labeled by ${lab}, under the expansion of the call that reached it, as the solver records it; the ring is the state of this event and its path from the root is ink, gray the branches RBFS has left (it keeps only the path and the best f of each sibling, so it expands again a branch it comes back to, and that branch is drawn again).`,
             `L'albero delle chiamate ricorsive di RBFS: un nodo è uno stato espanso, etichettato con ${labIt}, sotto l'espansione della chiamata che lo ha raggiunto, come la registra il solutore; l'anello è lo stato di questo evento e il suo cammino dalla radice è color inchiostro, grigi i rami che RBFS ha lasciato (tiene solo il cammino e il miglior f di ogni fratello, quindi espande di nuovo un ramo a cui ritorna, e quel ramo è disegnato di nuovo).`))
         : /^backward/.test(M.alg) ? t(`The search tree of ${an}: a node is a subgoal regressed, labeled by ${lab}, under the subgoal it was regressed from, as the solver records it with each expansion; the ring is the subgoal of this event and ink its path from the goal; hover over a node for g, h and f.`,
-          `L'albero di ricerca di ${an}: un nodo è un sottoobiettivo regredito, etichettato con ${labIt}, sotto il sottoobiettivo da cui è stato regredito, come lo registra il solutore a ogni espansione; l'anello è il sottoobiettivo di questo evento e color inchiostro il suo cammino dall'obiettivo; passa col puntatore su un nodo per g, h e f.`)
+          `L'albero di ricerca di ${an}: un nodo è un sotto-obiettivo regredito, etichettato con ${labIt}, sotto il sotto-obiettivo da cui è stato regredito, come lo registra il solutore a ogni espansione; l'anello è il sotto-obiettivo di questo evento e color inchiostro il suo cammino dall'obiettivo; passa col puntatore su un nodo per g, h e f.`)
         : t(`The search tree of ${an}: a node is a state expanded, labeled by ${lab}, under the expansion that generated it along its path of cost g, as the solver records it with each expansion; the ring is the state of this event, ink its path from the start, gold at the end the solution path; hover over a node for g, h and f.`,
           `L'albero di ricerca di ${an}: un nodo è uno stato espanso, etichettato con ${labIt}, sotto l'espansione che lo ha generato lungo il suo cammino di costo g, come la registra il solutore a ogni espansione; l'anello è lo stato di questo evento, color inchiostro il suo cammino dalla partenza, in oro alla fine il cammino soluzione; passa col puntatore su un nodo per g, h e f.`)) + smp;
       return;
