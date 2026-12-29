@@ -421,7 +421,7 @@ h1 {
   letter-spacing: .01em; margin-top: var(--f3);
 }
 .r-quotes {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--f8) var(--f34);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--f13);
   max-width: 33em; margin: var(--f13) 0 0; align-items: start;
 }
 .r-quotes figure { margin: 0; }
@@ -436,7 +436,8 @@ h1 {
   font-family: var(--mono); font-size: var(--s-075); color: var(--ink-faint);
   letter-spacing: .01em; margin-top: var(--f3);
 }
-@media (max-width: 700px) { .r-quotes { grid-template-columns: minmax(0, 1fr); } .r-quotes figure + figure { text-align: left; } }
+.r-quotes figure { max-width: 31em; }
+.r-quotes figure + figure { justify-self: end; }
 .standfirst {
   margin: 0; max-width: 33em; font-size: var(--s025); color: var(--ink-soft);
   font-weight: 300;
